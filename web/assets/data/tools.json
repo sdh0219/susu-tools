@@ -1,0 +1,123 @@
+{
+  "updated": "2026-11-29",
+  "intro": "我在 AI 学习路上真正用顺手的工具。每一条都是我自己的使用场景，不是搬运的榜单。",
+  "categories": [
+    {
+      "id": "ai-chat",
+      "name": "AI 对话",
+      "icon": "🤖",
+      "desc": "日常问答、资料整理、思路打磨",
+      "side": "left",
+      "tools": [
+        { "name": "智谱 GLM", "icon": "🧠", "desc": "免费模型接口，站里插画和资料整理都靠它", "url": "https://bigmodel.cn", "usage": "注册后在 API 页领免费额度；网页版聊天直接用 chatglm.cn" },
+        { "name": "DeepSeek", "icon": "🐳", "desc": "网页端推理能力强，长思考题先问它", "url": "https://chat.deepseek.com", "usage": "开「深度思考」模式跑难题；普通问题用快速模式省时间" },
+        { "name": "豆包", "icon": "🫘", "desc": "中文场景顺手，手机端体验好", "url": "https://www.doubao.com", "usage": "适合随手问、语音输入；复杂任务建议配合深度模式" },
+        { "name": "Kimi", "icon": "🌙", "desc": "超长文档丢给它总结提炼", "url": "https://kimi.moonshot.cn", "usage": "直接拖入 PDF/课件，让它先出大纲再逐章提问" }
+      ]
+    },
+    {
+      "id": "code",
+      "name": "编程开发",
+      "icon": "🧑‍💻",
+      "desc": "这个网站和所有脚本的生产环境",
+      "side": "left",
+      "tools": [
+        { "name": "VS Code", "icon": "🖥️", "desc": "主力编辑器，配合 bg-skin 换背景壁纸", "url": "https://code.visualstudio.com", "usage": "先装扩展（GitLens/Python）；换壁纸用我做的 bg-skin 扩展" },
+        { "name": "Python", "icon": "🐍", "desc": "笔记构建、图片处理、资料爬取全靠它", "url": "https://www.python.org", "usage": "装完先配虚拟环境（venv），项目不互相污染" },
+        { "name": "Git", "icon": "🌿", "desc": "版本管理，所有改动的后悔药", "url": "https://git-scm.com", "usage": "记住三件套：add / commit / push；改崩了用 git restore" },
+        { "name": "GitHub", "icon": "🐙", "desc": "代码仓库、Issues 和评论区 Discussions 的老家", "url": "https://github.com", "usage": "公开仓库免费用；Issues 当待办清单，Discussions 当留言板" }
+      ]
+    },
+    {
+      "id": "notes",
+      "name": "笔记知识库",
+      "icon": "📝",
+      "desc": "所有课程复习资料的根据地",
+      "side": "left",
+      "tools": [
+        { "name": "Obsidian", "icon": "💎", "desc": "PARA 结构管理全部笔记，本地 Markdown + 双链", "url": "https://obsidian.md", "usage": "装「Dataview」插件自动汇总笔记；库放本地云盘可多端同步" },
+        { "name": "Typora", "icon": "✒️", "desc": "写 Markdown 的第一现场，所见即所得", "url": "https://typora.io", "usage": "付费（¥89 买断）；表格和公式直接打，配合粘贴图片自动存本地" },
+        { "name": "markmap", "icon": "🗺️", "desc": "把 Markdown 笔记变成可交互思维导图", "url": "https://markmap.js.org", "usage": "左边贴 md 右边出导图；本站自习室每课导图就是它渲染的" },
+        { "name": "Excalidraw", "icon": "✏️", "desc": "手绘风格的示意图、流程草图", "url": "https://excalidraw.com", "usage": "网页直接画；导出 PNG 时勾透明背景，贴深色页面不突兀" }
+      ]
+    },
+    {
+      "id": "design",
+      "name": "设计与图像",
+      "icon": "🎨",
+      "desc": "出图、修图、压缩一条龙",
+      "side": "left",
+      "tools": [
+        { "name": "CogView · 智谱", "icon": "🖌️", "desc": "免费文生图接口，批量出 1344×768 插画", "url": "https://bigmodel.cn", "usage": "走 API 批量生成更稳，串行 + 加 sleep 防风控；画廊插画就是这么出的" },
+        { "name": "Photopea", "icon": "🖼️", "desc": "网页版 PS，免安装改图", "url": "https://www.photopea.com", "usage": "能开 PSD；改完 File→Export as PNG，记得选 2x 分辨率" },
+        { "name": "Squoosh", "icon": "📦", "desc": "网页版图片压缩，网站提速必备", "url": "https://squoosh.app", "usage": "WebP 格式压缩率最高；网站图片上传前先过一遍它" }
+      ]
+    },
+    {
+      "id": "av",
+      "name": "音视频流水线",
+      "icon": "🎬",
+      "desc": "一条命令出插画、配音和成片",
+      "side": "right",
+      "tools": [
+        { "name": "Remotion", "icon": "⚛️", "desc": "用 React 写代码渲染视频，作品集动效全靠它", "url": "https://remotion.dev", "usage": "npx create-video 起项目；改组件=改视频，npm run render 出片" },
+        { "name": "FFmpeg", "icon": "🎞️", "desc": "剪辑、转码、抽帧、混流的瑞士军刀", "url": "https://ffmpeg.org", "usage": "常用三条：-ss 截段、-vf scale 转分辨率、-i in.mp3 -i in.mp4 合流" },
+        { "name": "智谱语音合成", "icon": "🔊", "desc": "TTS 配音，视频流水线的旁白来源", "url": "https://bigmodel.cn", "usage": "API 传纯文本（只留音色名，别带路径）；一次一段，别超长" },
+        { "name": "OBS", "icon": "📹", "desc": "录屏、录音、推流全能选手", "url": "https://obsproject.com", "usage": "先在设置里把录制格式改成 MKV，防崩溃丢文件" },
+        { "name": "LosslessCut", "icon": "✂️", "desc": "无损快速修剪视频，不重新编码", "url": "https://github.com/mifi/lossless-cut", "usage": "拖视频进去，标记起止点直接导出；秒剪不损画质" }
+      ]
+    },
+    {
+      "id": "deploy",
+      "name": "建站与部署",
+      "icon": "🚀",
+      "desc": "让这个网站免费跑起来的三件套",
+      "side": "right",
+      "tools": [
+        { "name": "Cloudflare Pages", "icon": "☁️", "desc": "本站托管，git push 即上线，永久免费", "url": "https://pages.cloudflare.com", "usage": "连 GitHub 仓库自动构建；纯静态站一分钟上线，自带 CDN 和 HTTPS" },
+        { "name": "giscus", "icon": "💬", "desc": "用 GitHub Discussions 当数据库的免费评论区", "url": "https://giscus.app", "usage": "装 App → 勾仓库 → 抄生成的代码；一个账号授权可复用到所有站点" },
+        { "name": "Cloudflare Workers", "icon": "⚙️", "desc": "免费 Serverless，做小 API 和代理转发", "url": "https://workers.cloudflare.com", "usage": "免费版每天 10 万次请求；写 JS 部署即生效，适合做轻量接口" }
+      ]
+    },
+    {
+      "id": "study",
+      "name": "学习效率",
+      "icon": "📚",
+      "desc": "复习备考的底层基础设施",
+      "side": "right",
+      "tools": [
+        { "name": "KaTeX", "icon": "🧮", "desc": "自托管的数学公式渲染，快得离谱", "url": "https://katex.org", "usage": "$行内$ $$独立$$ 两种写法；自托管到站点本地比 CDN 稳" },
+        { "name": "Anki", "icon": "🔁", "desc": "间隔重复记忆，考前刷名词解释神器", "url": "https://apps.ankiweb.net", "usage": "卡片正面问题背面答案；每天固定刷，考前两周重点过低频卡" },
+        { "name": "Zotero", "icon": "📚", "desc": "文献管理，浏览器一键抓取论文", "url": "https://www.zotero.org", "usage": "装浏览器插件抓文献；配合 Word 插件边写边插引用" }
+      ]
+    },
+    {
+      "id": "earth",
+      "name": "地学专业",
+      "icon": "🌍",
+      "desc": "地震人自己的专业工具箱",
+      "side": "right",
+      "tools": [
+        { "name": "国家地震科学数据中心", "icon": "📡", "desc": "官方测震、形变、电磁数据下载入口", "url": "https://data.earthquake.cn", "usage": "实名注册后按台网/时间窗申请数据；毕业论文数据记得留申请记录" },
+        { "name": "标准地图服务", "icon": "🗺️", "desc": "自然资源部审图号底图，画中国地图唯一合规来源", "url": "http://bzdt.ch.mnr.gov.cn", "usage": "下载带审图号的底图再用；台湾、南海诸岛一处都不能缺" },
+        { "name": "Google Earth Web", "icon": "🛰️", "desc": "网页版卫星影像，野外踏勘前先看地形", "url": "https://earth.google.com/web", "usage": "网页版免安装；历史影像功能看区域变迁很好用" },
+        { "name": "QGIS", "icon": "🧭", "desc": "开源 GIS，空间数据出图的不二之选", "url": "https://qgis.org", "usage": "免费开源；配合标准地图底图出图，导出印刷级 PDF" }
+      ]
+    },
+    {
+      "id": "own",
+      "name": "自研作品",
+      "icon": "🧰",
+      "desc": "我自己写的开源工具，全站作品集",
+      "side": "right",
+      "tools": [
+        { "name": "BiliNote 增强版", "icon": "📕", "desc": "视频链接扔进去，出来一篇结构化笔记", "url": "https://github.com/sdh0219/susu-tools/tree/main/projects/bilinote", "usage": "Windows 可离线跑；支持 B 站/YouTube 链接，AI 总结可换模型" },
+        { "name": "Knowledge Publisher", "icon": "📘", "desc": "一份 Markdown 母稿，自动排成知乎图文和抖音图文", "url": "https://github.com/sdh0219/susu-tools/tree/main/projects/knowledge-publisher", "usage": "写一次母稿，两端排版自动出；公式不翻车" },
+        { "name": "PPT 医生", "icon": "🩺", "desc": "给医生用的：输入一句话，生成能编辑的医学 PPT", "url": "https://github.com/sdh0219/susu-tools/tree/main/projects/ppt-doctor", "usage": "Electron 桌面端；生成后可在 PowerPoint 里继续编辑" },
+        { "name": "千瞳", "icon": "👁️", "desc": "普通 2D 视频，转成能转着看的 3D 场景", "url": "https://github.com/sdh0219/susu-tools/tree/main/projects/qing-tong", "usage": "深度估计 + Three.js 渲染；孵化中，欢迎共建" },
+        { "name": "bg-skin", "icon": "🎽", "desc": "给 VS Code 换背景壁纸，卸载时能完整还原", "url": "https://github.com/sdh0219/susu-tools/tree/main/projects/bg-skin", "usage": "VS Code 扩展市场搜 bg-skin；换完重启编辑器生效" },
+        { "name": "地震局 PPT 技能", "icon": "🩶", "desc": "把单位汇报规范写成 AI 能读懂的技能文档", "url": "https://susu-2x9.pages.dev/skill-ln-earthquake-ppt.html", "usage": "打开页面一键复制全文，粘给 DeepSeek / 豆包即用" }
+      ]
+    }
+  ]
+}

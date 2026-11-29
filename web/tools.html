@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>工具桌面 · Susu</title>
+  <meta name="description" content="Susu 在 AI 学习路上真正用顺手的工具，摆在一桌可交互的桌面上。">
+  <link rel="canonical" href="https://susu-2x9.pages.dev/tools.html">
+  <style>
+    /* ===== 工具桌面（OS 隐喻单页）
+       风格对齐 zimon.cc/tool 的设计系统（配色/几何/质感按其站点实测规格），
+       全部代码、图标与素材为本站原创实现；Space Grotesk 为 OFL 开源字体自托管。深色专用 ===== */
+    @font-face {
+      font-family: "Space Grotesk";
+      src: url("assets/vendor/fonts/space-grotesk-latin.woff2") format("woff2");
+      font-weight: 300 700;
+      font-display: swap;
+    }
+    :root {
+      --t-bg: #100C17;
+      --t-panel: #0D0D12;
+      --t-text: #E8E7F0;
+      --t-sub: rgba(143, 139, 168, 0.6);
+      --t-glass: rgba(21, 20, 29, 0.5);          /* 玻璃底 */
+      --t-glass-2: rgba(29, 27, 41, 0.5);        /* 窗口/hover 底 */
+      --t-solid: rgba(29, 27, 41, 0.92);         /* 移动端抽屉不透明底 */
+      --t-line: rgba(43, 33, 54, 0.7);           /* 边框 */
+      --t-divider: rgba(38, 36, 50, 0.7);        /* 分隔线 */
+      --t-purple: #555097;
+      --t-purple-bright: #746ED0;
+      --t-shadow: rgba(0, 0, 0, 0.5);
+      --t-topbar-h: 52px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { height: 100%; }
+    body {
+      background: var(--t-bg);
+      color: var(--t-text);
+      font-family: "Space Grotesk", "Segoe UI", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+      font-weight: 300;
+      letter-spacing: 0.5px;
+      overflow: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; }
+    svg.icon { display: block; }
+
+    /* ===== 背景：星云氛围光（主站星空 canvas 由 starfield.js 叠加） ===== */
+    .glow { position: fixed; z-index: 0; pointer-events: none; }
+    .glow.g1 {
+      inset: 0;
+      background:
+        radial-gradient(620px 620px at 24% 30%, rgba(116, 110, 208, 0.22), transparent 70%),
+        radial-gradient(700px 700px at 80% 74%, rgba(85, 80, 151, 0.18), transparent 70%),
+        radial-gradient(520px 520px at 62% 18%, rgba(59, 130, 246, 0.12), transparent 70%),
+        radial-gradient(480px 480px at 42% 86%, rgba(236, 72, 153, 0.10), transparent 70%);
+      filter: blur(18px);
+    }
+    .glow.g2 { inset: 0; background: rgba(0, 0, 0, 0.35); }  /* 黑纱：氛围更透，星空可见 */
+
+    /* ===== 顶栏 ===== */
+    .topbar {
+      position: fixed; top: 0; left: 0; right: 0; height: var(--t-topbar-h); z-index: 50;
+      display: flex; align-items: center; justify-content: space-between; padding: 0 18px;
+    }
+    .topbar-back {
+      text-decoration: none; font-size: 14px; color: var(--t-sub);
+      padding: 6px 10px; transition: color 0.2s;
+    }
+    .topbar-back:hover { color: var(--t-text); }
+    .status-pill {
+      display: flex; align-items: center; gap: 8px;
+      background: var(--t-glass-2); border: 1px solid var(--t-line);
+      min-width: 84px; height: 32px; padding: 0 16px; border-radius: 999px; font-size: 13px;
+      justify-content: center;
+    }
+    .status-pill .dot {
+      width: 6px; height: 6px; border-radius: 50%; background: var(--t-purple-bright);
+      animation: breathe 2.4s ease-in-out infinite;
+    }
+    @keyframes breathe { 0%, 100% { opacity: 1; } 50% { opacity: 0.25; } }
+    .clock { font-size: 13px; color: var(--t-sub); font-variant-numeric: tabular-nums; }
+
+    /* ===== 桌面区 ===== */
+    .desktop { position: fixed; inset: var(--t-topbar-h) 0 0 0; z-index: 1; }
+
+    /* 桌面图标 tile：64px 方角玻璃盒 + 线性图标 */
+    .tile-col { position: absolute; top: 34px; display: flex; flex-direction: column; gap: 20px; z-index: 2; }
+    .tile-col.left { left: 30px; }
+    .tile-col.right { right: 30px; }
+    .tile {
+      width: 100px; background: none; border: 0; cursor: pointer; text-decoration: none;
+      display: flex; flex-direction: column; align-items: center; gap: 9px;
+      font-family: inherit; color: inherit;
+    }
+    .tile-box {
+      width: 64px; height: 64px; border-radius: 6px;
+      background: var(--t-glass); border: 1px solid var(--t-line);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--t-text);
+      transition: background 0.2s, box-shadow 0.2s;
+    }
+    .tile-box svg { width: 27px; height: 27px; }
+    .tile:hover .tile-box, .tile:focus-visible .tile-box {
+      background: var(--t-glass-2);
+      box-shadow: 0 0 18px rgba(116, 110, 208, 0.45);
+    }
+    .tile.open .tile-box {
+      background: var(--t-glass-2);
+      box-shadow: 0 0 18px rgba(116, 110, 208, 0.55);
+    }
+    .tile-label { font-size: 13px; color: var(--t-sub); line-height: 1.35; text-align: center; }
+    .tile:hover .tile-label, .tile.open .tile-label { color: var(--t-text); }
+
+    /* ===== OS 窗口：方角、50% 玻璃、0 4px 10px 阴影 ===== */
+    .window {
+      position: absolute; z-index: 10;
+      background: var(--t-glass-2); border: 1px solid var(--t-line);
+      box-shadow: 0 4px 10px var(--t-shadow);
+      display: flex; flex-direction: column;
+    }
+    .window.hidden { display: none; }
+    .win-title {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 13px 12px 13px 20px; cursor: grab; user-select: none; touch-action: none;
+      border-bottom: 1px solid var(--t-divider);
+    }
+    .window.dragging .win-title { cursor: grabbing; }
+    .win-title h2 { font-size: 14px; font-weight: 400; letter-spacing: 0.5px; white-space: nowrap; }
+    .win-title .win-sub {
+      font-size: 12px; color: var(--t-sub); margin-left: 10px;
+      flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+    }
+    .win-head-left { display: flex; align-items: baseline; flex: 1; min-width: 0; margin-right: 10px; }
+    .win-close {
+      width: 22px; height: 22px; border: 0; background: none; cursor: pointer;
+      color: var(--t-sub); font-size: 13px; line-height: 1; border-radius: 2px;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .win-close:hover { background: rgba(192, 0, 0, 0.25); color: #ff8a8a; }
+    .win-body { overflow-y: auto; overscroll-behavior: contain; max-height: min(64vh, 600px); }
+
+    /* 分类窗口固定 320 宽（与 zimon 一致） */
+    .window.cat { width: 320px; max-width: calc(100vw - 48px); }
+
+    /* 欢迎窗：640 宽 + blur(20px) */
+    .welcome {
+      width: 640px; max-width: calc(100vw - 48px);
+      left: 50%; top: 44%; transform: translate(-50%, -50%);
+      background: var(--t-glass);
+      backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+    }
+    .welcome .win-title { cursor: default; }
+    .welcome-body { padding: 30px 34px; display: flex; gap: 26px; align-items: center; }
+    .welcome-text { flex: 1; min-width: 0; }
+    .welcome-text h1 { font-size: 40px; font-weight: 400; letter-spacing: 1px; margin-bottom: 14px; white-space: nowrap; }
+    .welcome-text p { font-size: 14px; color: var(--t-sub); line-height: 2; }
+    .welcome-text .hint { margin-top: 14px; font-size: 13px; color: var(--t-purple-bright); }
+    .welcome-portrait {
+      flex: 0 0 220px; width: 220px; height: 220px; border-radius: 4px;
+      border: 1px solid var(--t-line); object-fit: cover;
+    }
+    .welcome-foot { border-top: 1px solid var(--t-divider); padding: 13px 34px; font-size: 12.5px; color: var(--t-sub); }
+    .welcome-foot a { color: var(--t-purple-bright); }
+
+    /* 工具卡片：透明底 + 分隔线撑节奏（对齐 zimon 卡片规格） */
+    .tool-list { list-style: none; padding: 2px 6px 8px; }
+    .tool-list li + li { border-top: 1px solid var(--t-divider); }
+    .tool-card {
+      display: flex; align-items: center; gap: 12px; padding: 6px 8px;
+      text-decoration: none; position: relative; border-radius: 2px;
+      transition: background 0.15s;
+    }
+    .tool-card:hover, .tool-card:focus-visible { background: rgba(232, 231, 240, 0.05); }
+    .tool-ico {
+      flex: 0 0 40px; width: 40px; height: 40px; border-radius: 4px;
+      background: var(--t-glass); border: 1px solid var(--t-line);
+      display: flex; align-items: center; justify-content: center; font-size: 18px;
+    }
+    .tool-meta { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; padding-right: 26px; }
+    .tool-name { font-size: 14px; color: var(--t-text); }
+    .tool-desc { font-size: 13px; color: var(--t-sub); line-height: 1.5; }
+    .tool-usage { font-size: 11.5px; color: rgba(143, 139, 168, 0.55); line-height: 1.55; }
+    .tool-arrow {
+      position: absolute; right: 10px; top: 50%; transform: translateY(-50%);
+      width: 22px; height: 22px; color: var(--t-sub);
+      display: flex; align-items: center; justify-content: center;
+      transition: color 0.15s;
+    }
+    .tool-arrow svg { width: 12px; height: 12px; }
+    .tool-card:hover .tool-arrow { color: var(--t-text); }
+    .tool-note {
+      padding: 12px 20px 13px; font-size: 11.5px; color: var(--t-sub);
+      border-top: 1px solid var(--t-divider);
+    }
+    .tool-note a { color: var(--t-purple-bright); }
+
+    /* ===== 底部 dock ===== */
+    .dock {
+      position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%); z-index: 50;
+      display: flex; align-items: center; gap: 6px; padding: 8px;
+      background: var(--t-glass); border: 1px solid var(--t-line); border-radius: 10px;
+      backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+    }
+    .dock a {
+      width: 42px; height: 42px; border-radius: 4px; text-decoration: none;
+      display: flex; align-items: center; justify-content: center;
+      color: var(--t-text); transition: background 0.15s;
+    }
+    .dock a svg { width: 18px; height: 18px; }
+    .dock a:hover { background: var(--t-glass-2); }
+    .dock a:nth-child(2) { border-left: 1px solid var(--t-divider); }
+
+    /* ===== 移动端：桌面隐喻退化为「全屏抽屉」 ===== */
+    @media (max-width: 820px) {
+      body { overflow: auto; }
+      .desktop { position: static; padding-top: var(--t-topbar-h); min-height: 100dvh; }
+      .tile-col { position: static; flex-direction: row; flex-wrap: wrap; gap: 14px; justify-content: center; padding: 22px 16px 6px; }
+      .tile { width: 72px; }
+      .welcome { position: static; transform: none; width: auto; margin: 18px 16px 8px; max-width: none; }
+      .welcome-text h1 { font-size: 24px; }
+      .welcome-portrait { flex-basis: 120px; width: 120px; height: 120px; }
+      .window.cat {
+        position: fixed; inset: 0; z-index: 90; width: auto; max-width: none;
+        background: var(--t-solid);
+      }
+      .window.cat .win-body { max-height: none; flex: 1; }
+      .window.cat .win-title { cursor: default; }
+      body.sheet-open .topbar { visibility: hidden; }
+      body.sheet-open .welcome { visibility: hidden; }
+      .dock { display: none; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      * { animation: none !important; transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="glow g1" aria-hidden="true"></div>
+  <div class="glow g2" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <a class="topbar-back" href="index.html">← Susu</a>
+    <div class="status-pill"><span class="dot" aria-hidden="true"></span>工具桌面</div>
+    <div class="clock" id="clock" aria-hidden="true"></div>
+  </header>
+
+  <main class="desktop" id="desktop">
+    <div class="tile-col left" id="colLeft"></div>
+    <div class="tile-col right" id="colRight"></div>
+
+    <section class="window welcome" id="welcomeWindow" role="dialog" aria-label="欢迎">
+      <div class="win-title">
+        <div class="win-head-left"><h2>欢迎</h2></div>
+        <button class="win-close" id="welcomeClose" aria-label="关闭欢迎窗口">✕</button>
+      </div>
+      <div class="welcome-body">
+        <div class="welcome-text">
+          <h1>Susu 工具桌面</h1>
+          <p>分享 Susu 在 AI 学习路上用的一切：<br>网站、工具、软件、代码</p>
+          <p>每一条都写着我拿它干什么，<br>不是搬运的榜单。</p>
+          <p class="hint">点击两侧图标打开分类窗口。</p>
+        </div>
+        <img class="welcome-portrait" src="assets/img/about-portrait.webp" alt="Susu 的看板形象">
+      </div>
+      <div class="welcome-foot">好工具也欢迎推荐：去 <a href="contribute.html">共建页</a> 留言，或开个 <a href="https://github.com/sdh0219/susu-tools/discussions" target="_blank" rel="noopener">Discussion</a>。</div>
+    </section>
+  </main>
+
+  <nav class="dock" aria-label="快捷入口">
+    <a href="index.html" title="首页" aria-label="首页">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg>
+    </a>
+    <a href="study.html" title="自习室" aria-label="自习室">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5.5C10 4 7.5 3.5 4.5 3.5v15c3 0 5.5.5 7.5 2 2-1.5 4.5-2 7.5-2v-15c-3 0-5.5.5-7.5 2z"/><path d="M12 5.5v15"/></svg>
+    </a>
+    <a href="gallery.html" title="画廊" aria-label="画廊">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4.5" width="17" height="15" rx="1"/><circle cx="9" cy="10" r="1.6"/><path d="M3.5 16.5 9 12l4 3.5 3.5-3 4 4"/></svg>
+    </a>
+    <a href="blog.html" title="随笔" aria-label="随笔">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l1-4L16.5 4.5a2.1 2.1 0 0 1 3 3L8 19l-4 1z"/><path d="M14.5 6.5l3 3"/></svg>
+    </a>
+    <a href="https://github.com/sdh0219/susu-tools" target="_blank" rel="noopener" title="GitHub 仓库" aria-label="GitHub 仓库">
+      <svg class="icon" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.75 2.7 1.25 3.35.96.1-.75.4-1.25.72-1.54-2.55-.29-5.23-1.28-5.23-5.68 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.05 0 0 .96-.31 3.15 1.18a10.9 10.9 0 0 1 5.74 0c2.19-1.49 3.15-1.18 3.15-1.18.62 1.59.23 2.76.11 3.05.73.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.38-5.25 5.66.41.35.77 1.05.77 2.12 0 1.53-.01 2.76-.01 3.14 0 .31.21.68.8.56A10.52 10.52 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+    </a>
+  </nav>
+
+  <script defer src="assets/js/starfield.js"></script>
+  <script src="assets/js/tools.js"></script>
+</body>
+</html>
