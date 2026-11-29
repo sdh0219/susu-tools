@@ -66,7 +66,6 @@
     <priority>0.5</priority>
   </url>
   <url>
-  <url>
     <loc>https://susu-2x9.pages.dev/notes/comprehensive-english-outline.html</loc>
     <lastmod>2026-11-08</lastmod>
     <priority>0.5</priority>
@@ -110,5 +109,10 @@
     <loc>https://susu-2x9.pages.dev/study/course.html</loc>
     <lastmod>2026-11-28</lastmod>
     <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://susu-2x9.pages.dev/skill-ln-earthquake-ppt.html</loc>
+    <lastmod>2026-11-29</lastmod>
+    <priority>0.6</priority>
   </url>
 </urlset>
