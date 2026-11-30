@@ -17,6 +17,22 @@
   var zTop = 20;          // 窗口层级计数器
   var cascade = 0;        // 新窗口的级联偏移
 
+  /* ---------- 通用小工具（安全渲染用） ---------- */
+  function el(tag, className, text) {
+    var n = document.createElement(tag);
+    if (className) n.className = className;
+    if (text !== undefined && text !== null) n.appendChild(document.createTextNode(String(text)));
+    return n;
+  }
+  /* 只允许 http/https 外链；其他协议返回 null（不写入 href） */
+  function safeUrl(raw) {
+    if (typeof raw !== 'string') return null;
+    try {
+      var u = new URL(raw, location.href);
+      return (u.protocol === 'https:' || u.protocol === 'http:') ? u.href : null;
+    } catch (e) { return null; }
+  }
+
   /* ---------- 实时时钟 ---------- */
   var WEEK = ['日', '一', '二', '三', '四', '五', '六'];
   function tick() {
@@ -58,10 +74,17 @@
       b.dataset.cat = cat.id;
       b.setAttribute('aria-haspopup', 'dialog');
       b.setAttribute('aria-expanded', 'false');
-      var box = TILE_SVG[cat.id]
-        ? '<span class="tile-box" aria-hidden="true">' + TILE_SVG[cat.id] + '</span>'
-        : '<span class="tile-box" aria-hidden="true">' + cat.icon + '</span>';
-      b.innerHTML = box + '<span class="tile-label">' + cat.name + '</span>';
+
+      /* 图标盒：有登记 SVG 就用 SVG（本站常量），否则用 JSON 里的 emoji 文本 */
+      var box = el('span', 'tile-box');
+      box.setAttribute('aria-hidden', 'true');
+      if (TILE_SVG[cat.id]) {
+        box.innerHTML = TILE_SVG[cat.id];     // 仅写入本文件内的静态常量
+      } else {
+        box.appendChild(document.createTextNode(cat.icon || ''));
+      }
+      b.appendChild(box);
+      b.appendChild(el('span', 'tile-label', cat.name));   // 名称走 textContent
       b.addEventListener('click', function () { toggleCat(cat); });
       col.appendChild(b);
     });
@@ -111,26 +134,55 @@
     win.dataset.cat = cat.id;
     win.setAttribute('role', 'dialog');
     win.setAttribute('aria-label', cat.name);
-    win.innerHTML =
-      '<div class="win-title">' +
-        '<div class="win-head-left"><h2>' + cat.icon + ' ' + cat.name + '</h2>' +
-        '<span class="win-sub">' + cat.desc + '</span></div>' +
-        '<button class="win-close" aria-label="关闭' + cat.name + '窗口">✕</button>' +
-      '</div>' +
-      '<div class="win-body"><ul class="tool-list">' +
-        cat.tools.map(function (t) {
-          return '<li><a class="tool-card" href="' + t.url + '" target="_blank" rel="noopener">' +
-            '<span class="tool-ico" aria-hidden="true">' + t.icon + '</span>' +
-            '<span class="tool-meta"><span class="tool-name">' + t.name + '</span>' +
-            '<span class="tool-desc">' + t.desc + '</span>' +
-            (t.usage ? '<span class="tool-usage">怎么用：' + t.usage + '</span>' : '') +
-            '</span>' +
-            '<span class="tool-arrow" aria-hidden="true">↗</span></a></li>';
-        }).join('') +
-      '</ul></div>' +
-      '<div class="tool-note">推荐好用的替代或发现链接失效？<a href="contribute.html">去共建页说一声</a>。</div>';
 
-    win.querySelector('.win-close').addEventListener('click', function () { closeCat(cat.id); });
+    /* 标题栏 */
+    var title = el('div', 'win-title');
+    var head = el('div', 'win-head-left');
+    head.appendChild(el('h2', null, cat.icon + ' ' + cat.name));
+    head.appendChild(el('span', 'win-sub', cat.desc));
+    title.appendChild(head);
+    var closeBtn = el('button', 'win-close', '✕');
+    closeBtn.setAttribute('aria-label', '关闭' + cat.name + '窗口');
+    closeBtn.addEventListener('click', function () { closeCat(cat.id); });
+    title.appendChild(closeBtn);
+    win.appendChild(title);
+
+    /* 工具列表：全部用 DOM API 构建，数据文本一律走 textContent */
+    var body = el('div', 'win-body');
+    var list = el('ul', 'tool-list');
+    (cat.tools || []).forEach(function (t) {
+      var li = el('li');
+      var a = el('a', 'tool-card');
+      var url = safeUrl(t.url);
+      if (url) {
+        a.href = url;
+        a.target = '_blank';
+        a.rel = 'noopener noreferrer';
+      } else {
+        a.setAttribute('aria-disabled', 'true');   // 协议不合法：保留展示但不跳转
+      }
+      a.appendChild(el('span', 'tool-ico', t.icon || ''));
+      var meta = el('span', 'tool-meta');
+      meta.appendChild(el('span', 'tool-name', t.name || ''));
+      meta.appendChild(el('span', 'tool-desc', t.desc || ''));
+      if (t.usage) meta.appendChild(el('span', 'tool-usage', '怎么用：' + t.usage));
+      a.appendChild(meta);
+      a.appendChild(el('span', 'tool-arrow', '↗'));
+      li.appendChild(a);
+      list.appendChild(li);
+    });
+    body.appendChild(list);
+    win.appendChild(body);
+
+    /* 页脚提示 */
+    var note = el('div', 'tool-note');
+    note.appendChild(document.createTextNode('推荐好用的替代或发现链接失效？'));
+    var noteLink = el('a', null, '去共建页说一声');
+    noteLink.href = 'contribute.html';
+    note.appendChild(noteLink);
+    note.appendChild(document.createTextNode('。'));
+    win.appendChild(note);
+
     win.addEventListener('pointerdown', function () { bringFront(win); });
     bindDrag(win);
     desktop.appendChild(win);
@@ -224,7 +276,12 @@
       buildTiles(d.categories || []);
     })
     .catch(function (err) {
-      colLeft.innerHTML = '<p style="color:var(--t-sub);font-size:13px">工具数据加载失败：' +
-        err.message + '（本地预览请经 http 服务打开，直接双击文件会因 fetch 限制失败）</p>';
+      while (colLeft.firstChild) colLeft.removeChild(colLeft.firstChild);
+      var p = document.createElement('p');
+      p.style.color = 'var(--t-sub)';
+      p.style.fontSize = '13px';
+      p.textContent = '工具数据加载失败：' + err.message +
+        '（本地预览请经 http 服务打开，直接双击文件会因 fetch 限制失败）';
+      colLeft.appendChild(p);
     });
 })();
