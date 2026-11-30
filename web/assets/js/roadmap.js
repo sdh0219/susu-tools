@@ -112,7 +112,7 @@
       t.setAttribute('aria-pressed', String(t.dataset.id === id));
     });
     descEl.textContent = rm.desc || '';
-    audEl.innerHTML = rm.audience ? '<b>适合：</b>' + esc(rm.audience) : '';
+    audEl.textContent = rm.audience || '';
     renderStages(rm);
     renderCommunities(rm);
     var url = new URL(location.href);

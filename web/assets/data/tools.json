@@ -41,7 +41,38 @@
         { "name": "Jupyter Notebook", "icon": "📓", "desc": "交互式跑 Python，科研数据处理首选", "url": "https://jupyter.org", "usage": "pip install notebook 后 jupyter lab 启动；Anaconda 自带免装" },
         { "name": "Anaconda", "icon": "🐼", "desc": "Python 环境与包管理全家桶，多项目隔离", "url": "https://www.anaconda.com", "usage": "conda create -n 环境名 python=3.12 建独立环境；国内换清华源提速" },
         { "name": "MDN Web Docs", "icon": "📖", "desc": "Web 技术权威文档，前端问题终点站", "url": "https://developer.mozilla.org/zh-CN/", "usage": "有中文；查 API 时认准 MDN，别信过时博客" },
+        { "name": "GitHub Actions", "icon": "🔁", "desc": "CI/CD 自动化，push 即测试和部署", "url": "https://github.com/features/actions", "usage": ".github/workflows/*.yml 写流水线；公开仓库免费额度很宽裕" },
+        { "name": "DBeaver", "icon": "🗄️", "desc": "通用数据库客户端，一个软件连所有库", "url": "https://dbeaver.io", "usage": "社区版免费；连 Postgres/MySQL/SQLite 都行，建连接填 host+账号即可" },
+        { "name": "regex101", "icon": "🔍", "desc": "正则表达式在线调试，逐段解释匹配", "url": "https://regex101.com", "usage": "左上选语言（PCRE/Python/JS）；右侧解释面板是学正则最好的老师" },
+        { "name": "Can I use", "icon": "🧩", "desc": "浏览器兼容性查询，前端选型的依据", "url": "https://caniuse.com", "usage": "查 CSS/JS 特性各浏览器支持率；国内项目记得也看 UC/QQ 内核" },
         { "name": "Stack Overflow", "icon": "🧱", "desc": "编程问答社区，报错先搜它", "url": "https://stackoverflow.com", "usage": "搜报错信息最后一段；高票答案看日期，太老的代码慎抄" }
+      ]
+    },
+    {
+      "id": "sys",
+      "name": "系统效率",
+      "icon": "⚙️",
+      "desc": "Windows 装机必备，装完就回不去",
+      "side": "left",
+      "tools": [
+        { "name": "Everything", "icon": "🔎", "desc": "秒搜全盘文件，Windows 自带搜索的替代品", "url": "https://www.voidtools.com/zh-cn/", "usage": "装完建索引一次，之后搜文件名毫秒出结果；支持正则" },
+        { "name": "Snipaste", "icon": "📌", "desc": "截图 + 贴图钉在屏幕上，写文档神器", "url": "https://zh.snipaste.com", "usage": "F1 截图、F3 把截图贴到屏幕上对照；贴图可缩放取色" },
+        { "name": "7-Zip", "icon": "🗜️", "desc": "免费开源压缩解压，无广告无捆绑", "url": "https://www.7-zip.org", "usage": "右键即可解压 rar/7z/zip；压缩率比系统自带高" },
+        { "name": "PowerToys", "icon": "🛠️", "desc": "微软官方效率工具集：分屏、速览、批量重命名", "url": "https://learn.microsoft.com/zh-cn/windows/powertoys/", "usage": "必开 FancyZones 窗口分屏 + PowerToys Run（Alt+空格 启动器）" },
+        { "name": "Windows Terminal", "icon": "⌨️", "desc": "现代终端，多标签 + 分屏 + 好看", "url": "https://learn.microsoft.com/zh-cn/windows/terminal/", "usage": "Win11 自带；Win10 去商店装，可同时开 PowerShell/Git Bash/WSL" }
+      ]
+    },
+    {
+      "id": "academic",
+      "name": "学术科研",
+      "icon": "🎓",
+      "desc": "写论文、查文献绕不开的经典工具",
+      "side": "left",
+      "tools": [
+        { "name": "Overleaf", "icon": "📄", "desc": "在线 LaTeX 写作与协作，论文排版标杆", "url": "https://www.overleaf.com", "usage": "选期刊模板直接开写；免费版够单人用，多人协作需付费" },
+        { "name": "Google Scholar", "icon": "🔬", "desc": "学术文献检索，引用数与相关文献一目了然", "url": "https://scholar.google.com", "usage": "看「被引用次数」判断影响力；点「引用」直接导出 BibTeX 给 LaTeX" },
+        { "name": "Connected Papers", "icon": "🕸️", "desc": "文献关系图谱，一篇论文顺藤摸瓜找到整个领域", "url": "https://www.connectedpapers.com", "usage": "输入一篇种子论文，自动画引用关系图；图的左右两侧是先驱与后续工作" },
+        { "name": "draw.io", "icon": "📐", "desc": "免费流程图/架构图，浏览器直接用", "url": "https://app.diagrams.net", "usage": "技术路线图、系统架构图首选；可导出 SVG/PNG，也能存 GitHub" }
       ]
     },
     {
@@ -66,7 +97,10 @@
       "tools": [
         { "name": "CogView · 智谱", "icon": "🖌️", "desc": "免费文生图接口，批量出 1344×768 插画", "url": "https://bigmodel.cn", "usage": "走 API 批量生成更稳，串行 + 加 sleep 防风控；画廊插画就是这么出的" },
         { "name": "Photopea", "icon": "🖼️", "desc": "网页版 PS，免安装改图", "url": "https://www.photopea.com", "usage": "能开 PSD；改完 File→Export as PNG，记得选 2x 分辨率" },
-        { "name": "Squoosh", "icon": "📦", "desc": "网页版图片压缩，网站提速必备", "url": "https://squoosh.app", "usage": "WebP 格式压缩率最高；网站图片上传前先过一遍它" }
+        { "name": "Squoosh", "icon": "📦", "desc": "网页版图片压缩，网站提速必备", "url": "https://squoosh.app", "usage": "WebP 格式压缩率最高；网站图片上传前先过一遍它" },
+        { "name": "Figma", "icon": "✳️", "desc": "UI 与平面设计行业标准，多人协作实时同步", "url": "https://www.figma.com", "usage": "免费版 3 个文件够个人用；先学 Auto Layout 和组件，效率翻倍" },
+        { "name": "iconfont 图标库", "icon": "🔖", "desc": "阿里矢量图标库，中文项目找图标首选", "url": "https://www.iconfont.cn", "usage": "搜图标加入项目→下载字体或 SVG；注意商用需看作者授权说明" },
+        { "name": "TinyPNG", "icon": "🪶", "desc": "PNG/JPG 智能压缩，画质几乎无损", "url": "https://tinypng.com", "usage": "拖进去批量压；一次最多 20 张、单张 ≤5MB，压完直接下载" }
       ]
     },
     {
