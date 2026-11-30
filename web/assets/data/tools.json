@@ -29,6 +29,22 @@
       ]
     },
     {
+      "id": "devtools",
+      "name": "开发常用",
+      "icon": "🛠️",
+      "desc": "写代码绕不开的通用基础设施",
+      "side": "left",
+      "tools": [
+        { "name": "Node.js / npm", "icon": "🟩", "desc": "JS 运行时与包管理，Remotion 就靠它", "url": "https://nodejs.org", "usage": "装 LTS 版；npm 装包前先看周下载量，太冷门的慎用" },
+        { "name": "Docker", "icon": "🐳", "desc": "容器化，环境一次构建到处运行", "url": "https://www.docker.com", "usage": "Windows 装 Docker Desktop 需开 WSL2；镜像去 Docker Hub 找官方源" },
+        { "name": "Postman", "icon": "📮", "desc": "API 调试神器，接口联调必备", "url": "https://www.postman.com", "usage": "建 Collection 按项目分组；环境变量存 token 别硬编码" },
+        { "name": "Jupyter Notebook", "icon": "📓", "desc": "交互式跑 Python，科研数据处理首选", "url": "https://jupyter.org", "usage": "pip install notebook 后 jupyter lab 启动；Anaconda 自带免装" },
+        { "name": "Anaconda", "icon": "🐼", "desc": "Python 环境与包管理全家桶，多项目隔离", "url": "https://www.anaconda.com", "usage": "conda create -n 环境名 python=3.12 建独立环境；国内换清华源提速" },
+        { "name": "MDN Web Docs", "icon": "📖", "desc": "Web 技术权威文档，前端问题终点站", "url": "https://developer.mozilla.org/zh-CN/", "usage": "有中文；查 API 时认准 MDN，别信过时博客" },
+        { "name": "Stack Overflow", "icon": "🧱", "desc": "编程问答社区，报错先搜它", "url": "https://stackoverflow.com", "usage": "搜报错信息最后一段；高票答案看日期，太老的代码慎抄" }
+      ]
+    },
+    {
       "id": "notes",
       "name": "笔记知识库",
       "icon": "📝",

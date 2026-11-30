@@ -2510,3 +2510,9 @@ input, textarea {
   .course-wall { grid-template-columns: 1fr; }
   .course-tile { padding: 18px; min-height: 0; }
 }
+
+/* ===== 自习室 · 学习路线 CTA ===== */
+.study-roadmap-cta {
+  margin-top: 18px;
+  text-align: center;
+}
