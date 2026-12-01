@@ -33,6 +33,22 @@
     } catch (e) { return null; }
   }
 
+  /* ---------- 主题切换（与主站同一套 data-theme + localStorage） ---------- */
+  (function bindTheme() {
+    var btn = document.getElementById('themeToggle');
+    if (!btn) return;
+    var root = document.documentElement;
+    function sync() { btn.textContent = root.getAttribute('data-theme') === 'light' ? '🌙' : '☀️'; }
+    sync();
+    btn.addEventListener('click', function () {
+      var next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+      root.setAttribute('data-theme', next);
+      try { localStorage.setItem('susu-theme', next); } catch (e) { /* 忽略 */ }
+      sync();
+      if (fx && fx.cards && fx.cards.length) layoutFx();
+    });
+  })();
+
   /* ---------- 实时时钟 ---------- */
   var WEEK = ['日', '一', '二', '三', '四', '五', '六'];
   function tick() {
@@ -102,9 +118,9 @@
     buildFeaturedTile();
   }
 
-  /* ---------- 推荐轮播（桌面图标 + 窗口内轮播） ---------- */
+  /* ---------- 推荐轮播（3D 卡牌流） ---------- */
   var featuredWin = null;
-  var fx = { idx: 0, timer: null, track: null, dots: [], stage: null };
+  var fx = { idx: 0, timer: null, cards: [], dots: [], stage: null };
   var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   function featuredItems() { return (data && data.featured) || []; }
@@ -148,6 +164,7 @@
       if (tile) { tile.classList.add('open'); tile.setAttribute('aria-expanded', 'true'); }
       welcome.classList.add('hidden');   // 让推荐窗口独占视线，避免与欢迎窗叠影
       startAuto();
+      layoutFx();                        // 显示后才有真实宽度，重新排布卡牌
       if (window.innerWidth > 820) featuredWin.focus({ preventScroll: true });
     } else {
       hideFeatured();
@@ -164,32 +181,76 @@
     syncSheetState();
   }
 
-  function buildSlide(it) {
-    var s = el('div', 'fx-slide');
-    s.appendChild(el('div', 'fx-ico', it.emoji || '★'));
-    var body = el('div', 'fx-body');
-    var head = el('div', 'fx-head');
-    head.appendChild(el('span', 'fx-title', it.title || ''));
-    if (it.tag) head.appendChild(el('span', 'fx-tag', it.tag));
-    body.appendChild(head);
-    if (it.desc) body.appendChild(el('p', 'fx-desc', it.desc));
+  /* 单张卡牌：图标 + 标签 + 标题 + 描述 + CTA（侧卡点击先转到中间） */
+  function buildCard(it, i) {
+    var card = el('article', 'fx-card');
+    card.setAttribute('data-i', String(i));
+
+    var top = el('div', 'fx-card-top');
+    top.appendChild(el('span', 'fx-ico', it.emoji || '★'));
+    if (it.tag) top.appendChild(el('span', 'fx-tag', it.tag));
+    card.appendChild(top);
+
+    card.appendChild(el('h3', 'fx-title', it.title || ''));
+    if (it.desc) card.appendChild(el('p', 'fx-desc', it.desc));
+
     var url = safeUrl(it.url);
     if (url) {
       var a = el('a', 'fx-open', '打开网站 ↗');
       a.href = url;
       a.target = '_blank';
       a.rel = 'noopener noreferrer';
-      body.appendChild(a);
+      card.appendChild(a);
     }
-    s.appendChild(body);
-    return s;
+
+    /* 点侧卡 = 转到中间；点中间的 CTA 才跳转 */
+    card.addEventListener('click', function (e) {
+      if (i !== fx.idx) {
+        e.preventDefault();
+        e.stopPropagation();
+        fxGo(i, true);
+      }
+    }, true);
+
+    return card;
+  }
+
+  /* 3D 卡牌布局：中心卡最大，两侧按距离平移 + 旋转 + 缩小 + 变暗 */
+  function layoutFx() {
+    var n = fx.cards.length;
+    if (!n || !fx.stage) return;
+    var stageW = fx.stage.clientWidth || 800;
+    var cardW = fx.cards[0].offsetWidth || 340;
+    var step = Math.min(cardW * 0.68, Math.max(96, (stageW - cardW) / 2.6));
+
+    fx.cards.forEach(function (card, i) {
+      var off = i - fx.idx;
+      if (off > n / 2) off -= n;             // 环形最短路径
+      if (off < -n / 2) off += n;
+      var abs = Math.abs(off);
+      var visible = abs <= 2;
+
+      var x = off * step;
+      var z = -abs * 150;
+      var ry = off * -22;
+      var sc = 1 - Math.min(abs, 3) * 0.07;
+
+      card.style.transform =
+        'translate(-50%, -50%) translateX(' + x.toFixed(1) + 'px) ' +
+        'translateZ(' + z + 'px) rotateY(' + ry + 'deg) scale(' + sc.toFixed(3) + ')';
+      card.style.opacity = visible ? String(Math.max(0, 1 - abs * 0.3)) : '0';
+      card.style.zIndex = String(50 - abs);
+      card.style.pointerEvents = visible ? 'auto' : 'none';
+      card.classList.toggle('is-center', off === 0);
+      card.setAttribute('aria-hidden', off === 0 ? 'false' : 'true');
+    });
   }
 
   function fxGo(i, manual) {
-    var items = featuredItems();
-    if (!items.length || !fx.track) return;
-    fx.idx = (i + items.length) % items.length;
-    fx.track.style.transform = 'translateX(-' + (fx.idx * 100) + '%)';
+    var n = fx.cards.length;
+    if (!n) return;
+    fx.idx = ((i % n) + n) % n;
+    layoutFx();
     fx.dots.forEach(function (d, j) {
       d.classList.toggle('active', j === fx.idx);
       if (j === fx.idx) d.setAttribute('aria-current', 'true');
@@ -227,10 +288,11 @@
     win.appendChild(title);
 
     var stage = el('div', 'fx-stage');
-    var track = el('div', 'fx-track');
-    fx.track = track;
-    items.forEach(function (it) { track.appendChild(buildSlide(it)); });
-    stage.appendChild(track);
+    fx.cards = items.map(function (it, i) {
+      var c = buildCard(it, i);
+      stage.appendChild(c);          // 卡牌绝对定位，靠 transform 排布
+      return c;
+    });
 
     var prev = el('button', 'fx-nav prev', '‹');
     prev.type = 'button';
@@ -302,6 +364,7 @@
     openWindows['__featured'] = win;
     fx.stage = stage;
     fxGo(0);
+    window.addEventListener('resize', function () { if (fx.cards.length) layoutFx(); });
     return win;
   }
 
