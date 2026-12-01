@@ -49,6 +49,24 @@
     });
   })();
 
+  /* ---------- 氛围小彩蛋：与主站一致的「已被摸」计数 ---------- */
+  (function likeChip() {
+    var likes = 0;
+    try { likes = parseInt(localStorage.getItem('susu-likes') || '0', 10) || 0; } catch (e) { likes = 0; }
+    var chip = document.createElement('div');
+    chip.className = 'like-chip';
+    chip.textContent = '💕 已被摸 ' + likes + ' 次';
+    document.body.appendChild(chip);
+    document.addEventListener('dblclick', function () {
+      likes += 1;
+      try { localStorage.setItem('susu-likes', String(likes)); } catch (e) { /* 忽略 */ }
+      chip.textContent = '💕 已被摸 ' + likes + ' 次';
+      chip.classList.remove('pop');
+      void chip.offsetWidth;
+      chip.classList.add('pop');
+    });
+  })();
+
   /* ---------- 实时时钟 ---------- */
   var WEEK = ['日', '一', '二', '三', '四', '五', '六'];
   function tick() {

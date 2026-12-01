@@ -6,7 +6,7 @@
   --border-color: #2e2e3a;
   --text-primary: #e8e8ed;
   --text-secondary: #9898a0;
-  --text-muted: #7c7c88;
+  --text-muted: #8f8f9c;
   --accent-purple: #8b5cf6;
   --accent-blue: #3b82f6;
   --accent-pink: #ec4899;
@@ -147,6 +147,33 @@ img {
   list-style: none;
 }
 
+/* 导航右侧工具按钮：扫码入口（图标位，不占内容导航名额） */
+.qr-btn {
+  width: 42px;
+  height: 42px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--border-color);
+  border-radius: 50%;
+  color: var(--text-secondary);
+  text-decoration: none;
+  transition: var(--transition);
+}
+.qr-btn svg { width: 18px; height: 18px; display: block; }
+.qr-btn:hover {
+  border-color: var(--accent-purple);
+  color: var(--accent-purple);
+  box-shadow: 0 0 16px rgba(139, 92, 246, 0.28);
+}
+
+/* 键盘可达性：统一焦点环（此前全站缺失） */
+:focus-visible {
+  outline: 2px solid var(--accent-purple);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
 .nav-links a {
   font-size: 0.9rem;
   font-weight: 500;
@@ -183,9 +210,13 @@ img {
 .nav-toggle {
   display: none;
   flex-direction: column;
+  align-items: center;
+  justify-content: center;
   gap: 5px;
   cursor: pointer;
-  padding: 4px;
+  padding: 10px 8px;
+  min-width: 44px;
+  min-height: 44px;
   background: transparent;
   border: 0;
   font: inherit;
@@ -1364,8 +1395,8 @@ img {
 }
 
 .theme-toggle {
-  width: 38px;
-  height: 38px;
+  width: 42px;
+  height: 42px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
