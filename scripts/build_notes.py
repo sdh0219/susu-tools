@@ -31,43 +31,43 @@ DEFAULT_OUT = REPO_ROOT / "web" / "notes"
 # slug / 课程名 —— 见任务说明
 NOTES = [
     {
-        "source": "新时代中国特色社会主义理论与实践研究/复习/00-选科策略与答题总纲.md",
+        "source": "新时代中国特色社会主义理论与实践研究/03-复习资料/00-选科策略与答题总纲.md",
         "slug": "socialism-strategy",
         "course": "Y_新时代中国特色社会主义理论与实践",
         "tag": "专题复习 · 总纲",
     },
     {
-        "source": "新时代中国特色社会主义理论与实践研究/复习/01-专题一-中国式现代化.md",
+        "source": "新时代中国特色社会主义理论与实践研究/03-复习资料/01-专题一-中国式现代化.md",
         "slug": "socialism-topic-1",
         "course": "Y_新时代中国特色社会主义理论与实践",
         "tag": "专题复习 · 答题模板",
     },
     {
-        "source": "新时代中国特色社会主义理论与实践研究/复习/02-专题五-社会建设与生态文明.md",
+        "source": "新时代中国特色社会主义理论与实践研究/03-复习资料/02-专题五-社会建设与生态文明.md",
         "slug": "socialism-topic-5",
         "course": "Y_新时代中国特色社会主义理论与实践",
         "tag": "专题复习 · 答题模板",
     },
     {
-        "source": "新时代中国特色社会主义理论与实践研究/复习/03-专题六-总体国家安全观.md",
+        "source": "新时代中国特色社会主义理论与实践研究/03-复习资料/03-专题六-总体国家安全观.md",
         "slug": "socialism-topic-6",
         "course": "Y_新时代中国特色社会主义理论与实践",
         "tag": "专题复习 · 答题模板",
     },
     {
-        "source": "新时代中国特色社会主义理论与实践研究/复习/04-专题八-党的领导与自我革命.md",
+        "source": "新时代中国特色社会主义理论与实践研究/03-复习资料/04-专题八-党的领导与自我革命.md",
         "slug": "socialism-topic-8",
         "course": "Y_新时代中国特色社会主义理论与实践",
         "tag": "专题复习 · 答题模板",
     },
     {
-        "source": "新时代中国特色社会主义理论与实践研究/复习/05-速记卡-考前30分钟.md",
+        "source": "新时代中国特色社会主义理论与实践研究/03-复习资料/05-速记卡-考前30分钟.md",
         "slug": "socialism-cram-card",
         "course": "Y_新时代中国特色社会主义理论与实践",
         "tag": "专题复习 · 速记卡",
     },
     {
-        "source": "新时代中国特色社会主义理论与实践研究/复习/06-备用专题骨架.md",
+        "source": "新时代中国特色社会主义理论与实践研究/03-复习资料/06-备用专题骨架.md",
         "slug": "socialism-backup-frames",
         "course": "Y_新时代中国特色社会主义理论与实践",
         "tag": "专题复习 · 备用骨架",
@@ -118,11 +118,12 @@ NOTES = [
         "downloads": [
             ("逐页讲稿", "/notes/chenan-case-script.html"),
             ("PPT 幻灯片", "/notes/chenan-case-slides.html"),
-            ("下载 PPT", "/assets/files/小组案例分析报告-辰安科技.pptx"),
+            ("汇报视频", "/notes/chenan-case-video.html"),
+            ("下载 PPT", "/assets/files/小组案例分析报告-辰安科技-清新图文版.pptx"),
         ],
     },
     {
-        "source": "创新与创业/小组案例分析报告-演讲稿.md",
+        "source": "创新与创业/小组案例分析报告-演讲稿-3分半.md",
         "slug": "chenan-case-script",
         "course": "Y_*创新与创业",
         "kind": "小组作业",
@@ -130,6 +131,7 @@ NOTES = [
         "downloads": [
             ("阅读正文", "/notes/chenan-case-report.html"),
             ("PPT 幻灯片", "/notes/chenan-case-slides.html"),
+            ("汇报视频", "/notes/chenan-case-video.html"),
         ],
     },
 ]
@@ -243,12 +245,16 @@ PAGE_TEMPLATE = """<!DOCTYPE html>
       <li><a href="/index.html#projects">作品</a></li>
       <li><a href="/study.html" class="active">自习室</a></li>
       <li><a href="/gallery.html">画廊</a></li>
+      <li><a href="/tools.html">工具</a></li>
       <li><a href="/blog.html">随笔</a></li>
       <li><a href="/contribute.html">共建</a></li>
       <li><a href="/index.html#about">关于</a></li>
       <li><a href="/index.html#contact">联系</a></li>
     </ul>
     <div class="nav-right">
+      <a class="qr-btn" href="/qr.html" title="扫码打开" aria-label="扫码打开">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><path d="M14 14h3v3h-3zM20 14v2M20 19v1M17 20h.01"/></svg>
+      </a>
       <button class="theme-toggle" id="themeToggle" aria-label="切换主题" title="切换主题">☀️</button>
       <button class="nav-toggle" id="navToggle" type="button" aria-label="打开菜单" aria-expanded="false" aria-controls="navLinks"><span></span><span></span><span></span></button>
     </div>
