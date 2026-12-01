@@ -1,6 +1,57 @@
 {
-  "updated": "2026-11-29",
+  "updated": "2026-12-01",
   "intro": "我在 AI 学习路上真正用顺手的工具。每一条都是我自己的使用场景，不是搬运的榜单。",
+  "featured": [
+    {
+      "title": "哔哩哔哩",
+      "tag": "影音 · 常逛",
+      "emoji": "📺",
+      "url": "https://www.bilibili.com",
+      "desc": "我平时看番追剧的主场，正版番剧和影视资源齐，技术区还有大量免费课程——娱乐和学习一个站解决。"
+    },
+    {
+      "title": "微信读书",
+      "tag": "图书 · 常逛",
+      "emoji": "📖",
+      "url": "https://weread.qq.com",
+      "desc": "我搜书看书最常用的正版平台：出版书覆盖广，无限卡能读大部分书，还能看别人的划线和想法。"
+    },
+    {
+      "title": "豆瓣读书",
+      "tag": "选书参考",
+      "emoji": "🔎",
+      "url": "https://book.douban.com",
+      "desc": "找书先看评分和短评，判断一本教材/专著值不值得读，比看电商页靠谱得多。"
+    },
+    {
+      "title": "MIT Missing Semester",
+      "tag": "免费课程",
+      "emoji": "🎓",
+      "url": "https://missing-semester-cn.github.io/",
+      "desc": "MIT 给研究生开的工具课：Shell、Git、调试、数据整理。学完命令行和版本控制就通透了。"
+    },
+    {
+      "title": "小林 coding",
+      "tag": "技术图解",
+      "emoji": "🧠",
+      "url": "https://xiaolincoding.com/",
+      "desc": "图解网络与操作系统的中文天花板，把 TCP、HTTP、内存管理讲成连环画，面试和补基础都够用。"
+    },
+    {
+      "title": "Photopea",
+      "tag": "在线工具",
+      "emoji": "🖼️",
+      "url": "https://www.photopea.com",
+      "desc": "网页版 PS，不用装软件就能开 PSD、抠图、改尺寸，临时改图救急特别顺手。"
+    },
+    {
+      "title": "Remotion",
+      "tag": "视频工程",
+      "emoji": "⚛️",
+      "url": "https://remotion.dev",
+      "desc": "用 React 写视频：画面就是组件，改代码就改片子，我的作品集动效和汇报视频都靠它。"
+    }
+  ],
   "categories": [
     {
       "id": "ai-chat",

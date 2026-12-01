@@ -99,13 +99,210 @@
       '<span class="tile-label">PPT 技能</span>';
     colRight.appendChild(skillLink);
 
-    var link = document.createElement('a');
-    link.className = 'tile';
-    link.href = 'contribute.html';
-    link.innerHTML =
-      '<span class="tile-box" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 1 3.6 10.8c-.7.55-1.1 1.2-1.1 2V17h-5v-1.2c0-.8-.4-1.45-1.1-2A6 6 0 0 1 12 3z"/><path d="M10 20h4M11 22.5h2"/></svg></span>' +
-      '<span class="tile-label">推荐工具</span>';
-    colRight.appendChild(link);
+    buildFeaturedTile();
+  }
+
+  /* ---------- 推荐轮播（桌面图标 + 窗口内轮播） ---------- */
+  var featuredWin = null;
+  var fx = { idx: 0, timer: null, track: null, dots: [], stage: null };
+  var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function featuredItems() { return (data && data.featured) || []; }
+
+  function buildFeaturedTile() {
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'tile';
+    b.id = 'tileFeatured';
+    b.setAttribute('aria-haspopup', 'dialog');
+    b.setAttribute('aria-expanded', 'false');
+    var box = el('span', 'tile-box');
+    box.setAttribute('aria-hidden', 'true');
+    /* 星形图标（本文件静态常量） */
+    box.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1.1 5.9L12 17l-5.3 2.7 1.1-5.9L3.5 9.7l5.9-.8L12 3.5z"/></svg>';
+    b.appendChild(box);
+    b.appendChild(el('span', 'tile-label', '推荐'));
+    b.addEventListener('click', toggleFeatured);
+    colRight.appendChild(b);
+  }
+
+  function placeFeatured(win) {
+    if (window.innerWidth <= 820) return;   // 移动端由 CSS 接管为全屏
+    var dw = desktop.clientWidth, dh = desktop.clientHeight;
+    var w = win.offsetWidth || 560, h = win.offsetHeight || 320;
+    var x = Math.max(24, (dw - w) / 2);
+    var y = Math.max(40, (dh - h) / 2 - 20);
+    win.style.left = Math.round(x) + 'px';
+    win.style.top = Math.round(y) + 'px';
+    win.style.transform = 'none';
+  }
+
+  function toggleFeatured() {
+    if (!featuredWin) featuredWin = createFeaturedWindow();
+    var tile = document.getElementById('tileFeatured');
+    var nowHidden = featuredWin.classList.contains('hidden');
+    if (nowHidden) {
+      featuredWin.classList.remove('hidden');
+      bringFront(featuredWin);
+      placeFeatured(featuredWin);
+      if (tile) { tile.classList.add('open'); tile.setAttribute('aria-expanded', 'true'); }
+      welcome.classList.add('hidden');   // 让推荐窗口独占视线，避免与欢迎窗叠影
+      startAuto();
+      if (window.innerWidth > 820) featuredWin.focus({ preventScroll: true });
+    } else {
+      hideFeatured();
+    }
+    syncSheetState();
+  }
+
+  function hideFeatured() {
+    if (!featuredWin) return;
+    featuredWin.classList.add('hidden');
+    var tile = document.getElementById('tileFeatured');
+    if (tile) { tile.classList.remove('open'); tile.setAttribute('aria-expanded', 'false'); }
+    stopAuto();
+    syncSheetState();
+  }
+
+  function buildSlide(it) {
+    var s = el('div', 'fx-slide');
+    s.appendChild(el('div', 'fx-ico', it.emoji || '★'));
+    var body = el('div', 'fx-body');
+    var head = el('div', 'fx-head');
+    head.appendChild(el('span', 'fx-title', it.title || ''));
+    if (it.tag) head.appendChild(el('span', 'fx-tag', it.tag));
+    body.appendChild(head);
+    if (it.desc) body.appendChild(el('p', 'fx-desc', it.desc));
+    var url = safeUrl(it.url);
+    if (url) {
+      var a = el('a', 'fx-open', '打开网站 ↗');
+      a.href = url;
+      a.target = '_blank';
+      a.rel = 'noopener noreferrer';
+      body.appendChild(a);
+    }
+    s.appendChild(body);
+    return s;
+  }
+
+  function fxGo(i, manual) {
+    var items = featuredItems();
+    if (!items.length || !fx.track) return;
+    fx.idx = (i + items.length) % items.length;
+    fx.track.style.transform = 'translateX(-' + (fx.idx * 100) + '%)';
+    fx.dots.forEach(function (d, j) {
+      d.classList.toggle('active', j === fx.idx);
+      if (j === fx.idx) d.setAttribute('aria-current', 'true');
+      else d.removeAttribute('aria-current');
+    });
+    if (manual) restartAuto();
+  }
+
+  function startAuto() {
+    if (reduceMotion) return;          // 尊重「减弱动态效果」
+    stopAuto();
+    fx.timer = setInterval(function () { fxGo(fx.idx + 1); }, 5000);
+  }
+  function stopAuto() { if (fx.timer) { clearInterval(fx.timer); fx.timer = null; } }
+  function restartAuto() { stopAuto(); startAuto(); }
+
+  function createFeaturedWindow() {
+    var items = featuredItems();
+    var win = document.createElement('section');
+    win.className = 'window cat featured';
+    win.dataset.cat = '__featured';
+    win.setAttribute('role', 'dialog');
+    win.setAttribute('aria-label', '本站推荐');
+    win.tabIndex = 0;
+
+    var title = el('div', 'win-title');
+    var head = el('div', 'win-head-left');
+    head.appendChild(el('h2', null, '★ 本站推荐'));
+    head.appendChild(el('span', 'win-sub', '我常逛的站与常用资源'));
+    title.appendChild(head);
+    var close = el('button', 'win-close', '✕');
+    close.setAttribute('aria-label', '关闭推荐窗口');
+    close.addEventListener('click', hideFeatured);
+    title.appendChild(close);
+    win.appendChild(title);
+
+    var stage = el('div', 'fx-stage');
+    var track = el('div', 'fx-track');
+    fx.track = track;
+    items.forEach(function (it) { track.appendChild(buildSlide(it)); });
+    stage.appendChild(track);
+
+    var prev = el('button', 'fx-nav prev', '‹');
+    prev.type = 'button';
+    prev.setAttribute('aria-label', '上一项');
+    prev.addEventListener('click', function (e) { e.stopPropagation(); fxGo(fx.idx - 1, true); });
+    var next = el('button', 'fx-nav next', '›');
+    next.type = 'button';
+    next.setAttribute('aria-label', '下一项');
+    next.addEventListener('click', function (e) { e.stopPropagation(); fxGo(fx.idx + 1, true); });
+    stage.appendChild(prev);
+    stage.appendChild(next);
+    win.appendChild(stage);
+
+    var dotsWrap = el('div', 'fx-dots');
+    fx.dots = items.map(function (it, i) {
+      var d = document.createElement('button');
+      d.type = 'button';
+      d.className = 'fx-dot';
+      d.setAttribute('aria-label', '第 ' + (i + 1) + ' 项：' + (it.title || ''));
+      d.addEventListener('click', function () { fxGo(i, true); });
+      dotsWrap.appendChild(d);
+      return d;
+    });
+    win.appendChild(dotsWrap);
+
+    var foot = el('div', 'fx-foot');
+    var fLeft = document.createElement('span');
+    fLeft.appendChild(document.createTextNode('想推荐好站？'));
+    var fLink = el('a', null, '去共建页说一声 →');
+    fLink.href = 'contribute.html';
+    fLeft.appendChild(fLink);
+    foot.appendChild(fLeft);
+    foot.appendChild(el('span', null, '← → 切换 · 悬停暂停'));
+
+    win.appendChild(foot);
+
+    /* 交互：悬停/聚焦暂停 */
+    stage.addEventListener('pointerenter', stopAuto);
+    stage.addEventListener('pointerleave', startAuto);
+    win.addEventListener('focusin', stopAuto);
+    win.addEventListener('focusout', startAuto);
+
+    /* 触屏滑动 */
+    var sx = 0, dx = 0, dragging = false;
+    stage.addEventListener('pointerdown', function (e) {
+      dragging = true; sx = e.clientX; dx = 0; stopAuto();
+    });
+    stage.addEventListener('pointermove', function (e) {
+      if (dragging) dx = e.clientX - sx;
+    });
+    stage.addEventListener('pointerup', function () {
+      if (!dragging) return;
+      dragging = false;
+      if (Math.abs(dx) > 40) fxGo(fx.idx + (dx < 0 ? 1 : -1), true);
+      else startAuto();
+    });
+    stage.addEventListener('pointercancel', function () { dragging = false; startAuto(); });
+
+    /* 键盘左右切换 */
+    win.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowLeft') { e.preventDefault(); fxGo(fx.idx - 1, true); }
+      else if (e.key === 'ArrowRight') { e.preventDefault(); fxGo(fx.idx + 1, true); }
+    });
+
+    win.addEventListener('pointerdown', function () { bringFront(win); });
+    bindDrag(win);
+    win.classList.add('hidden');      // 新建即隐藏，由 toggleFeatured 负责打开
+    desktop.appendChild(win);
+    openWindows['__featured'] = win;
+    fx.stage = stage;
+    fxGo(0);
+    return win;
   }
 
   function tileOf(catId) {
@@ -263,7 +460,11 @@
         if (z > topZ) { topZ = z; top = id; }
       }
     });
-    if (top) { closeCat(top); return; }
+    if (top) {
+      if (top === '__featured') hideFeatured();
+      else closeCat(top);
+      return;
+    }
     if (!welcome.classList.contains('hidden')) welcome.classList.add('hidden');
     syncSheetState();
   });
