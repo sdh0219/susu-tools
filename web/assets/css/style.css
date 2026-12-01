@@ -994,6 +994,12 @@ img {
   }
 }
 
+@media (max-width: 900px) {
+  /* 导航 10 项在 769–900px 区间收紧，避免与右侧按钮相碰 */
+  .nav-links { gap: 18px; }
+  .nav-links a { font-size: 0.84rem; }
+}
+
 @media (max-width: 768px) {
   .nav-links {
     display: none;
