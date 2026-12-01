@@ -238,7 +238,7 @@
       card.style.transform =
         'translate(-50%, -50%) translateX(' + x.toFixed(1) + 'px) ' +
         'translateZ(' + z + 'px) rotateY(' + ry + 'deg) scale(' + sc.toFixed(3) + ')';
-      card.style.opacity = visible ? String(Math.max(0, 1 - abs * 0.3)) : '0';
+      card.style.opacity = visible ? String(Math.max(0, 1 - abs * 0.22)) : '0';
       card.style.zIndex = String(50 - abs);
       card.style.pointerEvents = visible ? 'auto' : 'none';
       card.classList.toggle('is-center', off === 0);
