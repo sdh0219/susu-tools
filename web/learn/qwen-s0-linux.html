@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>跑大模型常用的 Linux / 终端命令指南 - 学习中心 - Susu</title>
+  <meta name="description" content="大模型从零到微调（Qwen 实战线） · 阶段 0 · Ollama 本地部署：目录、权限、进程、端口、日志与环境排错常用终端命令。">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="跑大模型常用的 Linux / 终端命令指南 - Susu 学习中心">
+  <meta property="og:url" content="https://susu-2x9.pages.dev/learn/qwen-s0-linux.html">
+  <meta property="og:image" content="https://susu-2x9.pages.dev/assets/img/og-cover.jpg">
+  <meta property="og:description" content="大模型从零到微调（Qwen 实战线） · 阶段 0 · Ollama 本地部署：目录、权限、进程、端口、日志与环境排错常用终端命令。">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://susu-2x9.pages.dev/learn/qwen-s0-linux.html">
+  <link rel="alternate" type="application/rss+xml" title="工具随笔 RSS" href="https://susu-2x9.pages.dev/rss.xml">
+  <link rel="stylesheet" href="/assets/css/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌸</text></svg>">
+  <script>(function(){document.documentElement.className+=' js';try{var t=localStorage.getItem('susu-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}})();</script>
+  <style>
+    .note-toc { background: var(--bg-secondary); border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 18px 22px; margin: 20px 0 26px; }
+    .note-toc-title { font-size: .95rem; font-weight: 600; color: var(--text-primary); margin-bottom: 10px; }
+    .note-toc ul { list-style: none; margin: 0; padding: 0; }
+    .note-toc ul ul { padding-left: 1.3em; margin-top: 4px; }
+    .note-toc li { margin-bottom: 5px; font-size: .92rem; }
+    .note-toc a { color: var(--text-secondary); }
+    .note-toc a:hover { color: var(--accent-purple); }
+    .note-toc .toc-l1 > a { color: var(--text-primary); font-weight: 600; }
+    .essay-body { overflow-wrap: anywhere; }
+    .essay-body h2 { margin: 30px 0 14px; padding-bottom: 8px; border-bottom: 1px solid var(--border-color); }
+    .essay-body h3 { margin: 24px 0 10px; }
+    .essay-body h4 { margin: 18px 0 8px; }
+    .essay-body ul, .essay-body ol { margin: 0 0 14px 1.6em; }
+    .essay-body li { margin-bottom: 6px; color: var(--text-soft); font-size: .95rem; line-height: 1.85; }
+    .essay-body a { color: var(--accent-blue); }
+    .essay-body a:hover { text-decoration: underline; }
+    .essay-body strong { color: var(--text-primary); }
+    .essay-body blockquote { margin: 0 0 16px; padding: 10px 16px; border-left: 3px solid var(--accent-purple); background: var(--bg-secondary); border-radius: 0 8px 8px 0; color: var(--text-secondary); }
+    .essay-body blockquote p { font-size: .92rem; margin-bottom: 6px; }
+    .essay-body hr { border: 0; border-top: 1px solid var(--border-color); margin: 26px 0; }
+    .essay-body code { font-family: Consolas, 'JetBrains Mono', Menlo, monospace; font-size: .88em; background: var(--bg-secondary); border: 1px solid var(--border-color); border-radius: 6px; padding: 1px 6px; color: var(--accent-orange); }
+    .essay-body pre { background: #10131a; border: 1px solid var(--border-color); border-radius: 10px; padding: 16px 18px; overflow-x: auto; margin: 0 0 16px; line-height: 1.6; }
+    .essay-body pre code { background: none; border: 0; padding: 0; color: #d7dce5; font-size: .88rem; }
+    .essay-body .math-block { background: var(--bg-secondary); border: 1px solid var(--border-color); border-radius: 10px; padding: 14px 18px; margin: 0 0 16px; overflow-x: auto; text-align: center; font-family: 'Cambria Math', 'STIX Two Math', 'Times New Roman', serif; font-size: 1rem; color: var(--text-primary); }
+    .essay-body table { display: table; min-width: 100%; border-collapse: collapse; margin: 0; font-size: .9rem; }
+    .essay-body .table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 0 0 16px; border-radius: 10px; }
+    .essay-body .table-scroll table { margin: 0; }
+    .essay-body th, .essay-body td { overflow-wrap: anywhere; border: 1px solid var(--border-color); padding: 8px 12px; text-align: left; vertical-align: top; }
+    .essay-body th { background: var(--bg-secondary); color: var(--text-primary); font-weight: 600; }
+    .essay-body tbody tr:nth-child(even) { background: rgba(128, 128, 128, 0.06); }
+    .katex-mathml { position: absolute; clip: rect(1px, 1px, 1px, 1px); width: 1px; height: 1px; overflow: hidden; }
+    .learn-pager { display: flex; justify-content: space-between; gap: 14px; margin-top: 28px; flex-wrap: wrap; }
+    .learn-pager a { flex: 1 1 220px; padding: 14px 18px; background: var(--bg-card); border: 1px solid var(--border-color); border-radius: var(--radius-md); text-decoration: none; transition: var(--transition); }
+    .learn-pager a:hover { border-color: var(--accent-purple); transform: translateY(-2px); }
+    .learn-pager .lp-dir { display: block; font-size: .78rem; color: var(--text-muted); margin-bottom: 4px; }
+    .learn-pager .lp-title { display: block; font-size: .95rem; font-weight: 600; color: var(--text-primary); }
+    @media (max-width: 768px) {
+      .essay-body .table-scroll { overflow: visible; }
+      .essay-body table { display: block; min-width: 0; font-size: .85rem; }
+      .essay-body thead { display: none; }
+      .essay-body tbody, .essay-body tr, .essay-body td { display: block; }
+      .essay-body tr { border: 1px solid var(--border-color); border-radius: 10px; margin: 0 0 12px; padding: 4px 0; background: var(--bg-secondary); }
+      .essay-body td { border: 0; padding: 6px 12px; }
+      .essay-body td[data-label]::before { content: attr(data-label); display: block; color: var(--text-muted); font-size: .75rem; font-weight: 600; margin-bottom: 2px; }
+      .essay-body td:first-child { font-weight: 600; color: var(--text-primary); font-size: .92rem; }
+      .essay-body td:first-child::before { display: none; }
+      .essay-body pre { white-space: pre-wrap; word-break: break-word; }
+      .essay-body table code { white-space: normal; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主内容</a>
+  <nav class="nav" id="nav"><div class="container">
+    <a href="/index.html" class="nav-logo">Susu</a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="/index.html">首页</a></li>
+      <li><a href="/works.html">作品</a></li>
+      <li><a href="/study.html" class="active" aria-current="page">学习</a></li>
+      <li><a href="/tools.html">工具</a></li>
+      <li><a href="/gallery.html">画廊</a></li>
+      <li><a href="/blog.html">随笔</a></li>
+      <li><a href="/contribute.html">社区</a></li>
+    </ul>
+    <div class="nav-right">
+      <a class="qr-btn" href="/qr.html" title="扫码打开" aria-label="扫码打开">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><path d="M14 14h3v3h-3zM20 14v2M20 19v1M17 20h.01"/></svg>
+      </a>
+      <button class="theme-toggle" id="themeToggle" aria-label="切换主题" title="切换主题">☀️</button>
+      <button class="nav-toggle" id="navToggle" type="button" aria-label="打开菜单" aria-expanded="false" aria-controls="navLinks"><span></span><span></span><span></span></button>
+    </div>
+  </div></nav>
+
+  <main id="main">
+  <section class="blog-hero"><div class="container"><div class="section-header">
+    <div class="section-tag">阶段 0 · Ollama 本地部署</div>
+    <h1 class="section-title">跑大模型常用的 Linux / 终端命令指南</h1>
+    <p class="section-desc">大模型从零到微调（Qwen 实战线） · <a href="/learn/qwen-s0-linux.md">下载 Markdown</a> · <a href="/learn/track.html?t=qwen-finetune">← 返回专题目录</a> · <a href="/study.html">学习中心</a></p>
+  </div></div></section>
+
+  <section class="essays"><div class="container">
+    <article class="essay note-page">
+      <div class="essay-head">
+        <span class="essay-num" aria-hidden="true">📖</span>
+        <div class="essay-title-wrap"><h2>跑大模型常用的 Linux / 终端命令指南</h2>
+        <div class="essay-meta"><span>工具书</span><span>阅读约 13 分钟</span></div></div>
+      </div>
+      <nav class="note-toc" aria-label="本页目录"><div class="note-toc-title" aria-hidden="true">📑 本页目录</div><ul><li><a href="#cd-ls-mkdir-linux">先回答：cd / ls / mkdir 是 Linux 命令吗？</a></li><li><a href="#_1">一、导航：永远知道自己在哪、周围有什么【练】</a><ul><li><a href="#pwd">pwd — 我现在在哪个文件夹？</a></li><li><a href="#ls">ls — 这里有什么？</a></li><li><a href="#cd">cd — 去某个文件夹</a></li></ul></li><li><a href="#_2">二、文件操作：管理你的模型文件【练】</a><ul><li><a href="#mkdir">mkdir — 新建文件夹</a></li><li><a href="#cp">cp — 复制</a></li><li><a href="#mv">mv — 移动 / 重命名（同一个命令）</a></li><li><a href="#rm-linux">rm — 删除 ⚠️ 全 Linux 最危险的命令</a></li><li><a href="#du-sh">du -sh — 这个文件夹占多大？</a></li><li><a href="#df-h">df -h — 磁盘还剩多少空间？</a></li><li><a href="#find">find — 文件丢了全盘找</a></li></ul></li><li><a href="#_3">三、看文件内容：看配置、看日志、数数据【练】</a><ul><li><a href="#cat">cat — 整个文件打印到屏幕</a></li><li><a href="#head-tail">head / tail — 只看开头 / 结尾</a></li><li><a href="#grep">grep — 在文件里&quot;搜索&quot;（超高频）</a></li><li><a href="#wc-l">wc -l — 数行数</a></li><li><a href="#less">less — 分页慢慢看大文件</a></li></ul></li><li><a href="#_4">四、下载与网络【练】</a><ul><li><a href="#curl-15">curl — 命令行下载器 / 网络测试器（学习路线第 1、5 章的主角）</a></li><li><a href="#wget-linux">wget — 另一个下载器（Linux 服务器上常见）</a></li><li><a href="#ping">ping — 测网络通不通</a></li></ul></li><li><a href="#_5">五、进程与资源：看谁在跑、吃了多少【练+服务器】</a><ul><li><a href="#ps">ps — 列出正在运行的程序（进程）</a></li><li><a href="#kill-taskkill">kill / taskkill — 结束进程（服务卡死时的急救）</a></li><li><a href="#top-htop-cpu">【服务器】top / htop — 实时看 CPU/内存被谁占着</a></li><li><a href="#free-h">【服务器】free -h — 内存还剩多少</a></li><li><a href="#nvidia-smi-gpu">nvidia-smi — 看显卡状态（GPU 时代的&quot;体温计&quot;）【你现在就能练】</a></li></ul></li><li><a href="#linux_1">六、Linux 特有：权限与编辑【服务器场景先了解】</a><ul><li><a href="#chmod-x">chmod +x — 给脚本&quot;执行许可证&quot;</a></li><li><a href="#sudo">sudo — 以管理员身份执行</a></li><li><a href="#nano">nano — 最友好的终端文本编辑器（服务器上改配置用）</a></li></ul></li><li><a href="#_6">七、组合技：管道和重定向（效率倍增器）【练】</a><ul><li><a href="#_7">| 管道：把前一个命令的输出&quot;接到&quot;后一个命令</a></li><li><a href="#_8">&amp;gt; 和 &amp;gt;&amp;gt; 重定向：把输出存进文件</a></li><li><a href="#ctrl-c">Ctrl + C — 中断当前命令（卡住了就按它）</a></li></ul></li><li><a href="#linux-windows">附：Linux 命令 ↔ Windows 原生 对照表</a></li><li><a href="#_9">十分钟练习（全部用你机器上的真实文件）</a></li></ul></nav>
+      <div class="essay-body"><h2 id="linux">跑大模型常用 Linux 命令指南（场景版）</h2>
+<blockquote>
+<p>配合《学习路线-从零到微调.md》阶段 0 使用。
+<strong>用法</strong>：打开 <strong>Git Bash</strong>（开始菜单搜 Git Bash），cd 到 <code>~/Qwen/</code>，把每条命令亲手敲一遍——本指南里的例子全部用你机器上真实存在的文件。
+标记说明：【练】= Git Bash 里现在就能练；【服务器】= 主要在 Linux 服务器（AutoDL 租卡、魔搭算力）上用，先混个眼熟。</p>
+</blockquote>
+<hr />
+<h3 id="cd-ls-mkdir-linux">先回答：cd / ls / mkdir 是 Linux 命令吗？</h3>
+<p><strong>是</strong>。它们出生在 Unix/Linux 世界，是 Linux 的"方言"。Windows 的"方言"里对应的是 <code>dir</code>、<code>cd</code>、<code>mkdir</code>（长得像但行为有差异，比如 Windows 用 <code>\</code> 分隔路径，Linux 用 <code>/</code>）。</p>
+<p>你能在 Windows 上敲 <code>ls</code>，是因为你装的 <strong>Git Bash</strong> 这个软件在你机器上模拟了一个小型 Linux 环境（所以我之前给你的命令都是 Linux 写法）。</p>
+<p><strong>为什么要学 Linux 命令</strong>：AI/大模型的世界 90% 跑在 Linux 上——AutoDL 租的 4090 是 Ubuntu 系统、魔搭的免费算力是 Linux 容器、公司服务器也是 Linux。现在学的每一条命令，到时候原样能用。<strong>这是投资，不是绕路。</strong></p>
+<hr />
+<h3 id="_1">一、导航：永远知道自己在哪、周围有什么【练】</h3>
+<h4 id="pwd"><code>pwd</code> — 我现在在哪个文件夹？</h4>
+<p>print working directory。迷路时第一件事就是敲它。</p>
+<pre><code class="language-bash">$ pwd
+/d/agent/Qwen        # 读作 ~/Qwen/，Linux 用 / 分隔路径
+</code></pre>
+<h4 id="ls"><code>ls</code> — 这里有什么？</h4>
+<p>最常用的命令，没有之一。记住三个常用搭配：</p>
+<pre><code class="language-bash">ls                   # 列出名字
+ls -lh               # 详细列表 + 人类可读的大小（看模型文件多大就靠它）
+ls -la               # 连隐藏文件一起看（Linux 里 .开头 = 隐藏文件）
+</code></pre>
+<p>实测（你现在就能敲）：</p>
+<pre><code class="language-bash">ls -lh ~/Qwen/ollama/gguf
+# 应看到 Qwen3-0.6B-Q8_0.gguf 约 610M、Qwen3-1.7B-Q8_0.gguf 约 1.8G
+</code></pre>
+<h4 id="cd"><code>cd</code> — 去某个文件夹</h4>
+<pre><code class="language-bash">cd ~/Qwen/     # 去指定文件夹
+cd ..                # 回上一层
+cd ~                 # 回用户主目录（Linux 世界的&quot;家&quot;）
+cd -                 # 回上一次待的文件夹（来回跳时神器）
+</code></pre>
+<p>小技巧：<strong>敲文件名前几个字母按 Tab 键自动补全</strong>，按 ↑ 键调出上一条命令。这两个键能省 90% 的打字。</p>
+<hr />
+<h3 id="_2">二、文件操作：管理你的模型文件【练】</h3>
+<h4 id="mkdir"><code>mkdir</code> — 新建文件夹</h4>
+<pre><code class="language-bash">mkdir -p ~/Qwen/experiments/day1
+# -p = 连同不存在的父目录一起建，跑实验前建目录就用它
+</code></pre>
+<h4 id="cp"><code>cp</code> — 复制</h4>
+<pre><code class="language-bash">cp Modelfile-qwen3-0.6b Modelfile-backup        # 复制文件
+cp -r gguf gguf-backup                          # -r = 连文件夹一起复制
+</code></pre>
+<h4 id="mv"><code>mv</code> — 移动 / 重命名（同一个命令）</h4>
+<pre><code class="language-bash">mv 旧名字.gguf 新名字.gguf     # 重命名
+mv 文件 ~/Qwen/ollama/gguf/   # 移动到别处
+</code></pre>
+<h4 id="rm-linux"><code>rm</code> — 删除 ⚠️ 全 Linux 最危险的命令</h4>
+<pre><code class="language-bash">rm 文件名                # 删单个文件
+rm -rf 目录名            # 连目录带内容全删
+</code></pre>
+<p>⚠️ <strong>没有回收站，删了就是没了</strong>。两个保命规则：
+1. 敲 <code>rm -rf</code> 前先敲一遍 <code>ls 目录名</code>，确认里面确实是要删的东西；
+2. 永远不要敲 <code>rm -rf /</code> 或路径以 <code>/</code> 开头的东西（那是整个系统）。</p>
+<h4 id="du-sh"><code>du -sh</code> — 这个文件夹占多大？</h4>
+<p>跑模型前后的常客：</p>
+<pre><code class="language-bash">du -sh ~/Qwen/ollama/models
+# 实测约 2.4G（两个模型文件的总和）
+</code></pre>
+<h4 id="df-h"><code>df -h</code> — 磁盘还剩多少空间？</h4>
+<p>下载 4GB 模型前先看一眼，别下到一半爆盘：</p>
+<pre><code class="language-bash">df -h        # Git Bash 里会列出 C: D: 各盘的使用量和剩余量
+</code></pre>
+<h4 id="find"><code>find</code> — 文件丢了全盘找</h4>
+<pre><code class="language-bash">find ~/Qwen/ -name &quot;*.gguf&quot;        # 找出 Qwen 文件夹下所有 gguf 文件
+find ~ -name &quot;server.log&quot; 2&gt;/dev/null    # 2&gt;/dev/null = 不显示&quot;没权限&quot;的报错行
+</code></pre>
+<hr />
+<h3 id="_3">三、看文件内容：看配置、看日志、数数据【练】</h3>
+<h4 id="cat"><code>cat</code> — 整个文件打印到屏幕</h4>
+<p>适合小文件（配置、Modelfile）：</p>
+<pre><code class="language-bash">cat ~/Qwen/ollama/gguf/Modelfile-qwen3-0.6b
+# 你会看到 FROM、SYSTEM、PARAMETER 那几行
+</code></pre>
+<h4 id="head-tail"><code>head</code> / <code>tail</code> — 只看开头 / 结尾</h4>
+<p>大文件（几千行的日志）千万别 cat，会刷屏：</p>
+<pre><code class="language-bash">head -20 文件名        # 看前 20 行
+tail -50 文件名        # 看后 50 行（报错一般都在末尾）
+</code></pre>
+<p>⭐ <strong><code>tail -f</code> 是跑服务/训练的必备技能</strong>：实时滚动显示文件新增内容，日志写一行它显示一行，Ctrl+C 退出：</p>
+<pre><code class="language-bash">tail -f C:\Users\&lt;用户名&gt;/AppData/Local/Ollama/server.log
+# 开着这个，再另开窗口跑 ollama run，你能实时看到服务在干嘛
+</code></pre>
+<h4 id="grep"><code>grep</code> — 在文件里"搜索"（超高频）</h4>
+<pre><code class="language-bash">grep -i error 文件名          # 找出含 error 的行（-i = 不分大小写）
+grep -n &quot;temperature&quot; Modelfile-qwen3-0.6b    # -n 顺便显示行号
+</code></pre>
+<p>看日志找报错基本都是它：<code>grep -i error server.log</code></p>
+<h4 id="wc-l"><code>wc -l</code> — 数行数</h4>
+<p>微调准备数据集时天天用（一行一条训练样本，数行数=数样本量）：</p>
+<pre><code class="language-bash">wc -l dataset.jsonl           # 输出 1234 dataset.jsonl = 有 1234 条数据
+</code></pre>
+<h4 id="less"><code>less</code> — 分页慢慢看大文件</h4>
+<pre><code class="language-bash">less 大文件.log      # 上下键滚动，q 键退出，/关键词 回车可搜索
+</code></pre>
+<hr />
+<h3 id="_4">四、下载与网络【练】</h3>
+<h4 id="curl-15"><code>curl</code> — 命令行下载器 / 网络测试器（学习路线第 1、5 章的主角）</h4>
+<pre><code class="language-bash"># 下载（-L 跟随跳转，-o 存成指定名字）
+curl -L -o model.gguf &quot;https://modelscope.cn/models/Qwen/Qwen3-0.6B-GGUF/resolve/master/Qwen3-0.6B-Q8_0.gguf&quot;
+# 断点续传（下载中断后，原命令加 -C - 重跑）
+curl -L -C - -o model.gguf &quot;同一个网址&quot;
+# 测服务活没活（跑模型第一个排查动作）
+curl http://localhost:11434        # 返回 &quot;Ollama is running&quot; 就是活的
+</code></pre>
+<h4 id="wget-linux"><code>wget</code> — 另一个下载器（Linux 服务器上常见）</h4>
+<pre><code class="language-bash">wget &quot;网址&quot;                 # 直接下到当前目录，用法更傻瓜
+wget -c &quot;网址&quot;              # -c = 断点续传（等价于 curl 的 -C -）
+</code></pre>
+<h4 id="ping"><code>ping</code> — 测网络通不通</h4>
+<pre><code class="language-bash">ping modelscope.cn          # 有回应=网络通；练一次就知道输出长啥样
+</code></pre>
+<hr />
+<h3 id="_5">五、进程与资源：看谁在跑、吃了多少【练+服务器】</h3>
+<h4 id="ps"><code>ps</code> — 列出正在运行的程序（进程）</h4>
+<pre><code class="language-bash">ps aux | grep ollama        # 找出所有名字带 ollama 的进程
+# Git Bash 里若看不全 Windows 进程，用：ps -W | grep -i ollama
+</code></pre>
+<h4 id="kill-taskkill"><code>kill</code> / <code>taskkill</code> — 结束进程（服务卡死时的急救）</h4>
+<pre><code class="language-bash">kill 进程号                  # 温和地请求退出
+kill -9 进程号               # 强杀（-9 = 不许它说遗言）
+taskkill //F //IM ollama.exe # Git Bash 里杀 Windows 程序用这个（注意双斜杠）
+</code></pre>
+<h4 id="top-htop-cpu">【服务器】<code>top</code> / <code>htop</code> — 实时看 CPU/内存被谁占着</h4>
+<p>Linux 服务器的"任务管理器"。top 自带，htop 更好看（需安装）。
+按 <code>q</code> 退出。<strong>训练模型时开一个常驻</strong>，内存爆没爆一眼可见。
+（Git Bash 没有 top，Windows 上对应任务管理器的"性能"页。）</p>
+<h4 id="free-h">【服务器】<code>free -h</code> — 内存还剩多少</h4>
+<pre><code>              total   used   free
+Mem:           30Gi   5Gi    25Gi     # free 列比模型文件大，才敢加载这个模型
+</code></pre>
+<h4 id="nvidia-smi-gpu"><code>nvidia-smi</code> — 看显卡状态（GPU 时代的"体温计"）【你现在就能练】</h4>
+<pre><code class="language-bash">nvidia-smi
+</code></pre>
+<p>你机器上就能跑（有 MX450）。重点看三列：
+- <code>Memory-Usage</code>：显存占了多少（2GB 的小卡，跑 4B 模型立刻见顶）；
+- <code>GPU-Util</code>：利用率（跑模型时应该飙升）；
+- 下方的进程表：谁在用显卡。
+<strong>AutoDL 租卡训练时，这条命令你每天要敲几十遍。</strong></p>
+<hr />
+<h3 id="linux_1">六、Linux 特有：权限与编辑【服务器场景先了解】</h3>
+<h4 id="chmod-x"><code>chmod +x</code> — 给脚本"执行许可证"</h4>
+<p>Linux 里从网上下载的 <code>.sh</code> 脚本默认不允许直接跑，会报 <code>Permission denied</code>，解法：</p>
+<pre><code class="language-bash">chmod +x install.sh    # +x = 加上可执行权限
+./install.sh           # 然后才能跑
+</code></pre>
+<h4 id="sudo"><code>sudo</code> — 以管理员身份执行</h4>
+<pre><code class="language-bash">sudo apt install htop   # 装软件通常需要管理员权限，会让你输密码
+</code></pre>
+<p>⚠️ sudo + rm 是双倍危险组合，想清楚再回车。</p>
+<h4 id="nano"><code>nano</code> — 最友好的终端文本编辑器（服务器上改配置用）</h4>
+<pre><code class="language-bash">nano Modelfile    # 打开；改完 Ctrl+O 回车保存，Ctrl+X 退出
+</code></pre>
+<p>（Git Bash 自带的是 vim——那个劝退神器，新手阶段在 Windows 上改文件用记事本/VS Code 即可。）</p>
+<hr />
+<h3 id="_6">七、组合技：管道和重定向（效率倍增器）【练】</h3>
+<h4 id="_7"><code>|</code> 管道：把前一个命令的输出"接到"后一个命令</h4>
+<pre><code class="language-bash">ls -lh ~/Qwen/ollama/gguf | grep gguf    # 列出文件，只要含 gguf 的行
+ps -W | grep -i ollama | wc -l                  # 数一数有几个 ollama 进程
+</code></pre>
+<h4 id="_8"><code>&gt;</code> 和 <code>&gt;&gt;</code> 重定向：把输出存进文件</h4>
+<pre><code class="language-bash">ollama list &gt; 我的模型清单.txt        # &gt; 覆盖写入
+date &gt;&gt; 日志.txt                     # &gt;&gt; 追加到末尾（不覆盖）
+</code></pre>
+<h4 id="ctrl-c"><code>Ctrl + C</code> — 中断当前命令（卡住了就按它）</h4>
+<p>万能急救键。跑着的下载、开着的 tail -f、失控的程序，都靠它停。</p>
+<hr />
+<h3 id="linux-windows">附：Linux 命令 ↔ Windows 原生 对照表</h3>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Linux（Git Bash 里用）</th>
+<th>Windows CMD/PowerShell</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Linux（Git Bash 里用）"><code>ls</code></td>
+<td data-label="Windows CMD/PowerShell"><code>dir</code></td>
+<td data-label="说明">列目录</td>
+</tr>
+<tr>
+<td data-label="Linux（Git Bash 里用）"><code>pwd</code></td>
+<td data-label="Windows CMD/PowerShell"><code>cd</code>（不带参数）</td>
+<td data-label="说明">显示当前位置</td>
+</tr>
+<tr>
+<td data-label="Linux（Git Bash 里用）"><code>cp</code></td>
+<td data-label="Windows CMD/PowerShell"><code>copy</code></td>
+<td data-label="说明">复制</td>
+</tr>
+<tr>
+<td data-label="Linux（Git Bash 里用）"><code>mv</code></td>
+<td data-label="Windows CMD/PowerShell"><code>move</code> / <code>ren</code></td>
+<td data-label="说明">移动/重命名</td>
+</tr>
+<tr>
+<td data-label="Linux（Git Bash 里用）"><code>rm</code></td>
+<td data-label="Windows CMD/PowerShell"><code>del</code> / <code>rd</code></td>
+<td data-label="说明">删除</td>
+</tr>
+<tr>
+<td data-label="Linux（Git Bash 里用）"><code>cat</code></td>
+<td data-label="Windows CMD/PowerShell"><code>type</code></td>
+<td data-label="说明">显示文件内容</td>
+</tr>
+<tr>
+<td data-label="Linux（Git Bash 里用）"><code>find</code></td>
+<td data-label="Windows CMD/PowerShell"><code>where</code> / <code>dir /s</code></td>
+<td data-label="说明">查找文件</td>
+</tr>
+<tr>
+<td data-label="Linux（Git Bash 里用）"><code>curl</code>（Git Bash）</td>
+<td data-label="Windows CMD/PowerShell"><code>curl.exe</code></td>
+<td data-label="说明">PowerShell 里必须带 .exe！</td>
+</tr>
+<tr>
+<td data-label="Linux（Git Bash 里用）"><code>top</code></td>
+<td data-label="Windows CMD/PowerShell">任务管理器</td>
+<td data-label="说明">看资源占用</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h3 id="_9">十分钟练习（全部用你机器上的真实文件）</h3>
+<pre><code class="language-bash">cd ~/Qwen/                       # 1. 进入工作区
+pwd &amp;&amp; ls -lh                          # 2. 我在哪 + 有什么（&amp;&amp; = 前一条成功才执行下一条）
+du -sh ollama/models                   # 3. 模型占了多大（应约 2.4G）
+df -h                                  # 4. 磁盘还剩多少
+ls -lh ollama/gguf | grep gguf         # 5. 管道组合：只看 gguf 文件
+cat ollama/gguf/Modelfile-qwen3-0.6b   # 6. 看看&quot;小Q&quot;的人设是怎么写的
+nvidia-smi                             # 7. 看你的显卡（Windows 也能跑这条）
+mkdir -p experiments/day1              # 8. 建你自己的实验目录
+ollama list &gt; experiments/day1/模型清单.txt   # 9. 重定向：把清单存成文件
+cat experiments/day1/模型清单.txt      # 10. 验证刚才存的内容
+</code></pre>
+<p>全敲完没报错，阶段 0 的命令行部分就算通关了。</p></div>
+    </article>
+
+    <nav class="learn-pager" aria-label="章节导航"><a href="/learn/qwen-s0-guide.html"><span class="lp-dir">← 上一篇 · 阶段 0 · Ollama 本地部署</span><span class="lp-title">Ollama 日常命令速查指南</span></a><a href="/learn/qwen-s0-quiz.html" style="text-align:right;"><span class="lp-dir">下一篇 · 阶段 0 · Ollama 本地部署 →</span><span class="lp-title">阶段 0 验收练习题（带答案）</span></a></nav>
+
+    <section class="note-comments" aria-label="讨论与纠错">
+      <h2>💬 讨论与纠错</h2>
+      <p class="note-comments-hint">发现错误、有补充？评论区由 GitHub Discussions 驱动。
+        打不开就<a href="https://github.com/sdh0219/susu-tools/discussions" target="_blank" rel="noopener">直接去仓库讨论 →</a></p>
+      <div id="comments"></div>
+    </section>
+  </div></section>
+  </main>
+
+  <footer class="footer"><div class="container"><p>© 2026 Susu · 所有工具永久免费 · ＼(^o^)／</p></div></footer>
+
+  <script src="/assets/js/main.js"></script>
+  <script defer src="/assets/js/starfield.js"></script>
+  <script defer src="/assets/js/anime-ui.js"></script>
+  <script defer src="/assets/js/extras.js"></script>
+  <script defer src="/assets/js/comments.js"></script>
+  <script defer src="/assets/js/reader-ux.js"></script>
+  <link rel="stylesheet" href="/assets/vendor/katex/katex.min.css">
+  <script defer src="/assets/vendor/katex/katex.min.js"></script>
+  <script defer src="/assets/vendor/katex/auto-render.min.js"></script>
+  <script>document.addEventListener("DOMContentLoaded", function () {try { renderMathInElement(document.querySelector(".essay-body"), {delimiters: [{ left: "$$", right: "$$", display: true }, { left: "$", right: "$", display: false }]}); } catch (e) {}});</script>
+</body>
+</html>

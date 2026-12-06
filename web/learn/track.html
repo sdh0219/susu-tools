@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>专题目录 - 学习中心 - Susu</title>
+  <meta name="description" content="Susu 的 AI 与科研自学专题目录：大模型从零到微调、Transformer 技能书、AI 路线与科研方法。">
+  <link rel="stylesheet" href="/assets/css/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌸</text></svg>">
+  <script>(function(){document.documentElement.className+=' js';try{var t=localStorage.getItem('susu-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}})();</script>
+  <style>
+    .track-tabs { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin: 20px 0 14px; }
+    .track-tab { padding: 8px 16px; border-radius: 999px; border: 1px solid var(--border-color); background: var(--bg-card); color: var(--text-secondary); text-decoration: none; font-size: 13.5px; font-weight: 500; transition: var(--transition); }
+    .track-tab:hover { border-color: var(--accent-purple); color: var(--text-primary); }
+    .track-tab.active { background: var(--gradient-primary); color: #fff; border-color: transparent; }
+    .track-search { max-width: 440px; margin: 0 auto 28px; }
+    .track-search input { width: 100%; padding: 10px 16px; border-radius: 999px; border: 1px solid var(--border-color); background: var(--bg-card); color: var(--text-primary); font-size: 14px; outline: none; }
+    .track-search input:focus { border-color: var(--accent-purple); }
+    .stage-block { margin-bottom: 34px; }
+    .stage-title { font-size: 1.12rem; font-weight: 700; color: var(--text-primary); margin: 0 0 14px; padding-left: 12px; border-left: 3px solid var(--accent-purple); display: flex; align-items: center; gap: 10px; }
+    .stage-count { font-size: 0.78rem; font-weight: 500; color: var(--text-muted); }
+    .learn-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; }
+    .learn-card { display: flex; flex-direction: column; gap: 8px; padding: 20px; background: var(--bg-card); border: 1px solid var(--border-color); border-radius: var(--radius-md); text-decoration: none; transition: var(--transition); }
+    .learn-card:hover { transform: translateY(-3px); border-color: var(--accent-purple); box-shadow: var(--shadow-md); }
+    .learn-card-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 0.75rem; color: var(--text-muted); }
+    .learn-fmt { padding: 2px 9px; border-radius: 999px; background: rgba(139, 92, 246, 0.14); color: var(--accent-purple); font-weight: 600; }
+    .learn-card h3 { font-size: 1rem; font-weight: 700; color: var(--text-primary); margin: 0; line-height: 1.45; }
+    .learn-card p { font-size: 0.86rem; color: var(--text-secondary); line-height: 1.65; margin: 0; flex: 1; }
+    .learn-card-foot { font-size: 0.82rem; color: var(--accent-blue); font-weight: 600; margin-top: 4px; }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主内容</a>
+
+  <nav class="nav" id="nav"><div class="container">
+    <a href="/index.html" class="nav-logo">Susu</a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="/index.html">首页</a></li>
+      <li><a href="/works.html">作品</a></li>
+      <li><a href="/study.html" class="active" aria-current="page">学习</a></li>
+      <li><a href="/tools.html">工具</a></li>
+      <li><a href="/gallery.html">画廊</a></li>
+      <li><a href="/blog.html">随笔</a></li>
+      <li><a href="/contribute.html">社区</a></li>
+    </ul>
+    <div class="nav-right">
+      <a class="qr-btn" href="/qr.html" title="扫码打开" aria-label="扫码打开">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><path d="M14 14h3v3h-3zM20 14v2M20 19v1M17 20h.01"/></svg>
+      </a>
+      <button class="theme-toggle" id="themeToggle" aria-label="切换主题" title="切换主题">☀️</button>
+      <button class="nav-toggle" id="navToggle" type="button" aria-label="打开菜单" aria-expanded="false" aria-controls="navLinks">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div></nav>
+
+  <main id="main">
+  <section class="blog-hero">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-tag" id="trackBadge">AI 自学专题</div>
+        <h1 class="section-title" id="trackTitle">加载中…</h1>
+        <p class="section-desc" id="trackDesc"></p>
+      </div>
+      <div class="track-tabs" id="trackTabs"></div>
+      <p class="study-count" id="trackProgress" aria-live="polite" style="margin-top:10px;"></p>
+      <div class="study-mindmap-cta">
+        <a class="btn btn-primary" id="continueReadBtn" href="#" hidden>▶ 继续上次阅读</a>
+        <a class="btn btn-secondary" href="/study.html">← 返回学习中心</a>
+        <a class="btn btn-secondary" href="/roadmap.html">🗺️ 查看学习路线</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="study-section">
+    <div class="container">
+      <div class="track-search">
+        <input type="search" id="trackSearch" placeholder="按关键词搜索本专题文档（如 LoRA / ViT / Attention / Ollama）…" aria-label="搜索专题文档">
+      </div>
+      <div id="stageList"><p class="contributors-loading">专题加载中…</p></div>
+    </div>
+  </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>© 2026 Susu · 所有工具永久免费 · ＼(^o^)／ · <a href="/qr.html">📱 扫码打开</a></p>
+    </div>
+  </footer>
+
+  <script src="/assets/js/main.js"></script>
+  <script defer src="/assets/js/starfield.js"></script>
+  <script>
+  (function () {
+    var params = new URLSearchParams(location.search);
+    var trackId = params.get('t') || 'qwen-finetune';
+    var badgeEl = document.getElementById('trackBadge');
+    var titleEl = document.getElementById('trackTitle');
+    var descEl = document.getElementById('trackDesc');
+    var tabsEl = document.getElementById('trackTabs');
+    var listEl = document.getElementById('stageList');
+    var searchEl = document.getElementById('trackSearch');
+
+    function esc(s) {
+      return String(s).replace(/[&<>"']/g, function (c) {
+        return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+      });
+    }
+
+    fetch('/assets/data/learn.json')
+      .then(function (r) { return r.json(); })
+      .then(function (data) {
+        var tracks = data.tracks || [];
+        var items = data.items || [];
+        var cur = tracks.find(function (t) { return t.id === trackId; }) || tracks[0];
+        if (!cur) return;
+
+        document.title = cur.title + ' - 学习中心 - Susu';
+        badgeEl.textContent = cur.icon + ' ' + cur.badge;
+        titleEl.textContent = cur.title;
+        descEl.textContent = cur.desc;
+
+        tabsEl.innerHTML = tracks.map(function (t) {
+          var cls = t.id === cur.id ? 'track-tab active' : 'track-tab';
+          return '<a class="' + cls + '" href="/learn/track.html?t=' + encodeURIComponent(t.id) + '">' + esc(t.icon + ' ' + t.title) + '</a>';
+        }).join('');
+
+        var mine = items.filter(function (it) { return it.track === cur.id; });
+        var readList = [];
+        var lastRead = null;
+        try {
+          readList = JSON.parse(localStorage.getItem('susu-learn-read') || '[]');
+          lastRead = JSON.parse(localStorage.getItem('susu-learn-last') || 'null');
+        } catch (e) {}
+
+        var progEl = document.getElementById('trackProgress');
+        var doneCnt = mine.filter(function (it) { return readList.indexOf(it.slug) !== -1; }).length;
+        if (progEl) progEl.textContent = '本专题共 ' + mine.length + ' 篇 · 本地已读 ' + doneCnt + ' / ' + mine.length + ' 篇';
+
+        var contBtn = document.getElementById('continueReadBtn');
+        if (contBtn && lastRead && lastRead.url && (!lastRead.track || lastRead.track === cur.id)) {
+          contBtn.hidden = false;
+          contBtn.href = lastRead.url;
+          contBtn.textContent = '▶ 继续阅读：' + lastRead.title;
+        }
+
+        function render(q) {
+          var kw = (q || '').trim().toLowerCase();
+          var filtered = kw ? mine.filter(function (it) {
+            return (it.title + ' ' + it.stage + ' ' + it.summary + ' ' + it.format).toLowerCase().indexOf(kw) !== -1;
+          }) : mine;
+
+          if (!filtered.length) {
+            listEl.innerHTML = '<div class="no-results" style="display:block"><div class="emoji">🔍</div><h3>没有找到匹配的文档</h3><p>换个关键词试试。</p></div>';
+            return;
+          }
+
+          var groups = [];
+          var map = {};
+          filtered.forEach(function (it) {
+            if (!map[it.stage]) {
+              map[it.stage] = { stage: it.stage, list: [] };
+              groups.push(map[it.stage]);
+            }
+            map[it.stage].list.push(it);
+          });
+
+          listEl.innerHTML = groups.map(function (g) {
+            var cards = g.list.map(function (it) {
+              var isRead = readList.indexOf(it.slug) !== -1;
+              return '<a class="learn-card" href="' + esc(it.url) + '">' +
+                '<div class="learn-card-top"><span class="learn-fmt">' + esc(it.format) + '</span>' +
+                (isRead ? '<span class="read-pill">✓ 已读</span>' : '<span>约 ' + it.minutes + ' 分钟</span>') +
+                '</div>' +
+                '<h3>' + esc(it.title) + '</h3>' +
+                '<p>' + esc(it.summary) + '</p>' +
+                '<span class="learn-card-foot">' + (isRead ? '重温本篇 →' : '阅读全文 →') + '</span>' +
+              '</a>';
+            }).join('');
+            return '<section class="stage-block"><h2 class="stage-title">' + esc(g.stage) +
+              ' <span class="stage-count">(' + g.list.length + ' 篇)</span></h2><div class="learn-list">' + cards + '</div></section>';
+          }).join('');
+        }
+
+        render('');
+        searchEl.addEventListener('input', function () { render(searchEl.value); });
+      })
+      .catch(function () {
+        listEl.innerHTML = '<p class="contributors-loading">专题加载失败，请刷新重试。</p>';
+      });
+  })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>作品集 - Susu</title>
+  <meta name="description" content="Susu 亲手打造的作品集：AI 视频生产工厂、BiliNote 增强版、Knowledge Publisher、PPT医生、千瞳、bg-skin 与地震局 PPT 技能。">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="作品集 - Susu">
+  <meta property="og:description" content="亲手打造的工具、开源项目与 AI 流水线作品。">
+  <meta property="og:url" content="https://susu-2x9.pages.dev/works.html">
+  <meta property="og:image" content="https://susu-2x9.pages.dev/assets/img/og-cover.jpg">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="canonical" href="https://susu-2x9.pages.dev/works.html">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌸</text></svg>">
+  <script>(function(){document.documentElement.className+=' js';try{var t=localStorage.getItem('susu-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}})();</script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主内容</a>
+
+  <nav class="nav" id="nav">
+    <div class="container">
+      <a href="index.html" class="nav-logo">
+        <img class="nav-avatar" src="assets/img/about-portrait.webp" alt="Susu 的看板形象">
+        Susu
+      </a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="/index.html">首页</a></li>
+        <li><a href="/works.html" class="active" aria-current="page">作品</a></li>
+        <li><a href="/study.html">学习</a></li>
+        <li><a href="/tools.html">工具</a></li>
+        <li><a href="/gallery.html">画廊</a></li>
+        <li><a href="/blog.html">随笔</a></li>
+        <li><a href="/contribute.html">社区</a></li>
+      </ul>
+      <div class="nav-right">
+        <a class="qr-btn" href="qr.html" title="扫码打开" aria-label="扫码打开">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><path d="M14 14h3v3h-3zM20 14v2M20 19v1M17 20h.01"/></svg>
+        </a>
+        <button class="theme-toggle" id="themeToggle" aria-label="切换主题" title="切换主题">☀️</button>
+        <button class="nav-toggle" id="navToggle" type="button" aria-label="打开菜单" aria-expanded="false" aria-controls="navLinks">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <main id="main">
+  <section class="blog-hero">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-tag">我的作品</div>
+        <h1 class="section-title">亲手打造的工具与流水线</h1>
+        <p class="section-desc">7 件自研与二开作品——其中 6 件已开源，AI 视频生产工厂为自用多 Agent 流水线。</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top: 24px;">
+    <div class="container">
+      <div class="projects-grid">
+        <a class="project-card fade-in" href="/works/ai-video.html"
+           style="--card-accent: linear-gradient(135deg, #f59e0b, #ec4899); --card-accent-soft: rgba(245, 158, 11, 0.3);">
+          <div class="project-top">
+            <div class="project-icon" style="background: rgba(245, 158, 11, 0.14);">🎬</div>
+            <span class="project-badge incubating">自用 · 暂未开源</span>
+          </div>
+          <h3>AI 视频与内容生产工厂</h3>
+          <p class="project-desc">漫剧 + 图文双流水线：7 大资产库、Remotion 数据驱动渲染、多 Agent 原子认领与 5 道质检闸门，零花费量产。</p>
+          <div class="project-tags">
+            <span class="project-tag">Remotion</span>
+            <span class="project-tag">Python</span>
+            <span class="project-tag">多 Agent 协作</span>
+          </div>
+          <span class="project-link">查看架构与演示 →</span>
+        </a>
+
+        <a class="project-card fade-in" href="https://github.com/sdh0219/susu-tools/tree/main/projects/bilinote" target="_blank" rel="noopener"
+           style="--card-accent: linear-gradient(135deg, #ec4899, #f59e0b); --card-accent-soft: rgba(236, 72, 153, 0.3);">
+          <div class="project-top">
+            <div class="project-icon" style="background: rgba(236, 72, 153, 0.12);">Bi</div>
+            <span class="project-badge released">已开源</span>
+          </div>
+          <h3>BiliNote 增强版</h3>
+          <p class="project-desc">视频链接扔进去，出来一篇结构化笔记。Windows 可离线跑。</p>
+          <div class="project-tags">
+            <span class="project-tag">Python</span>
+            <span class="project-tag">FastAPI</span>
+            <span class="project-tag">Whisper</span>
+          </div>
+          <span class="project-link">查看源码 →</span>
+        </a>
+
+        <a class="project-card fade-in" href="https://github.com/sdh0219/susu-tools/tree/main/projects/knowledge-publisher" target="_blank" rel="noopener"
+           style="--card-accent: linear-gradient(135deg, #8b5cf6, #3b82f6); --card-accent-soft: rgba(139, 92, 246, 0.3);">
+          <div class="project-top">
+            <div class="project-icon" style="background: rgba(139, 92, 246, 0.12);">KP</div>
+            <span class="project-badge released">已开源</span>
+          </div>
+          <h3>Knowledge Publisher</h3>
+          <p class="project-desc">一份 Markdown 母稿，自动排成知乎文章和抖音图文，公式不翻车。</p>
+          <div class="project-tags">
+            <span class="project-tag">Python</span>
+            <span class="project-tag">markdown-it</span>
+            <span class="project-tag">matplotlib</span>
+          </div>
+          <span class="project-link">查看源码 →</span>
+        </a>
+
+        <a class="project-card fade-in" href="https://github.com/sdh0219/susu-tools/tree/main/projects/ppt-doctor" target="_blank" rel="noopener"
+           style="--card-accent: linear-gradient(135deg, #3b82f6, #06b6d4); --card-accent-soft: rgba(59, 130, 246, 0.3);">
+          <div class="project-top">
+            <div class="project-icon" style="background: rgba(59, 130, 246, 0.12);">Pt</div>
+            <span class="project-badge released">已开源</span>
+          </div>
+          <h3>PPT医生</h3>
+          <p class="project-desc">给医生用的：输入一句话，生成能编辑的医学 PPT。</p>
+          <div class="project-tags">
+            <span class="project-tag">Electron</span>
+            <span class="project-tag">React</span>
+            <span class="project-tag">TypeScript</span>
+          </div>
+          <span class="project-link">查看源码 →</span>
+        </a>
+
+        <a class="project-card fade-in" href="https://github.com/sdh0219/susu-tools/tree/main/projects/qing-tong" target="_blank" rel="noopener"
+           style="--card-accent: linear-gradient(135deg, #06b6d4, #8b5cf6); --card-accent-soft: rgba(6, 182, 212, 0.3);">
+          <div class="project-top">
+            <div class="project-icon" style="background: rgba(6, 182, 212, 0.12);">千</div>
+            <span class="project-badge incubating">孵化中 · 开源</span>
+          </div>
+          <h3>千瞳</h3>
+          <p class="project-desc">普通 2D 视频，转成能转着看的 3D 场景。</p>
+          <div class="project-tags">
+            <span class="project-tag">FastAPI</span>
+            <span class="project-tag">Three.js</span>
+            <span class="project-tag">Depth Anything</span>
+          </div>
+          <span class="project-link">查看源码 →</span>
+        </a>
+
+        <a class="project-card fade-in" href="https://github.com/sdh0219/susu-tools/tree/main/projects/bg-skin" target="_blank" rel="noopener"
+           style="--card-accent: linear-gradient(135deg, #10b981, #06b6d4); --card-accent-soft: rgba(16, 185, 129, 0.3);">
+          <div class="project-top">
+            <div class="project-icon" style="background: rgba(16, 185, 129, 0.12);">bg</div>
+            <span class="project-badge released">已开源</span>
+          </div>
+          <h3>bg-skin</h3>
+          <p class="project-desc">给 VS Code 换背景壁纸，卸载的时候能完整还原。</p>
+          <div class="project-tags">
+            <span class="project-tag">VS Code 扩展</span>
+            <span class="project-tag">JavaScript</span>
+          </div>
+          <span class="project-link">查看源码 →</span>
+        </a>
+
+        <a class="project-card fade-in" href="skill-ln-earthquake-ppt.html"
+           style="--card-accent: linear-gradient(135deg, #C00000, #0070C0); --card-accent-soft: rgba(192, 0, 0, 0.3);">
+          <div class="project-top">
+            <div class="project-icon" style="background: rgba(192, 0, 0, 0.12);">PPT</div>
+            <span class="project-badge released">已开源</span>
+          </div>
+          <h3>地震局 PPT 技能</h3>
+          <p class="project-desc">把辽宁省地震局的汇报格式与图件纪律写成 AI 能读懂的规则，粘给 DeepSeek / 豆包即用。</p>
+          <div class="project-tags">
+            <span class="project-tag">AI Skill</span>
+            <span class="project-tag">政务风格</span>
+            <span class="project-tag">开源文档</span>
+          </div>
+          <span class="project-link">查看技能 →</span>
+        </a>
+
+        <a class="project-card fade-in" href="contribute.html"
+           style="--card-accent: linear-gradient(135deg, #8b5cf6, #ec4899); --card-accent-soft: rgba(139, 92, 246, 0.3);">
+          <div class="project-top">
+            <div class="project-icon" style="background: rgba(139, 92, 246, 0.12);">＋</div>
+            <span class="project-badge open">开放共建</span>
+          </div>
+          <h3>这里缺你的名字</h3>
+          <p class="project-desc">笔记纠错、补充科目、提需求、报 bug——全部开源，贡献者写进共建页。</p>
+          <div class="project-tags">
+            <span class="project-tag">Issue</span>
+            <span class="project-tag">Pull Request</span>
+            <span class="project-tag">Discussions</span>
+          </div>
+          <span class="project-link">看看怎么参与 →</span>
+        </a>
+      </div>
+    </div>
+  </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>© 2026 Susu · 所有工具永久免费 · ＼(^o^)／ · <a href="qr.html">📱 扫码打开</a></p>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js"></script>
+  <script defer src="assets/js/live2d.js"></script>
+  <script defer src="assets/js/starfield.js"></script>
+  <script defer src="assets/js/anime-ui.js"></script>
+  <script defer src="assets/js/extras.js"></script>
+</body>
+</html>

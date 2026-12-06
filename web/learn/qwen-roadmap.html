@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>学习路线总览：从零到微调 - 学习中心 - Susu</title>
+  <meta name="description" content="大模型从零到微调（Qwen 实战线） · 路线总览：6~8 周从零到能独立微调 Qwen 与多模态入门的全局路线与阶段打卡表。">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="学习路线总览：从零到微调 - Susu 学习中心">
+  <meta property="og:url" content="https://susu-2x9.pages.dev/learn/qwen-roadmap.html">
+  <meta property="og:image" content="https://susu-2x9.pages.dev/assets/img/og-cover.jpg">
+  <meta property="og:description" content="大模型从零到微调（Qwen 实战线） · 路线总览：6~8 周从零到能独立微调 Qwen 与多模态入门的全局路线与阶段打卡表。">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://susu-2x9.pages.dev/learn/qwen-roadmap.html">
+  <link rel="alternate" type="application/rss+xml" title="工具随笔 RSS" href="https://susu-2x9.pages.dev/rss.xml">
+  <link rel="stylesheet" href="/assets/css/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌸</text></svg>">
+  <script>(function(){document.documentElement.className+=' js';try{var t=localStorage.getItem('susu-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}})();</script>
+  <style>
+    .note-toc { background: var(--bg-secondary); border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 18px 22px; margin: 20px 0 26px; }
+    .note-toc-title { font-size: .95rem; font-weight: 600; color: var(--text-primary); margin-bottom: 10px; }
+    .note-toc ul { list-style: none; margin: 0; padding: 0; }
+    .note-toc ul ul { padding-left: 1.3em; margin-top: 4px; }
+    .note-toc li { margin-bottom: 5px; font-size: .92rem; }
+    .note-toc a { color: var(--text-secondary); }
+    .note-toc a:hover { color: var(--accent-purple); }
+    .note-toc .toc-l1 > a { color: var(--text-primary); font-weight: 600; }
+    .essay-body { overflow-wrap: anywhere; }
+    .essay-body h2 { margin: 30px 0 14px; padding-bottom: 8px; border-bottom: 1px solid var(--border-color); }
+    .essay-body h3 { margin: 24px 0 10px; }
+    .essay-body h4 { margin: 18px 0 8px; }
+    .essay-body ul, .essay-body ol { margin: 0 0 14px 1.6em; }
+    .essay-body li { margin-bottom: 6px; color: var(--text-soft); font-size: .95rem; line-height: 1.85; }
+    .essay-body a { color: var(--accent-blue); }
+    .essay-body a:hover { text-decoration: underline; }
+    .essay-body strong { color: var(--text-primary); }
+    .essay-body blockquote { margin: 0 0 16px; padding: 10px 16px; border-left: 3px solid var(--accent-purple); background: var(--bg-secondary); border-radius: 0 8px 8px 0; color: var(--text-secondary); }
+    .essay-body blockquote p { font-size: .92rem; margin-bottom: 6px; }
+    .essay-body hr { border: 0; border-top: 1px solid var(--border-color); margin: 26px 0; }
+    .essay-body code { font-family: Consolas, 'JetBrains Mono', Menlo, monospace; font-size: .88em; background: var(--bg-secondary); border: 1px solid var(--border-color); border-radius: 6px; padding: 1px 6px; color: var(--accent-orange); }
+    .essay-body pre { background: #10131a; border: 1px solid var(--border-color); border-radius: 10px; padding: 16px 18px; overflow-x: auto; margin: 0 0 16px; line-height: 1.6; }
+    .essay-body pre code { background: none; border: 0; padding: 0; color: #d7dce5; font-size: .88rem; }
+    .essay-body .math-block { background: var(--bg-secondary); border: 1px solid var(--border-color); border-radius: 10px; padding: 14px 18px; margin: 0 0 16px; overflow-x: auto; text-align: center; font-family: 'Cambria Math', 'STIX Two Math', 'Times New Roman', serif; font-size: 1rem; color: var(--text-primary); }
+    .essay-body table { display: table; min-width: 100%; border-collapse: collapse; margin: 0; font-size: .9rem; }
+    .essay-body .table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 0 0 16px; border-radius: 10px; }
+    .essay-body .table-scroll table { margin: 0; }
+    .essay-body th, .essay-body td { overflow-wrap: anywhere; border: 1px solid var(--border-color); padding: 8px 12px; text-align: left; vertical-align: top; }
+    .essay-body th { background: var(--bg-secondary); color: var(--text-primary); font-weight: 600; }
+    .essay-body tbody tr:nth-child(even) { background: rgba(128, 128, 128, 0.06); }
+    .katex-mathml { position: absolute; clip: rect(1px, 1px, 1px, 1px); width: 1px; height: 1px; overflow: hidden; }
+    .learn-pager { display: flex; justify-content: space-between; gap: 14px; margin-top: 28px; flex-wrap: wrap; }
+    .learn-pager a { flex: 1 1 220px; padding: 14px 18px; background: var(--bg-card); border: 1px solid var(--border-color); border-radius: var(--radius-md); text-decoration: none; transition: var(--transition); }
+    .learn-pager a:hover { border-color: var(--accent-purple); transform: translateY(-2px); }
+    .learn-pager .lp-dir { display: block; font-size: .78rem; color: var(--text-muted); margin-bottom: 4px; }
+    .learn-pager .lp-title { display: block; font-size: .95rem; font-weight: 600; color: var(--text-primary); }
+    @media (max-width: 768px) {
+      .essay-body .table-scroll { overflow: visible; }
+      .essay-body table { display: block; min-width: 0; font-size: .85rem; }
+      .essay-body thead { display: none; }
+      .essay-body tbody, .essay-body tr, .essay-body td { display: block; }
+      .essay-body tr { border: 1px solid var(--border-color); border-radius: 10px; margin: 0 0 12px; padding: 4px 0; background: var(--bg-secondary); }
+      .essay-body td { border: 0; padding: 6px 12px; }
+      .essay-body td[data-label]::before { content: attr(data-label); display: block; color: var(--text-muted); font-size: .75rem; font-weight: 600; margin-bottom: 2px; }
+      .essay-body td:first-child { font-weight: 600; color: var(--text-primary); font-size: .92rem; }
+      .essay-body td:first-child::before { display: none; }
+      .essay-body pre { white-space: pre-wrap; word-break: break-word; }
+      .essay-body table code { white-space: normal; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主内容</a>
+  <nav class="nav" id="nav"><div class="container">
+    <a href="/index.html" class="nav-logo">Susu</a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="/index.html">首页</a></li>
+      <li><a href="/works.html">作品</a></li>
+      <li><a href="/study.html" class="active" aria-current="page">学习</a></li>
+      <li><a href="/tools.html">工具</a></li>
+      <li><a href="/gallery.html">画廊</a></li>
+      <li><a href="/blog.html">随笔</a></li>
+      <li><a href="/contribute.html">社区</a></li>
+    </ul>
+    <div class="nav-right">
+      <a class="qr-btn" href="/qr.html" title="扫码打开" aria-label="扫码打开">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><path d="M14 14h3v3h-3zM20 14v2M20 19v1M17 20h.01"/></svg>
+      </a>
+      <button class="theme-toggle" id="themeToggle" aria-label="切换主题" title="切换主题">☀️</button>
+      <button class="nav-toggle" id="navToggle" type="button" aria-label="打开菜单" aria-expanded="false" aria-controls="navLinks"><span></span><span></span><span></span></button>
+    </div>
+  </div></nav>
+
+  <main id="main">
+  <section class="blog-hero"><div class="container"><div class="section-header">
+    <div class="section-tag">路线总览</div>
+    <h1 class="section-title">学习路线总览：从零到微调</h1>
+    <p class="section-desc">大模型从零到微调（Qwen 实战线） · <a href="/learn/qwen-roadmap.md">下载 Markdown</a> · <a href="/learn/track.html?t=qwen-finetune">← 返回专题目录</a> · <a href="/study.html">学习中心</a></p>
+  </div></div></section>
+
+  <section class="essays"><div class="container">
+    <article class="essay note-page">
+      <div class="essay-head">
+        <span class="essay-num" aria-hidden="true">📖</span>
+        <div class="essay-title-wrap"><h2>学习路线总览：从零到微调</h2>
+        <div class="essay-meta"><span>路线图</span><span>阅读约 17 分钟</span></div></div>
+      </div>
+      <nav class="note-toc" aria-label="本页目录"><div class="note-toc-title" aria-hidden="true">📑 本页目录</div><ul><li><a href="#2026-09-25">📍 我的进度打卡（更新于 2026-09-25）</a><ul><li><a href="#2026-10-12">🗂 目录地图（2026-10-12 重组后）</a></li><li><a href="#6">🎓 毕业后进阶路线图（与阶段 6 多模态专线穿插进行，不互斥）</a></li><li><a href="#2026-10-12_1">📌 当前任务清单（2026-10-12 更新，替代旧&quot;本周作业&quot;）</a></li><li><a href="#0">📜 历史思考题存档（阶段 0 时期，仍值得回味）</a></li></ul></li><li><a href="#_1">总览</a></li><li><a href="#0-1">阶段 0：建立体感（第 1 周）</a></li><li><a href="#1python-24">阶段 1：Python 最低必要知识（第 2~4 周）</a></li><li><a href="#2-5">阶段 2：跑通第一个模型（第 5 周）</a></li><li><a href="#3-6">阶段 3：概念补课（第 6 周）</a></li><li><a href="#4-78">阶段 4：第一次微调实战（第 7~8 周）</a></li><li><a href="#5">阶段 5：接手目标模型</a></li><li><a href="#_2">三条心态提醒</a></li></ul></nav>
+      <div class="essay-body"><h2 id="qwen">从零基础到能微调 Qwen：学习路线图</h2>
+<blockquote>
+<p>写给完全零基础的你。目标：看懂一个基于 Qwen 的模型，并能对它做微调。
+<strong>终局升级（2026-10-12）</strong>：用户最终目标确认为<strong>多模态大模型</strong>——本表 0~5 为通用地基，阶段 6/7 为多模态纵深专线（见《阶段6-多模态深入/阶段6-多模态路线图.md》）。
+预计耗时：每天 2~3 小时，6~8 周。核心原则：<strong>不要先啃理论，每一步都以"跑出结果"为目标</strong>。</p>
+</blockquote>
+<h3 id="2026-09-25">📍 我的进度打卡（更新于 2026-09-25）</h3>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>事项</th>
+<th>状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="事项">环境准备：Ollama 安装 + qwen3-1.7b / qwen3-0.6b 两个模型</td>
+<td data-label="状态">✅ 已就绪（~/Qwen/ollama\）</td>
+</tr>
+<tr>
+<td data-label="事项">阶段 0：Linux 命令</td>
+<td data-label="状态">✅ 已在虚拟机入门（Git Bash 里直接通用，参考《Linux命令指南》）</td>
+</tr>
+<tr>
+<td data-label="事项">阶段 0：<strong>亲手启动 Ollama、加载模型、完成对话</strong></td>
+<td data-label="状态">✅ <strong>2026-09-25 完成</strong>（服务/客户端、stop/list/ps 辨析、思考题通关）</td>
+</tr>
+<tr>
+<td data-label="事项">阶段 0：<strong>验收练习题 A~E 组 + 全流程练习</strong></td>
+<td data-label="状态">✅ <strong>2026-09-26 全部通关</strong>（阶段 0 结业）</td>
+</tr>
+<tr>
+<td data-label="事项">阶段 1：Python 基础</td>
+<td data-label="状态">✅ 基本达标（E 组独立完成 = 能写 20 行内脚本），持续精进不断</td>
+</tr>
+<tr>
+<td data-label="事项">阶段 2：用代码加载模型</td>
+<td data-label="状态">✅ <strong>2026-09-30 毕业题通关</strong>（transformers 加载 + 采样实验 + 多轮对话循环；排错档案 4 份）</td>
+</tr>
+<tr>
+<td data-label="事项">阶段 2：验收题 B、C 组</td>
+<td data-label="状态">✅ <strong>2026-09-30 全部完成，阶段 2 正式结业</strong></td>
+</tr>
+<tr>
+<td data-label="事项">阶段 3：概念补课</td>
+<td data-label="状态">✅ <strong>2026-09-30 结业</strong>（验收题完成 + 三大卡点拆解 + MoE/算力/两本账新知识 Q36~Q42）</td>
+</tr>
+<tr>
+<td data-label="事项">阶段 4：第一次微调</td>
+<td data-label="状态">🔄 <strong>← 当前任务</strong>（<strong>三件套</strong>：《阶段4-LLaMA-Factory微调实战.md》操作手册 + <strong>《阶段4-微调原理课.md》教材·成长档案</strong> + <strong>《练习题-阶段4毕业答辩-带答案.md》答辩题</strong>；剩 v2 重训 → CLI 验收 → 答辩 6/8 → 结业登记；v1 病历：Epochs 3 学太浅仍答"通义千问"，处方已开）</td>
+</tr>
+<tr>
+<td data-label="事项">阶段 5：视觉模型扩展（Qwen3-VL）</td>
+<td data-label="状态">⬜ <strong>终点站→中继站</strong>（资料已备齐四件套：<strong>《阶段5-视觉模型.md》三站实战</strong>〔Ollama 玩 → transformers 解剖 → Colab LoRA 微调〕+ <strong>《阶段5-深水区上-网络架构与后训练.md》</strong>〔GQA/RoPE/SwiGLU/MoE/SFT/RLHF/DPO/RLAIF/GRPO/蒸馏〕+ <strong>《阶段5-深水区下-推理加速与高效微调.md》</strong>〔KV cache/FlashAttention/vLLM/投机解码/PEFT/多模态全景〕+ <strong>《练习题-阶段5验收-带答案.md》</strong>〔含深水区 F/G 组，满分 29、毕业线 22〕；开站条件：阶段 4 结业）</td>
+</tr>
+<tr>
+<td data-label="事项">阶段 6：多模态纵深</td>
+<td data-label="状态">🔄 <strong>前四站+读论文任务已备齐</strong>（《62-预处理》《63-ViT解剖》《64-CLIP与对齐》《<strong>65-多模态微调深挖</strong>》〔冻结策略/LLaVA两阶段/教材格式/Colab实操清单〕+ 实验三连 + 练习题 A~D/H 组 21 题 + <strong>《读论文导读No1-VisualInstructionTuning(LLaVA)》</strong>〔你的第一篇开国论文，arXiv:2304.08485，逐节导读表+自测五题〕；6.5 文档视频/6.6 评估选型开站时写）</td>
+</tr>
+<tr>
+<td data-label="事项">阶段 7：多模态毕业设计</td>
+<td data-label="状态">⬜ 三选一：A 应急多模态助手（业务作品，推荐）/ B mini-LLaVA 拼装（硬核）/ C 接手模型多模态化（实战）</td>
+</tr>
+</tbody>
+</table></div>
+<h4 id="2026-10-12">🗂 目录地图（2026-10-12 重组后）</h4>
+<pre><code>~/Qwen/
+├── 学习路线-从零到微调.md   ← 你在这里（总入口 + 打卡表，根目录唯一学习文档）
+├── 接手第三方模型检查清单.md ← 实战出口：拿到那个模型的第一天照着走（0~5 阶段能力的收敛）
+├── 进阶1-把苏苏装进Ollama.md ← 闭环实操：合并版→GGUF→量化→Modelfile→ollama run susu（阶段4毕业后走）
+├── 阶段0-Ollama\            主教程(全流程462行) + 配置实战篇 + 速查指南 + Linux工具书 + 验收题 + 双击聊天.bat
+├── 阶段1-Python基础\        练习题-阶段1验收（补漏 checkpoint；热身实验在 experiments\阶段1-Python\实验手册.md）
+├── 阶段2-代码加载模型\      教材 + 验收题
+├── 阶段3-概念补课\          教材 + 验收题
+├── 阶段4-微调实战\          操作手册(实战) + 原理课(教材/成长档案) + 毕业答辩题
+├── 阶段5-视觉模型\          三站实战教材 + 深水区上(架构/后训练/蒸馏) + 深水区下(加速/PEFT/多模态) + 验收题(含F/G组)
+├── 阶段6-多模态深入\        路线图 + 62/63/64/65 四册教材(小白级) + 练习题(A~D/H组21题) + 读论文导读No1(LLaVA原文任务)
+├── experiments\             实验室（按阶段分子目录，每阶段一本实验手册）：阶段0命令/阶段1热身/阶段2加载模型/阶段3概念验证/阶段4微调/阶段5视觉
+├── models\                  模型仓库（safetensors 原始权重，脚本引用此路径）
+├── ollama\                  Ollama 本体 + 模型仓库（PATH/OLLAMA_MODELS 已注册，严禁改名/移动）
+└── downloads\               下载缓存
+</code></pre>
+<blockquote>
+<p>阶段 0 四份文档的分工：<strong>全流程</strong>=从头学一遍；<strong>教程-一步一步配置模型</strong>=照着练的实战篇（其方式④已升级为阶段 5 教材，文内有指向注）；<strong>Ollama使用指南</strong>=日常速查；<strong>Linux命令指南</strong>=命令工具书。角色不同，故不合并。</p>
+</blockquote>
+<h4 id="6">🎓 毕业后进阶路线图（与阶段 6 多模态专线穿插进行，不互斥）</h4>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>顺序</th>
+<th>玩法</th>
+<th>什么时候做</th>
+<th>产出文档（届时创建）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="顺序">①</td>
+<td data-label="玩法"><strong>GGUF→Ollama：带苏苏回家</strong></td>
+<td data-label="什么时候做">v2/v3 便签到手后立刻</td>
+<td data-label="产出文档（届时创建）">《进阶1-把苏苏装进Ollama.md》（merge→转GGUF→Modelfile→ollama run，闭环自己的模型自己的播放器）</td>
+</tr>
+<tr>
+<td data-label="顺序">②</td>
+<td data-label="玩法"><strong>自建数据集工坊</strong></td>
+<td data-label="什么时候做">结合接手模型的真实业务</td>
+<td data-label="产出文档（届时创建）">《进阶2-自建数据集.md》（alpaca/sharegpt 格式、质检、增量迭代）</td>
+</tr>
+<tr>
+<td data-label="顺序">③</td>
+<td data-label="玩法"><strong>bge-m3 RAG 笔记问答</strong></td>
+<td data-label="什么时候做">应用岗核心技能线</td>
+<td data-label="产出文档（届时创建）">《进阶3-RAG实战.md》（嵌入→检索→挂上下文，配你的 Obsidian 笔记当语料）</td>
+</tr>
+<tr>
+<td data-label="顺序">④</td>
+<td data-label="玩法">DPO 对齐练习</td>
+<td data-label="什么时候做">有真实偏好对比数据后</td>
+<td data-label="产出文档（届时创建）">届时并入深水区上册实操补遗</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p>不建阶段 1 专门教材（已达标）与术语表（Obsidian Q1~Q42 即活词汇表）——避免重复建设。</p>
+</blockquote>
+<h4 id="2026-10-12_1">📌 当前任务清单（2026-10-12 更新，替代旧"本周作业"）</h4>
+<p><strong>主线（阶段 4 收尾，半天）：</strong>
+1. Colab 恢复现场五格（见《阶段4-LLaMA-Factory微调实战.md》附 1，约 15 分钟）；
+2. 重训 v2：Epochs <strong>10</strong>、Output dir <code>saves/identity-v2</code>、fp16、批 8 累积 2 → 盯 loss 压到 1 以下；
+3. CLI 验收：<code>llamafactory-cli chat ... --adapter_name_or_path saves/identity-v2</code> → 三连问，听到"苏苏/苏苏"= 训练成功；
+4. 存档（Drive <code>Qwen-lab/</code> + 本地 zip）→ <strong>断开并删除运行时</strong>；
+5. 《练习题-阶段4毕业答辩-带答案.md》口答到 <strong>6/8</strong> → 此处打卡：<strong>阶段 4 结业</strong>。</p>
+<p><strong>副线（本地实验室，与主线穿插）：</strong>
+6. <code>experiments/阶段3-概念验证/</code> 六连（01→06，纯账本的秒出，真模型的每台 20~60 秒）；
+7. <code>experiments/阶段4-微调/</code> 四连（其中 04"手动一步 SFT"强烈推荐——亲手掰一次梯度杠杆）；
+8. 每个实验的结论按笔记铁律记入 Obsidian（Q43 起继续编号）。</p>
+<p><strong>下一站预告</strong>：阶段 5 三站走（Ollama 玩 → 解剖 → 微调）+ 深水区两册精读 → F/G 组验收 → <strong>全路线毕业</strong>。</p>
+<hr />
+<h4 id="0">📜 历史思考题存档（阶段 0 时期，仍值得回味）</h4>
+<blockquote>
+<p><strong>题目</strong>：既然这台机器的 Ollama 开机自启、后台已经有服务在跑，那你后来手动敲 <code>ollama serve</code> 时报了 <code>bind: Only one usage of each socket address</code> 错误。请问：报错时你窗口里没有滚动的服务日志，那后台那个服务的日志去哪了？"我亲手 serve 看到的日志"和"后台服务的日志"到底是什么关系？</p>
+</blockquote>
+<p><strong>答案</strong>：<strong>服务同一时刻只能有一个（端口的主人只有一个），所以日志也永远只有一份——谁占着 11434 端口，谁就是服务，日志就归谁。</strong></p>
+<ul>
+<li>你手动 <code>serve</code> <strong>成功</strong>时（窗口在滚日志）：说明当时端口是空的，你的窗口就是服务本体，滚动的日志就是服务日志（同一份内容也会写进 <code>C:\Users\&lt;用户名&gt;\AppData\Local\Ollama\server.log</code> 文件）。你作业第 2 步就是这种情形——那时后台没有别的服务。</li>
+<li>你手动 <code>serve</code> <strong>报 bind 错误</strong>时：说明端口的主人另有其人（开机自启的那个服务）。你的 serve 没能成为服务，直接退出，自然一行日志都不滚。后台服务照常干活，它的日志只写进 server.log 文件，不在你任何窗口里显示。</li>
+<li>想偷看后台服务的实时日志？用学过的命令：<code>tail -f C:\Users\&lt;用户名&gt;/AppData/Local/Ollama/server.log</code></li>
+</ul>
+<p>一句话总结：<strong>窗口在滚日志 ⇔ 这个窗口就是服务；窗口报 bind 错 ⇔ 这个窗口没当成服务。</strong></p>
+<h3 id="_1">总览</h3>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>阶段</th>
+<th>时间</th>
+<th>目标</th>
+<th>完成标志</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="阶段">0. 建立体感</td>
+<td data-label="时间">第 1 周</td>
+<td data-label="目标">知道大模型是什么、玩起来</td>
+<td data-label="完成标志">本机用 Ollama 跑起一个 Qwen</td>
+</tr>
+<tr>
+<td data-label="阶段">1. Python 最低必要</td>
+<td data-label="时间">第 2~4 周</td>
+<td data-label="目标">能看懂、能改微调脚本</td>
+<td data-label="完成标志">能读懂一段 20 行的 Python</td>
+</tr>
+<tr>
+<td data-label="阶段">2. 跑通第一个模型</td>
+<td data-label="时间">第 5 周</td>
+<td data-label="目标">理解模型文件的结构</td>
+<td data-label="完成标志">下载 Qwen 小模型并用代码对话</td>
+</tr>
+<tr>
+<td data-label="阶段">3. 概念补课</td>
+<td data-label="时间">第 6 周</td>
+<td data-label="目标">听懂微调相关的行话</td>
+<td data-label="完成标志">能给别人解释 LoRA 是什么</td>
+</tr>
+<tr>
+<td data-label="阶段">4. 第一次微调实战</td>
+<td data-label="时间">第 7~8 周</td>
+<td data-label="目标">亲手微调一个小 Qwen</td>
+<td data-label="完成标志">训练出一个"学你说话风格"的模型</td>
+</tr>
+<tr>
+<td data-label="阶段">5. 视觉模型扩展</td>
+<td data-label="时间">第 9 周起</td>
+<td data-label="目标">文本 → 多模态（Qwen3-VL），你的终点目标</td>
+<td data-label="完成标志">让模型看懂一张图并回答问题</td>
+</tr>
+<tr>
+<td data-label="阶段">6. 接手目标模型</td>
+<td data-label="时间">之后</td>
+<td data-label="目标">评估+继续开发</td>
+<td data-label="完成标志">—</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h3 id="0-1">阶段 0：建立体感（第 1 周）</h3>
+<p>先不学任何理论，先把模型"玩起来"。</p>
+<ol>
+<li>在网页上体验：<a href="https://chat.qwen.ai">chat.qwen.ai</a>（Qwen 官方对话），感受能力边界。</li>
+<li>本机安装 <a href="https://ollama.com">Ollama</a>（Windows 一键安装包），然后命令行输入 <code>ollama run qwen3:1.7b</code>，一两分钟就能在本机跑起一个小 Qwen 并对话。</li>
+<li>顺手熟悉命令行：打开终端（Git Bash / PowerShell），学会 <code>cd</code>、<code>ls</code>、<code>mkdir</code> 这几个命令即可。</li>
+</ol>
+<p><strong>为什么先做这个</strong>：你会发现"跑模型"没什么神秘的，后面的学习都有了具体的锚点。</p>
+<h3 id="1python-24">阶段 1：Python 最低必要知识（第 2~4 周）</h3>
+<p>微调只需要 Python 的"生存级"知识，<strong>不需要成为程序员</strong>。</p>
+<ul>
+<li>只学这些：变量、列表/字典、if/for、函数、<code>import</code>、pip 安装包。</li>
+<li>推荐资源（任选一个，不要贪多）：</li>
+<li><a href="https://liaoxuefeng.com/books/python/introduction/">廖雪峰 Python 教程</a>（文字，免费）</li>
+<li>B 站搜"Python 入门 一小时"，跟敲一遍</li>
+<li>判断标准：能大致读懂下面这段代码在干嘛，就够了：</li>
+</ul>
+<pre><code class="language-python">from transformers import AutoModelForCausalLM
+model = AutoModelForCausalLM.from_pretrained(&quot;Qwen/Qwen2.5-0.5B&quot;)
+</code></pre>
+<p><strong>避坑</strong>：不要去学完整软件工程师课程（爬虫、Web 开发之类），和微调无关，会耗尽热情。</p>
+<h3 id="2-5">阶段 2：跑通第一个模型（第 5 周）</h3>
+<ol>
+<li>用命令行从魔搭或 HF 镜像下载 <code>Qwen2.5-0.5B</code>（约 1GB，任何电脑都带得动）：
+   <code>bash
+   pip install -U modelscope
+   modelscope download --model Qwen/Qwen2.5-0.5B --local_dir ./Qwen2.5-0.5B</code></li>
+<li>打开下载目录，逐个认识这些文件：
+   - <code>*.safetensors</code> → 模型的"大脑"，全部权重数值
+   - <code>config.json</code> → 模型的"身份证"（多少层、多少参数、什么结构）
+   - <code>tokenizer.json</code> → "词典"，文字和数字的对应表</li>
+<li>写 10 行 Python 加载它并对话（阶段 1 的产出直接用上）。</li>
+</ol>
+<p><strong>这一步的意义</strong>：等你接手那个模型时，看一眼文件夹就知道它是什么底座、LoRA 还是全量。</p>
+<h3 id="3-6">阶段 3：概念补课（第 6 周）</h3>
+<p>现在有了体感，回头补概念会非常快。只需搞懂这些词（每个看一篇通俗文章即可）：</p>
+<ul>
+<li><strong>预训练 vs 微调（SFT）</strong>：底座是"读过全世界的书"，微调是"岗位培训"</li>
+<li><strong>LoRA</strong>：不改动大脑、只外挂一小片"补丁"的省钱微调法（几百 MB vs 几十 GB）</li>
+<li><strong>量化（Q4/Q8/GGUF）</strong>：把权重压缩到更小，省显存但略掉精度</li>
+<li><strong>token / temperature / context length</strong>：对话时的基本旋钮</li>
+<li><strong>数据集格式</strong>：alpaca / sharegpt 两种 json 格式，微调的"教材"</li>
+</ul>
+<p>推荐资源：
+- <strong>DataWhale self-llm</strong>（GitHub 搜 <code>datawhalechina/self-llm</code>）：国内开源的"各大模型部署+微调"中文教程，专为 Qwen 这类开源模型写的，强烈推荐
+- B 站搜"LLaMA-Factory 微调教程"，跟一个播放量高的走完流程</p>
+<h3 id="4-78">阶段 4：第一次微调实战（第 7~8 周）</h3>
+<p>工具用 <strong>LLaMA-Factory</strong>（有图形界面，不用写代码）：</p>
+<ol>
+<li>准备：装好 LLaMA-Factory，准备一个 0.5B~1.7B 的小 Qwen 底座</li>
+<li>数据：自己写 50~200 条问答对（比如"用你的口吻回答常见问题"），存成 alpaca 格式 json</li>
+<li>训练：WebUI 里选 LoRA + 学习率 2e-4（默认即可）+ 3 个 epoch，点开始</li>
+<li>验收：和微调后的模型对话，看它是否"学会了你教的事"</li>
+</ol>
+<p><strong>算力方案</strong>（按优先级）：</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>方案</th>
+<th>成本</th>
+<th>适合</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="方案">本机显卡 ≥8GB 显存（如 RTX 3060/4060）</td>
+<td data-label="成本">免费</td>
+<td data-label="适合">0.5B~1.5B 小模型 LoRA</td>
+</tr>
+<tr>
+<td data-label="方案">魔搭社区免费 GPU 实例</td>
+<td data-label="成本">免费（有每日时长）</td>
+<td data-label="适合">没有好显卡</td>
+</tr>
+<tr>
+<td data-label="方案">AutoDL 租 4090</td>
+<td data-label="成本">约 1~2 元/小时</td>
+<td data-label="适合">7B 及以上、正式实验</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="5">阶段 5：接手目标模型</h3>
+<p>拿到模型文件夹后，先做"体检"（到时候把目录发给我，我帮你判断）：</p>
+<ol>
+<li>看文件名判断底座版本和大小；</li>
+<li>有没有 <code>adapter_*.safetensors</code> → 判断是 LoRA 还是全量；</li>
+<li>读它的 README / 训练配置 → 了解用什么数据、什么框架训的；</li>
+<li>跑起来测一组固定问题，记录当前能力基线，再决定微调方向。</li>
+</ol>
+<hr />
+<h3 id="_2">三条心态提醒</h3>
+<ol>
+<li><strong>卡住超过 30 分钟就把报错贴给我</strong>——零基础阶段 90% 的问题是环境问题，不值得自己死磕。</li>
+<li><strong>每周必须有"看得见的结果"</strong>：跑通一个模型、微调出一个会某事的模型，比读完十篇理论文章更有价值。</li>
+<li><strong>理论只补"当下要用的"</strong>：深度学习原理、数学推导，等你真要写训练代码了再学也不迟。</li>
+</ol></div>
+    </article>
+
+    <nav class="learn-pager" aria-label="章节导航"><a href="/learn/qwen-s0-ollama-full.html" style="text-align:right;"><span class="lp-dir">下一篇 · 阶段 0 · Ollama 本地部署 →</span><span class="lp-title">阶段 0 主教程：Ollama 从下载到配置模型</span></a></nav>
+
+    <section class="note-comments" aria-label="讨论与纠错">
+      <h2>💬 讨论与纠错</h2>
+      <p class="note-comments-hint">发现错误、有补充？评论区由 GitHub Discussions 驱动。
+        打不开就<a href="https://github.com/sdh0219/susu-tools/discussions" target="_blank" rel="noopener">直接去仓库讨论 →</a></p>
+      <div id="comments"></div>
+    </section>
+  </div></section>
+  </main>
+
+  <footer class="footer"><div class="container"><p>© 2026 Susu · 所有工具永久免费 · ＼(^o^)／</p></div></footer>
+
+  <script src="/assets/js/main.js"></script>
+  <script defer src="/assets/js/starfield.js"></script>
+  <script defer src="/assets/js/anime-ui.js"></script>
+  <script defer src="/assets/js/extras.js"></script>
+  <script defer src="/assets/js/comments.js"></script>
+  <script defer src="/assets/js/reader-ux.js"></script>
+  
+</body>
+</html>

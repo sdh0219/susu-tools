@@ -23,9 +23,13 @@
 ```text
 susu-tools/
 ├── web/                       # Public site (Cloudflare Pages asset root)
-│   ├── index.html             # Landing（我的作品 + 关于 + 联系）
-│   ├── study.html             # 自习室（复习资料 / 课程笔记 / 开源作业）
+│   ├── index.html             # Landing（三大板块入口 + 作品 + 关于 + 联系）
+│   ├── works.html             # 作品集（7 件自研工具与 AI 视频流水线）
+│   ├── works/ai-video.html    # AI 视频与内容生产工厂详情页
+│   ├── study.html             # 学习中心（AI 自学专题 + 研究生课程自习室）
+│   ├── learn/                 # AI 自学专题生成页（45 篇）+ 技能树/远征地图交互工具
 │   ├── blog.html              # 工具随笔
+│   ├── contribute.html        # 开源共建社区
 │   ├── 404.html               # 品牌化 404
 │   └── assets/                # css / js / img / data / files / voice / models
 ├── projects/                  # First-party works（唯一开发地）
@@ -103,7 +107,7 @@ projects\bilinote\python310\python.exe scripts\gen_live2d_voice.py      # 生成
 
 ### 笔记页（web/notes/）
 
-自习室的长文档以图文页呈现：源 md 在仓库外 `study_of_yuan/1_learning/rivew-应大/`（不进仓库），
+自习室的长文档以图文页呈现：源 md 在仓库外 `study_of_yuan/3_coursework/2026-autumn/`（不进仓库），
 `python scripts/build_notes.py` 一键转成 `web/notes/<slug>.html` + 同名 `.md` 下载副本。
 改了源 md 后重跑脚本即可；新文档要在脚本里的映射表加一行，再到 `study.json` 加卡片。
 

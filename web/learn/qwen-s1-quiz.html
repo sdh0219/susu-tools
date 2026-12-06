@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>阶段 1 验收练习题（带答案） - 学习中心 - Susu</title>
+  <meta name="description" content="大模型从零到微调（Qwen 实战线） · 阶段 1 · Python 基础：配合 5 个热身实验的 16 道查漏补缺练习与答案。">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="阶段 1 验收练习题（带答案） - Susu 学习中心">
+  <meta property="og:url" content="https://susu-2x9.pages.dev/learn/qwen-s1-quiz.html">
+  <meta property="og:image" content="https://susu-2x9.pages.dev/assets/img/og-cover.jpg">
+  <meta property="og:description" content="大模型从零到微调（Qwen 实战线） · 阶段 1 · Python 基础：配合 5 个热身实验的 16 道查漏补缺练习与答案。">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://susu-2x9.pages.dev/learn/qwen-s1-quiz.html">
+  <link rel="alternate" type="application/rss+xml" title="工具随笔 RSS" href="https://susu-2x9.pages.dev/rss.xml">
+  <link rel="stylesheet" href="/assets/css/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌸</text></svg>">
+  <script>(function(){document.documentElement.className+=' js';try{var t=localStorage.getItem('susu-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}})();</script>
+  <style>
+    .note-toc { background: var(--bg-secondary); border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 18px 22px; margin: 20px 0 26px; }
+    .note-toc-title { font-size: .95rem; font-weight: 600; color: var(--text-primary); margin-bottom: 10px; }
+    .note-toc ul { list-style: none; margin: 0; padding: 0; }
+    .note-toc ul ul { padding-left: 1.3em; margin-top: 4px; }
+    .note-toc li { margin-bottom: 5px; font-size: .92rem; }
+    .note-toc a { color: var(--text-secondary); }
+    .note-toc a:hover { color: var(--accent-purple); }
+    .note-toc .toc-l1 > a { color: var(--text-primary); font-weight: 600; }
+    .essay-body { overflow-wrap: anywhere; }
+    .essay-body h2 { margin: 30px 0 14px; padding-bottom: 8px; border-bottom: 1px solid var(--border-color); }
+    .essay-body h3 { margin: 24px 0 10px; }
+    .essay-body h4 { margin: 18px 0 8px; }
+    .essay-body ul, .essay-body ol { margin: 0 0 14px 1.6em; }
+    .essay-body li { margin-bottom: 6px; color: var(--text-soft); font-size: .95rem; line-height: 1.85; }
+    .essay-body a { color: var(--accent-blue); }
+    .essay-body a:hover { text-decoration: underline; }
+    .essay-body strong { color: var(--text-primary); }
+    .essay-body blockquote { margin: 0 0 16px; padding: 10px 16px; border-left: 3px solid var(--accent-purple); background: var(--bg-secondary); border-radius: 0 8px 8px 0; color: var(--text-secondary); }
+    .essay-body blockquote p { font-size: .92rem; margin-bottom: 6px; }
+    .essay-body hr { border: 0; border-top: 1px solid var(--border-color); margin: 26px 0; }
+    .essay-body code { font-family: Consolas, 'JetBrains Mono', Menlo, monospace; font-size: .88em; background: var(--bg-secondary); border: 1px solid var(--border-color); border-radius: 6px; padding: 1px 6px; color: var(--accent-orange); }
+    .essay-body pre { background: #10131a; border: 1px solid var(--border-color); border-radius: 10px; padding: 16px 18px; overflow-x: auto; margin: 0 0 16px; line-height: 1.6; }
+    .essay-body pre code { background: none; border: 0; padding: 0; color: #d7dce5; font-size: .88rem; }
+    .essay-body .math-block { background: var(--bg-secondary); border: 1px solid var(--border-color); border-radius: 10px; padding: 14px 18px; margin: 0 0 16px; overflow-x: auto; text-align: center; font-family: 'Cambria Math', 'STIX Two Math', 'Times New Roman', serif; font-size: 1rem; color: var(--text-primary); }
+    .essay-body table { display: table; min-width: 100%; border-collapse: collapse; margin: 0; font-size: .9rem; }
+    .essay-body .table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 0 0 16px; border-radius: 10px; }
+    .essay-body .table-scroll table { margin: 0; }
+    .essay-body th, .essay-body td { overflow-wrap: anywhere; border: 1px solid var(--border-color); padding: 8px 12px; text-align: left; vertical-align: top; }
+    .essay-body th { background: var(--bg-secondary); color: var(--text-primary); font-weight: 600; }
+    .essay-body tbody tr:nth-child(even) { background: rgba(128, 128, 128, 0.06); }
+    .katex-mathml { position: absolute; clip: rect(1px, 1px, 1px, 1px); width: 1px; height: 1px; overflow: hidden; }
+    .learn-pager { display: flex; justify-content: space-between; gap: 14px; margin-top: 28px; flex-wrap: wrap; }
+    .learn-pager a { flex: 1 1 220px; padding: 14px 18px; background: var(--bg-card); border: 1px solid var(--border-color); border-radius: var(--radius-md); text-decoration: none; transition: var(--transition); }
+    .learn-pager a:hover { border-color: var(--accent-purple); transform: translateY(-2px); }
+    .learn-pager .lp-dir { display: block; font-size: .78rem; color: var(--text-muted); margin-bottom: 4px; }
+    .learn-pager .lp-title { display: block; font-size: .95rem; font-weight: 600; color: var(--text-primary); }
+    @media (max-width: 768px) {
+      .essay-body .table-scroll { overflow: visible; }
+      .essay-body table { display: block; min-width: 0; font-size: .85rem; }
+      .essay-body thead { display: none; }
+      .essay-body tbody, .essay-body tr, .essay-body td { display: block; }
+      .essay-body tr { border: 1px solid var(--border-color); border-radius: 10px; margin: 0 0 12px; padding: 4px 0; background: var(--bg-secondary); }
+      .essay-body td { border: 0; padding: 6px 12px; }
+      .essay-body td[data-label]::before { content: attr(data-label); display: block; color: var(--text-muted); font-size: .75rem; font-weight: 600; margin-bottom: 2px; }
+      .essay-body td:first-child { font-weight: 600; color: var(--text-primary); font-size: .92rem; }
+      .essay-body td:first-child::before { display: none; }
+      .essay-body pre { white-space: pre-wrap; word-break: break-word; }
+      .essay-body table code { white-space: normal; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主内容</a>
+  <nav class="nav" id="nav"><div class="container">
+    <a href="/index.html" class="nav-logo">Susu</a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="/index.html">首页</a></li>
+      <li><a href="/works.html">作品</a></li>
+      <li><a href="/study.html" class="active" aria-current="page">学习</a></li>
+      <li><a href="/tools.html">工具</a></li>
+      <li><a href="/gallery.html">画廊</a></li>
+      <li><a href="/blog.html">随笔</a></li>
+      <li><a href="/contribute.html">社区</a></li>
+    </ul>
+    <div class="nav-right">
+      <a class="qr-btn" href="/qr.html" title="扫码打开" aria-label="扫码打开">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><path d="M14 14h3v3h-3zM20 14v2M20 19v1M17 20h.01"/></svg>
+      </a>
+      <button class="theme-toggle" id="themeToggle" aria-label="切换主题" title="切换主题">☀️</button>
+      <button class="nav-toggle" id="navToggle" type="button" aria-label="打开菜单" aria-expanded="false" aria-controls="navLinks"><span></span><span></span><span></span></button>
+    </div>
+  </div></nav>
+
+  <main id="main">
+  <section class="blog-hero"><div class="container"><div class="section-header">
+    <div class="section-tag">阶段 1 · Python 基础</div>
+    <h1 class="section-title">阶段 1 验收练习题（带答案）</h1>
+    <p class="section-desc">大模型从零到微调（Qwen 实战线） · <a href="/learn/qwen-s1-quiz.md">下载 Markdown</a> · <a href="/learn/track.html?t=qwen-finetune">← 返回专题目录</a> · <a href="/study.html">学习中心</a></p>
+  </div></div></section>
+
+  <section class="essays"><div class="container">
+    <article class="essay note-page">
+      <div class="essay-head">
+        <span class="essay-num" aria-hidden="true">📖</span>
+        <div class="essay-title-wrap"><h2>阶段 1 验收练习题（带答案）</h2>
+        <div class="essay-meta"><span>验收题</span><span>阅读约 12 分钟</span></div></div>
+      </div>
+      <nav class="note-toc" aria-label="本页目录"><div class="note-toc-title" aria-hidden="true">📑 本页目录</div><ul><li><a href="#a-23">A 组：概念简答（用自己的话，每题 2~3 句）</a></li><li><a href="#b">B 组：判断/辨析（指出对错并说明理由）</a></li><li><a href="#c">C 组：读代码写结果（纸面执行，不跑代码先写答案）</a></li><li><a href="#d-vs-code">D 组：动手题（在 VS Code 里完成）</a></li><li><a href="#_1">批改与登记</a></li></ul></nav>
+      <div class="essay-body"><h2 id="1">阶段 1 验收练习题（带答案）</h2>
+<blockquote>
+<p>配合 <code>experiments/阶段1-Python/实验手册.md</code>（五个热身实验）使用。<strong>先亲手敲完五个实验再做这套题。</strong>
+定位说明：阶段 1 你早已达标（阶段 0 验收 E 组 + 阶段 2 实战验证），这份题是<strong>补漏 checkpoint</strong>——把五个实验里的知识点正式过一遍堂，顺手为阶段 2 的代码扫清最后的阅读障碍。
+毕业标准：A 组全对 + C 组错 ≤ 1 + D 组动手题完成。</p>
+</blockquote>
+<hr />
+<h3 id="a-23">A 组：概念简答（用自己的话，每题 2~3 句）</h3>
+<p><strong>A1.</strong> 列表（list）和字典（dict）有什么区别？<code>messages</code> 为什么用"列表套字典"这个结构？</p>
+<blockquote>
+<p><strong>答案</strong>：列表是"按顺序排的一串东西"（用下标 <code>[0]</code> 取），字典是"贴了标签的东西"（用键名 <code>["role"]</code> 取）。一轮对话 = 一条消息（字典：角色 role + 内容 content），整场对话 = 一串消息（列表）——所以 messages 是列表套字典。这也是阶段 2 你天天写的结构、微调教材（identity.json）的每一条的亲戚。</p>
+</blockquote>
+<p><strong>A2.</strong> <code>while True</code> + <code>break</code> 是怎么配合退出循环的？如果把 <code>break</code> 删了会怎样？</p>
+<blockquote>
+<p><strong>答案</strong>：<code>while True</code> 是"永远重复"（条件永远成立）；<code>break</code> 是"从此处破门而出"。删了 break，循环永远不停——程序不会崩，但永远等不到"对话结束，再见"。你的 chat_0.5b.py 里 <code>if user_input.lower()=="exit": break</code> 就是门口的保安：听到 exit 就放人出去。</p>
+</blockquote>
+<p><strong>A3.</strong> json 文件是什么？为什么存对话存档要用它而不是 txt？</p>
+<blockquote>
+<p><strong>答案</strong>：json 是"用固定格式写数字/字符串/列表/字典"的文本格式——人能读、程序也能直接还原成 Python 对象（<code>json.load</code> 一读回来就是原来的列表字典）。存 txt 的话读回来只是一整个字符串，还得自己写代码解析。Ollama 的 manifest、模型的 config.json、微调教材 identity.json——你未来要打交道的配置/数据文件基本都是 json。</p>
+</blockquote>
+<p><strong>A4.</strong> 函数是什么？实验 1.4 把"渲染"包成函数 <code>render()</code>，好处在哪？</p>
+<blockquote>
+<p><strong>答案</strong>：函数是"给一段代码起个名字，以后喊名字就能用"。好处：① 同样的活不用抄两遍；② 一处修改全局生效；③ 名字本身就是说明（<code>render(messages)</code> 一眼看懂"渲染剧本"）。阶段 2 的 <code>tokenizer.apply_chat_template(...)</code> 就是别人写好的函数——你在调用它；实验 1.4 的 <code>render()</code> 是你自己的迷你版。</p>
+</blockquote>
+<p><strong>A5.</strong> try/except 是拦什么的？实验 1.5 里 <code>ValueError</code> 和 <code>ZeroDivisionError</code> 分别拦哪种事故？</p>
+<blockquote>
+<p><strong>答案</strong>：拦"运行时出错"（异常），让程序接住错误继续活而不是当场崩掉。<code>ValueError</code>：该输数字时用户输了别的（<code>int("abc")</code>）；<code>ZeroDivisionError</code>：除以零（<code>100/0</code>）。工程价值：模型加载失败、文件找不到（FileNotFoundError）都能这样包住——报错不丢人，崩了不接住才丢人。</p>
+</blockquote>
+<hr />
+<h3 id="b">B 组：判断/辨析（指出对错并说明理由）</h3>
+<p><strong>B1.</strong> "<code>=</code> 和 <code>==</code> 是同一个东西的两种写法。"</p>
+<blockquote>
+<p><strong>答案</strong>：错。<code>=</code> 是<strong>赋值</strong>（把右边的东西装进左边的盒子：<code>turns = 0</code>），<code>==</code> 是<strong>比较</strong>（问两边相不相等，答案是 True/False：<code>text.lower() == "exit"</code>）。写反了 <code>if x = 5:</code> 会直接报语法错——Python 不允许在判断里赋值。</p>
+</blockquote>
+<p><strong>B2.</strong> <code>messages.append({"role":"user","content":text})</code> 和 <code>messages = messages + [{"role":"user","content":text}]</code> 效果一样。</p>
+<blockquote>
+<p><strong>答案</strong>：对，效果一样（都是往列表尾加一个字典）。但 append 是原地改（快、省内存），后者是造了个新列表再换名字（慢一点）。日常一律用 append——就像往剧本后面添一页，而不是重抄整本剧本。</p>
+</blockquote>
+<p><strong>B3.</strong> f-string <code>f"共 {len(messages)} 条消息"</code> 里的 <code>{len(messages)}</code> 是先算出数字再拼进字符串的。</p>
+<blockquote>
+<p><strong>答案</strong>：对。f-string 的 <code>{}</code> 里可以放任何表达式，Python 先求值再转成文字拼进去。这是"让输出带变量"的标准姿势——没有它就得写 <code>"共 " + str(len(messages)) + " 条消息"</code>，又长又容易漏 str()。</p>
+</blockquote>
+<p><strong>B4.</strong> "Python 用花括号 <code>{}</code> 标记代码块，就像 C 和 Java。"</p>
+<blockquote>
+<p><strong>答案</strong>：错，这是你亲手踩过的坑（实验时 while 后面写了花括号整段变灰）。<strong>Python 用冒号 + 缩进</strong>标记代码块：<code>while True:</code> 换行后缩进 4 格的就是循环体。花括号在 Python 里属于字典/集合的字面量写法，和代码块无关。</p>
+</blockquote>
+<p><strong>B5.</strong> `"苏苏" 和 "苏苏\n" 是同一个字符串。**</p>
+<blockquote>
+<p><strong>答案</strong>：错。<code>\n</code> 是换行符——第二个字符串末尾多了一个看不见的换行。这就是为什么比较用户输入前常做 <code>.strip()</code>（掐头去尾去空白）：<code>"exit\n" != "exit"</code>，差一个换行符保安就不认账。</p>
+</blockquote>
+<hr />
+<h3 id="c">C 组：读代码写结果（纸面执行，不跑代码先写答案）</h3>
+<p><strong>C1.</strong></p>
+<pre><code class="language-python">messages = []
+messages.append({&quot;role&quot;: &quot;system&quot;, &quot;content&quot;: &quot;助手&quot;})
+messages.append({&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: &quot;你好&quot;})
+print(len(messages))
+print(messages[1][&quot;role&quot;])
+</code></pre>
+<blockquote>
+<p><strong>答案</strong>：输出 <code>2</code> 和 <code>user</code>。列表从 0 数起：<code>messages[1]</code> 是第二条（user 那条），<code>["role"]</code> 取出它的角色标签。</p>
+</blockquote>
+<p><strong>C2.</strong></p>
+<pre><code class="language-python">count = 0
+for word in [&quot;我&quot;, &quot;叫&quot;, &quot;苏苏&quot;]:
+    count = count + 1
+print(count)
+</code></pre>
+<blockquote>
+<p><strong>答案</strong>：输出 <code>3</code>。列表里有 3 个元素，循环体执行 3 次，count 从 0 加到 3。（"遍历列表数个数"——阶段 3 实验里数教材条数就是它。）</p>
+</blockquote>
+<p><strong>C3.</strong></p>
+<pre><code class="language-python">m = {&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: &quot;天气如何&quot;}
+m[&quot;content&quot;] = m[&quot;content&quot;] + &quot;？&quot;
+print(m[&quot;content&quot;])
+</code></pre>
+<blockquote>
+<p><strong>答案</strong>：输出 <code>天气如何？</code>。字典的值可以原地改写：取出旧值、拼上新串、塞回去。（messages 的"追加 assistant 回复"用的同款操作。）</p>
+</blockquote>
+<p><strong>C4.</strong></p>
+<pre><code class="language-python">def add_turn(msgs, text):
+    msgs.append({&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: text})
+    return len(msgs)
+
+history = []
+print(add_turn(history, &quot;在吗&quot;))
+print(add_turn(history, &quot;嗯嗯&quot;))
+print(history[0][&quot;content&quot;])
+</code></pre>
+<blockquote>
+<p><strong>答案</strong>：输出 <code>1</code>、<code>2</code>、<code>在吗</code>。函数每次往同一个列表追加并返回新长度；列表是函数外面建的那个，函数里的改动外面看得见（列表按引用传递——剧本只有一本，谁往上添页都算数）。</p>
+</blockquote>
+<hr />
+<h3 id="d-vs-code">D 组：动手题（在 VS Code 里完成）</h3>
+<p><strong>D1. 改错题</strong>：下面这段代码有 <strong>2 处语法错误</strong>，另有 <strong>1 处缩进需要你判断</strong>（它可能是对的也可能是错的——判断并说理）。先别跑，肉眼找，再改/判断，最后运行验证：</p>
+<pre><code class="language-python">messages = [{&quot;role&quot;: &quot;system&quot;, &quot;content&quot;: &quot;简洁助手&quot;}]
+while True
+    text = input(&quot;你：&quot;)
+    if text == &quot;exit&quot;
+        break
+    messages.append({&quot;role&quot; : &quot;user&quot;, &quot;content&quot; : text})
+print(&quot;共&quot;, len(messages), &quot;条&quot;)
+</code></pre>
+<blockquote>
+<p><strong>答案</strong>：① <code>while True</code> 后缺冒号（<code>while True:</code>）；② <code>if text == "exit"</code> 后缺冒号——Python 的行尾冒号就像"下面这段缩进归我管"的开工哨；③ 缩进判断：<code>print("共"...)</code> 顶格写在循环<strong>外</strong>是对的（对话结束才打印总数）；如果缩进进循环，就变成每轮都打印——语法不错但逻辑错。另外 <code>{"role" : "user"}</code> 冒号两边的空格不是错（Python 不在乎空格）。<strong>改完必须运行验证</strong>——命令成功 ≠ 事情发生，代码界同理。</p>
+</blockquote>
+<p><strong>D2. 补全题</strong>：把实验 1.3 的存档升级成"带时间戳的存档"——存档前先往 messages 里加一条 system 消息记录当前时间（提示：<code>from datetime import datetime</code>，<code>datetime.now().strftime("%Y-%m-%d %H:%M")</code>），存完读回并打印这条时间。</p>
+<blockquote>
+<p><strong>答案</strong>（参考实现）：
+```python
+import json
+from datetime import datetime</p>
+<p>messages = [{"role": "user", "content": "你好"}]
+messages.insert(0, {"role": "system", "content":
+    "存档时间：" + datetime.now().strftime("%Y-%m-%d %H:%M")})</p>
+<p>with open("对话存档.json", "w", encoding="utf-8") as f:
+    json.dump(messages, f, ensure_ascii=False, indent=2)
+with open("对话存档.json", encoding="utf-8") as f:
+    print(json.load(f)[0]["content"])
+<code>``
+要点：</code>insert(0, ...)` 把时间戳插到最前（system 的位置惯例）；f-string 或字符串拼接皆可。能自己写出来并跑通 = 阶段 1 实验线真正毕业。</p>
+</blockquote>
+<hr />
+<h3 id="_1">批改与登记</h3>
+<ul>
+<li>[ ] 五个实验亲手敲完（前置）</li>
+<li>[ ] A 组 5 + B 组 5 + C 组 4 + D 组 2 = 16 题，得分 ____ / 16</li>
+<li>[ ] <strong>A 组全对 + C 组 ≤1 错 + D 组完成 = 通过</strong></li>
+<li>[ ] 通过后在《学习路线-从零到微调.md》打卡表登记：阶段 1 补漏验收完成</li>
+<li>[ ] 错题对照答案读懂，隔天口答一遍（老规矩两轮法）</li>
+</ul>
+<blockquote>
+<p>做完这套题你会发现：阶段 2 的 chat_0.5b.py 里已经没有一行是你没拆过的零件了——这正是阶段 1 的全部意义。</p>
+</blockquote></div>
+    </article>
+
+    <nav class="learn-pager" aria-label="章节导航"><a href="/learn/qwen-s1-lab.html"><span class="lp-dir">← 上一篇 · 阶段 1 · Python 基础</span><span class="lp-title">阶段 1 热身实验手册：Python 生存级 5 连</span></a><a href="/learn/qwen-s2-load-model.html" style="text-align:right;"><span class="lp-dir">下一篇 · 阶段 2 · 代码加载模型 →</span><span class="lp-title">阶段 2 教材：用 Python 代码加载模型</span></a></nav>
+
+    <section class="note-comments" aria-label="讨论与纠错">
+      <h2>💬 讨论与纠错</h2>
+      <p class="note-comments-hint">发现错误、有补充？评论区由 GitHub Discussions 驱动。
+        打不开就<a href="https://github.com/sdh0219/susu-tools/discussions" target="_blank" rel="noopener">直接去仓库讨论 →</a></p>
+      <div id="comments"></div>
+    </section>
+  </div></section>
+  </main>
+
+  <footer class="footer"><div class="container"><p>© 2026 Susu · 所有工具永久免费 · ＼(^o^)／</p></div></footer>
+
+  <script src="/assets/js/main.js"></script>
+  <script defer src="/assets/js/starfield.js"></script>
+  <script defer src="/assets/js/anime-ui.js"></script>
+  <script defer src="/assets/js/extras.js"></script>
+  <script defer src="/assets/js/comments.js"></script>
+  <script defer src="/assets/js/reader-ux.js"></script>
+  
+</body>
+</html>

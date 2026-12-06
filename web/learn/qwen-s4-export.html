@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>阶段 4 补篇：Export 合并导出实操 - 学习中心 - Susu</title>
+  <meta name="description" content="大模型从零到微调（Qwen 实战线） · 阶段 4 · 微调实战：把 LoRA 适配器权重合并回原模型，得到独立完整权重。">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="阶段 4 补篇：Export 合并导出实操 - Susu 学习中心">
+  <meta property="og:url" content="https://susu-2x9.pages.dev/learn/qwen-s4-export.html">
+  <meta property="og:image" content="https://susu-2x9.pages.dev/assets/img/og-cover.jpg">
+  <meta property="og:description" content="大模型从零到微调（Qwen 实战线） · 阶段 4 · 微调实战：把 LoRA 适配器权重合并回原模型，得到独立完整权重。">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://susu-2x9.pages.dev/learn/qwen-s4-export.html">
+  <link rel="alternate" type="application/rss+xml" title="工具随笔 RSS" href="https://susu-2x9.pages.dev/rss.xml">
+  <link rel="stylesheet" href="/assets/css/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌸</text></svg>">
+  <script>(function(){document.documentElement.className+=' js';try{var t=localStorage.getItem('susu-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}})();</script>
+  <style>
+    .note-toc { background: var(--bg-secondary); border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 18px 22px; margin: 20px 0 26px; }
+    .note-toc-title { font-size: .95rem; font-weight: 600; color: var(--text-primary); margin-bottom: 10px; }
+    .note-toc ul { list-style: none; margin: 0; padding: 0; }
+    .note-toc ul ul { padding-left: 1.3em; margin-top: 4px; }
+    .note-toc li { margin-bottom: 5px; font-size: .92rem; }
+    .note-toc a { color: var(--text-secondary); }
+    .note-toc a:hover { color: var(--accent-purple); }
+    .note-toc .toc-l1 > a { color: var(--text-primary); font-weight: 600; }
+    .essay-body { overflow-wrap: anywhere; }
+    .essay-body h2 { margin: 30px 0 14px; padding-bottom: 8px; border-bottom: 1px solid var(--border-color); }
+    .essay-body h3 { margin: 24px 0 10px; }
+    .essay-body h4 { margin: 18px 0 8px; }
+    .essay-body ul, .essay-body ol { margin: 0 0 14px 1.6em; }
+    .essay-body li { margin-bottom: 6px; color: var(--text-soft); font-size: .95rem; line-height: 1.85; }
+    .essay-body a { color: var(--accent-blue); }
+    .essay-body a:hover { text-decoration: underline; }
+    .essay-body strong { color: var(--text-primary); }
+    .essay-body blockquote { margin: 0 0 16px; padding: 10px 16px; border-left: 3px solid var(--accent-purple); background: var(--bg-secondary); border-radius: 0 8px 8px 0; color: var(--text-secondary); }
+    .essay-body blockquote p { font-size: .92rem; margin-bottom: 6px; }
+    .essay-body hr { border: 0; border-top: 1px solid var(--border-color); margin: 26px 0; }
+    .essay-body code { font-family: Consolas, 'JetBrains Mono', Menlo, monospace; font-size: .88em; background: var(--bg-secondary); border: 1px solid var(--border-color); border-radius: 6px; padding: 1px 6px; color: var(--accent-orange); }
+    .essay-body pre { background: #10131a; border: 1px solid var(--border-color); border-radius: 10px; padding: 16px 18px; overflow-x: auto; margin: 0 0 16px; line-height: 1.6; }
+    .essay-body pre code { background: none; border: 0; padding: 0; color: #d7dce5; font-size: .88rem; }
+    .essay-body .math-block { background: var(--bg-secondary); border: 1px solid var(--border-color); border-radius: 10px; padding: 14px 18px; margin: 0 0 16px; overflow-x: auto; text-align: center; font-family: 'Cambria Math', 'STIX Two Math', 'Times New Roman', serif; font-size: 1rem; color: var(--text-primary); }
+    .essay-body table { display: table; min-width: 100%; border-collapse: collapse; margin: 0; font-size: .9rem; }
+    .essay-body .table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 0 0 16px; border-radius: 10px; }
+    .essay-body .table-scroll table { margin: 0; }
+    .essay-body th, .essay-body td { overflow-wrap: anywhere; border: 1px solid var(--border-color); padding: 8px 12px; text-align: left; vertical-align: top; }
+    .essay-body th { background: var(--bg-secondary); color: var(--text-primary); font-weight: 600; }
+    .essay-body tbody tr:nth-child(even) { background: rgba(128, 128, 128, 0.06); }
+    .katex-mathml { position: absolute; clip: rect(1px, 1px, 1px, 1px); width: 1px; height: 1px; overflow: hidden; }
+    .learn-pager { display: flex; justify-content: space-between; gap: 14px; margin-top: 28px; flex-wrap: wrap; }
+    .learn-pager a { flex: 1 1 220px; padding: 14px 18px; background: var(--bg-card); border: 1px solid var(--border-color); border-radius: var(--radius-md); text-decoration: none; transition: var(--transition); }
+    .learn-pager a:hover { border-color: var(--accent-purple); transform: translateY(-2px); }
+    .learn-pager .lp-dir { display: block; font-size: .78rem; color: var(--text-muted); margin-bottom: 4px; }
+    .learn-pager .lp-title { display: block; font-size: .95rem; font-weight: 600; color: var(--text-primary); }
+    @media (max-width: 768px) {
+      .essay-body .table-scroll { overflow: visible; }
+      .essay-body table { display: block; min-width: 0; font-size: .85rem; }
+      .essay-body thead { display: none; }
+      .essay-body tbody, .essay-body tr, .essay-body td { display: block; }
+      .essay-body tr { border: 1px solid var(--border-color); border-radius: 10px; margin: 0 0 12px; padding: 4px 0; background: var(--bg-secondary); }
+      .essay-body td { border: 0; padding: 6px 12px; }
+      .essay-body td[data-label]::before { content: attr(data-label); display: block; color: var(--text-muted); font-size: .75rem; font-weight: 600; margin-bottom: 2px; }
+      .essay-body td:first-child { font-weight: 600; color: var(--text-primary); font-size: .92rem; }
+      .essay-body td:first-child::before { display: none; }
+      .essay-body pre { white-space: pre-wrap; word-break: break-word; }
+      .essay-body table code { white-space: normal; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主内容</a>
+  <nav class="nav" id="nav"><div class="container">
+    <a href="/index.html" class="nav-logo">Susu</a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="/index.html">首页</a></li>
+      <li><a href="/works.html">作品</a></li>
+      <li><a href="/study.html" class="active" aria-current="page">学习</a></li>
+      <li><a href="/tools.html">工具</a></li>
+      <li><a href="/gallery.html">画廊</a></li>
+      <li><a href="/blog.html">随笔</a></li>
+      <li><a href="/contribute.html">社区</a></li>
+    </ul>
+    <div class="nav-right">
+      <a class="qr-btn" href="/qr.html" title="扫码打开" aria-label="扫码打开">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><path d="M14 14h3v3h-3zM20 14v2M20 19v1M17 20h.01"/></svg>
+      </a>
+      <button class="theme-toggle" id="themeToggle" aria-label="切换主题" title="切换主题">☀️</button>
+      <button class="nav-toggle" id="navToggle" type="button" aria-label="打开菜单" aria-expanded="false" aria-controls="navLinks"><span></span><span></span><span></span></button>
+    </div>
+  </div></nav>
+
+  <main id="main">
+  <section class="blog-hero"><div class="container"><div class="section-header">
+    <div class="section-tag">阶段 4 · 微调实战</div>
+    <h1 class="section-title">阶段 4 补篇：Export 合并导出实操</h1>
+    <p class="section-desc">大模型从零到微调（Qwen 实战线） · <a href="/learn/qwen-s4-export.md">下载 Markdown</a> · <a href="/learn/track.html?t=qwen-finetune">← 返回专题目录</a> · <a href="/study.html">学习中心</a></p>
+  </div></div></section>
+
+  <section class="essays"><div class="container">
+    <article class="essay note-page">
+      <div class="essay-head">
+        <span class="essay-num" aria-hidden="true">📖</span>
+        <div class="essay-title-wrap"><h2>阶段 4 补篇：Export 合并导出实操</h2>
+        <div class="essay-meta"><span>实操教程</span><span>阅读约 5 分钟</span></div></div>
+      </div>
+      <nav class="note-toc" aria-label="本页目录"><div class="note-toc-title" aria-hidden="true">📑 本页目录</div><ul><li><a href="#awebui-5">路线 A：WebUI 点按钮（5 分钟）</a></li><li><a href="#b-cli">路线 B：纯命令行（等效，供喜欢 CLI 的你）</a></li><li><a href="#_1">存档（老纪律）</a></li><li><a href="#_2">常见坑</a></li></ul></nav>
+      <div class="essay-body"><h2 id="4-export">阶段 4 补篇：Export 合并导出实操——把便签誊进原著</h2>
+<blockquote>
+<p><strong>时机</strong>：v2 验收通过（听到"苏苏"报名）之后做。<strong>小白定位</strong>：你现在手里的成果是"原著(1GB) + 便签(0.4MB)"两件套，用的时候必须两件一起拿；Export 把便签誊进原著，得到一个<strong>天生认识苏苏的独立完整模型</strong>——一份文件走天下。
+<strong>概念对照</strong>：Q39 的 merge；答辩 A1 的"誊进原著"。合并后的模型<strong>不再需要挂 adapter</strong>。</p>
+</blockquote>
+<hr />
+<h3 id="awebui-5">路线 A：WebUI 点按钮（5 分钟）</h3>
+<ol>
+<li>Colab 恢复现场五格（实战手册附 1）→ 打开 WebUI（proxyPort 链接）；</li>
+<li>顶部 Model path 填 <code>/content/Qwen2.5-0.5B-Instruct</code>（原著）→ <strong>按 Enter</strong>；</li>
+<li><strong>Checkpoint path 下拉选 <code>saves/identity-v2</code></strong>（便签——就是验收时那个）；</li>
+<li>切 <strong>Export</strong> 页签，填：</li>
+</ol>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>配置项</th>
+<th>填什么</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="配置项">Export method</td>
+<td data-label="填什么">merged（合并）</td>
+<td data-label="说明">16-bit 完整合并；要量化版选下面的</td>
+</tr>
+<tr>
+<td data-label="配置项">Export directory</td>
+<td data-label="填什么"><code>/content/susu-merged</code></td>
+<td data-label="说明">导出目标（别选 saves/ 里面）</td>
+</tr>
+<tr>
+<td data-label="配置项">Max shard size</td>
+<td data-label="填什么">5GB</td>
+<td data-label="说明">0.5B 一个文件就装下，默认即可</td>
+</tr>
+<tr>
+<td data-label="配置项">（可选）Export quantization</td>
+<td data-label="填什么">q4 / q8</td>
+<td data-label="说明">想直接要个量化版时选；先不选</td>
+</tr>
+</tbody>
+</table></div>
+<ol start="5">
+<li>点 <strong>Export</strong> → 等进度条 → 完成后 <code>!ls -lh /content/susu-merged</code> 应看到 <code>model.safetensors</code>（约 1GB，和原著同量级——<strong>便签小，但誊进原著后文件就是完整模型的大小</strong>）、<code>config.json</code>、<code>tokenizer.json</code> 全家桶。</li>
+</ol>
+<p><strong>验收合并版</strong>（不挂 adapter 参数——考验"誊写"是否成功）：</p>
+<pre><code class="language-python">%cd /content/LLaMA-Factory
+!llamafactory-cli chat --model_name_or_path /content/susu-merged --template qwen
+</code></pre>
+<p>问"你是谁"——仍然答"苏苏"= 合并成功（这次没有任何便签可挂，本领全在模型自己身体里）。</p>
+<h3 id="b-cli">路线 B：纯命令行（等效，供喜欢 CLI 的你）</h3>
+<pre><code class="language-python">!llamafactory-cli export --model_name_or_path /content/Qwen2.5-0.5B-Instruct \
+  --adapter_name_or_path saves/identity-v2 \
+  --template qwen \
+  --export_dir /content/susu-merged
+</code></pre>
+<p>（就是 WebUI 那张表背后的命令——Preview command 按钮能看到同款。）</p>
+<h3 id="_1">存档（老纪律）</h3>
+<pre><code class="language-python">from google.colab import drive
+drive.mount('/content/drive')
+!mkdir -p &quot;/content/drive/MyDrive/Qwen-lab&quot;
+!zip -r /content/susu-merged.zip /content/susu-merged
+!cp /content/susu-merged.zip &quot;/content/drive/MyDrive/Qwen-lab/&quot;
+</code></pre>
+<p>合并版 1GB——网盘放得下（15G 额度），本地想留也可以下载。<strong>建议三件套都存</strong>：adapter（原始训练档案）+ merged zip（即用版）+ 记录。</p>
+<h3 id="_2">常见坑</h3>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>症状</th>
+<th>原因与解法</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="症状">Export 页没有 checkpoint 可选</td>
+<td data-label="原因与解法">顶部 Checkpoint path 没选/没按 Enter（老朋友 Gradio 提交玄学）</td>
+</tr>
+<tr>
+<td data-label="症状">导出后回答还是"通义千问"</td>
+<td data-label="原因与解法">验收命令带了 <code>--adapter_name_or_path</code>——合并版不需要也不应该挂；或者导出时 checkpoint 选错</td>
+</tr>
+<tr>
+<td data-label="症状">显存不够</td>
+<td data-label="原因与解法">0.5B 合并在 T4 上毫无压力；将来合并大模型才需要留心</td>
+</tr>
+<tr>
+<td data-label="症状">导出目录写进 saves/ 里</td>
+<td data-label="原因与解法">层级混乱，Export 目标用独立目录（susu-merged）</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p><strong>下一步钩子</strong>：合并版在手，就可以走《进阶1-把苏苏装进Ollama.md》——转 GGUF、写 Modelfile、<code>ollama run susu</code>，用自己的播放器放自己训的歌。</p>
+</blockquote></div>
+    </article>
+
+    <nav class="learn-pager" aria-label="章节导航"><a href="/learn/qwen-s4-theory.html"><span class="lp-dir">← 上一篇 · 阶段 4 · 微调实战</span><span class="lp-title">阶段 4 原理课：流水线每一环为什么这样设计</span></a><a href="/learn/qwen-s4-lab.html" style="text-align:right;"><span class="lp-dir">下一篇 · 阶段 4 · 微调实战 →</span><span class="lp-title">阶段 4 实验手册：步数计算、数据质检与手动一步 SFT</span></a></nav>
+
+    <section class="note-comments" aria-label="讨论与纠错">
+      <h2>💬 讨论与纠错</h2>
+      <p class="note-comments-hint">发现错误、有补充？评论区由 GitHub Discussions 驱动。
+        打不开就<a href="https://github.com/sdh0219/susu-tools/discussions" target="_blank" rel="noopener">直接去仓库讨论 →</a></p>
+      <div id="comments"></div>
+    </section>
+  </div></section>
+  </main>
+
+  <footer class="footer"><div class="container"><p>© 2026 Susu · 所有工具永久免费 · ＼(^o^)／</p></div></footer>
+
+  <script src="/assets/js/main.js"></script>
+  <script defer src="/assets/js/starfield.js"></script>
+  <script defer src="/assets/js/anime-ui.js"></script>
+  <script defer src="/assets/js/extras.js"></script>
+  <script defer src="/assets/js/comments.js"></script>
+  <script defer src="/assets/js/reader-ux.js"></script>
+  
+</body>
+</html>

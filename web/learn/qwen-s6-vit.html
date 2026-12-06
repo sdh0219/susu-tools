@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>6.3 ViT 解剖：视觉编码器内部结构 - 学习中心 - Susu</title>
+  <meta name="description" content="大模型从零到微调（Qwen 实战线） · 阶段 6 · 多模态深入：Patch Embedding、位置编码与 ViT Transformer Block 逐层解剖。">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="6.3 ViT 解剖：视觉编码器内部结构 - Susu 学习中心">
+  <meta property="og:url" content="https://susu-2x9.pages.dev/learn/qwen-s6-vit.html">
+  <meta property="og:image" content="https://susu-2x9.pages.dev/assets/img/og-cover.jpg">
+  <meta property="og:description" content="大模型从零到微调（Qwen 实战线） · 阶段 6 · 多模态深入：Patch Embedding、位置编码与 ViT Transformer Block 逐层解剖。">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://susu-2x9.pages.dev/learn/qwen-s6-vit.html">
+  <link rel="alternate" type="application/rss+xml" title="工具随笔 RSS" href="https://susu-2x9.pages.dev/rss.xml">
+  <link rel="stylesheet" href="/assets/css/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌸</text></svg>">
+  <script>(function(){document.documentElement.className+=' js';try{var t=localStorage.getItem('susu-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}})();</script>
+  <style>
+    .note-toc { background: var(--bg-secondary); border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 18px 22px; margin: 20px 0 26px; }
+    .note-toc-title { font-size: .95rem; font-weight: 600; color: var(--text-primary); margin-bottom: 10px; }
+    .note-toc ul { list-style: none; margin: 0; padding: 0; }
+    .note-toc ul ul { padding-left: 1.3em; margin-top: 4px; }
+    .note-toc li { margin-bottom: 5px; font-size: .92rem; }
+    .note-toc a { color: var(--text-secondary); }
+    .note-toc a:hover { color: var(--accent-purple); }
+    .note-toc .toc-l1 > a { color: var(--text-primary); font-weight: 600; }
+    .essay-body { overflow-wrap: anywhere; }
+    .essay-body h2 { margin: 30px 0 14px; padding-bottom: 8px; border-bottom: 1px solid var(--border-color); }
+    .essay-body h3 { margin: 24px 0 10px; }
+    .essay-body h4 { margin: 18px 0 8px; }
+    .essay-body ul, .essay-body ol { margin: 0 0 14px 1.6em; }
+    .essay-body li { margin-bottom: 6px; color: var(--text-soft); font-size: .95rem; line-height: 1.85; }
+    .essay-body a { color: var(--accent-blue); }
+    .essay-body a:hover { text-decoration: underline; }
+    .essay-body strong { color: var(--text-primary); }
+    .essay-body blockquote { margin: 0 0 16px; padding: 10px 16px; border-left: 3px solid var(--accent-purple); background: var(--bg-secondary); border-radius: 0 8px 8px 0; color: var(--text-secondary); }
+    .essay-body blockquote p { font-size: .92rem; margin-bottom: 6px; }
+    .essay-body hr { border: 0; border-top: 1px solid var(--border-color); margin: 26px 0; }
+    .essay-body code { font-family: Consolas, 'JetBrains Mono', Menlo, monospace; font-size: .88em; background: var(--bg-secondary); border: 1px solid var(--border-color); border-radius: 6px; padding: 1px 6px; color: var(--accent-orange); }
+    .essay-body pre { background: #10131a; border: 1px solid var(--border-color); border-radius: 10px; padding: 16px 18px; overflow-x: auto; margin: 0 0 16px; line-height: 1.6; }
+    .essay-body pre code { background: none; border: 0; padding: 0; color: #d7dce5; font-size: .88rem; }
+    .essay-body .math-block { background: var(--bg-secondary); border: 1px solid var(--border-color); border-radius: 10px; padding: 14px 18px; margin: 0 0 16px; overflow-x: auto; text-align: center; font-family: 'Cambria Math', 'STIX Two Math', 'Times New Roman', serif; font-size: 1rem; color: var(--text-primary); }
+    .essay-body table { display: table; min-width: 100%; border-collapse: collapse; margin: 0; font-size: .9rem; }
+    .essay-body .table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 0 0 16px; border-radius: 10px; }
+    .essay-body .table-scroll table { margin: 0; }
+    .essay-body th, .essay-body td { overflow-wrap: anywhere; border: 1px solid var(--border-color); padding: 8px 12px; text-align: left; vertical-align: top; }
+    .essay-body th { background: var(--bg-secondary); color: var(--text-primary); font-weight: 600; }
+    .essay-body tbody tr:nth-child(even) { background: rgba(128, 128, 128, 0.06); }
+    .katex-mathml { position: absolute; clip: rect(1px, 1px, 1px, 1px); width: 1px; height: 1px; overflow: hidden; }
+    .learn-pager { display: flex; justify-content: space-between; gap: 14px; margin-top: 28px; flex-wrap: wrap; }
+    .learn-pager a { flex: 1 1 220px; padding: 14px 18px; background: var(--bg-card); border: 1px solid var(--border-color); border-radius: var(--radius-md); text-decoration: none; transition: var(--transition); }
+    .learn-pager a:hover { border-color: var(--accent-purple); transform: translateY(-2px); }
+    .learn-pager .lp-dir { display: block; font-size: .78rem; color: var(--text-muted); margin-bottom: 4px; }
+    .learn-pager .lp-title { display: block; font-size: .95rem; font-weight: 600; color: var(--text-primary); }
+    @media (max-width: 768px) {
+      .essay-body .table-scroll { overflow: visible; }
+      .essay-body table { display: block; min-width: 0; font-size: .85rem; }
+      .essay-body thead { display: none; }
+      .essay-body tbody, .essay-body tr, .essay-body td { display: block; }
+      .essay-body tr { border: 1px solid var(--border-color); border-radius: 10px; margin: 0 0 12px; padding: 4px 0; background: var(--bg-secondary); }
+      .essay-body td { border: 0; padding: 6px 12px; }
+      .essay-body td[data-label]::before { content: attr(data-label); display: block; color: var(--text-muted); font-size: .75rem; font-weight: 600; margin-bottom: 2px; }
+      .essay-body td:first-child { font-weight: 600; color: var(--text-primary); font-size: .92rem; }
+      .essay-body td:first-child::before { display: none; }
+      .essay-body pre { white-space: pre-wrap; word-break: break-word; }
+      .essay-body table code { white-space: normal; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主内容</a>
+  <nav class="nav" id="nav"><div class="container">
+    <a href="/index.html" class="nav-logo">Susu</a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="/index.html">首页</a></li>
+      <li><a href="/works.html">作品</a></li>
+      <li><a href="/study.html" class="active" aria-current="page">学习</a></li>
+      <li><a href="/tools.html">工具</a></li>
+      <li><a href="/gallery.html">画廊</a></li>
+      <li><a href="/blog.html">随笔</a></li>
+      <li><a href="/contribute.html">社区</a></li>
+    </ul>
+    <div class="nav-right">
+      <a class="qr-btn" href="/qr.html" title="扫码打开" aria-label="扫码打开">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><path d="M14 14h3v3h-3zM20 14v2M20 19v1M17 20h.01"/></svg>
+      </a>
+      <button class="theme-toggle" id="themeToggle" aria-label="切换主题" title="切换主题">☀️</button>
+      <button class="nav-toggle" id="navToggle" type="button" aria-label="打开菜单" aria-expanded="false" aria-controls="navLinks"><span></span><span></span><span></span></button>
+    </div>
+  </div></nav>
+
+  <main id="main">
+  <section class="blog-hero"><div class="container"><div class="section-header">
+    <div class="section-tag">阶段 6 · 多模态深入</div>
+    <h1 class="section-title">6.3 ViT 解剖：视觉编码器内部结构</h1>
+    <p class="section-desc">大模型从零到微调（Qwen 实战线） · <a href="/learn/qwen-s6-vit.md">下载 Markdown</a> · <a href="/learn/track.html?t=qwen-finetune">← 返回专题目录</a> · <a href="/study.html">学习中心</a></p>
+  </div></div></section>
+
+  <section class="essays"><div class="container">
+    <article class="essay note-page">
+      <div class="essay-head">
+        <span class="essay-num" aria-hidden="true">📖</span>
+        <div class="essay-title-wrap"><h2>6.3 ViT 解剖：视觉编码器内部结构</h2>
+        <div class="essay-meta"><span>专题教材</span><span>阅读约 6 分钟</span></div></div>
+      </div>
+      <nav class="note-toc" aria-label="本页目录"><div class="note-toc-title" aria-hidden="true">📑 本页目录</div><ul><li><a href="#1">第 1 节：核心思想——把图片变成&quot;一句话&quot;</a></li><li><a href="#2-62">第 2 节：四个零件（对照实验 6.2 的五段打印）</a><ul><li><a href="#1-patch-embedding">① patch embedding：图像版的&quot;查词典&quot;</a></li><li><a href="#2-cls-token">② CLS token：一张&quot;总结合签&quot;</a></li><li><a href="#3">③ 位置编码：发&quot;座位牌&quot;</a></li><li><a href="#4-n-transformer">④ N 层标准 Transformer</a></li></ul></li><li><a href="#3-vit">第 3 节：ViT 的三种人生（同一个零件的三份工作）</a></li><li><a href="#4">第 4 节：读数对账（跑实验时逐条验证）</a></li><li><a href="#5">第 5 节：自测三问</a></li></ul></nav>
+      <div class="essay-body"><h2 id="6-62vit">阶段 6 教材 6.2：ViT 解剖——"眼睛"的内部结构</h2>
+<blockquote>
+<p><strong>小白定位</strong>：上一课你把图洗成了 pixel_values，这一课回答"<strong>眼睛怎么把这箱数字变成'图像词'</strong>"。ViT（Vision Transformer，视觉 Transformer）就是 VLM 三件套里第一件"视觉编码器"的主流实现。
+<strong>一句祛魅</strong>：ViT 和你解剖过的 Qwen（文本 Transformer）是<strong>同一种机器</strong>，只是"词"的来源不同——文本查词典，图像切块投影。读完本课你会亲自对出两张 config 的相似处。
+<strong>配套实验</strong>：<code>experiments/阶段6-多模态/02_ViT解剖.py</code>（前置：下载 Chinese-CLIP 约 600MB，一次下载本课和 6.3 共用）。</p>
+</blockquote>
+<hr />
+<h3 id="1">第 1 节：核心思想——把图片变成"一句话"</h3>
+<p>Transformer 只会处理"一串向量"（序列）。文本天然是序列（第1个字、第2个字……），图片是 2D 网格，怎么喂？</p>
+<p>ViT 的答案简单粗暴：<strong>把图切成不重叠的小方块（patch），每个方块当作一个"词"</strong>。</p>
+<ul>
+<li>224×224 的图，按 16×16 切 → 每边 14 块 → <strong>196 个 patch</strong>；</li>
+<li>排成一排：patch1, patch2, …, patch196——图片变成一句"196 个词的话"；</li>
+<li>剩下的事（注意力、FFN、堆 N 层）和你文本模型里的一模一样。</li>
+</ul>
+<p><strong>为什么不一个像素当一个词？</strong> 224×224×3 ≈ 15 万个"像素词"。注意力是两两打分的：15 万的平方是天文数字。16×16 切块是"把词表压缩 768 倍"的工程折中——这就是你在 5.2 账本实验算过"图越大 token 越多"的深层原因。</p>
+<h3 id="2-62">第 2 节：四个零件（对照实验 6.2 的五段打印）</h3>
+<h4 id="1-patch-embedding">① patch embedding：图像版的"查词典"</h4>
+<p>文本用 <code>embedding 矩阵</code>（151936 行 × 896 维）查表得词向量；图像用一个<strong>卷积层</strong>（3 通道进、768 维出、核 16×16）把每个小块"加工"成一个 768 维向量。<strong>机制不同，作用相同</strong>：把一个离散单元变成一串数（身份卡）。</p>
+<h4 id="2-cls-token">② CLS token：一张"总结合签"</h4>
+<p>在 196 个 patch 前面，人为多插一个特殊的可学习向量（CLS）。它不属于任何 patch，但通过 12 层注意力把全图信息"读"进自己身体——最后一层的 CLS 就是<strong>整张图的总结向量</strong>。做分类、做检索（CLIP 检索就是拿它打分）都用这个签，不用 196 个 patch 逐个看。</p>
+<h4 id="3">③ 位置编码：发"座位牌"</h4>
+<p>注意力本身不知道"左上角的 patch 和右下角的 patch 空间上离得远"——序列进 Transformer 只剩顺序。ViT 给 197 个位置（196 patch + 1 CLS）各配一条<strong>可学习的位置向量</strong>，加到对应向量上。
+<strong>对照你的 Qwen</strong>：LLM 用 RoPE（旋转，外推强），ViT 用可学习座位牌（网格天然离散，不需要外推）——两种方案，同一个目的：注入位置。</p>
+<h4 id="4-n-transformer">④ N 层标准 Transformer</h4>
+<p>12 层 × （多头注意力 + FFN）——和你的 0.5B（24 层）完全同款结构。实验里你会打印出 <code>(1, 12头, 197, 197)</code> 的注意力张量——和你 0.5B 上的 <code>(1, 14头, 17, 17)</code> 是同一个东西，只是"词"从字变成了 patch。</p>
+<h3 id="3-vit">第 3 节：ViT 的三种人生（同一个零件的三份工作）</h3>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>用法</th>
+<th>长什么样</th>
+<th>你在哪见过</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="用法"><strong>分类器</strong></td>
+<td data-label="长什么样">ViT + 分类头（CLS → "这是猫/狗/…"）</td>
+<td data-label="你在哪见过">ImageNet 时代的主流用法</td>
+</tr>
+<tr>
+<td data-label="用法"><strong>特征提取器</strong></td>
+<td data-label="长什么样">只要 ViT 的输出向量，不要分类头</td>
+<td data-label="你在哪见过"><strong>CLIP 的图塔</strong>（6.3 的主角）</td>
+</tr>
+<tr>
+<td data-label="用法"><strong>VLM 的眼睛</strong></td>
+<td data-label="长什么样">ViT（常被压缩/改造）+ projector + LLM</td>
+<td data-label="你在哪见过"><strong>Qwen3-VL</strong> 的视觉编码器</td>
+</tr>
+</tbody>
+</table></div>
+<p>理解这张表，你就明白了"Qwen3-VL 的眼睛"不是新发明——是 ViT 这个老零件在新岗位上的改编版（Qwen 系还加了动态分辨率、DeepStack 等改造，见深水区下第 4 章）。</p>
+<h3 id="4">第 4 节：读数对账（跑实验时逐条验证）</h3>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>实验打印</th>
+<th>数字</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="实验打印"><code>vision_config.hidden_size</code></td>
+<td data-label="数字">768</td>
+<td data-label="含义">每个"图像词"的身份卡是 768 维（你的 Qwen 是 896——同量级）</td>
+</tr>
+<tr>
+<td data-label="实验打印"><code>num_hidden_layers</code></td>
+<td data-label="数字">12</td>
+<td data-label="含义">12 层楼（你的 Qwen 是 24 层）</td>
+</tr>
+<tr>
+<td data-label="实验打印"><code>patch_embedding</code></td>
+<td data-label="数字">Conv2d(3→768, 核16)</td>
+<td data-label="含义">"查表机器"的真身</td>
+</tr>
+<tr>
+<td data-label="实验打印"><code>cls_token</code> 形状</td>
+<td data-label="数字">(1,1,768)</td>
+<td data-label="含义">总结合签</td>
+</tr>
+<tr>
+<td data-label="实验打印"><code>position_embedding</code></td>
+<td data-label="数字">(197, 768)</td>
+<td data-label="含义">197 张座位牌</td>
+</tr>
+<tr>
+<td data-label="实验打印"><code>last_hidden_state</code></td>
+<td data-label="数字">(1, 197, 768)</td>
+<td data-label="含义">197 个加工完的"图像词"</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="5">第 5 节：自测三问</h3>
+<ol>
+<li>224 图切 16×16 patch，为什么进模型的是 197 个词不是 196？（+1 个 CLS 签）</li>
+<li>文本的 embedding 和 ViT 的 patch embedding，机制不同但作用相同——作用是什么？（把离散单元变成身份卡向量）</li>
+<li>ViT 用可学习座位牌、Qwen 用 RoPE——为什么图不需要"外推"？（图会先缩放/切块到固定规格，没有"比训练时更长的图"这个需求；文本有长文档要外推）</li>
+</ol>
+<blockquote>
+<p>读完 → 跑 <code>02_ViT解剖.py</code> → 对账表逐行核对 → 进《64-CLIP与对齐.md》（三课里最重要的一课）。</p>
+</blockquote></div>
+    </article>
+
+    <nav class="learn-pager" aria-label="章节导航"><a href="/learn/qwen-s6-preprocess.html"><span class="lp-dir">← 上一篇 · 阶段 6 · 多模态深入</span><span class="lp-title">6.2 图像预处理管线：从像素到 Patch</span></a><a href="/learn/qwen-s6-clip.html" style="text-align:right;"><span class="lp-dir">下一篇 · 阶段 6 · 多模态深入 →</span><span class="lp-title">6.4 CLIP 与跨模态对齐</span></a></nav>
+
+    <section class="note-comments" aria-label="讨论与纠错">
+      <h2>💬 讨论与纠错</h2>
+      <p class="note-comments-hint">发现错误、有补充？评论区由 GitHub Discussions 驱动。
+        打不开就<a href="https://github.com/sdh0219/susu-tools/discussions" target="_blank" rel="noopener">直接去仓库讨论 →</a></p>
+      <div id="comments"></div>
+    </section>
+  </div></section>
+  </main>
+
+  <footer class="footer"><div class="container"><p>© 2026 Susu · 所有工具永久免费 · ＼(^o^)／</p></div></footer>
+
+  <script src="/assets/js/main.js"></script>
+  <script defer src="/assets/js/starfield.js"></script>
+  <script defer src="/assets/js/anime-ui.js"></script>
+  <script defer src="/assets/js/extras.js"></script>
+  <script defer src="/assets/js/comments.js"></script>
+  <script defer src="/assets/js/reader-ux.js"></script>
+  
+</body>
+</html>

@@ -1,0 +1,522 @@
+{
+  "tracks": [
+    {
+      "id": "qwen-finetune",
+      "title": "大模型从零到微调（Qwen 实战线）",
+      "icon": "🤖",
+      "badge": "阶段 0 ~ 6 + 实战",
+      "desc": "从 Ollama 本地跑模型、Python 基础、代码加载、概念补课，到 LLaMA-Factory 微调、VLM 视觉与多模态深水区。每阶段含教材、实验手册与验收题。"
+    },
+    {
+      "id": "transformer-books",
+      "title": "Transformer 技能书（模型大陆）",
+      "icon": "📘",
+      "badge": "7 本图解 + 手算",
+      "desc": "从张量形状、Embedding、QKV、Attention 到 MHA、LoRA 与 SFT，每本 9 章结构，配手算例题与排错档案。"
+    },
+    {
+      "id": "ai-research",
+      "title": "AI 路线与科研方法",
+      "icon": "🧭",
+      "badge": "Agent / 论文全流程",
+      "desc": "Agent 与 AI Infra 技能扩展路线、Agent 八大常见架构速览，以及理工科从查文献到投递返修的论文写作全流程。"
+    }
+  ],
+  "items": [
+    {
+      "slug": "qwen-roadmap",
+      "track": "qwen-finetune",
+      "stage": "路线总览",
+      "title": "学习路线总览：从零到微调",
+      "format": "路线图",
+      "summary": "6~8 周从零到能独立微调 Qwen 与多模态入门的全局路线与阶段打卡表。",
+      "minutes": 17,
+      "url": "/learn/qwen-roadmap.html",
+      "md": "/learn/qwen-roadmap.md"
+    },
+    {
+      "slug": "qwen-s0-ollama-full",
+      "track": "qwen-finetune",
+      "stage": "阶段 0 · Ollama 本地部署",
+      "title": "阶段 0 主教程：Ollama 从下载到配置模型",
+      "format": "主教材",
+      "summary": "从安装 Ollama、理解服务与客户端，到拉取并运行第一个本地 Qwen 模型。",
+      "minutes": 26,
+      "url": "/learn/qwen-s0-ollama-full.html",
+      "md": "/learn/qwen-s0-ollama-full.md"
+    },
+    {
+      "slug": "qwen-s0-setup",
+      "track": "qwen-finetune",
+      "stage": "阶段 0 · Ollama 本地部署",
+      "title": "阶段 0 实战：一步一步配置模型",
+      "format": "实操教程",
+      "summary": "对照实操的配置步骤指南：环境变量、模型路径与常见坑排查。",
+      "minutes": 11,
+      "url": "/learn/qwen-s0-setup.html",
+      "md": "/learn/qwen-s0-setup.md"
+    },
+    {
+      "slug": "qwen-s0-guide",
+      "track": "qwen-finetune",
+      "stage": "阶段 0 · Ollama 本地部署",
+      "title": "Ollama 日常命令速查指南",
+      "format": "速查手册",
+      "summary": "run / list / ps / stop / create 等日常高频命令一页速查。",
+      "minutes": 6,
+      "url": "/learn/qwen-s0-guide.html",
+      "md": "/learn/qwen-s0-guide.md"
+    },
+    {
+      "slug": "qwen-s0-linux",
+      "track": "qwen-finetune",
+      "stage": "阶段 0 · Ollama 本地部署",
+      "title": "跑大模型常用的 Linux / 终端命令指南",
+      "format": "工具书",
+      "summary": "目录、权限、进程、端口、日志与环境排错常用终端命令。",
+      "minutes": 13,
+      "url": "/learn/qwen-s0-linux.html",
+      "md": "/learn/qwen-s0-linux.md"
+    },
+    {
+      "slug": "qwen-s0-quiz",
+      "track": "qwen-finetune",
+      "stage": "阶段 0 · Ollama 本地部署",
+      "title": "阶段 0 验收练习题（带答案）",
+      "format": "验收题",
+      "summary": "19 道阶段 0 通关自测题与详尽解析。",
+      "minutes": 13,
+      "url": "/learn/qwen-s0-quiz.html",
+      "md": "/learn/qwen-s0-quiz.md"
+    },
+    {
+      "slug": "qwen-s1-lab",
+      "track": "qwen-finetune",
+      "stage": "阶段 1 · Python 基础",
+      "title": "阶段 1 热身实验手册：Python 生存级 5 连",
+      "format": "实验手册",
+      "summary": "只学微调必需的 20 行级 Python：变量、字典、循环、函数与包导入。",
+      "minutes": 7,
+      "url": "/learn/qwen-s1-lab.html",
+      "md": "/learn/qwen-s1-lab.md"
+    },
+    {
+      "slug": "qwen-s1-quiz",
+      "track": "qwen-finetune",
+      "stage": "阶段 1 · Python 基础",
+      "title": "阶段 1 验收练习题（带答案）",
+      "format": "验收题",
+      "summary": "配合 5 个热身实验的 16 道查漏补缺练习与答案。",
+      "minutes": 12,
+      "url": "/learn/qwen-s1-quiz.html",
+      "md": "/learn/qwen-s1-quiz.md"
+    },
+    {
+      "slug": "qwen-s2-load-model",
+      "track": "qwen-finetune",
+      "stage": "阶段 2 · 代码加载模型",
+      "title": "阶段 2 教材：用 Python 代码加载模型",
+      "format": "主教材",
+      "summary": "认识 safetensors / config.json / tokenizer.json，用 transformers 跑通生成与对话。",
+      "minutes": 10,
+      "url": "/learn/qwen-s2-load-model.html",
+      "md": "/learn/qwen-s2-load-model.md"
+    },
+    {
+      "slug": "qwen-s2-lab",
+      "track": "qwen-finetune",
+      "stage": "阶段 2 · 代码加载模型",
+      "title": "阶段 2 实验手册：Base vs Instruct 与采样参数",
+      "format": "实验手册",
+      "summary": "亲手对比 Base 续写与 Instruct 对话，实验 temperature 等采样旋钮。",
+      "minutes": 6,
+      "url": "/learn/qwen-s2-lab.html",
+      "md": "/learn/qwen-s2-lab.md"
+    },
+    {
+      "slug": "qwen-s2-quiz",
+      "track": "qwen-finetune",
+      "stage": "阶段 2 · 代码加载模型",
+      "title": "阶段 2 验收练习题（带答案）",
+      "format": "验收题",
+      "summary": "17 道模型文件结构、加载与推理参数自测题。",
+      "minutes": 15,
+      "url": "/learn/qwen-s2-quiz.html",
+      "md": "/learn/qwen-s2-quiz.md"
+    },
+    {
+      "slug": "qwen-s3-concepts",
+      "track": "qwen-finetune",
+      "stage": "阶段 3 · 概念补课",
+      "title": "阶段 3 教材：微调世界的行话地图",
+      "format": "主教材",
+      "summary": "预训练 vs SFT、对齐、LoRA、QLoRA、量化、MoE 与数据格式的直观坐标系。",
+      "minutes": 10,
+      "url": "/learn/qwen-s3-concepts.html",
+      "md": "/learn/qwen-s3-concepts.md"
+    },
+    {
+      "slug": "qwen-s3-lab",
+      "track": "qwen-finetune",
+      "stage": "阶段 3 · 概念补课",
+      "title": "阶段 3 实验手册：6 个脚本验证核心概念",
+      "format": "实验手册",
+      "summary": "解剖 config、算参数账与 KV Cache 账本、探针观察 Attention 与困惑度。",
+      "minutes": 3,
+      "url": "/learn/qwen-s3-lab.html",
+      "md": "/learn/qwen-s3-lab.md"
+    },
+    {
+      "slug": "qwen-s3-quiz",
+      "track": "qwen-finetune",
+      "stage": "阶段 3 · 概念补课",
+      "title": "阶段 3 验收练习题（带答案）",
+      "format": "验收题",
+      "summary": "17 道核心概念与场景判断验收题。",
+      "minutes": 9,
+      "url": "/learn/qwen-s3-quiz.html",
+      "md": "/learn/qwen-s3-quiz.md"
+    },
+    {
+      "slug": "qwen-s4-llamafactory",
+      "track": "qwen-finetune",
+      "stage": "阶段 4 · 微调实战",
+      "title": "阶段 4 实战：LLaMA-Factory 亲手微调第一个模型",
+      "format": "实战手册",
+      "summary": "Colab T4 + LLaMA-Factory 完成 identity LoRA 微调、CLI 验收与避坑。",
+      "minutes": 18,
+      "url": "/learn/qwen-s4-llamafactory.html",
+      "md": "/learn/qwen-s4-llamafactory.md"
+    },
+    {
+      "slug": "qwen-s4-theory",
+      "track": "qwen-finetune",
+      "stage": "阶段 4 · 微调实战",
+      "title": "阶段 4 原理课：流水线每一环为什么这样设计",
+      "format": "原理教材",
+      "summary": "把训练步数、学习率、LoRA 秩、Loss 曲线挂在亲手跑过的微调实验上讲透。",
+      "minutes": 14,
+      "url": "/learn/qwen-s4-theory.html",
+      "md": "/learn/qwen-s4-theory.md"
+    },
+    {
+      "slug": "qwen-s4-export",
+      "track": "qwen-finetune",
+      "stage": "阶段 4 · 微调实战",
+      "title": "阶段 4 补篇：Export 合并导出实操",
+      "format": "实操教程",
+      "summary": "把 LoRA 适配器权重合并回原模型，得到独立完整权重。",
+      "minutes": 5,
+      "url": "/learn/qwen-s4-export.html",
+      "md": "/learn/qwen-s4-export.md"
+    },
+    {
+      "slug": "qwen-s4-lab",
+      "track": "qwen-finetune",
+      "stage": "阶段 4 · 微调实战",
+      "title": "阶段 4 实验手册：步数计算、数据质检与手动一步 SFT",
+      "format": "实验手册",
+      "summary": "4 个本地脚本亲手算训练步数、质检数据集、并手推一步 SFT 梯度更新。",
+      "minutes": 2,
+      "url": "/learn/qwen-s4-lab.html",
+      "md": "/learn/qwen-s4-lab.md"
+    },
+    {
+      "slug": "qwen-s4-quiz",
+      "track": "qwen-finetune",
+      "stage": "阶段 4 · 微调实战",
+      "title": "阶段 4 毕业答辩题（带答案）",
+      "format": "毕业答辩",
+      "summary": "16 道微调实战与原理答辩题，检验是否真正吃透 SFT 与 LoRA。",
+      "minutes": 14,
+      "url": "/learn/qwen-s4-quiz.html",
+      "md": "/learn/qwen-s4-quiz.md"
+    },
+    {
+      "slug": "qwen-s5-vl",
+      "track": "qwen-finetune",
+      "stage": "阶段 5 · 视觉模型与深水区",
+      "title": "阶段 5 教材：视觉大模型（Qwen3-VL）三站实战",
+      "format": "主教材",
+      "summary": "从 Ollama 跑视觉模型、transformers 解剖图像 token 到 Colab LoRA 微调。",
+      "minutes": 13,
+      "url": "/learn/qwen-s5-vl.html",
+      "md": "/learn/qwen-s5-vl.md"
+    },
+    {
+      "slug": "qwen-s5-arch",
+      "track": "qwen-finetune",
+      "stage": "阶段 5 · 视觉模型与深水区",
+      "title": "阶段 5 深水区（上）：网络架构与后训练",
+      "format": "深水区教材",
+      "summary": "零件级拆解 GQA、RoPE、SwiGLU、MoE，以及 SFT / RLHF / DPO / GRPO / 蒸馏。",
+      "minutes": 18,
+      "url": "/learn/qwen-s5-arch.html",
+      "md": "/learn/qwen-s5-arch.md"
+    },
+    {
+      "slug": "qwen-s5-accel",
+      "track": "qwen-finetune",
+      "stage": "阶段 5 · 视觉模型与深水区",
+      "title": "阶段 5 深水区（下）：推理加速与高效微调全景",
+      "format": "深水区教材",
+      "summary": "KV Cache 显存实算、FlashAttention、vLLM、投机解码与 PEFT 全家福。",
+      "minutes": 14,
+      "url": "/learn/qwen-s5-accel.html",
+      "md": "/learn/qwen-s5-accel.md"
+    },
+    {
+      "slug": "qwen-s5-quiz",
+      "track": "qwen-finetune",
+      "stage": "阶段 5 · 视觉模型与深水区",
+      "title": "阶段 5 验收练习题（带答案）",
+      "format": "验收题",
+      "summary": "26 道视觉与深水区架构/推理/微调综合验收题。",
+      "minutes": 17,
+      "url": "/learn/qwen-s5-quiz.html",
+      "md": "/learn/qwen-s5-quiz.md"
+    },
+    {
+      "slug": "qwen-s6-roadmap",
+      "track": "qwen-finetune",
+      "stage": "阶段 6 · 多模态深入",
+      "title": "阶段 6 路线图：多模态纵深专线",
+      "format": "路线图",
+      "summary": "把'会用 VLM'变成'吃透 VLM'的多模态专题路线与毕业设计方向。",
+      "minutes": 10,
+      "url": "/learn/qwen-s6-roadmap.html",
+      "md": "/learn/qwen-s6-roadmap.md"
+    },
+    {
+      "slug": "qwen-s6-preprocess",
+      "track": "qwen-finetune",
+      "stage": "阶段 6 · 多模态深入",
+      "title": "6.2 图像预处理管线：从像素到 Patch",
+      "format": "专题教材",
+      "summary": "动态分辨率、归一化、Patch 切分与 pixel_values 张量流向。",
+      "minutes": 6,
+      "url": "/learn/qwen-s6-preprocess.html",
+      "md": "/learn/qwen-s6-preprocess.md"
+    },
+    {
+      "slug": "qwen-s6-vit",
+      "track": "qwen-finetune",
+      "stage": "阶段 6 · 多模态深入",
+      "title": "6.3 ViT 解剖：视觉编码器内部结构",
+      "format": "专题教材",
+      "summary": "Patch Embedding、位置编码与 ViT Transformer Block 逐层解剖。",
+      "minutes": 6,
+      "url": "/learn/qwen-s6-vit.html",
+      "md": "/learn/qwen-s6-vit.md"
+    },
+    {
+      "slug": "qwen-s6-clip",
+      "track": "qwen-finetune",
+      "stage": "阶段 6 · 多模态深入",
+      "title": "6.4 CLIP 与跨模态对齐",
+      "format": "专题教材",
+      "summary": "对比学习如何把图像和文本映射到同一语义空间，以及 Projector 投影层设计。",
+      "minutes": 7,
+      "url": "/learn/qwen-s6-clip.html",
+      "md": "/learn/qwen-s6-clip.md"
+    },
+    {
+      "slug": "qwen-s6-finetune",
+      "track": "qwen-finetune",
+      "stage": "阶段 6 · 多模态深入",
+      "title": "6.5 多模态微调深挖：冻结策略与两阶段训练",
+      "format": "专题教材",
+      "summary": "LLaVA 两阶段训练范式、模块冻结选择与多模态对话数据格式。",
+      "minutes": 11,
+      "url": "/learn/qwen-s6-finetune.html",
+      "md": "/learn/qwen-s6-finetune.md"
+    },
+    {
+      "slug": "qwen-s6-llava",
+      "track": "qwen-finetune",
+      "stage": "阶段 6 · 多模态深入",
+      "title": "论文精读导读 No.1：LLaVA（Visual Instruction Tuning）",
+      "format": "论文导读",
+      "summary": "逐节导读与自测 5 题，对照前面所学直读多模态开山论文原文。",
+      "minutes": 8,
+      "url": "/learn/qwen-s6-llava.html",
+      "md": "/learn/qwen-s6-llava.md"
+    },
+    {
+      "slug": "qwen-s6-quiz",
+      "track": "qwen-finetune",
+      "stage": "阶段 6 · 多模态深入",
+      "title": "阶段 6 验收练习题（带答案）",
+      "format": "验收题",
+      "summary": "覆盖预处理、ViT、CLIP 与多模态微调的 21 道验收题。",
+      "minutes": 10,
+      "url": "/learn/qwen-s6-quiz.html",
+      "md": "/learn/qwen-s6-quiz.md"
+    },
+    {
+      "slug": "qwen-model-checklist",
+      "track": "qwen-finetune",
+      "stage": "实战出口与进阶",
+      "title": "接手第三方模型检查清单（0~5 关）",
+      "format": "实战清单",
+      "summary": "拿到基于 Qwen 的陌生模型第一天怎么体检、建基线、算三本账与开工。",
+      "minutes": 9,
+      "url": "/learn/qwen-model-checklist.html",
+      "md": "/learn/qwen-model-checklist.md"
+    },
+    {
+      "slug": "qwen-adv-ollama",
+      "track": "qwen-finetune",
+      "stage": "实战出口与进阶",
+      "title": "进阶 1：把微调模型量化打包进 Ollama",
+      "format": "进阶教程",
+      "summary": "合并权重 → 转 GGUF → Q4 量化 → 编写 Modelfile → 本地一键运行。",
+      "minutes": 6,
+      "url": "/learn/qwen-adv-ollama.html",
+      "md": "/learn/qwen-adv-ollama.md"
+    },
+    {
+      "slug": "tf-index",
+      "track": "transformer-books",
+      "stage": "技能书总览",
+      "title": "技能书索引 · Transformer 山脉",
+      "format": "总目录",
+      "summary": "12 节点 Transformer 知识链的等级、前置依赖与 9 章学习法说明。",
+      "minutes": 4,
+      "url": "/learn/tf-index.html",
+      "md": "/learn/tf-index.md"
+    },
+    {
+      "slug": "tf-01-tensor-shape",
+      "track": "transformer-books",
+      "stage": "基础表示",
+      "title": "01 · Tensor Shape（张量与形状）",
+      "format": "技能书",
+      "summary": "看懂 [B, seq, hidden] 三维张量在模型里的流动与维度账。",
+      "minutes": 5,
+      "url": "/learn/tf-01-tensor-shape.html",
+      "md": "/learn/tf-01-tensor-shape.md"
+    },
+    {
+      "slug": "tf-02-embedding",
+      "track": "transformer-books",
+      "stage": "基础表示",
+      "title": "02 · Embedding（词向量与嵌入层）",
+      "format": "技能书",
+      "summary": "Token ID 如何查表变成连续向量，以及 Base 与 Instruct 词表差异。",
+      "minutes": 4,
+      "url": "/learn/tf-02-embedding.html",
+      "md": "/learn/tf-02-embedding.md"
+    },
+    {
+      "slug": "tf-03-qkv",
+      "track": "transformer-books",
+      "stage": "注意力核心",
+      "title": "03 · Q, K, V（查询、键、值）",
+      "format": "技能书",
+      "summary": "三个线性投影矩阵如何把同一个向量分饰三角，实现信息检索。",
+      "minutes": 4,
+      "url": "/learn/tf-03-qkv.html",
+      "md": "/learn/tf-03-qkv.md"
+    },
+    {
+      "slug": "tf-04-attention",
+      "track": "transformer-books",
+      "stage": "注意力核心",
+      "title": "04 · Attention & Softmax（注意力与归一化）",
+      "format": "技能书",
+      "summary": "公式拆解、为什么除以 √d_k、Causal Mask 与 3-token 手算例题。",
+      "minutes": 5,
+      "url": "/learn/tf-04-attention.html",
+      "md": "/learn/tf-04-attention.md"
+    },
+    {
+      "slug": "tf-05-mha",
+      "track": "transformer-books",
+      "stage": "注意力核心",
+      "title": "05 · MHA（多头注意力）",
+      "format": "技能书",
+      "summary": "为什么拆成多个 Head 并行关注不同子空间，以及与 GQA 的演进关系。",
+      "minutes": 4,
+      "url": "/learn/tf-05-mha.html",
+      "md": "/learn/tf-05-mha.md"
+    },
+    {
+      "slug": "tf-10-lora",
+      "track": "transformer-books",
+      "stage": "微调与对齐",
+      "title": "10 · LoRA（低秩适应微调）",
+      "format": "技能书",
+      "summary": "A×B 低秩旁路矩阵如何以极少参数量完成高效适配，参数量手算。",
+      "minutes": 5,
+      "url": "/learn/tf-10-lora.html",
+      "md": "/learn/tf-10-lora.md"
+    },
+    {
+      "slug": "tf-11-sft",
+      "track": "transformer-books",
+      "stage": "微调与对齐",
+      "title": "11 · SFT（监督微调）",
+      "format": "技能书",
+      "summary": "Labels 掩码、Loss 只算回答部分、过拟合与灾难性遗忘的权衡。",
+      "minutes": 5,
+      "url": "/learn/tf-11-sft.html",
+      "md": "/learn/tf-11-sft.md"
+    },
+    {
+      "slug": "ai-skill-roadmap",
+      "track": "ai-research",
+      "stage": "AI 工程路线",
+      "title": "技能扩展路线图：Agent 与 AI Infra",
+      "format": "路线图",
+      "summary": "覆盖基本功、Prompt 上下文工程、Agent 工程、推理/训练 Infra 与压缩的 7 分支技能树。",
+      "minutes": 45,
+      "url": "/learn/ai-skill-roadmap.html",
+      "md": "/learn/ai-skill-roadmap.md"
+    },
+    {
+      "slug": "agent-architectures",
+      "track": "ai-research",
+      "stage": "AI 工程路线",
+      "title": "AI Agent 八大常见架构速览",
+      "format": "架构笔记",
+      "summary": "ReAct、Plan-and-Execute、Reflexion、Multi-Agent 等八大主流 Agent 架构对比。",
+      "minutes": 18,
+      "url": "/learn/agent-architectures.html",
+      "md": "/learn/agent-architectures.md"
+    },
+    {
+      "slug": "research-writing-ethics",
+      "track": "ai-research",
+      "stage": "科研与论文方法",
+      "title": "论文写作与学术道德笔记",
+      "format": "课程笔记",
+      "summary": "理工科论文结构、文献引用规范与学术不端红线梳理。",
+      "minutes": 13,
+      "url": "/learn/research-writing-ethics.html",
+      "md": "/learn/research-writing-ethics.md"
+    },
+    {
+      "slug": "fenjue-index",
+      "track": "ai-research",
+      "stage": "科研与论文方法",
+      "title": "理工科发论文全流程 · 索引卷",
+      "format": "索引卷",
+      "summary": "《焚决》全卷目录索引：期刊认知、检索阅读、写作修改与审稿返修导航。",
+      "minutes": 21,
+      "url": "/learn/fenjue-index.html",
+      "md": "/learn/fenjue-index.md"
+    },
+    {
+      "slug": "fenjue-guide",
+      "track": "ai-research",
+      "stage": "科研与论文方法",
+      "title": "焚决：从「什么是期刊」到「发论文流水线」全流程",
+      "format": "长篇指南",
+      "summary": "覆盖期刊/分区/OA 常识，以及 Search → Read → Manage → Write → Revise → Submit → Response 全流程。",
+      "minutes": 157,
+      "url": "/learn/fenjue-guide.html",
+      "md": "/learn/fenjue-guide.md"
+    }
+  ]
+}

@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Agent 八大常见架构速览 - 学习中心 - Susu</title>
+  <meta name="description" content="AI 路线与科研方法 · AI 工程路线：ReAct、Plan-and-Execute、Reflexion、Multi-Agent 等八大主流 Agent 架构对比。">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="AI Agent 八大常见架构速览 - Susu 学习中心">
+  <meta property="og:url" content="https://susu-2x9.pages.dev/learn/agent-architectures.html">
+  <meta property="og:image" content="https://susu-2x9.pages.dev/assets/img/og-cover.jpg">
+  <meta property="og:description" content="AI 路线与科研方法 · AI 工程路线：ReAct、Plan-and-Execute、Reflexion、Multi-Agent 等八大主流 Agent 架构对比。">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://susu-2x9.pages.dev/learn/agent-architectures.html">
+  <link rel="alternate" type="application/rss+xml" title="工具随笔 RSS" href="https://susu-2x9.pages.dev/rss.xml">
+  <link rel="stylesheet" href="/assets/css/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌸</text></svg>">
+  <script>(function(){document.documentElement.className+=' js';try{var t=localStorage.getItem('susu-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}})();</script>
+  <style>
+    .note-toc { background: var(--bg-secondary); border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 18px 22px; margin: 20px 0 26px; }
+    .note-toc-title { font-size: .95rem; font-weight: 600; color: var(--text-primary); margin-bottom: 10px; }
+    .note-toc ul { list-style: none; margin: 0; padding: 0; }
+    .note-toc ul ul { padding-left: 1.3em; margin-top: 4px; }
+    .note-toc li { margin-bottom: 5px; font-size: .92rem; }
+    .note-toc a { color: var(--text-secondary); }
+    .note-toc a:hover { color: var(--accent-purple); }
+    .note-toc .toc-l1 > a { color: var(--text-primary); font-weight: 600; }
+    .essay-body { overflow-wrap: anywhere; }
+    .essay-body h2 { margin: 30px 0 14px; padding-bottom: 8px; border-bottom: 1px solid var(--border-color); }
+    .essay-body h3 { margin: 24px 0 10px; }
+    .essay-body h4 { margin: 18px 0 8px; }
+    .essay-body ul, .essay-body ol { margin: 0 0 14px 1.6em; }
+    .essay-body li { margin-bottom: 6px; color: var(--text-soft); font-size: .95rem; line-height: 1.85; }
+    .essay-body a { color: var(--accent-blue); }
+    .essay-body a:hover { text-decoration: underline; }
+    .essay-body strong { color: var(--text-primary); }
+    .essay-body blockquote { margin: 0 0 16px; padding: 10px 16px; border-left: 3px solid var(--accent-purple); background: var(--bg-secondary); border-radius: 0 8px 8px 0; color: var(--text-secondary); }
+    .essay-body blockquote p { font-size: .92rem; margin-bottom: 6px; }
+    .essay-body hr { border: 0; border-top: 1px solid var(--border-color); margin: 26px 0; }
+    .essay-body code { font-family: Consolas, 'JetBrains Mono', Menlo, monospace; font-size: .88em; background: var(--bg-secondary); border: 1px solid var(--border-color); border-radius: 6px; padding: 1px 6px; color: var(--accent-orange); }
+    .essay-body pre { background: #10131a; border: 1px solid var(--border-color); border-radius: 10px; padding: 16px 18px; overflow-x: auto; margin: 0 0 16px; line-height: 1.6; }
+    .essay-body pre code { background: none; border: 0; padding: 0; color: #d7dce5; font-size: .88rem; }
+    .essay-body .math-block { background: var(--bg-secondary); border: 1px solid var(--border-color); border-radius: 10px; padding: 14px 18px; margin: 0 0 16px; overflow-x: auto; text-align: center; font-family: 'Cambria Math', 'STIX Two Math', 'Times New Roman', serif; font-size: 1rem; color: var(--text-primary); }
+    .essay-body table { display: table; min-width: 100%; border-collapse: collapse; margin: 0; font-size: .9rem; }
+    .essay-body .table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 0 0 16px; border-radius: 10px; }
+    .essay-body .table-scroll table { margin: 0; }
+    .essay-body th, .essay-body td { overflow-wrap: anywhere; border: 1px solid var(--border-color); padding: 8px 12px; text-align: left; vertical-align: top; }
+    .essay-body th { background: var(--bg-secondary); color: var(--text-primary); font-weight: 600; }
+    .essay-body tbody tr:nth-child(even) { background: rgba(128, 128, 128, 0.06); }
+    .katex-mathml { position: absolute; clip: rect(1px, 1px, 1px, 1px); width: 1px; height: 1px; overflow: hidden; }
+    .learn-pager { display: flex; justify-content: space-between; gap: 14px; margin-top: 28px; flex-wrap: wrap; }
+    .learn-pager a { flex: 1 1 220px; padding: 14px 18px; background: var(--bg-card); border: 1px solid var(--border-color); border-radius: var(--radius-md); text-decoration: none; transition: var(--transition); }
+    .learn-pager a:hover { border-color: var(--accent-purple); transform: translateY(-2px); }
+    .learn-pager .lp-dir { display: block; font-size: .78rem; color: var(--text-muted); margin-bottom: 4px; }
+    .learn-pager .lp-title { display: block; font-size: .95rem; font-weight: 600; color: var(--text-primary); }
+    @media (max-width: 768px) {
+      .essay-body .table-scroll { overflow: visible; }
+      .essay-body table { display: block; min-width: 0; font-size: .85rem; }
+      .essay-body thead { display: none; }
+      .essay-body tbody, .essay-body tr, .essay-body td { display: block; }
+      .essay-body tr { border: 1px solid var(--border-color); border-radius: 10px; margin: 0 0 12px; padding: 4px 0; background: var(--bg-secondary); }
+      .essay-body td { border: 0; padding: 6px 12px; }
+      .essay-body td[data-label]::before { content: attr(data-label); display: block; color: var(--text-muted); font-size: .75rem; font-weight: 600; margin-bottom: 2px; }
+      .essay-body td:first-child { font-weight: 600; color: var(--text-primary); font-size: .92rem; }
+      .essay-body td:first-child::before { display: none; }
+      .essay-body pre { white-space: pre-wrap; word-break: break-word; }
+      .essay-body table code { white-space: normal; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主内容</a>
+  <nav class="nav" id="nav"><div class="container">
+    <a href="/index.html" class="nav-logo">Susu</a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="/index.html">首页</a></li>
+      <li><a href="/works.html">作品</a></li>
+      <li><a href="/study.html" class="active" aria-current="page">学习</a></li>
+      <li><a href="/tools.html">工具</a></li>
+      <li><a href="/gallery.html">画廊</a></li>
+      <li><a href="/blog.html">随笔</a></li>
+      <li><a href="/contribute.html">社区</a></li>
+    </ul>
+    <div class="nav-right">
+      <a class="qr-btn" href="/qr.html" title="扫码打开" aria-label="扫码打开">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><path d="M14 14h3v3h-3zM20 14v2M20 19v1M17 20h.01"/></svg>
+      </a>
+      <button class="theme-toggle" id="themeToggle" aria-label="切换主题" title="切换主题">☀️</button>
+      <button class="nav-toggle" id="navToggle" type="button" aria-label="打开菜单" aria-expanded="false" aria-controls="navLinks"><span></span><span></span><span></span></button>
+    </div>
+  </div></nav>
+
+  <main id="main">
+  <section class="blog-hero"><div class="container"><div class="section-header">
+    <div class="section-tag">AI 工程路线</div>
+    <h1 class="section-title">AI Agent 八大常见架构速览</h1>
+    <p class="section-desc">AI 路线与科研方法 · <a href="/learn/agent-architectures.md">下载 Markdown</a> · <a href="/learn/track.html?t=ai-research">← 返回专题目录</a> · <a href="/study.html">学习中心</a></p>
+  </div></div></section>
+
+  <section class="essays"><div class="container">
+    <article class="essay note-page">
+      <div class="essay-head">
+        <span class="essay-num" aria-hidden="true">📖</span>
+        <div class="essay-title-wrap"><h2>AI Agent 八大常见架构速览</h2>
+        <div class="essay-meta"><span>架构笔记</span><span>阅读约 18 分钟</span></div></div>
+      </div>
+      <nav class="note-toc" aria-label="本页目录"><div class="note-toc-title" aria-hidden="true">📑 本页目录</div><ul><li><a href="#_1">一、先说清楚：&quot;八大&quot;是什么来头</a></li><li><a href="#_2">二、八大架构逐一解析</a><ul><li><a href="#1-react">1. ReAct（推理 + 行动）</a></li><li><a href="#2-plan-and-execute-">2. Plan-and-Execute（计划 - 执行）</a></li><li><a href="#3-reflection-reflexion">3. Reflection / Reflexion（反思）</a></li><li><a href="#4-multi-agent">4. Multi-Agent（多智能体协作）</a></li><li><a href="#5-tool-augmented-tool-enhanced">5. 工具增强（Tool-Augmented / Tool-Enhanced）</a></li><li><a href="#6-memory-augmented-memory-enhanced">6. 记忆增强（Memory-Augmented / Memory-Enhanced）</a></li><li><a href="#7-rag">7. RAG（检索增强生成）</a></li><li><a href="#8-autonomous-loop-agent-loop">8. 自主循环（Autonomous Loop / Agent Loop）</a></li></ul></li><li><a href="#agent">三、视频版逐架构优缺点速览（小哲讲agent面试 两期视频）</a></li><li><a href="#4-4">四、记忆锚点：4 + 4 结构</a></li><li><a href="#_3">五、与其他&quot;几种&quot;划法的对照</a></li><li><a href="#_4">六、架构选型速查</a></li><li><a href="#_5">七、参考来源</a></li></ul></nav>
+      <div class="essay-body"><hr />
+<p>title: AI Agent 八大常见架构速览
+tags:
+  - AI-Agent
+  - LLM
+  - 架构设计
+created: 2026-10-04
+sources:
+  - https://www.nexusai-tech.com
+  - https://www.douyin.com/video/7687238069012204645
+  - https://www.douyin.com/video/7692094625175446458
+  - https://opc.csdn.net
+  - https://happycapy.ai
+note: "八大架构"是流行盘点划法而非权威标准；本文与 [[AI Agent 核心概念通读解析]] 配套阅读；已整合小哲讲agent面试两期视频</p>
+<hr />
+<h2 id="ai-agent">AI Agent 八大常见架构速览</h2>
+<blockquote>
+<p>配套笔记：[[AI Agent 核心概念通读解析]]（小林coding 那篇讲了四种工作模式，本文把视野扩到完整架构图景）
+本笔记同时整合了三份来源：文字盘点 + 小哲讲agent面试的两期抖音视频（2026-09-20《一次性搞懂AI Agent八大主流架构》4 分钟、2026-10-03《AI Agent 八大主流架构，一次讲清怎么选》4 分 09 秒），每节末尾的 🎬 块为视频版拆解。</p>
+</blockquote>
+<h3 id="_1">一、先说清楚："八大"是什么来头</h3>
+<p>"八种架构"不是某个官方标准的说法，而是 2026 年技术社区流行的一种盘点划法。不同文章数出来的清单略有出入，但主流版本的八个是：<strong>ReAct、Plan-and-Execute、Reflection、Multi-Agent、工具增强、记忆增强、RAG、自主循环</strong>。</p>
+<p>你记的"八种"很可能就来自抖音博主"小哲讲agent面试"的两期视频——清单（ReAct、Plan-and-Execute、Multi-Agent/Orchestrator、Reflexive Agent、Tool-Augmented、Memory-Augmented、RAG Agent、Autonomous Loop）与本文八大完全一一对应。两期内容基本一致，但<strong>连同一个作者的两期视频命名都不完全统一</strong>（第一期 AI 摘要写 Reflective Agent、第二期写 Reflexive Agent；第三架构第一期叫 multiagent、第二期标题写 Multi-Agent 而 AI 摘要写 Orchestrator）——再次说明"八大"没有标准命名，认架构本质别抠名字。</p>
+<p>一个好用的理解框架：<strong>前 4 种是"决策流程怎么走"，后 4 种是"能力外挂挂什么"</strong>。实际的 Agent 产品几乎都是多层组合，不是单选。</p>
+<h3 id="_2">二、八大架构逐一解析</h3>
+<h4 id="1-react">1. ReAct（推理 + 行动）</h4>
+<ul>
+<li><strong>一句话</strong>：Agent 的地基——"思考（Thought）→ 行动（Action）→ 观察（Observation）"循环，直到任务完成。</li>
+<li><strong>出处</strong>：2022 年论文《ReAct: Synergizing Reasoning and Acting in Language Models》（Yao et al.）。</li>
+<li><strong>优点</strong>：每步思考可见（透明可审计）、能应对意外、几乎所有框架的底层默认。</li>
+<li><strong>缺点</strong>：每步都完整推理，token 消耗大；可能陷入重复动作的死循环。</li>
+<li><strong>适用</strong>：通用默认选择，特别是需要每步根据观察调整的场景。</li>
+</ul>
+<blockquote>
+<p>🎬 <strong>视频拆解</strong>：流程画成"先思考 → 后行动 → 观察反馈 → 再继续思考、继续行动"的三角循环，如此往复。最大优点就一个字：<strong>简单</strong>（最基础的一种架构）；致命缺点是循环过程中<strong>需要反复调用大模型，既慢又费 Token</strong>（续作把缺点拆成三连：频繁调用大模型 → 浪费 Tokens → 速度非常慢）。</p>
+</blockquote>
+<h4 id="2-plan-and-execute-">2. Plan-and-Execute（计划 - 执行）</h4>
+<ul>
+<li><strong>一句话</strong>：先让"规划者"出完整计划，再让"执行者"逐步落实，不必每步重新想全局。</li>
+<li><strong>优点</strong>：token 消耗约为 ReAct 的 1/5（经验值），长任务省钱明显。</li>
+<li><strong>缺点</strong>：计划赶不上变化——执行中途环境变了计划就失效；补救是加"重新规划检查点"。</li>
+<li><strong>适用</strong>：步骤可预见的长度任务：多文件重构、长报告生成、批量数据处理。</li>
+</ul>
+<blockquote>
+<p>🎬 <strong>视频拆解</strong>：两个阶段拆得很细——Plan 阶段做三件事：<strong>拆解任务 A/B、编排执行顺序</strong>；Execute 阶段逐步执行并<strong>验证每一步的结果</strong>，中途出错就<strong>退回重来</strong>（可回滚）。优点：非常适合复杂任务、能回滚重试；缺点：Plan 阶段产生的规划不一定准确，小任务用这套架构<strong>杀鸡用牛刀、显得太重</strong>。</p>
+</blockquote>
+<h4 id="3-reflection-reflexion">3. Reflection / Reflexion（反思）</h4>
+<ul>
+<li><strong>一句话</strong>：在生成之后加一道"自我批判"工序——做完先审再审，或失败后带着教训重试。</li>
+<li><strong>两种实现</strong>：同一 Agent 切换"审查者"角色自查；或生成者 + 评审者双 Agent 来回迭代（Reflexion 论文，Shinn et al. 2023，核心是把失败反馈存成"语言化经验"供下次尝试使用）。</li>
+<li><strong>优点</strong>：显著提升输出质量，错误能被内部拦截。</li>
+<li><strong>缺点</strong>：多轮自查 = 多倍 token；可能过度修改或陷入"越改越差"。</li>
+<li><strong>适用</strong>：高质量要求场景——代码生成、法律文书、学术论文、正式商务文案。</li>
+</ul>
+<blockquote>
+<p>🎬 <strong>视频拆解</strong>：金句是"<strong>自己给自己当裁判</strong>"。流程：生成结果 → 反思 → 寻找自己的错误并自行改正 → 再检查是否仍有问题，循环往复——直到它认为没有问题，<strong>或达到设定的最大反思轮数（比如最多三轮）</strong>。"设轮数上限防无限循环"是这个架构的关键工程要点。优点：输出质量通常较高、具备一定自我改进能力；缺点：仍然太消耗 Token、执行耗时过长、使用体验不好。</p>
+</blockquote>
+<h4 id="4-multi-agent">4. Multi-Agent（多智能体协作）</h4>
+<ul>
+<li><strong>一句话</strong>：多个专业化 Agent 分工协作——编排者拆解派活，专家各自执行，结果汇总。</li>
+<li><strong>常见拓扑</strong>：编排者-工作者（Orchestrator-Workers）、评估者-优化者（Evaluator-Optimizer）、水平辩论（多个 Agent 互相挑错）、流水线接力。</li>
+<li><strong>主流框架</strong>：LangGraph、CrewAI、微软 AutoGen、OpenAI Agents SDK；跨框架协作靠 A2A 协议。</li>
+<li><strong>优点</strong>：并行提效、职责单一好维护、能搞定单 Agent 装不下的复杂任务。</li>
+<li><strong>缺点</strong>：通信开销、上下文同步复杂度、调试难度翻倍——<strong>Anthropic 反复提醒：别过早引入多 Agent</strong>。</li>
+<li><strong>适用</strong>：确实需要并行子任务或不同专业视角的场景（如"调研 + 写作 + 审校"流水线）。</li>
+</ul>
+<blockquote>
+<p>🎬 <strong>视频拆解</strong>：强调有一个<strong>协调器（Orchestrator）</strong>专职负责分配任务，多个 Agent 各自完成擅长的工作——有的负责<strong>搜索</strong>、有的负责<strong>写作</strong>、有的负责<strong>编程</strong>、有的负责<strong>审查</strong>；这些 Agent <strong>共享知识库</strong>，最后再汇总结果。优点：效率高、分工专业；缺点：整体协调成本较高，当多个 Agent <strong>互相打架、产生冲突</strong>时，需要专门的处理机制。（续作把协调器直接标注为英文 Orchestrator（协调器），AI 摘要里甚至用 Orchestrator 指代整个架构。）</p>
+</blockquote>
+<h4 id="5-tool-augmented-tool-enhanced">5. 工具增强（Tool-Augmented / Tool-Enhanced）</h4>
+<ul>
+<li><strong>一句话</strong>：架构的核心就是工具箱——Function Call 让模型会调函数，MCP 让工具接入标准化，能力上限 = 工具箱上限。</li>
+<li><strong>理解</strong>：严格说它是所有 Agent 的"手脚"而非独立流派，但很多产品的主体架构就是"强工具 + 简单循环"。</li>
+<li><strong>代表</strong>：Toolformer（2023，模型自学调工具的思想源头）、各家 Function Call API、MCP 生态。</li>
+<li><strong>适用</strong>：操作外部系统为主的场景——数据库操作、办公自动化、浏览器操控。</li>
+</ul>
+<blockquote>
+<p>🎬 <strong>视频拆解</strong>：比喻是"<strong>给大脑装上手脚</strong>"（大模型 LM + 手脚 Tools）。流程：大模型维护一份<strong>工具清单</strong>（搜索引擎、计算器、命令行执行器等）→ 收到用户 Query 后，<strong>由大模型决定应该调用哪个工具</strong> → 拿到工具执行结果后，<strong>整合并回复</strong>。优点：让 Agent 拥有更加落地的实践能力，<strong>是现代 Agent 的标配能力</strong>；缺点：<strong>如果工具本身质量很差，再好的思考和执行都没有用</strong>（garbage in, garbage out）。</p>
+</blockquote>
+<h4 id="6-memory-augmented-memory-enhanced">6. 记忆增强（Memory-Augmented / Memory-Enhanced）</h4>
+<ul>
+<li><strong>一句话</strong>：给无状态的模型外挂记忆——短期记忆靠上下文窗口，长期记忆靠向量数据库/外部存储，用的时候检索回来。</li>
+<li><strong>解决</strong>：跨会话记住用户偏好、积累项目经验、突破上下文长度限制。</li>
+<li><strong>代表</strong>：MemGPT/Letta（把记忆管理做成操作系统式分页）、ChatGPT Memory、各类向量记忆库。</li>
+<li><strong>优点</strong>：越用越懂你，个性化体验的根基。</li>
+<li><strong>缺点</strong>：检索不准会"记错事"；记忆写入/淘汰策略不好调。</li>
+<li><strong>适用</strong>：陪伴型助手、个人助理、需要长期跟进的项目管家。</li>
+</ul>
+<blockquote>
+<p>🎬 <strong>视频拆解</strong>：工程实践中通常采用<strong>四层记忆</strong>：当前对话记忆 → 短期记忆 → 长期记忆 → 向量数据库中的<strong>永久记忆</strong>；整个 Agent 系统会自动在不同层级之间<strong>搬运和清理记忆</strong>（读取 &amp; 管理）。最大优势：在<strong>长时间、多轮次对话</strong>中不会"聊着聊着突然遗忘"（续作表述为两条：减少长对话信息丢失、适合长时间多轮次交互）；缺点：记忆管理比较复杂，运行时间长了以后<strong>存储空间可能膨胀</strong>。</p>
+</blockquote>
+<h4 id="7-rag">7. RAG（检索增强生成）</h4>
+<ul>
+<li><strong>一句话</strong>：回答前先从知识库检索相关资料，把资料塞进上下文再生成——"先查资料再说话"。</li>
+<li><strong>解决</strong>：知识过时、模型幻觉、企业私有知识三大问题，是<strong>企业落地最主流的架构</strong>。</li>
+<li><strong>演进</strong>：朴素 RAG → 重排序/混合检索 → GraphRAG（知识图谱增强）→ Agentic RAG（让 Agent 自主决定查什么、查几轮）。</li>
+<li><strong>优点</strong>：答案可溯源、知识可随时更新、不用重训模型。</li>
+<li><strong>缺点</strong>：检索质量决定上限（查不到就答不好）；切块策略是门玄学。</li>
+<li><strong>适用</strong>：企业知识库问答、文档助手、客服系统、法规/医疗等专业领域查询。</li>
+</ul>
+<blockquote>
+<p>🎬 <strong>视频拆解</strong>：完整流水线——用户 Query 做 <strong>Embedding 向量化</strong> → 查询<strong>向量数据库</strong> → 找到相关文档和知识 → <strong>排序过滤</strong> → 选取最优内容<strong>整合进上下文</strong>交给大模型 → 大模型生成回复（续作把流程标注为英文：Query → Embedding → Vector DB → Context → LLM）。优点：能<strong>大幅降低模型幻觉</strong>、回答可以<strong>溯源</strong>、知识库可以<strong>实时更新</strong>；缺点：<strong>依赖检索模块质量</strong>（检索差则回复必然差），且知识库需要<strong>高频更新和维护</strong>。</p>
+</blockquote>
+<h4 id="8-autonomous-loop-agent-loop">8. 自主循环（Autonomous Loop / Agent Loop）</h4>
+<ul>
+<li><strong>一句话</strong>：给目标不给步骤——Agent 自己"感知 → 规划 → 行动 → 复盘"持续循环直到达成，人类只在关键节点确认。2026 年讨论度最高的方向。</li>
+<li><strong>谱系</strong>：AutoGPT（2023，先驱但爱跑飞）→ 各家深度研究的 Operator/Computer-Use 类产品 → 当前成熟的自主编程 Agent。</li>
+<li><strong>优点</strong>：人类介入最少，适合长周期、多阶段任务。</li>
+<li><strong>缺点</strong>：成本容易失控、中途跑偏难发现，<strong>必须配护栏</strong>（预算上限、关键操作人工确认、里程碑检查）。</li>
+<li><strong>适用</strong>：目标明确、过程可验证的任务：自主编程、深度调研、自动化运营。</li>
+</ul>
+<blockquote>
+<p>🎬 <strong>视频拆解</strong>：流程五步——先<strong>设定目标</strong> → Agent 核心自动<strong>拆解任务、排序与设定优先级</strong> → 按优先级<strong>执行任务、评估任务</strong> → <strong>记录结果、追踪进度</strong> → 再进入下一个任务、继续自动拆解，如此循环往复。优点：<strong>更像真正的自动驾驶系统</strong>、适合运行批量任务；缺点：在真实生产环境中<strong>长时间运行可能逐渐跑偏</strong>（续作配了张跑偏示意图：执行轨迹从目标路径上偏出去），仍然<strong>需要人工监督，并在出现问题时及时介入</strong>。</p>
+</blockquote>
+<h3 id="agent">三、视频版逐架构优缺点速览（小哲讲agent面试 两期视频）</h3>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>时间点（第一期）</th>
+<th>架构</th>
+<th>视频一句话</th>
+<th>优点</th>
+<th>局限</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="时间点（第一期）">00:08</td>
+<td data-label="架构">ReAct</td>
+<td data-label="视频一句话">思考与行动循环</td>
+<td data-label="优点">简单</td>
+<td data-label="局限">反复调用大模型，慢且费 Token</td>
+</tr>
+<tr>
+<td data-label="时间点（第一期）">00:33</td>
+<td data-label="架构">Plan-and-Execute</td>
+<td data-label="视频一句话">规划与执行分离</td>
+<td data-label="优点">适合复杂任务、能回滚</td>
+<td data-label="局限">规划不一定准、小任务太重</td>
+</tr>
+<tr>
+<td data-label="时间点（第一期）">01:01</td>
+<td data-label="架构">Multi-Agent</td>
+<td data-label="视频一句话">多智能体协作</td>
+<td data-label="优点">效率高、分工专业</td>
+<td data-label="局限">协调成本高、Agent 冲突需处理机制</td>
+</tr>
+<tr>
+<td data-label="时间点（第一期）">01:26</td>
+<td data-label="架构">Reflective Agent</td>
+<td data-label="视频一句话">反思型</td>
+<td data-label="优点">输出质量高、自我改进</td>
+<td data-label="局限">耗 Token、耗时长</td>
+</tr>
+<tr>
+<td data-label="时间点（第一期）">01:54</td>
+<td data-label="架构">Tool-Augmented</td>
+<td data-label="视频一句话">工具增强型</td>
+<td data-label="优点">实践能力强、现代标配</td>
+<td data-label="局限">依赖工具质量</td>
+</tr>
+<tr>
+<td data-label="时间点（第一期）">02:20</td>
+<td data-label="架构">Memory-Augmented</td>
+<td data-label="视频一句话">记忆增强型</td>
+<td data-label="优点">长对话不遗忘</td>
+<td data-label="局限">记忆管理复杂、存储膨胀</td>
+</tr>
+<tr>
+<td data-label="时间点（第一期）">02:48</td>
+<td data-label="架构">RAG Agent</td>
+<td data-label="视频一句话">检索增强生成</td>
+<td data-label="优点">降幻觉、可溯源、知识可更新</td>
+<td data-label="局限">依赖检索质量、知识库要高频维护</td>
+</tr>
+<tr>
+<td data-label="时间点（第一期）">03:19</td>
+<td data-label="架构">Autonomous Loop</td>
+<td data-label="视频一句话">自主智能体循环</td>
+<td data-label="优点">像真正的自动驾驶、适合批量任务</td>
+<td data-label="局限">长时间运行会跑偏、需人工监督</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p>表中时间戳对应第一期（2026-09-20）；续作（2026-10-03《一次讲清怎么选》，4 分 09 秒）内容基本一致、时间点略移（ReAct 00:15 / P&amp;E 00:36 / Multi-Agent 01:04 / Reflexive 01:30 / 工具 02:00 / 记忆 02:28 / RAG 02:58 / 自主循环 03:32），"怎么选"就落在每条的优缺点与适用场景里，没有额外的选型流程。</p>
+<p>续作热评第一条很典型："这些架构哪个能单独用？检索、反思、调工具、规划、多 Agent，哪个能单独做项目？都用上了算啥架构？"——答案就是本文第四节的 4+4 框架：<strong>前 4 种选一条决策主线，后 4 种按需外挂，实际系统全是组合</strong>，组合出来的系统按"主线架构"命名。</p>
+</blockquote>
+<h3 id="4-4">四、记忆锚点：4 + 4 结构</h3>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>分组</th>
+<th>架构</th>
+<th>核心问题</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="分组">决策流程</td>
+<td data-label="架构">ReAct / Plan-and-Execute / Reflection / Multi-Agent</td>
+<td data-label="核心问题">每步怎么决定、谁来决定</td>
+</tr>
+<tr>
+<td data-label="分组">能力外挂</td>
+<td data-label="架构">工具增强 / 记忆增强 / RAG / 自主循环</td>
+<td data-label="核心问题">能碰外部世界吗、记得住吗、知道多少、自主多少</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="_3">五、与其他"几种"划法的对照</h3>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>划法</th>
+<th>内容</th>
+<th>对应到"八大"</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="划法">小林coding 四种工作模式</td>
+<td data-label="内容">ReAct、Plan-and-Execute、Reflection、Multi-Agent</td>
+<td data-label="对应到&quot;八大&quot;">就是"八大"的前 4 种</td>
+</tr>
+<tr>
+<td data-label="划法">小哲两期视频（0920 / 1003）</td>
+<td data-label="内容">ReAct、Plan-and-Execute、Multi-Agent(Orchestrator)、Reflective/Reflexive、Tool-Augmented、Memory-Augmented、RAG、Autonomous Loop</td>
+<td data-label="对应到&quot;八大&quot;">与本文八大一一对应（本文即按此清单+文字盘点整合）</td>
+</tr>
+<tr>
+<td data-label="划法">Anthropic《Building Effective Agents》</td>
+<td data-label="内容">提示链、路由、并行、编排者-工作者、评估者-优化者 + 自主 Agent</td>
+<td data-label="对应到&quot;八大&quot;">路由≈Multi-Agent 的细分；编排者-工作者=Multi-Agent 拓扑之一；评估者-优化者=Reflection 变体</td>
+</tr>
+<tr>
+<td data-label="划法">Andrew Ng 智能体设计模式</td>
+<td data-label="内容">反思、工具使用、规划、多智能体</td>
+<td data-label="对应到&quot;八大&quot;">前 4 种 + 工具增强的子集</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="_4">六、架构选型速查</h3>
+<ul>
+<li>步骤固定、要确定性 → <strong>Workflow</strong>（甚至不用 Agent）</li>
+<li>通用单任务 → <strong>ReAct</strong></li>
+<li>长任务要省钱 → <strong>Plan-and-Execute</strong></li>
+<li>质量优先 → <strong>+ Reflection 把关</strong>（记得设最大反思轮数）</li>
+<li>需要并行/多视角 → <strong>Multi-Agent</strong>（先确认单 Agent 真不够用，并准备冲突处理机制）</li>
+<li>要连外部系统 → <strong>工具增强（FC/MCP）</strong>（工具质量决定上限）</li>
+<li>要记住用户 → <strong>+ 记忆增强</strong>（分层存储 + 定期清理）</li>
+<li>企业知识问答 → <strong>RAG</strong> 为主体（检索模块是命门）</li>
+<li>目标明确、过程可验证、想全自动 → <strong>自主循环 + 人工监督护栏</strong></li>
+</ul>
+<h3 id="_5">七、参考来源</h3>
+<ol>
+<li>《2026 年八大关键 AI 代理架构：从 ReAct 到自主循环》— nexusai-tech.com</li>
+<li>抖音视频《一次性搞懂AI Agent八大主流架构》— 小哲讲agent面试（2026-09-20，4 分钟），短链 v.douyin.com/FBOZ1tlJk6I/，视频页 douyin.com/video/7687238069012204645</li>
+<li>抖音视频《AI Agent 八大主流架构，一次讲清怎么选》— 同作者续作（2026-10-03，4 分 09 秒），短链 v.douyin.com/zZJP5zFtQWk/，视频页 douyin.com/video/7692094625175446458</li>
+<li>《Agent Loop 深度解析：大模型动态决策机制》— CSDN（2026-07）</li>
+<li>《AI 智能体的循环工程：2026 年指南》— happycapy.ai</li>
+<li>Anthropic《Building Effective Agents》；论文 ReAct (Yao et al., 2022)、Reflexion (Shinn et al., 2023)</li>
+</ol></div>
+    </article>
+
+    <nav class="learn-pager" aria-label="章节导航"><a href="/learn/ai-skill-roadmap.html"><span class="lp-dir">← 上一篇 · AI 工程路线</span><span class="lp-title">技能扩展路线图：Agent 与 AI Infra</span></a><a href="/learn/research-writing-ethics.html" style="text-align:right;"><span class="lp-dir">下一篇 · 科研与论文方法 →</span><span class="lp-title">论文写作与学术道德笔记</span></a></nav>
+
+    <section class="note-comments" aria-label="讨论与纠错">
+      <h2>💬 讨论与纠错</h2>
+      <p class="note-comments-hint">发现错误、有补充？评论区由 GitHub Discussions 驱动。
+        打不开就<a href="https://github.com/sdh0219/susu-tools/discussions" target="_blank" rel="noopener">直接去仓库讨论 →</a></p>
+      <div id="comments"></div>
+    </section>
+  </div></section>
+  </main>
+
+  <footer class="footer"><div class="container"><p>© 2026 Susu · 所有工具永久免费 · ＼(^o^)／</p></div></footer>
+
+  <script src="/assets/js/main.js"></script>
+  <script defer src="/assets/js/starfield.js"></script>
+  <script defer src="/assets/js/anime-ui.js"></script>
+  <script defer src="/assets/js/extras.js"></script>
+  <script defer src="/assets/js/comments.js"></script>
+  <script defer src="/assets/js/reader-ux.js"></script>
+  
+</body>
+</html>

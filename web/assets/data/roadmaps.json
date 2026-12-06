@@ -1,6 +1,98 @@
 {
-  "updated": "2026-11-30",
+  "updated": "2026-12-06",
   "roadmaps": [
+    {
+      "id": "llm-finetune",
+      "title": "大模型从零到微调路线",
+      "desc": "从零基础本机跑起 Ollama，到 Python 代码加载模型、理解微调行话、LLaMA-Factory 实战微调，再到视觉大模型与多模态纵深。全部配套站内教材与验收题。",
+      "audience": "适合：零基础起步想真正跑通并微调开源大模型（Qwen / VLM）的同学",
+      "totalNote": "核心原则：不要先啃理论，每一步都以「跑出结果」为目标，配合每阶段验收题自测。",
+      "stages": [
+        {
+          "id": "s0",
+          "name": "阶段 0 · Ollama 本地部署与终端体感",
+          "goal": "本机跑起第一个 Qwen 模型，分清服务与客户端，掌握高频终端命令",
+          "skills": ["Ollama", "服务/客户端", "终端基础", "模型管理"],
+          "resources": [
+            { "name": "全流程学习文档：Ollama 从下载到配置模型", "url": "/learn/qwen-s0-ollama-full.html", "type": "站内教材", "note": "从安装到跑通第一轮对话的完整指南" },
+            { "name": "跑大模型常用的 Linux / 终端命令指南", "url": "/learn/qwen-s0-linux.html", "type": "站内工具书", "note": "目录、端口、进程与日志排错常用命令" },
+            { "name": "阶段 0 验收练习题（19 题带答案）", "url": "/learn/qwen-s0-quiz.html", "type": "站内验收", "note": "通关自测，检验体感是否到位" }
+          ]
+        },
+        {
+          "id": "s1",
+          "name": "阶段 1 · 生存级 Python 基础",
+          "goal": "读懂并改写 20 行以内的模型加载与数据处理脚本",
+          "skills": ["列表与字典", "循环与函数", "import 与 pip"],
+          "resources": [
+            { "name": "阶段 1 热身实验手册：Python 生存级 5 连", "url": "/learn/qwen-s1-lab.html", "type": "站内实验", "note": "只学微调必需的最小 Python 语法" },
+            { "name": "阶段 1 验收练习题（16 题带答案）", "url": "/learn/qwen-s1-quiz.html", "type": "站内验收", "note": "查漏补缺 checkpoint" }
+          ]
+        },
+        {
+          "id": "s2",
+          "name": "阶段 2 · 用 Python 代码加载模型",
+          "goal": "看懂模型目录（safetensors / config.json / tokenizer.json），区分 Base 与 Instruct",
+          "skills": ["transformers", "safetensors", "Base vs Instruct", "采样参数"],
+          "resources": [
+            { "name": "阶段 2 教材：用 Python 代码加载模型", "url": "/learn/qwen-s2-load-model.html", "type": "站内教材", "note": "从模型文件结构到生成与多轮对话循环" },
+            { "name": "阶段 2 实验手册：Base vs Instruct 与采样参数", "url": "/learn/qwen-s2-lab.html", "type": "站内实验", "note": "亲手对比续写与对话、temperature 实验" },
+            { "name": "阶段 2 验收练习题（17 题带答案）", "url": "/learn/qwen-s2-quiz.html", "type": "站内验收", "note": "代码加载与推理参数自测" }
+          ]
+        },
+        {
+          "id": "s3",
+          "name": "阶段 3 · 概念补课与 Transformer 技能书",
+          "goal": "听懂 SFT、LoRA、QLoRA、量化、Attention 与 KV Cache 的行话与账本",
+          "skills": ["Attention", "KV Cache", "LoRA", "量化 Q4/Q8"],
+          "resources": [
+            { "name": "阶段 3 教材：微调世界的行话地图", "url": "/learn/qwen-s3-concepts.html", "type": "站内教材", "note": "建立大模型一生的坐标系" },
+            { "name": "Transformer 技能书总目录（01~11 链式图解）", "url": "/learn/tf-index.html", "type": "站内技能书", "note": "TensorShape → Embedding → QKV → Attention → MHA → LoRA/SFT" },
+            { "name": "阶段 3 实验手册：6 个脚本验证核心概念", "url": "/learn/qwen-s3-lab.html", "type": "站内实验", "note": "亲手算参数账与 KV Cache 显存账" }
+          ]
+        },
+        {
+          "id": "s4",
+          "name": "阶段 4 · LLaMA-Factory 微调实战",
+          "goal": "完成第一个 LoRA 微调，导出合并权重并装进本地 Ollama",
+          "skills": ["LLaMA-Factory", "LoRA 微调", "Export 合并", "GGUF 量化"],
+          "resources": [
+            { "name": "阶段 4 实战：LLaMA-Factory 亲手微调第一个模型", "url": "/learn/qwen-s4-llamafactory.html", "type": "站内实战", "note": "Colab T4 完整实操与 CLI 验收" },
+            { "name": "阶段 4 原理课：流水线每一环为什么这样设计", "url": "/learn/qwen-s4-theory.html", "type": "站内原理", "note": "挂在真实实验数字上的微调原理" },
+            { "name": "进阶 1：把微调模型量化打包进 Ollama", "url": "/learn/qwen-adv-ollama.html", "type": "站内进阶", "note": "Merge → GGUF → Modelfile 一键本地运行" },
+            { "name": "阶段 4 毕业答辩题（16 题带答案）", "url": "/learn/qwen-s4-quiz.html", "type": "站内验收", "note": "检验微调原理与避坑能力" }
+          ]
+        },
+        {
+          "id": "s5",
+          "name": "阶段 5 · 视觉模型与深水区",
+          "goal": "吃透 Qwen3-VL 视觉模型、主流网络架构（GQA/RoPE/MoE）与推理加速",
+          "skills": ["Qwen3-VL", "GQA/RoPE/SwiGLU", "DPO/RLHF", "vLLM/FlashAttention"],
+          "resources": [
+            { "name": "阶段 5 教材：视觉大模型三站实战", "url": "/learn/qwen-s5-vl.html", "type": "站内教材", "note": "Ollama 玩 → transformers 解剖 → LoRA 微调" },
+            { "name": "阶段 5 深水区（上）：网络架构与后训练", "url": "/learn/qwen-s5-arch.html", "type": "站内深水区", "note": "零件级拆解架构 + SFT/DPO/GRPO/蒸馏" },
+            { "name": "阶段 5 深水区（下）：推理加速与高效微调", "url": "/learn/qwen-s5-accel.html", "type": "站内深水区", "note": "KV Cache / FlashAttention / vLLM / PEFT 全家福" }
+          ]
+        },
+        {
+          "id": "s6",
+          "name": "阶段 6 · 多模态纵深与实战出口",
+          "goal": "解剖 ViT 与 CLIP 对齐机制，精读 LLaVA 论文，具备接手陌生模型的能力",
+          "skills": ["ViT 解剖", "CLIP 对齐", "LLaVA 精读", "第三方模型体检"],
+          "resources": [
+            { "name": "6.3 ViT 解剖 & 6.4 CLIP 与跨模态对齐", "url": "/learn/qwen-s6-vit.html", "type": "站内专题", "note": "从图像预处理到视觉编码器与投影层" },
+            { "name": "论文精读导读 No.1：LLaVA (Visual Instruction Tuning)", "url": "/learn/qwen-s6-llava.html", "type": "站内导读", "note": "逐节导读与自测 5 题" },
+            { "name": "接手第三方模型检查清单（0~5 关）", "url": "/learn/qwen-model-checklist.html", "type": "实战清单", "note": "拿到陌生模型第一天的标准体检流程" }
+          ]
+        }
+      ],
+      "communities": [
+        { "name": "AI 技能树全景图（交互打卡）", "url": "/learn/skill-tree.html", "note": "10 枝 62 项任务，本地自动保存进度" },
+        { "name": "知识远征地图（游戏化世界树）", "url": "/learn/expedition-map.html", "note": "11 领地迷雾解锁与 XP 升级" },
+        { "name": "Qwen 学习专题目录", "url": "/learn/track.html?t=qwen-finetune", "note": "按阶段浏览全部 32 篇 Qwen 实战文档" },
+        { "name": "开源社区讨论区", "url": "https://github.com/sdh0219/susu-tools/discussions", "note": "笔记纠错、交流踩坑与心得" }
+      ]
+    },
     {
       "id": "infra",
       "title": "Infra 基础设施路线",

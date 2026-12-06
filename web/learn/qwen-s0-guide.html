@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ollama 日常命令速查指南 - 学习中心 - Susu</title>
+  <meta name="description" content="大模型从零到微调（Qwen 实战线） · 阶段 0 · Ollama 本地部署：run / list / ps / stop / create 等日常高频命令一页速查。">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Ollama 日常命令速查指南 - Susu 学习中心">
+  <meta property="og:url" content="https://susu-2x9.pages.dev/learn/qwen-s0-guide.html">
+  <meta property="og:image" content="https://susu-2x9.pages.dev/assets/img/og-cover.jpg">
+  <meta property="og:description" content="大模型从零到微调（Qwen 实战线） · 阶段 0 · Ollama 本地部署：run / list / ps / stop / create 等日常高频命令一页速查。">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://susu-2x9.pages.dev/learn/qwen-s0-guide.html">
+  <link rel="alternate" type="application/rss+xml" title="工具随笔 RSS" href="https://susu-2x9.pages.dev/rss.xml">
+  <link rel="stylesheet" href="/assets/css/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌸</text></svg>">
+  <script>(function(){document.documentElement.className+=' js';try{var t=localStorage.getItem('susu-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}})();</script>
+  <style>
+    .note-toc { background: var(--bg-secondary); border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 18px 22px; margin: 20px 0 26px; }
+    .note-toc-title { font-size: .95rem; font-weight: 600; color: var(--text-primary); margin-bottom: 10px; }
+    .note-toc ul { list-style: none; margin: 0; padding: 0; }
+    .note-toc ul ul { padding-left: 1.3em; margin-top: 4px; }
+    .note-toc li { margin-bottom: 5px; font-size: .92rem; }
+    .note-toc a { color: var(--text-secondary); }
+    .note-toc a:hover { color: var(--accent-purple); }
+    .note-toc .toc-l1 > a { color: var(--text-primary); font-weight: 600; }
+    .essay-body { overflow-wrap: anywhere; }
+    .essay-body h2 { margin: 30px 0 14px; padding-bottom: 8px; border-bottom: 1px solid var(--border-color); }
+    .essay-body h3 { margin: 24px 0 10px; }
+    .essay-body h4 { margin: 18px 0 8px; }
+    .essay-body ul, .essay-body ol { margin: 0 0 14px 1.6em; }
+    .essay-body li { margin-bottom: 6px; color: var(--text-soft); font-size: .95rem; line-height: 1.85; }
+    .essay-body a { color: var(--accent-blue); }
+    .essay-body a:hover { text-decoration: underline; }
+    .essay-body strong { color: var(--text-primary); }
+    .essay-body blockquote { margin: 0 0 16px; padding: 10px 16px; border-left: 3px solid var(--accent-purple); background: var(--bg-secondary); border-radius: 0 8px 8px 0; color: var(--text-secondary); }
+    .essay-body blockquote p { font-size: .92rem; margin-bottom: 6px; }
+    .essay-body hr { border: 0; border-top: 1px solid var(--border-color); margin: 26px 0; }
+    .essay-body code { font-family: Consolas, 'JetBrains Mono', Menlo, monospace; font-size: .88em; background: var(--bg-secondary); border: 1px solid var(--border-color); border-radius: 6px; padding: 1px 6px; color: var(--accent-orange); }
+    .essay-body pre { background: #10131a; border: 1px solid var(--border-color); border-radius: 10px; padding: 16px 18px; overflow-x: auto; margin: 0 0 16px; line-height: 1.6; }
+    .essay-body pre code { background: none; border: 0; padding: 0; color: #d7dce5; font-size: .88rem; }
+    .essay-body .math-block { background: var(--bg-secondary); border: 1px solid var(--border-color); border-radius: 10px; padding: 14px 18px; margin: 0 0 16px; overflow-x: auto; text-align: center; font-family: 'Cambria Math', 'STIX Two Math', 'Times New Roman', serif; font-size: 1rem; color: var(--text-primary); }
+    .essay-body table { display: table; min-width: 100%; border-collapse: collapse; margin: 0; font-size: .9rem; }
+    .essay-body .table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 0 0 16px; border-radius: 10px; }
+    .essay-body .table-scroll table { margin: 0; }
+    .essay-body th, .essay-body td { overflow-wrap: anywhere; border: 1px solid var(--border-color); padding: 8px 12px; text-align: left; vertical-align: top; }
+    .essay-body th { background: var(--bg-secondary); color: var(--text-primary); font-weight: 600; }
+    .essay-body tbody tr:nth-child(even) { background: rgba(128, 128, 128, 0.06); }
+    .katex-mathml { position: absolute; clip: rect(1px, 1px, 1px, 1px); width: 1px; height: 1px; overflow: hidden; }
+    .learn-pager { display: flex; justify-content: space-between; gap: 14px; margin-top: 28px; flex-wrap: wrap; }
+    .learn-pager a { flex: 1 1 220px; padding: 14px 18px; background: var(--bg-card); border: 1px solid var(--border-color); border-radius: var(--radius-md); text-decoration: none; transition: var(--transition); }
+    .learn-pager a:hover { border-color: var(--accent-purple); transform: translateY(-2px); }
+    .learn-pager .lp-dir { display: block; font-size: .78rem; color: var(--text-muted); margin-bottom: 4px; }
+    .learn-pager .lp-title { display: block; font-size: .95rem; font-weight: 600; color: var(--text-primary); }
+    @media (max-width: 768px) {
+      .essay-body .table-scroll { overflow: visible; }
+      .essay-body table { display: block; min-width: 0; font-size: .85rem; }
+      .essay-body thead { display: none; }
+      .essay-body tbody, .essay-body tr, .essay-body td { display: block; }
+      .essay-body tr { border: 1px solid var(--border-color); border-radius: 10px; margin: 0 0 12px; padding: 4px 0; background: var(--bg-secondary); }
+      .essay-body td { border: 0; padding: 6px 12px; }
+      .essay-body td[data-label]::before { content: attr(data-label); display: block; color: var(--text-muted); font-size: .75rem; font-weight: 600; margin-bottom: 2px; }
+      .essay-body td:first-child { font-weight: 600; color: var(--text-primary); font-size: .92rem; }
+      .essay-body td:first-child::before { display: none; }
+      .essay-body pre { white-space: pre-wrap; word-break: break-word; }
+      .essay-body table code { white-space: normal; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主内容</a>
+  <nav class="nav" id="nav"><div class="container">
+    <a href="/index.html" class="nav-logo">Susu</a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="/index.html">首页</a></li>
+      <li><a href="/works.html">作品</a></li>
+      <li><a href="/study.html" class="active" aria-current="page">学习</a></li>
+      <li><a href="/tools.html">工具</a></li>
+      <li><a href="/gallery.html">画廊</a></li>
+      <li><a href="/blog.html">随笔</a></li>
+      <li><a href="/contribute.html">社区</a></li>
+    </ul>
+    <div class="nav-right">
+      <a class="qr-btn" href="/qr.html" title="扫码打开" aria-label="扫码打开">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><path d="M14 14h3v3h-3zM20 14v2M20 19v1M17 20h.01"/></svg>
+      </a>
+      <button class="theme-toggle" id="themeToggle" aria-label="切换主题" title="切换主题">☀️</button>
+      <button class="nav-toggle" id="navToggle" type="button" aria-label="打开菜单" aria-expanded="false" aria-controls="navLinks"><span></span><span></span><span></span></button>
+    </div>
+  </div></nav>
+
+  <main id="main">
+  <section class="blog-hero"><div class="container"><div class="section-header">
+    <div class="section-tag">阶段 0 · Ollama 本地部署</div>
+    <h1 class="section-title">Ollama 日常命令速查指南</h1>
+    <p class="section-desc">大模型从零到微调（Qwen 实战线） · <a href="/learn/qwen-s0-guide.md">下载 Markdown</a> · <a href="/learn/track.html?t=qwen-finetune">← 返回专题目录</a> · <a href="/study.html">学习中心</a></p>
+  </div></div></section>
+
+  <section class="essays"><div class="container">
+    <article class="essay note-page">
+      <div class="essay-head">
+        <span class="essay-num" aria-hidden="true">📖</span>
+        <div class="essay-title-wrap"><h2>Ollama 日常命令速查指南</h2>
+        <div class="essay-meta"><span>速查手册</span><span>阅读约 6 分钟</span></div></div>
+      </div>
+      <nav class="note-toc" aria-label="本页目录"><div class="note-toc-title" aria-hidden="true">📑 本页目录</div><ul><li><a href="#qwen">一、装在哪了（都在 ~/Qwen/ 下）</a></li><li><a href="#_1">二、怎么用（三种方式）</a><ul><li><a href="#1-bat">方式 1：双击 bat（最简单，推荐新手）</a></li><li><a href="#2powershell-git-bash">方式 2：命令行（PowerShell / Git Bash）</a></li><li><a href="#3">方式 3：图形界面（可选）</a></li></ul></li><li><a href="#_2">三、以后想换/加模型怎么办</a></li><li><a href="#_3">四、安全须知</a></li><li><a href="#_4">五、关闭服务与释放内存（必会三招）</a></li><li><a href="#_5">六、常见问题</a></li></ul></nav>
+      <div class="essay-body"><h2 id="ollama">Ollama 使用指南（本机已配置完成）</h2>
+<blockquote>
+<p>2026-09-24 由 ZCode 安装配置。<strong>程序和模型全部在 D 盘 Qwen 文件夹内，C 盘零占用</strong>（安装器默认装 C 盘，已迁移并卸载干净）。</p>
+</blockquote>
+<h3 id="qwen">一、装在哪了（都在 ~/Qwen/ 下）</h3>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>路径</th>
+<th>内容</th>
+<th>大小</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="路径"><code>ollama\app\</code></td>
+<td data-label="内容">Ollama 程序本体（v0.34.4，官方签名安装包解出的完整程序）</td>
+<td data-label="大小">约 2.8 GB</td>
+</tr>
+<tr>
+<td data-label="路径"><code>ollama\models\</code></td>
+<td data-label="内容">模型存放处（OLLAMA_MODELS 已永久指向这里）</td>
+<td data-label="大小">1.8 GB 起</td>
+</tr>
+<tr>
+<td data-label="路径"><code>ollama\gguf\</code></td>
+<td data-label="内容">模型源文件（Qwen3-1.7B-Q8_0.gguf，魔搭下载，SHA256 已校验）</td>
+<td data-label="大小">1.8 GB</td>
+</tr>
+<tr>
+<td data-label="路径"><code>downloads\OllamaSetup.exe</code></td>
+<td data-label="内容">官方安装包备份（确定不再重装可删，省 1.5 GB）</td>
+<td data-label="大小">1.5 GB</td>
+</tr>
+<tr>
+<td data-label="路径"><code>双击和Qwen聊天.bat</code></td>
+<td data-label="内容">一键启动聊天（双击即用）</td>
+<td data-label="大小">—</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p><code>gguf</code> 里的源文件在导入后与 <code>models</code> 里的副本重复，若 D 盘紧张可删除，以后要用重新下即可。</p>
+</blockquote>
+<h3 id="_1">二、怎么用（三种方式）</h3>
+<h4 id="1-bat">方式 1：双击 bat（最简单，推荐新手）</h4>
+<p>双击 <code>~/Qwen/双击和Qwen聊天.bat</code> → 自动启动服务并进入对话 → 输入 <code>/bye</code> 回车退出。</p>
+<h4 id="2powershell-git-bash">方式 2：命令行（PowerShell / Git Bash）</h4>
+<pre><code class="language-bash">ollama run qwen3-1.7b        # 进入对话，/bye 退出
+ollama run qwen3-1.7b &quot;你好&quot;  # 单次提问
+ollama list                   # 看已装的模型
+ollama ps                     # 看正在内存里跑的模型
+ollama stop qwen3-1.7b        # 把模型从内存卸下来
+ollama rm 模型名               # 删除模型（释放磁盘）
+</code></pre>
+<blockquote>
+<p>新开终端才能识别 <code>ollama</code> 命令（PATH 已加，但已开着的窗口不会自动刷新）。</p>
+</blockquote>
+<h4 id="3">方式 3：图形界面（可选）</h4>
+<p>装 <strong>Cherry Studio</strong> 或 <strong>Chatbox</strong>（国人开源），模型服务商选 Ollama，地址填 <code>http://localhost:11434</code>，即可获得网页式聊天界面。</p>
+<h3 id="_2">三、以后想换/加模型怎么办</h3>
+<blockquote>
+<p>📖 <strong>手把手的分步教程见 <a href="/learn/qwen-s0-setup.html">教程-一步一步配置模型.md</a></strong>（含今天实测的完整流程和踩坑记录）。</p>
+</blockquote>
+<p><strong>官方源 <code>ollama pull</code> 在你的网络下很慢</strong>，两条路：</p>
+<ol>
+<li><strong>魔搭下 GGUF + 本地导入（推荐，国内满速）</strong>：
+   <code>bash
+   # 以 Qwen3-4B 为例，先去 modelscope.cn 搜"Qwen3-4B-GGUF"拿到下载链接
+   curl -L -o ~/Qwen/ollama/gguf/模型名.gguf "魔搭的resolve下载链接"
+   cd ~/Qwen/ollama/gguf
+   echo "FROM ./模型名.gguf" &gt; Modelfile-模型名
+   ollama create 模型名 -f Modelfile-模型名</code></li>
+<li><strong>走你本机代理拉官方模型</strong>：先启动服务时带上代理变量
+   <code>bash
+   set HTTPS_PROXY=http://127.0.0.1:7897
+   set OLLAMA_MODELS=~/Qwen/ollama\models
+   ~/Qwen/ollama\app\ollama.exe serve
+   # 另开一个窗口：ollama pull qwen3:4b</code></li>
+</ol>
+<p><strong>你的机器（MX450 2GB 显存 + 16GB 内存）选型建议</strong>：0.6B~4B 流畅，7B 可用但偏慢，10B 以上不推荐本机跑。当前装的 qwen3-1.7b（Q8 高精度量化）是学习甜点位。</p>
+<h3 id="_3">四、安全须知</h3>
+<ul>
+<li>服务只监听本机 127.0.0.1，<strong>不要</strong>设置 <code>OLLAMA_HOST=0.0.0.0</code>（国家网安通报过该端口无鉴权暴露的风险）；</li>
+<li>对话数据全程不出本机，处理敏感资料时可断网使用；</li>
+<li>保持更新：以后升级直接找 ZCode 帮你操作（新版安装器仍默认 C 盘，需要重复迁移步骤）。</li>
+</ul>
+<h3 id="_4">五、关闭服务与释放内存（必会三招）</h3>
+<p>用完想彻底关掉、释放内存，按顺序三步：</p>
+<pre><code class="language-bash">/bye                      # ① 在对话窗口敲：退出对话（关掉&quot;客户端&quot;）
+ollama stop qwen3-1.7b    # ② 立刻把模型从内存卸载（不敲也行，闲置约5分钟后自动卸）
+# ③ 到 ollama serve 那个窗口按 Ctrl+C（或直接关掉那个窗口）＝服务关闭
+</code></pre>
+<p>验证全关干净：<code>curl http://localhost:11434</code> 出现 <strong>connection refused</strong> 就对了。
+保险起见（任务管理器里还看到 ollama 进程的话）：</p>
+<pre><code class="language-bash">taskkill //F //IM ollama.exe          # Git Bash 里用双斜杠
+taskkill //F //IM &quot;ollama app.exe&quot;    # 托盘程序（如果开过）
+</code></pre>
+<blockquote>
+<p>模型从内存卸载后，硬盘文件不受任何影响，下次 <code>ollama run</code> 会重新加载（又会等十几秒，正常）。
+内存居高不下的排查：<code>ollama ps</code> 看有什么在内存里；另外如果 VMware/VirtualBox 虚拟机开着，虚拟机分走的几个 GB 也是大头。</p>
+</blockquote>
+<h3 id="_5">六、常见问题</h3>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>现象</th>
+<th>处理</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="现象">双击 bat 闪退</td>
+<td data-label="处理">右键"以管理员身份运行"一次；或把报错发给 ZCode</td>
+</tr>
+<tr>
+<td data-label="现象">回复很慢</td>
+<td data-label="处理">正常，CPU 推理速度约每秒几~十几字；等首轮加载完会快些</td>
+</tr>
+<tr>
+<td data-label="现象">提示 "could not connect to ollama"</td>
+<td data-label="处理">服务没启动，先跑 bat 或手动执行 <code>ollama serve</code></td>
+</tr>
+<tr>
+<td data-label="现象">想彻底卸载</td>
+<td data-label="处理">删掉 <code>~/Qwen/ollama\</code> 整个文件夹，再到"系统属性→环境变量"删除 OLLAMA_MODELS 和 PATH 里的 <code>~/Qwen/ollama\app</code> 条目</td>
+</tr>
+</tbody>
+</table></div></div>
+    </article>
+
+    <nav class="learn-pager" aria-label="章节导航"><a href="/learn/qwen-s0-setup.html"><span class="lp-dir">← 上一篇 · 阶段 0 · Ollama 本地部署</span><span class="lp-title">阶段 0 实战：一步一步配置模型</span></a><a href="/learn/qwen-s0-linux.html" style="text-align:right;"><span class="lp-dir">下一篇 · 阶段 0 · Ollama 本地部署 →</span><span class="lp-title">跑大模型常用的 Linux / 终端命令指南</span></a></nav>
+
+    <section class="note-comments" aria-label="讨论与纠错">
+      <h2>💬 讨论与纠错</h2>
+      <p class="note-comments-hint">发现错误、有补充？评论区由 GitHub Discussions 驱动。
+        打不开就<a href="https://github.com/sdh0219/susu-tools/discussions" target="_blank" rel="noopener">直接去仓库讨论 →</a></p>
+      <div id="comments"></div>
+    </section>
+  </div></section>
+  </main>
+
+  <footer class="footer"><div class="container"><p>© 2026 Susu · 所有工具永久免费 · ＼(^o^)／</p></div></footer>
+
+  <script src="/assets/js/main.js"></script>
+  <script defer src="/assets/js/starfield.js"></script>
+  <script defer src="/assets/js/anime-ui.js"></script>
+  <script defer src="/assets/js/extras.js"></script>
+  <script defer src="/assets/js/comments.js"></script>
+  <script defer src="/assets/js/reader-ux.js"></script>
+  
+</body>
+</html>

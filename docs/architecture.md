@@ -27,9 +27,12 @@ projects/*  ──link/mention──►  web/index.html  ──Cloudflare──�
 | `web/assets/voice/` | 看板娘预录语音包（p0~p8.mp3），缺失时只出气泡不出声 |
 | `web/assets/js/live2d.js` | 看板娘加载器：位置 / 模型列表 / 交互与语音逻辑 |
 | `web/assets/js/starfield.js` | 氛围层：暗色星空流星 / 浅色樱花，单帧异常不终止循环 |
-| `web/study.html` + `web/assets/js/study.js` | 自习室页面：读取 manifest 渲染卡片，支持搜索 / 类型筛选 |
+| `web/study.html` + `web/assets/js/study.js` | 学习中心主页：AI 自学专题（`learn.json`）+ 研究生课程卡片墙（`study.json`） |
+| `web/learn/` + `scripts/build_learn.py` | AI 自学专题页（`D:\agent\Qwen` 与 `D:\agent\B-learn-llm` 精选生成，含脱敏与双端公式）+ 交互技能树/远征地图 |
+| `web/works.html` + `web/works/ai-video.html` | 作品集主页与 AI 视频生产工厂详情页 |
+| `scripts/sync_nav.py` | 全站 7 项主导航统一同步工具（`--check` 门禁） |
 | `web/assets/data/study.json` | 自习室唯一数据源；新增资料只改这里，不动 HTML |
-| `web/notes/` | 自习室图文笔记页（生成产物）。源 md 在仓库外 `1_learning/rivew-应大/`，由 `scripts/build_notes.py` 生成，勿手改 HTML |
+| `web/notes/` | 自习室图文笔记页（生成产物）。源 md 在仓库外 `3_coursework/2026-autumn/`，由 `scripts/build_notes.py` 生成，勿手改 HTML |
 | `web/mindmap.html` + `web/assets/js/mindmap.js` | 交互思维导图页：markmap 渲染，课程 tab + fit/缩放/展开收起 |
 | `web/assets/js/markmap-bundle.js` | markmap-lib + markmap-view + d3 自托管打包（esbuild IIFE），勿手改 |
 | `web/assets/mindmaps/` + `web/assets/data/mindmaps.json` | 导图数据源（已剥 mermaid 块）+ 清单 |
@@ -62,7 +65,7 @@ projects/*  ──link/mention──►  web/index.html  ──Cloudflare──�
 - **自习室边界**: 只放自己整理的资料与本人作业；老师课件 / 教材 PDF / 真题原卷不上传。
   作业开源前确认课程规定，并清除学号、姓名、电话、教师评语等个人信息。
   作业走「孵化-毕业」：小作业留在自习室，完整的课程设计晋级进 `projects/`。
-  学习资料源 md 统一放仓库外 `1_learning/rivew-应大/`，仓库只收生成产物。
+  学习资料源 md 统一放仓库外 `3_coursework/2026-autumn/`，仓库只收生成产物。
 - **Secrets**: never commit keys / cookies / `*.db` / runtimes; run `scripts/secrets_scan.py`
   before committing.
 
@@ -80,7 +83,7 @@ mkdir projects/<kebab-name>
 ### Publish study-room notes / coursework（自习室笔记与作业发布）
 
 ```text
-1_learning/rivew-应大/<课程>/<作业>.md        ← 源稿（仓库外，含个人信息）
+3_coursework/2026-autumn/<课程>/<作业>.md        ← 源稿（仓库外，含个人信息）
   → scripts/build_notes.py                    ← 生成 notes/<slug>.html + study.json 卡片
   → 公开版 redact 规则写在 NOTES 配置里        ← 电话/学号等红线信息只留本地源稿
   → 下载件（pptx/md 副本）进 web/assets/files/
@@ -91,7 +94,7 @@ mkdir projects/<kebab-name>
 案例作业专题页示例（2026-11）：`notes/chenan-case-report.html`（报告）+
 `notes/chenan-case-slides.html`（PPT 在线翻页查看器，9 页 jpg 来自
 `assets/img/case-slides/`）+ `notes/chenan-case-script.html`（逐页讲稿），
-三页互链；生成的 PPT 成品在仓库外 `1_learning/rivew-应大/创新与创业/`，
+三页互链；生成的 PPT 成品在仓库外 `3_coursework/2026-autumn/创新与创业/`，
 生成脚本基线归档在同目录 `ppt-src/`（README 记录版本差异）。
 
 ### Deploy topology

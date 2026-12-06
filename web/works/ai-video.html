@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI 视频生产工厂 - 作品详情 - Susu</title>
+  <meta name="description" content="AI 内容生产工厂：漫剧与图文双流水线，七大资产库 + Remotion 数据驱动渲染 + 多 Agent 协作与五道质检闸门。">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="AI 视频生产工厂 - Susu 作品">
+  <meta property="og:description" content="从剧本分镜到 Remotion 渲染成片的双流水线 AI 内容工厂。">
+  <meta property="og:url" content="https://susu-2x9.pages.dev/works/ai-video.html">
+  <meta property="og:image" content="https://susu-2x9.pages.dev/assets/img/og-cover.jpg">
+  <link rel="stylesheet" href="/assets/css/style.css">
+  <link rel="canonical" href="https://susu-2x9.pages.dev/works/ai-video.html">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌸</text></svg>">
+  <script>(function(){document.documentElement.className+=' js';try{var t=localStorage.getItem('susu-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}})();</script>
+  <style>
+    .work-meta { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 18px; }
+    .work-pill { font-size: 13px; padding: 5px 14px; border-radius: 999px; background: var(--bg-card); border: 1px solid var(--border-color); color: var(--text-secondary); }
+    .work-grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 20px; margin-bottom: 28px; }
+    .work-box { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: var(--radius-lg); padding: 24px; }
+    .work-box h2 { font-size: 1.15rem; margin: 0 0 12px; color: var(--text-primary); }
+    .work-box h3 { font-size: 1rem; margin: 0 0 8px; color: var(--text-primary); }
+    .work-box p, .work-box li { font-size: 0.92rem; color: var(--text-secondary); line-height: 1.75; }
+    .work-box ul { margin: 0; padding-left: 1.25em; }
+    .pipe-steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin: 16px 0 28px; }
+    .pipe-step { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 16px; position: relative; }
+    .pipe-step .sn { display: inline-block; font-size: 12px; font-weight: 700; color: var(--accent-purple); background: rgba(139, 92, 246, 0.14); padding: 2px 9px; border-radius: 999px; margin-bottom: 8px; }
+    .pipe-step h3 { font-size: 0.95rem; margin: 0 0 6px; color: var(--text-primary); }
+    .pipe-step p { font-size: 0.82rem; color: var(--text-secondary); line-height: 1.55; margin: 0; }
+    .pipe-step code { font-size: 0.78rem; color: var(--accent-orange); }
+    .char-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 16px; margin-top: 14px; }
+    .char-card { background: var(--bg-secondary); border: 1px solid var(--border-color); border-radius: var(--radius-md); overflow: hidden; text-align: center; }
+    .char-card img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; display: block; }
+    .char-card .char-info { padding: 10px 12px; }
+    .char-card .char-name { font-size: 0.92rem; font-weight: 700; color: var(--text-primary); }
+    .char-card .char-role { font-size: 0.78rem; color: var(--text-muted); margin-top: 2px; }
+    .demo-video { width: 100%; max-height: 460px; border-radius: var(--radius-md); background: #000; display: block; margin-top: 12px; }
+    .lib-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; margin-top: 12px; }
+    .lib-item { background: var(--bg-secondary); border: 1px solid var(--border-color); border-radius: var(--radius-sm); padding: 12px 14px; }
+    .lib-item strong { display: block; font-size: 0.9rem; color: var(--text-primary); margin-bottom: 4px; }
+    .lib-item span { font-size: 0.82rem; color: var(--text-secondary); line-height: 1.5; }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主内容</a>
+
+  <nav class="nav" id="nav"><div class="container">
+    <a href="/index.html" class="nav-logo">Susu</a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="/index.html">首页</a></li>
+      <li><a href="/works.html" class="active" aria-current="page">作品</a></li>
+      <li><a href="/study.html">学习</a></li>
+      <li><a href="/tools.html">工具</a></li>
+      <li><a href="/gallery.html">画廊</a></li>
+      <li><a href="/blog.html">随笔</a></li>
+      <li><a href="/contribute.html">社区</a></li>
+    </ul>
+    <div class="nav-right">
+      <a class="qr-btn" href="/qr.html" title="扫码打开" aria-label="扫码打开">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><path d="M14 14h3v3h-3zM20 14v2M20 19v1M17 20h.01"/></svg>
+      </a>
+      <button class="theme-toggle" id="themeToggle" aria-label="切换主题" title="切换主题">☀️</button>
+      <button class="nav-toggle" id="navToggle" type="button" aria-label="打开菜单" aria-expanded="false" aria-controls="navLinks"><span></span><span></span><span></span></button>
+    </div>
+  </div></nav>
+
+  <main id="main">
+  <section class="blog-hero">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-tag">自用流水线 · 暂未开源</div>
+        <h1 class="section-title">AI 视频与内容生产工厂</h1>
+        <p class="section-desc">把一个故事创意流水线化为成片或图文笔记：七大资产库 + Remotion 数据驱动渲染 + 多 Agent 接力 + 五道质检闸门，全程零现金花费跑通。</p>
+      </div>
+      <div class="work-meta">
+        <span class="work-pill">🎬 A 线：AI 漫剧（Remotion）</span>
+        <span class="work-pill">🖼️ B 线：图文笔记（图字分离）</span>
+        <span class="work-pill">🎨 27 种风格 · 8 位角色</span>
+        <span class="work-pill">🛡️ 5 道渲染前质检闸门</span>
+        <span class="work-pill">💰 免费通道 ¥0 生产</span>
+      </div>
+      <div class="study-mindmap-cta" style="margin-top: 22px;">
+        <a class="btn btn-secondary" href="/works.html">← 返回作品集</a>
+        <a class="btn btn-secondary" href="/notes/chenan-case-video.html">📺 查看课堂汇报成片页</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="study-section">
+    <div class="container">
+      <div class="work-box" style="margin-bottom: 24px;">
+        <h2>⚙️ A 线 · AI 漫剧六阶段流水线</h2>
+        <p>采用「库驱动 + 数据驱动 + 闸门拦截」设计：一集视频对应一张 <code>shots</code> 数据表，换图或改台词无需重写场景组件。</p>
+        <div class="pipe-steps">
+          <div class="pipe-step">
+            <span class="sn">① 立项</span>
+            <h3>脚手架初始化</h3>
+            <p><code>new_project.py</code> 生成骨架，<code>brief.md</code> 锁定风格、音色、BGM 三个 ID。</p>
+          </div>
+          <div class="pipe-step">
+            <span class="sn">② 分镜</span>
+            <h3>逐秒拆解分镜</h3>
+            <p>编写 <code>storyboard.md</code>，规划每镜画面描述、说话人声线、台词与音效。</p>
+          </div>
+          <div class="pipe-step">
+            <span class="sn">②½ 草片</span>
+            <h3>粗剪验节奏</h3>
+            <p><code>animatic.py</code> 输出粗剪与时间轴，节奏不过关绝不进入编码阶段。</p>
+          </div>
+          <div class="pipe-step">
+            <span class="sn">③ 素材</span>
+            <h3>生图与批量配音</h3>
+            <p><code>gen_image.py --style</code> 与 <code>dialogue.py</code> 批量生成底图和分角色配音。</p>
+          </div>
+          <div class="pipe-step">
+            <span class="sn">④ 编码</span>
+            <h3>Remotion 场景</h3>
+            <p>React + TypeScript 编写运镜、字幕与转场，每个场景独立文件便于多 Agent 分片。</p>
+          </div>
+          <div class="pipe-step">
+            <span class="sn">⑤⑥ 渲染终检</span>
+            <h3>闸门拦截 + 成片</h3>
+            <p><code>check_project.py</code> 全量扫描引用后由 <code>render.py</code> 导出 MP4。</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="work-grid-2">
+        <div class="work-box">
+          <h2>🖼️ B 线 · 零渲染图文笔记流水线</h2>
+          <ul>
+            <li><strong>书源检索（N1）</strong>：<code>ask_source.py</code> 从结构化语料库命中真实篇章，输出 <code>evidence.md</code>。</li>
+            <li><strong>图字分离排版（N2）</strong>：生图模型只出纯白底插画（不生成汉字），大字由脚本用品牌字体合成，彻底避免 AI 写错字。</li>
+            <li><strong>页级接力（N3~N4）</strong>：通过 <code>manifest.json</code> 记录逐页状态与返工原因，支持单页重跑。</li>
+          </ul>
+        </div>
+        <div class="work-box">
+          <h2>🤝 多 Agent 协作与质检机制</h2>
+          <ul>
+            <li><strong>状态存文件，不存对话</strong>：所有接力信息落在 <code>AGENTS.md</code> 与各项目 <code>STATUS.md</code>。</li>
+            <li><strong>机器原子锁</strong>：<code>coordination.py</code> 实现任务认领、心跳续期与超时释放，防止多 Agent 并发覆盖底图。</li>
+            <li><strong>五道质检闸门</strong>：校验 ID 在库、BGM 接线、场景注册、资源引用全量扫描，把错误拦在渲染之前。</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="work-box" style="margin-bottom: 24px;">
+        <h2>📦 七大可复用资产库</h2>
+        <div class="lib-grid">
+          <div class="lib-item"><strong>🎨 风格库（27 种）</strong><span>二次元、CG 游戏、国风仙侠等画风提示词后缀与参考帧，一条命令同步增补。</span></div>
+          <div class="lib-item"><strong>🧑 角色库（8 位原创）</strong><span>含人设卡 <code>character.json</code> 与多姿态定妆图，生图时注入保持跨镜头一致性。</span></div>
+          <div class="lib-item"><strong>🎵 BGM 库（31 首）</strong><span>按搞笑/悬疑/史诗/温情/科幻/中国风六类情绪索引，附 CC-BY 署名模板。</span></div>
+          <div class="lib-item"><strong>🔊 音效库（10 个 CC0）</strong><span>脚本自产卡点短音效（whoosh / impact / ding 等），直接对帧播放。</span></div>
+          <div class="lib-item"><strong>🎙️ 音色库（8 中文音色）</strong><span>基于 edge-tts 的解说、新闻、童声、女声与方言预设，零费用配音。</span></div>
+          <div class="lib-item"><strong>✍️ 文案 & 包装库</strong><span>5 类钩子句式、5 类结尾引导、统一主题配色表与片尾卡片组件。</span></div>
+        </div>
+      </div>
+
+      <div class="work-box" style="margin-bottom: 24px;">
+        <h2>🎭 原创角色定妆图展示</h2>
+        <p>用于系列漫剧与科普视频的角色一致性控制（部分角色来自项目内原创人设库）：</p>
+        <div class="char-grid">
+          <div class="char-card"><img src="/assets/img/ai-video/ahe.png" alt="阿禾定妆图" loading="lazy"><div class="char-info"><div class="char-name">阿禾</div><div class="char-role">《来电》系列女主 · 接线员</div></div></div>
+          <div class="char-card"><img src="/assets/img/ai-video/chenmo.png" alt="陈默定妆图" loading="lazy"><div class="char-info"><div class="char-name">陈默</div><div class="char-role">《来电》系列 · 便利店店员</div></div></div>
+          <div class="char-card"><img src="/assets/img/ai-video/xiaoying.png" alt="小映定妆图" loading="lazy"><div class="char-info"><div class="char-name">小映</div><div class="char-role">工厂虚拟科普主持</div></div></div>
+          <div class="char-card"><img src="/assets/img/ai-video/baiyin.png" alt="白吟定妆图" loading="lazy"><div class="char-info"><div class="char-name">白吟</div><div class="char-role">宣传片原创 AI 娘</div></div></div>
+          <div class="char-card"><img src="/assets/img/ai-video/chengxi.png" alt="橙汐定妆图" loading="lazy"><div class="char-info"><div class="char-name">橙汐</div><div class="char-role">宣传片原创 AI 娘</div></div></div>
+          <div class="char-card"><img src="/assets/img/ai-video/xuanji.png" alt="玄机定妆图" loading="lazy"><div class="char-info"><div class="char-name">玄机</div><div class="char-role">宣传片原创 AI 娘</div></div></div>
+        </div>
+      </div>
+
+      <div class="work-box">
+        <h2>🎬 流水线实战成片示例</h2>
+        <p>由本流水线（<code>chenan-hook</code> 项目）生成的 55 秒课堂汇报开场片：CG 游戏风格底图 + 云健配音 + BGM + Remotion 动效合成。</p>
+        <video class="demo-video" controls preload="metadata" playsinline>
+          <source src="/assets/video/chenan-intro.mp4" type="video/mp4">
+          你的浏览器不支持 HTML5 视频播放。
+        </video>
+      </div>
+    </div>
+  </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>© 2026 Susu · 所有工具永久免费 · ＼(^o^)／ · <a href="/qr.html">📱 扫码打开</a></p>
+    </div>
+  </footer>
+
+  <script src="/assets/js/main.js"></script>
+  <script defer src="/assets/js/starfield.js"></script>
+  <script defer src="/assets/js/anime-ui.js"></script>
+</body>
+</html>

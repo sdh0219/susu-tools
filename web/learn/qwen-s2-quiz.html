@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>阶段 2 验收练习题（带答案） - 学习中心 - Susu</title>
+  <meta name="description" content="大模型从零到微调（Qwen 实战线） · 阶段 2 · 代码加载模型：17 道模型文件结构、加载与推理参数自测题。">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="阶段 2 验收练习题（带答案） - Susu 学习中心">
+  <meta property="og:url" content="https://susu-2x9.pages.dev/learn/qwen-s2-quiz.html">
+  <meta property="og:image" content="https://susu-2x9.pages.dev/assets/img/og-cover.jpg">
+  <meta property="og:description" content="大模型从零到微调（Qwen 实战线） · 阶段 2 · 代码加载模型：17 道模型文件结构、加载与推理参数自测题。">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://susu-2x9.pages.dev/learn/qwen-s2-quiz.html">
+  <link rel="alternate" type="application/rss+xml" title="工具随笔 RSS" href="https://susu-2x9.pages.dev/rss.xml">
+  <link rel="stylesheet" href="/assets/css/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌸</text></svg>">
+  <script>(function(){document.documentElement.className+=' js';try{var t=localStorage.getItem('susu-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}})();</script>
+  <style>
+    .note-toc { background: var(--bg-secondary); border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 18px 22px; margin: 20px 0 26px; }
+    .note-toc-title { font-size: .95rem; font-weight: 600; color: var(--text-primary); margin-bottom: 10px; }
+    .note-toc ul { list-style: none; margin: 0; padding: 0; }
+    .note-toc ul ul { padding-left: 1.3em; margin-top: 4px; }
+    .note-toc li { margin-bottom: 5px; font-size: .92rem; }
+    .note-toc a { color: var(--text-secondary); }
+    .note-toc a:hover { color: var(--accent-purple); }
+    .note-toc .toc-l1 > a { color: var(--text-primary); font-weight: 600; }
+    .essay-body { overflow-wrap: anywhere; }
+    .essay-body h2 { margin: 30px 0 14px; padding-bottom: 8px; border-bottom: 1px solid var(--border-color); }
+    .essay-body h3 { margin: 24px 0 10px; }
+    .essay-body h4 { margin: 18px 0 8px; }
+    .essay-body ul, .essay-body ol { margin: 0 0 14px 1.6em; }
+    .essay-body li { margin-bottom: 6px; color: var(--text-soft); font-size: .95rem; line-height: 1.85; }
+    .essay-body a { color: var(--accent-blue); }
+    .essay-body a:hover { text-decoration: underline; }
+    .essay-body strong { color: var(--text-primary); }
+    .essay-body blockquote { margin: 0 0 16px; padding: 10px 16px; border-left: 3px solid var(--accent-purple); background: var(--bg-secondary); border-radius: 0 8px 8px 0; color: var(--text-secondary); }
+    .essay-body blockquote p { font-size: .92rem; margin-bottom: 6px; }
+    .essay-body hr { border: 0; border-top: 1px solid var(--border-color); margin: 26px 0; }
+    .essay-body code { font-family: Consolas, 'JetBrains Mono', Menlo, monospace; font-size: .88em; background: var(--bg-secondary); border: 1px solid var(--border-color); border-radius: 6px; padding: 1px 6px; color: var(--accent-orange); }
+    .essay-body pre { background: #10131a; border: 1px solid var(--border-color); border-radius: 10px; padding: 16px 18px; overflow-x: auto; margin: 0 0 16px; line-height: 1.6; }
+    .essay-body pre code { background: none; border: 0; padding: 0; color: #d7dce5; font-size: .88rem; }
+    .essay-body .math-block { background: var(--bg-secondary); border: 1px solid var(--border-color); border-radius: 10px; padding: 14px 18px; margin: 0 0 16px; overflow-x: auto; text-align: center; font-family: 'Cambria Math', 'STIX Two Math', 'Times New Roman', serif; font-size: 1rem; color: var(--text-primary); }
+    .essay-body table { display: table; min-width: 100%; border-collapse: collapse; margin: 0; font-size: .9rem; }
+    .essay-body .table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 0 0 16px; border-radius: 10px; }
+    .essay-body .table-scroll table { margin: 0; }
+    .essay-body th, .essay-body td { overflow-wrap: anywhere; border: 1px solid var(--border-color); padding: 8px 12px; text-align: left; vertical-align: top; }
+    .essay-body th { background: var(--bg-secondary); color: var(--text-primary); font-weight: 600; }
+    .essay-body tbody tr:nth-child(even) { background: rgba(128, 128, 128, 0.06); }
+    .katex-mathml { position: absolute; clip: rect(1px, 1px, 1px, 1px); width: 1px; height: 1px; overflow: hidden; }
+    .learn-pager { display: flex; justify-content: space-between; gap: 14px; margin-top: 28px; flex-wrap: wrap; }
+    .learn-pager a { flex: 1 1 220px; padding: 14px 18px; background: var(--bg-card); border: 1px solid var(--border-color); border-radius: var(--radius-md); text-decoration: none; transition: var(--transition); }
+    .learn-pager a:hover { border-color: var(--accent-purple); transform: translateY(-2px); }
+    .learn-pager .lp-dir { display: block; font-size: .78rem; color: var(--text-muted); margin-bottom: 4px; }
+    .learn-pager .lp-title { display: block; font-size: .95rem; font-weight: 600; color: var(--text-primary); }
+    @media (max-width: 768px) {
+      .essay-body .table-scroll { overflow: visible; }
+      .essay-body table { display: block; min-width: 0; font-size: .85rem; }
+      .essay-body thead { display: none; }
+      .essay-body tbody, .essay-body tr, .essay-body td { display: block; }
+      .essay-body tr { border: 1px solid var(--border-color); border-radius: 10px; margin: 0 0 12px; padding: 4px 0; background: var(--bg-secondary); }
+      .essay-body td { border: 0; padding: 6px 12px; }
+      .essay-body td[data-label]::before { content: attr(data-label); display: block; color: var(--text-muted); font-size: .75rem; font-weight: 600; margin-bottom: 2px; }
+      .essay-body td:first-child { font-weight: 600; color: var(--text-primary); font-size: .92rem; }
+      .essay-body td:first-child::before { display: none; }
+      .essay-body pre { white-space: pre-wrap; word-break: break-word; }
+      .essay-body table code { white-space: normal; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主内容</a>
+  <nav class="nav" id="nav"><div class="container">
+    <a href="/index.html" class="nav-logo">Susu</a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="/index.html">首页</a></li>
+      <li><a href="/works.html">作品</a></li>
+      <li><a href="/study.html" class="active" aria-current="page">学习</a></li>
+      <li><a href="/tools.html">工具</a></li>
+      <li><a href="/gallery.html">画廊</a></li>
+      <li><a href="/blog.html">随笔</a></li>
+      <li><a href="/contribute.html">社区</a></li>
+    </ul>
+    <div class="nav-right">
+      <a class="qr-btn" href="/qr.html" title="扫码打开" aria-label="扫码打开">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><path d="M14 14h3v3h-3zM20 14v2M20 19v1M17 20h.01"/></svg>
+      </a>
+      <button class="theme-toggle" id="themeToggle" aria-label="切换主题" title="切换主题">☀️</button>
+      <button class="nav-toggle" id="navToggle" type="button" aria-label="打开菜单" aria-expanded="false" aria-controls="navLinks"><span></span><span></span><span></span></button>
+    </div>
+  </div></nav>
+
+  <main id="main">
+  <section class="blog-hero"><div class="container"><div class="section-header">
+    <div class="section-tag">阶段 2 · 代码加载模型</div>
+    <h1 class="section-title">阶段 2 验收练习题（带答案）</h1>
+    <p class="section-desc">大模型从零到微调（Qwen 实战线） · <a href="/learn/qwen-s2-quiz.md">下载 Markdown</a> · <a href="/learn/track.html?t=qwen-finetune">← 返回专题目录</a> · <a href="/study.html">学习中心</a></p>
+  </div></div></section>
+
+  <section class="essays"><div class="container">
+    <article class="essay note-page">
+      <div class="essay-head">
+        <span class="essay-num" aria-hidden="true">📖</span>
+        <div class="essay-title-wrap"><h2>阶段 2 验收练习题（带答案）</h2>
+        <div class="essay-meta"><span>验收题</span><span>阅读约 15 分钟</span></div></div>
+      </div>
+      <nav class="note-toc" aria-label="本页目录"><div class="note-toc-title" aria-hidden="true">📑 本页目录</div><ul><li><a href="#a-23">A 组：概念题（用自己的话答，每题 2~3 句）</a></li><li><a href="#b">B 组：命令操作题</a></li><li><a href="#c">C 组：代码题</a></li><li class="toc-l1"><a href="#_1">确定性：每次输出一模一样（贪心：永远挑概率最高的词）</a></li><li class="toc-l1"><a href="#temperature">发散：带随机性采样，temperature 越高越天马行空</a><ul><li><a href="#d">D 组：排错题</a></li><li><a href="#e-34">E 组：加分题（衔接阶段 3/4）</a></li><li><a href="#_2">批改与下一步</a></li></ul></li></ul></nav>
+      <div class="essay-body"><h2 id="2">阶段 2 验收练习题（带答案）</h2>
+<blockquote>
+<p>配合《阶段2-用代码加载模型.md》使用。<strong>先遮住答案自己做</strong>，再对照批改。
+评分建议：B 组全对 + C2/C3 做对 + 毕业题（实验 3）跑通 = 阶段 2 毕业。</p>
+</blockquote>
+<hr />
+<h3 id="a-23">A 组：概念题（用自己的话答，每题 2~3 句）</h3>
+<p><strong>A1.</strong> Ollama 和 transformers 各是什么角色？它们用的模型文件格式有什么不同？</p>
+<blockquote>
+<p><strong>答案</strong>：Ollama 是"<strong>播放器</strong>"——一键加载打包好的 GGUF 文件跑对话，使用简单但模型是黑盒；transformers 是"<strong>实验室</strong>"——直接加载<strong>原始权重（safetensors 格式）</strong>，config、tokenizer、权重全部摊开在你手里，能改能训。同一个模型两种形态：GGUF 是给推理播放器用的"转换打包版"，safetensors 是训练/研究的"原始版"。</p>
+</blockquote>
+<p><strong>A2.</strong> <code>tokenizer</code> 和 <code>model</code> 分别负责什么？为什么加载时要分别调用两个 <code>from_pretrained</code>？</p>
+<blockquote>
+<p><strong>答案</strong>：tokenizer 是"翻译官"，负责文字 ↔ 数字的转换（编码：你的话→token ID 序列；解码：模型输出的 ID→文字）；model 是"大脑"，负责真正的计算（拿 token ID 序列循环预测下一个 token）。两者是<strong>两个独立的组件</strong>（词典和权重是分开的文件），且必须<strong>配套使用</strong>——所以分别从同一个模型目录加载两个对象。</p>
+</blockquote>
+<p><strong>A3.</strong> <code>from_pretrained("Qwen/Qwen2.5-0.5B")</code> 和 <code>from_pretrained(r"~/Qwen/models\Qwen2.5-0.5B")</code> 有什么区别？</p>
+<blockquote>
+<p><strong>答案</strong>：前者是 <strong>Hugging Face 仓库 ID</strong>——会联网（下载几个 GB 到本地缓存目录再加载）；后者是<strong>本地文件夹路径</strong>——纯离线加载，不联网。参数是"路径"还是"仓库 ID"，<code>from_pretrained</code> 自动识别。本机用后者：已经从魔搭下载好了，离线加载又快又稳。</p>
+</blockquote>
+<p><strong>A4.</strong> 为什么用 conda 建独立环境而不用 base？<code>-y</code> 参数是什么意思？</p>
+<blockquote>
+<p><strong>答案</strong>：不同项目依赖的库版本经常冲突（比如这个项目要 transformers 4.5x，另一个要 4.3x），独立环境让每个项目"自带一套库"，互不污染，搞坏了删掉重建即可。<code>-y</code> = yes，<strong>跳过人工确认直接执行</strong>——不加它 conda 会列出安装清单并停下来问 <code>Proceed ([y]/n)?</code>。</p>
+</blockquote>
+<p><strong>A5.</strong> 多轮对话里 <code>messages</code> 列表的 <code>{"role": "assistant"}</code> 是干嘛的？模型"记得上文"靠什么？</p>
+<blockquote>
+<p><strong>答案</strong>：<code>role</code> 有三种：<code>system</code>（人设）、<code>user</code>（用户的话）、<code>assistant</code>（模型自己的回复）。<strong>模型本身没有记忆</strong>——每轮把完整历史（user + assistant 交替的列表）重新交给它，它才知道之前聊了什么。所谓"记住上文"= 把历史累积进 messages 再整体编码送入。这也是微调数据集每条样本的基本结构。</p>
+</blockquote>
+<hr />
+<h3 id="b">B 组：命令操作题</h3>
+<p><strong>B1.</strong> 写出完整的"建环境 → 激活 → 验证"命令序列（环境名 <code>llm</code>，Python 3.11）。</p>
+<blockquote>
+<p><strong>答案</strong>：
+<code>bash
+conda create -n llm python=3.11 -y
+conda activate llm          # 提示符前出现 (llm) = 成功
+python --version            # Python 3.11.x</code>
+若 Git Bash 报 conda: command not found → 用 Anaconda Prompt，或先 <code>conda init bash</code> 重开窗口。</p>
+</blockquote>
+<p><strong>B2.</strong> 写出用清华源安装三件套的命令，以及装完后的三条验证命令。</p>
+<blockquote>
+<p><strong>答案</strong>：
+<code>bash
+pip install torch transformers accelerate modelscope -i https://pypi.tuna.tsinghua.edu.cn/simple
+python -c "import torch; print(torch.__version__)"
+python -c "import transformers; print(transformers.__version__)"
+modelscope --help</code></p>
+</blockquote>
+<p><strong>B3.</strong> 不查任何资料，直接写出"从魔搭下载 Qwen2.5-1.5B 到 <code>~/Qwen/models\Qwen2.5-1.5B</code>"的命令（这是 0.5B 的迁移考题）。</p>
+<blockquote>
+<p><strong>答案</strong>：
+<code>bash
+modelscope download --model Qwen/Qwen2.5-1.5B --local_dir ~/Qwen/models/Qwen2.5-1.5B</code>
+考点：命令骨架不变，只有<strong>模型名</strong>和<strong>目标目录</strong>跟着变——学会迁移就等于学会了下载任何魔搭模型。</p>
+</blockquote>
+<p><strong>B4.</strong> 下载完用一条命令查看目录内容；指出四个关键文件各是什么。</p>
+<blockquote>
+<p><strong>答案</strong>：
+<code>bash
+ls -lh ~/Qwen/models/Qwen2.5-1.5B</code>
+- <code>model.safetensors</code>：全部权重，模型的"大脑"（≈3GB）；
+- <code>config.json</code>：结构说明书（多少层、多少参数、什么架构）；
+- <code>tokenizer.json</code> / <code>vocab.json</code>：分词器词典（文字↔ID 对照表）；
+- <code>generation_config.json</code>：生成默认参数（temperature、max_new_tokens 等）。</p>
+</blockquote>
+<hr />
+<h3 id="c">C 组：代码题</h3>
+<p><strong>C1.</strong> 补全代码：同一句话，分别用"确定性输出"和"发散输出"调用 generate。</p>
+<blockquote>
+<p><strong>答案</strong>：
+```python</p>
+<h2 id="_1">确定性：每次输出一模一样（贪心：永远挑概率最高的词）</h2>
+<p>outputs = model.generate(**inputs, max_new_tokens=100, do_sample=False)</p>
+<h2 id="temperature">发散：带随机性采样，temperature 越高越天马行空</h2>
+<p>outputs = model.generate(**inputs, max_new_tokens=100, do_sample=True, temperature=0.9, top_p=0.95)
+<code>``
+考点：</code>do_sample=False<code>时 temperature 无效——不采样就没有温度可言。这就是 Ollama 里</code>PARAMETER temperature` 背后的真身。</p>
+</blockquote>
+<p><strong>C2.</strong> 写一段代码：加载模型后连续问两个问题，第二个问题能"记得"第一个回答。写出核心循环。</p>
+<blockquote>
+<p><strong>答案</strong>：
+<code>python
+messages = []                          # 对话历史（核心：累积不丢弃）
+while True:
+    user_input = input("你：")
+    if user_input.lower() in ("exit", "quit"):
+        break
+    messages.append({"role": "user", "content": user_input})
+    text = tokenizer.apply_chat_template(messages, tokenize=False, add_generation_prompt=True)
+    inputs = tokenizer(text, return_tensors="pt")
+    outputs = model.generate(**inputs, max_new_tokens=150)
+    reply = tokenizer.decode(outputs[0][inputs["input_ids"].shape[1]:], skip_special_tokens=True)
+    print("模型：", reply)
+    messages.append({"role": "assistant", "content": reply})   # 关键一行：把回复记进历史</code>
+评分点：①历史累积不新建；②assistant 回复必须 append 回去；③每次把<strong>整个 messages</strong> 传给 apply_chat_template。这就是毕业题（实验 3）的参考答案。</p>
+</blockquote>
+<p><strong>C3.</strong> 读代码找错（下面有 3 处问题，指出并改正）：</p>
+<pre><code class="language-python">from transformers import AutoModelForCausalLM, AutoTokenizer
+
+MODEL_PATH = &quot;D:\temp\models\Qwen2.5-0.5B&quot;
+tokenizer = AutoModelForCausalLM.from_pretrained(MODEL_PATH)
+model = AutoTokenizer.from_pretrained(MODEL_PATH)
+
+messages = [{&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: &quot;你好&quot;}]
+text = tokenizer.apply_chat_template(messages, tokenize=False, add_generation_prompt=True)
+inputs = tokenizer(text, return_tensors=&quot;pt&quot;)
+outputs = model.generate(**inputs, max_new_tokens=100)
+print(tokenizer.decode(outputs[0], skip_special_tokens=True))
+</code></pre>
+<blockquote>
+<p><strong>答案</strong>：
+① <strong>两个赋值接反了</strong>：<code>AutoModelForCausalLM.from_pretrained</code> 的结果赋给了 tokenizer，<code>AutoTokenizer</code> 的赋给了 model——必须互换（这一步搞反通常在 apply_chat_template 处报 AttributeError）。
+② <strong>Windows 路径含反斜杠且没加 <code>r</code> 前缀</strong>：<code>"D:\temp\..."</code> 里 <code>\t</code> 会被 Python 解释成制表符！要么写原始字符串 <code>r"D:\temp\..."</code>，要么用正斜杠 <code>"D:/temp/..."</code>（推荐后者，跨平台不踩坑）。
+③ <strong>decode 没切掉输入部分</strong>：<code>outputs[0]</code> 包含"你的问题 + 回复"整体，直接 decode 会把问题也打印一遍。正确写法：<code>tokenizer.decode(outputs[0][inputs["input_ids"].shape[1]:], skip_special_tokens=True)</code>——从输入长度之后开始解码。</p>
+</blockquote>
+<hr />
+<h3 id="d">D 组：排错题</h3>
+<p><strong>D1.</strong> 运行脚本报 <code>OSError: ... does not appear to have a file named config.json</code>。什么问题？</p>
+<blockquote>
+<p><strong>答案</strong>：<code>MODEL_PATH</code> 指向的目录不对（路径打错、模型没下完、或指向了父目录）。<code>ls</code> 检查目标目录里是否真的有 config.json；注意 modelscope 的 <code>--local_dir</code> 要和代码里的路径<strong>一字不差</strong>。</p>
+</blockquote>
+<p><strong>D2.</strong> 跑起来后内存暴涨、回复极慢。原因和排查思路？</p>
+<blockquote>
+<p><strong>答案</strong>：先确认加载的是 0.5B 而不是更大的模型（检查 MODEL_PATH 和下载目录）；0.5B 正常占用约 1GB 内存、CPU 生成每秒几个字——如果内存占用远超 2GB，多半是误加载了大模型。另外首次运行慢是正常现象（权重从硬盘搬进内存，Q5 笔记的原理），别和"持续慢"混淆。</p>
+</blockquote>
+<p><strong>D3.</strong> <code>pip install torch</code> 特别慢或反复失败。</p>
+<blockquote>
+<p><strong>答案</strong>：没走国内源。加上 <code>-i https://pypi.tuna.tsinghua.edu.cn/simple</code>；还不行就单装 torch 一次（<code>pip install torch -i 清华源</code>），成功后再装其余三个。另外注意：这台机器 pip 默认装的是 CPU 版 torch（约 200MB）——<strong>如果哪个教程让你加 <code>--index-url https://download.pytorch.org/whl/cu121</code> 之类，那是 2.5GB 的 CUDA 版</strong>，你的 MX450 2GB 显存用不上 CPU 版就够了，别白下。</p>
+</blockquote>
+<hr />
+<h3 id="e-34">E 组：加分题（衔接阶段 3/4）</h3>
+<p><strong>E1.</strong> 做对比实验后总结：<code>do_sample=False</code> 跑 3 次和 <code>temperature=0.9</code> 跑 3 次，输出各有什么规律？"采样"是什么？</p>
+<blockquote>
+<p><strong>答案</strong>（做完实验写你自己的观察，参考）：do_sample=False 跑 3 次<strong>输出一字不差</strong>（贪心解码：每步都挑概率第一的词，没有随机性）；temperature=0.9 跑 3 次<strong>每次都不一样</strong>（按概率分布随机抽词，温度控制分布的"平缓/尖锐"）。采样 = 模型每步不是死选第一名，而是按概率"抽签"——创造性来自这里，胡言乱语也来自这里（温度过高）。</p>
+</blockquote>
+<p><strong>E2.</strong> 下面是一条 alpaca 格式微调样本（.jsonl 中的一行），回答三个字段各是什么、它和 C2 里 messages 列表的对应关系：</p>
+<pre><code class="language-json">{&quot;instruction&quot;: &quot;把下面的话翻译成文言文&quot;, &quot;input&quot;: &quot;今天天气真好&quot;, &quot;output&quot;: &quot;今日天朗气清&quot;}
+</code></pre>
+<blockquote>
+<p><strong>答案</strong>：<code>instruction</code> = 任务指令（告诉模型干什么）；<code>input</code> = 任务的输入内容（可以为空字符串）；<code>output</code> = 期望模型给出的标准答案。对应关系：instruction+input 拼起来 ≈ 一条 user 消息，output ≈ 一条 assistant 消息——<strong>微调数据集本质上就是"成千上万条整理好的 messages 对话"</strong>，训练就是让模型的回答向 output 靠拢。看到这里你就明白为什么毕业题练的是 messages 结构了。</p>
+</blockquote>
+<hr />
+<h3 id="_2">批改与下一步</h3>
+<ul>
+<li><strong>B + C 组全对</strong> + 实验 3 跑通 → 阶段 2 毕业，告诉我，开阶段 3（概念补课：LoRA/SFT/量化/数据集格式——你会发现自己已经在实操里见过它们一半了）；</li>
+<li>C3 的三个错误全找到 → 你已经有了基本的代码排错眼力，这个能力在微调调试阶段值钱；</li>
+<li>E2 能答上来 → 提前摸到了阶段 4 的门。</li>
+</ul></div>
+    </article>
+
+    <nav class="learn-pager" aria-label="章节导航"><a href="/learn/qwen-s2-lab.html"><span class="lp-dir">← 上一篇 · 阶段 2 · 代码加载模型</span><span class="lp-title">阶段 2 实验手册：Base vs Instruct 与采样参数</span></a><a href="/learn/qwen-s3-concepts.html" style="text-align:right;"><span class="lp-dir">下一篇 · 阶段 3 · 概念补课 →</span><span class="lp-title">阶段 3 教材：微调世界的行话地图</span></a></nav>
+
+    <section class="note-comments" aria-label="讨论与纠错">
+      <h2>💬 讨论与纠错</h2>
+      <p class="note-comments-hint">发现错误、有补充？评论区由 GitHub Discussions 驱动。
+        打不开就<a href="https://github.com/sdh0219/susu-tools/discussions" target="_blank" rel="noopener">直接去仓库讨论 →</a></p>
+      <div id="comments"></div>
+    </section>
+  </div></section>
+  </main>
+
+  <footer class="footer"><div class="container"><p>© 2026 Susu · 所有工具永久免费 · ＼(^o^)／</p></div></footer>
+
+  <script src="/assets/js/main.js"></script>
+  <script defer src="/assets/js/starfield.js"></script>
+  <script defer src="/assets/js/anime-ui.js"></script>
+  <script defer src="/assets/js/extras.js"></script>
+  <script defer src="/assets/js/comments.js"></script>
+  <script defer src="/assets/js/reader-ux.js"></script>
+  
+</body>
+</html>

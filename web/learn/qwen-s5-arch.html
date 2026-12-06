@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>阶段 5 深水区（上）：网络架构与后训练 - 学习中心 - Susu</title>
+  <meta name="description" content="大模型从零到微调（Qwen 实战线） · 阶段 5 · 视觉模型与深水区：零件级拆解 GQA、RoPE、SwiGLU、MoE，以及 SFT / RLHF / DPO / GRPO / 蒸馏。">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="阶段 5 深水区（上）：网络架构与后训练 - Susu 学习中心">
+  <meta property="og:url" content="https://susu-2x9.pages.dev/learn/qwen-s5-arch.html">
+  <meta property="og:image" content="https://susu-2x9.pages.dev/assets/img/og-cover.jpg">
+  <meta property="og:description" content="大模型从零到微调（Qwen 实战线） · 阶段 5 · 视觉模型与深水区：零件级拆解 GQA、RoPE、SwiGLU、MoE，以及 SFT / RLHF / DPO / GRPO / 蒸馏。">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://susu-2x9.pages.dev/learn/qwen-s5-arch.html">
+  <link rel="alternate" type="application/rss+xml" title="工具随笔 RSS" href="https://susu-2x9.pages.dev/rss.xml">
+  <link rel="stylesheet" href="/assets/css/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌸</text></svg>">
+  <script>(function(){document.documentElement.className+=' js';try{var t=localStorage.getItem('susu-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}})();</script>
+  <style>
+    .note-toc { background: var(--bg-secondary); border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 18px 22px; margin: 20px 0 26px; }
+    .note-toc-title { font-size: .95rem; font-weight: 600; color: var(--text-primary); margin-bottom: 10px; }
+    .note-toc ul { list-style: none; margin: 0; padding: 0; }
+    .note-toc ul ul { padding-left: 1.3em; margin-top: 4px; }
+    .note-toc li { margin-bottom: 5px; font-size: .92rem; }
+    .note-toc a { color: var(--text-secondary); }
+    .note-toc a:hover { color: var(--accent-purple); }
+    .note-toc .toc-l1 > a { color: var(--text-primary); font-weight: 600; }
+    .essay-body { overflow-wrap: anywhere; }
+    .essay-body h2 { margin: 30px 0 14px; padding-bottom: 8px; border-bottom: 1px solid var(--border-color); }
+    .essay-body h3 { margin: 24px 0 10px; }
+    .essay-body h4 { margin: 18px 0 8px; }
+    .essay-body ul, .essay-body ol { margin: 0 0 14px 1.6em; }
+    .essay-body li { margin-bottom: 6px; color: var(--text-soft); font-size: .95rem; line-height: 1.85; }
+    .essay-body a { color: var(--accent-blue); }
+    .essay-body a:hover { text-decoration: underline; }
+    .essay-body strong { color: var(--text-primary); }
+    .essay-body blockquote { margin: 0 0 16px; padding: 10px 16px; border-left: 3px solid var(--accent-purple); background: var(--bg-secondary); border-radius: 0 8px 8px 0; color: var(--text-secondary); }
+    .essay-body blockquote p { font-size: .92rem; margin-bottom: 6px; }
+    .essay-body hr { border: 0; border-top: 1px solid var(--border-color); margin: 26px 0; }
+    .essay-body code { font-family: Consolas, 'JetBrains Mono', Menlo, monospace; font-size: .88em; background: var(--bg-secondary); border: 1px solid var(--border-color); border-radius: 6px; padding: 1px 6px; color: var(--accent-orange); }
+    .essay-body pre { background: #10131a; border: 1px solid var(--border-color); border-radius: 10px; padding: 16px 18px; overflow-x: auto; margin: 0 0 16px; line-height: 1.6; }
+    .essay-body pre code { background: none; border: 0; padding: 0; color: #d7dce5; font-size: .88rem; }
+    .essay-body .math-block { background: var(--bg-secondary); border: 1px solid var(--border-color); border-radius: 10px; padding: 14px 18px; margin: 0 0 16px; overflow-x: auto; text-align: center; font-family: 'Cambria Math', 'STIX Two Math', 'Times New Roman', serif; font-size: 1rem; color: var(--text-primary); }
+    .essay-body table { display: table; min-width: 100%; border-collapse: collapse; margin: 0; font-size: .9rem; }
+    .essay-body .table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 0 0 16px; border-radius: 10px; }
+    .essay-body .table-scroll table { margin: 0; }
+    .essay-body th, .essay-body td { overflow-wrap: anywhere; border: 1px solid var(--border-color); padding: 8px 12px; text-align: left; vertical-align: top; }
+    .essay-body th { background: var(--bg-secondary); color: var(--text-primary); font-weight: 600; }
+    .essay-body tbody tr:nth-child(even) { background: rgba(128, 128, 128, 0.06); }
+    .katex-mathml { position: absolute; clip: rect(1px, 1px, 1px, 1px); width: 1px; height: 1px; overflow: hidden; }
+    .learn-pager { display: flex; justify-content: space-between; gap: 14px; margin-top: 28px; flex-wrap: wrap; }
+    .learn-pager a { flex: 1 1 220px; padding: 14px 18px; background: var(--bg-card); border: 1px solid var(--border-color); border-radius: var(--radius-md); text-decoration: none; transition: var(--transition); }
+    .learn-pager a:hover { border-color: var(--accent-purple); transform: translateY(-2px); }
+    .learn-pager .lp-dir { display: block; font-size: .78rem; color: var(--text-muted); margin-bottom: 4px; }
+    .learn-pager .lp-title { display: block; font-size: .95rem; font-weight: 600; color: var(--text-primary); }
+    @media (max-width: 768px) {
+      .essay-body .table-scroll { overflow: visible; }
+      .essay-body table { display: block; min-width: 0; font-size: .85rem; }
+      .essay-body thead { display: none; }
+      .essay-body tbody, .essay-body tr, .essay-body td { display: block; }
+      .essay-body tr { border: 1px solid var(--border-color); border-radius: 10px; margin: 0 0 12px; padding: 4px 0; background: var(--bg-secondary); }
+      .essay-body td { border: 0; padding: 6px 12px; }
+      .essay-body td[data-label]::before { content: attr(data-label); display: block; color: var(--text-muted); font-size: .75rem; font-weight: 600; margin-bottom: 2px; }
+      .essay-body td:first-child { font-weight: 600; color: var(--text-primary); font-size: .92rem; }
+      .essay-body td:first-child::before { display: none; }
+      .essay-body pre { white-space: pre-wrap; word-break: break-word; }
+      .essay-body table code { white-space: normal; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主内容</a>
+  <nav class="nav" id="nav"><div class="container">
+    <a href="/index.html" class="nav-logo">Susu</a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="/index.html">首页</a></li>
+      <li><a href="/works.html">作品</a></li>
+      <li><a href="/study.html" class="active" aria-current="page">学习</a></li>
+      <li><a href="/tools.html">工具</a></li>
+      <li><a href="/gallery.html">画廊</a></li>
+      <li><a href="/blog.html">随笔</a></li>
+      <li><a href="/contribute.html">社区</a></li>
+    </ul>
+    <div class="nav-right">
+      <a class="qr-btn" href="/qr.html" title="扫码打开" aria-label="扫码打开">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><path d="M14 14h3v3h-3zM20 14v2M20 19v1M17 20h.01"/></svg>
+      </a>
+      <button class="theme-toggle" id="themeToggle" aria-label="切换主题" title="切换主题">☀️</button>
+      <button class="nav-toggle" id="navToggle" type="button" aria-label="打开菜单" aria-expanded="false" aria-controls="navLinks"><span></span><span></span><span></span></button>
+    </div>
+  </div></nav>
+
+  <main id="main">
+  <section class="blog-hero"><div class="container"><div class="section-header">
+    <div class="section-tag">阶段 5 · 视觉模型与深水区</div>
+    <h1 class="section-title">阶段 5 深水区（上）：网络架构与后训练</h1>
+    <p class="section-desc">大模型从零到微调（Qwen 实战线） · <a href="/learn/qwen-s5-arch.md">下载 Markdown</a> · <a href="/learn/track.html?t=qwen-finetune">← 返回专题目录</a> · <a href="/study.html">学习中心</a></p>
+  </div></div></section>
+
+  <section class="essays"><div class="container">
+    <article class="essay note-page">
+      <div class="essay-head">
+        <span class="essay-num" aria-hidden="true">📖</span>
+        <div class="essay-title-wrap"><h2>阶段 5 深水区（上）：网络架构与后训练</h2>
+        <div class="essay-meta"><span>深水区教材</span><span>阅读约 18 分钟</span></div></div>
+      </div>
+      <nav class="note-toc" aria-label="本页目录"><div class="note-toc-title" aria-hidden="true">📑 本页目录</div><ul><li><a href="#0">第 0 章：小白预备课（读这册之前，先把五个词变成生活常识）</a></li><li><a href="#1-transformer-05b">第 1 章：Transformer 零件全解（解剖台 = 你自己的 0.5B）</a><ul><li><a href="#11-configjson">1.1 全景流水线（对照 config.json 逐个数）</a></li><li><a href="#12-qkv">1.2 自注意力：Q、K、V 三兄弟</a></li><li><a href="#13-gqa">1.3 GQA：你模型里最划算的一笔省法</a></li><li><a href="#14-ffnswiglu">1.4 FFN：SwiGLU 两层&quot;加工车间&quot;</a></li><li><a href="#15-rmsnorm">1.5 RMSNorm：为什么要归一化</a></li><li><a href="#16-rope">1.6 RoPE：位置从哪来</a></li><li><a href="#17-lm-head-tie_word_embeddings">1.7 LM head 与省钱细节：tie_word_embeddings</a></li><li><a href="#18-cli">1.8 参数量大头分布（和你的 CLI 日志对账）</a></li></ul></li><li><a href="#2-moeqwen">第 2 章：家族与 MoE——Qwen 产品线怎么长出来的</a><ul><li><a href="#21-dense">2.1 稠密（dense）家族</a></li><li><a href="#22-moe-ffn">2.2 MoE：把 FFN 换成专家车队</a></li><li><a href="#23-qwen3">2.3 Qwen3 时代的架构增量（据官方公开资料）</a></li></ul></li><li><a href="#3">第 3 章：后训练全景——&quot;怎么训练&quot;的完整答案</a><ul><li><a href="#31-3-a1">3.1 模型一生的三个阶段（比阶段 3 A1 更细）</a></li><li><a href="#32-sft">3.2 SFT 的机器级机制（你已经跑过两轮了）</a></li><li><a href="#33-rlhf-q38">3.3 RLHF 完整流水线（Q38 的加深版）</a></li><li><a href="#34-dpo-rm-rl">3.4 DPO：把 RM 和 RL 塌缩成一条损失</a></li><li><a href="#35-rlaifai">3.5 RLAIF：把&quot;人类反馈&quot;换成&quot;AI 反馈&quot;</a></li><li><a href="#36-rlvr-grpo">3.6 RLVR 与 GRPO：推理能力的来源</a></li><li><a href="#37-qwen3">3.7 Qwen3 的后训练配方（据公开技术报告，细节以报告为准）</a></li></ul></li><li><a href="#4">第 4 章：蒸馏——把大模型的本事&quot;抄&quot;给小模型</a><ul><li><a href="#41-logits">4.1 白盒蒸馏（logits 蒸馏）的机制</a></li><li><a href="#42">4.2 数据蒸馏（黑盒/弱定义）</a></li><li><a href="#43">4.3 四种&quot;改造&quot;的定位表（终于能放一张总账了）</a></li></ul></li><li><a href="#_1">章末自检（答案都在本章里）</a></li></ul></nav>
+      <div class="essay-body"><h2 id="5-qwen">阶段 5 深水区（上）：网络架构与后训练——把 Qwen 拆到零件级</h2>
+<blockquote>
+<p><strong>定位</strong>：三站视觉实战之外的理论主课，正面回答你点名的问题——<strong>网络架构、后训练（怎么训）、蒸馏、RLHF/RLAIF</strong>。
+<strong>证据原则</strong>：所有关键数字取自你磁盘上的 <code>models/Qwen2.5-0.5B-Instruct/config.json</code>（2026-10-12 实测读取），不凭印象；厂商级训练配方标注"以官方技术报告为准"。
+<strong>前置</strong>：阶段 3 概念补课（Q36~Q42）是本课的预告片，这里是正片。</p>
+</blockquote>
+<hr />
+<h3 id="0">第 0 章：小白预备课（读这册之前，先把五个词变成生活常识）</h3>
+<blockquote>
+<p>这一章假设你<strong>只会加法和乘法</strong>。读完第 0 章再进第 1 章，速度反而更快。</p>
+</blockquote>
+<p><strong>① 向量 = 用一串数字描述一个东西。</strong> 描述一个人可以用（身高 175，体重 65，年龄 20）三个数——这就是一个 3 维向量。模型里每个字都用 896 个数来描述（896 维向量），数字越多描述越细。这 896 个数你可以想象成"这个字的身份卡"。</p>
+<p><strong>② 矩阵 = 一张数字表格，作用是"把一串数变成另一串数"的机器。</strong> 把身份卡喂进表格，出来一张新身份卡——"加工了一次"。模型里几十亿个参数，绝大部分就藏在一张张这样的表格里。</p>
+<p><strong>③ 点积 = 给两张身份卡打"匹配分"。</strong> 两串数对齐相乘再全部加起来，得一个数：分高 = 两人像，分低 = 不像。（注意力的本质就是给所有词两两打匹配分。）</p>
+<p><strong>④ 参数 = 模型里可调旋钮的总数。</strong> 你的 0.5B 模型有 4.94 亿个旋钮，每个旋钮上有一个当前读数——这个读数叫<strong>权重</strong>。所谓"模型文件 1GB"，就是这 4.94 亿个读数的记录本。</p>
+<p><strong>⑤ 训练 = 自动拧旋钮。</strong> 拿一道题让模型答，答错了就知道每个旋钮"该往哪边拧多少"（这个方向提示叫<strong>梯度</strong>），拧一点点，再答下一道。重复几百万次——预训练就是这么朴素的一件事。</p>
+<blockquote>
+<p>一句话祛魅：<strong>"神经网络"就是一个巨大无比的"输入文字 → 几百次数字加工 → 输出文字"的函数</strong>，没有任何神秘零件。后面所有章节只是在讲"加工流水线长什么样、怎么搭、怎么拧"。</p>
+</blockquote>
+<p><strong>📖 本册黑话速查卡</strong>（遇到看不懂的词回这里查）：</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>黑话</th>
+<th>白话</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="黑话">token</td>
+<td data-label="白话">模型的"字"（可能是字、词或半个词），文字的最小零件</td>
+</tr>
+<tr>
+<td data-label="黑话">张量</td>
+<td data-label="白话">多层叠加的数字表格（1 层=向量，2 层=矩阵，更多层=张量），"装箱"装的就是它</td>
+</tr>
+<tr>
+<td data-label="黑话">维度 (dim)</td>
+<td data-label="白话">一串数有几个数（896 个数 = 896 维）</td>
+</tr>
+<tr>
+<td data-label="黑话">embedding</td>
+<td data-label="白话">查表把每个 token 换成它的身份卡（一串数）</td>
+</tr>
+<tr>
+<td data-label="黑话">注意力</td>
+<td data-label="白话">每个词给其他所有词打匹配分，按分数高低"看"它们</td>
+</tr>
+<tr>
+<td data-label="黑话">FFN</td>
+<td data-label="白话">每层里的"加工车间"，知识大部分存在这里</td>
+</tr>
+<tr>
+<td data-label="黑话">loss</td>
+<td data-label="白话">这次答错的程度（数字越小答得越好）</td>
+</tr>
+<tr>
+<td data-label="黑话">优化器</td>
+<td data-label="白话">负责按梯度拧旋钮的"技工"</td>
+</tr>
+<tr>
+<td data-label="黑话">冻结</td>
+<td data-label="白话">把某些旋钮锁死不许训练（LoRA 就是锁死原著只留小便签）</td>
+</tr>
+<tr>
+<td data-label="黑话">SFT/RLHF/DPO</td>
+<td data-label="白话">三种"教模型好好干活"的训练法，第 3 章逐个拆</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h3 id="1-transformer-05b">第 1 章：Transformer 零件全解（解剖台 = 你自己的 0.5B）</h3>
+<h4 id="11-configjson">1.1 全景流水线（对照 config.json 逐个数）</h4>
+<p>一个 token 从进入到输出，走过的完整路：</p>
+<pre><code>token id（0~151935 的整数）
+   ↓ 查表（embedding 矩阵：151936 行 × 896 维）
+896 维向量
+   ↓ 重复 24 次（num_hidden_layers: 24）
+   │   ┌─ RMSNorm → 自注意力（带 GQA）→ ⊕残差
+   │   └─ RMSNorm → FFN（SwiGLU）→ ⊕残差
+   ↓ 最后过一次 RMSNorm
+896 维向量
+   ↓ LM head：896 → 151936（给词表里每个词打分）
+151936 个 logits → softmax → 下一个 token 的概率分布
+</code></pre>
+<p>config.json 里每个字段现在都有了着落：<code>hidden_size: 896</code>（每层的"走廊宽度"）、<code>num_hidden_layers: 24</code>（楼层数）、<code>vocab_size: 151936</code>（词典厚度）。</p>
+<h4 id="12-qkv">1.2 自注意力：Q、K、V 三兄弟</h4>
+<p>注意力做的事一句话：<strong>每个 token 环顾四周，决定该"看"谁几分</strong>。机制：</p>
+<ol>
+<li>每个 token 的 896 维向量分别乘三个投影矩阵，变出三种身份：<strong>Q</strong>（我在找什么）、<strong>K</strong>（我是什么标签）、<strong>V</strong>（我实际携带的信息）；</li>
+<li>每个头里算 <code>softmax(QKᵀ/√64)·V</code>——Q 和所有 K 做点积得注意力分数，除以 <strong>√64</strong>（head_dim=64，896÷14头；除以 √d 是防止点积随维度变大、softmax 饱和）；</li>
+<li><strong>因果掩码</strong>：每个 token 只许看它自己和它前面的（这就是"自回归"在结构层的样子——未来的 token 一律mask 掉）；</li>
+<li>加权求和 V，拼回 896 维，再过输出投影。</li>
+</ol>
+<h4 id="13-gqa">1.3 GQA：你模型里最划算的一笔省法</h4>
+<p>config 实测：<code>num_attention_heads: 14</code>（Q 头），<code>num_key_value_heads: 2</code>（KV 头）——<strong>14 个 Q 头共享 2 组 K/V</strong>。这就是 GQA（分组查询注意力）：</p>
+<ul>
+<li>光谱：MHA（每个 Q 头配一套 KV，最贵）→ <strong>GQA</strong>（一组 KV 服务多个 Q 头，折中）→ MQA（全体共享 1 套，最省但掉点）；</li>
+<li>直接收益：KV cache 体积<strong>缩小 7 倍</strong>（14÷2）——深水区（下）算 KV cache 账时你会用到这个数；</li>
+<li>为什么敢省：研究发现 K/V 的"标签功能"冗余度高，多组 Q 共享少量 K/V 几乎不掉点——Qwen 全系标配。</li>
+</ul>
+<h4 id="14-ffnswiglu">1.4 FFN：SwiGLU 两层"加工车间"</h4>
+<p><code>hidden_act: "silu"</code>、<code>intermediate_size: 4864</code>：</p>
+<pre><code>896 →（gate 投影）→ silu 激活 ┐
+896 →（up 投影）──────────────┴→ 相乘 →（down 投影）→ 896
+</code></pre>
+<p>三条 896×4864 的通道（gate/up/down）。FFN 占每层参数的大头（约 13.1M/层 vs 注意力约 1.8M/层）——<strong>模型的知识大部分存在 FFN 里</strong>（阶段 3 讲过的"知识储层"）。宽比 4864/896≈5.4，是 Qwen 给小模型特意加宽的容量配置（不同模型比例不同，不是通用常数）。</p>
+<h4 id="15-rmsnorm">1.5 RMSNorm：为什么要归一化</h4>
+<p><code>rms_norm_eps: 1e-06</code>。训练时各层输出的数值尺度会漂移，越叠越离谱；Norm 把每层输出拉回稳定区间，24 层才叠得起来。Qwen 用 <strong>RMSNorm</strong>（只除以均方根、不减均值）且放在子层<strong>之前</strong>（pre-norm）——比 LayerNorm 少计算、比 post-norm 训练更稳，是当代 LLM 标配。</p>
+<h4 id="16-rope">1.6 RoPE：位置从哪来</h4>
+<p>注意力本身是"无序"的（打乱 token 顺序结果不变），必须注入位置信息。Qwen 用 <strong>RoPE（旋转位置编码）</strong>：把 Q/K 向量按位置旋转不同角度，这样 Q·K 点积只依赖<strong>相对位置</strong>。config 里 <code>rope_theta: 1000000.0</code> 是旋转的"基准频率"——百万级的大 theta 让低频分量转得极慢，<strong>这是它能把上下文拉长到 32K（<code>max_position_embeddings: 32768</code>）并外推更长的底气</strong>。你在 WebUI 见过的"RoPE scaling"下拉框，就是调这套外推策略的开关。</p>
+<h4 id="17-lm-head-tie_word_embeddings">1.7 LM head 与省钱细节：tie_word_embeddings</h4>
+<p><code>tie_word_embeddings: true</code>——0.5B 这种小模型把<strong>输入 embedding 矩阵和输出 LM head 共用同一份权重</strong>（转置复用），省下 1.36 亿参数。大模型（7B+）参数充裕就不 tie 了。</p>
+<h4 id="18-cli">1.8 参数量大头分布（和你的 CLI 日志对账）</h4>
+<p>粗算：embedding≈1.36 亿，24 层 ×（注意力≈1.84M + FFN≈13.07M + norms）≈3.58 亿 → 合计 ≈4.94 亿。<strong>你在 Colab CLI 日志里见过的 <code>all params: 494,032,768</code> 就是这么堆出来的</strong>（细节口径略有出入属正常）。顺带接上 Q42 训练账本：全量微调时这 4.94 亿每个都要梯度+优化器状态——这就是为什么 LoRA 只训便签。</p>
+<p><strong>动手验证</strong>（可选）：<code>python -c "from transformers import AutoModelForCausalLM; m=AutoModelForCausalLM.from_pretrained(r'~/Qwen/models\Qwen2.5-0.5B-Instruct'); print(m)"</code> ——打印出的 <code>q_proj/k_proj/v_proj/o_proj/gate_proj/up_proj/down_proj</code> 就是本章每个零件的注册名。</p>
+<hr />
+<h3 id="2-moeqwen">第 2 章：家族与 MoE——Qwen 产品线怎么长出来的</h3>
+<h4 id="21-dense">2.1 稠密（dense）家族</h4>
+<p>0.5B→7B→32B……<strong>同一套零件（本章那四件套）按比例放大</strong>：层数更多、走廊更宽、头更多。你解剖的 0.5B 和 72B 的架构图本质上是同一张，只是尺寸不同。</p>
+<h4 id="22-moe-ffn">2.2 MoE：把 FFN 换成专家车队</h4>
+<p>MoE 模型把每层的 FFN 换成 N 个"专家 FFN"+ 一个<strong>路由器</strong>：每个 token 只选 top-k 个专家干活。Qwen3-30B-A3B：总参 30B、每 token 只激活约 3B（Q36）。两个加深点：</p>
+<ul>
+<li><strong>省算力不省内存</strong>（Q36 复习）：没被选中的专家也完整躺在文件里；</li>
+<li><strong>负载均衡损失</strong>：训练时要额外加一项"惩罚"，防止路由器偷懒总选同几个专家（否则其他专家荒废，车队名存实亡）——这是 MoE 训练比 dense 多出来的心思。</li>
+</ul>
+<h4 id="23-qwen3">2.3 Qwen3 时代的架构增量（据官方公开资料）</h4>
+<ul>
+<li><strong>QK-Norm</strong>：在 Q/K 投影后再加一层归一化，训练大模型更稳；</li>
+<li><strong>thinking / non-thinking 双模式</strong>：同一个模型两种回答风格（深水区后训练章讲它怎么训出来的）；</li>
+<li>上下文 32K 原生、可外推 128K+；视觉版（Qwen3-VL）另有 DeepStack 等增量（深水区下第 4 章）。</li>
+</ul>
+<hr />
+<h3 id="3">第 3 章：后训练全景——"怎么训练"的完整答案</h3>
+<h4 id="31-3-a1">3.1 模型一生的三个阶段（比阶段 3 A1 更细）</h4>
+<ol>
+<li><strong>预训练</strong>：万卡集群读万亿 token，目标只有一个——预测下一个词。产出 base 模型（你的 ContentLoaded 复读机就是纯预训练产物）；</li>
+<li><strong>中期训练/退火</strong>：收尾阶段混入更高质量数据、长文本、推理类数据，把"读过量"转成"读得好"（各家叫法和配比不同）；</li>
+<li><strong>后训练（post-training）</strong>：SFT + 各类偏好对齐——<strong>模型从"会接话"变成"有用、听话、会推理"的全过程</strong>。你要接手的第三方模型，大概率就是在某家 base 上重做第 3 步。</li>
+</ol>
+<h4 id="32-sft">3.2 SFT 的机器级机制（你已经跑过两轮了）</h4>
+<p>训练框架拿到 identity.json 后干的事：</p>
+<ul>
+<li>拼接成对话序列（apply_chat_template）→ <strong>loss mask</strong>：只在 assistant 答案部分计算损失，问题部分不算（不然模型会"学着出题"而不是"学着答题"）；</li>
+<li><strong>teacher forcing</strong>：预测第 n 个答案 token 时，喂给它的是标准答案的真实前缀（不是模型自己生成的）——训练稳定但和推理时有偏差（训练用标准答案、推理用自己的输出），这个落差叫 exposure bias，是后训练要继续 RL 的原因之一；</li>
+<li>交叉熵损失、多轮遍历（你的 epochs）、AdamW 更新。
+<strong>你对账过的 checkpoint-18、loss 2.9→2.1，全部发生在这套机制里。</strong></li>
+</ul>
+<h4 id="33-rlhf-q38">3.3 RLHF 完整流水线（Q38 的加深版）</h4>
+<ol>
+<li><strong>SFT 起步</strong>：先教会基本对话格式；</li>
+<li><strong>训练奖励模型（RM）</strong>：人类对同一问题的多个回答<strong>排序</strong>，RM 学会给回答打分（排序比绝对打分更可靠——人说不清 8 分还是 9 分，但分得清哪个好）；损失函数基于 Bradley-Terry 配对思想；</li>
+<li><strong>PPO 强化学习</strong>：模型（actor）生成回答 → RM 打分 → 用分数当奖励更新模型。旁边站着三个"监工"：<strong>参考模型</strong>（冻结的 SFT 版，算 KL 惩罚防止模型跑飞变成胡言乱语刷分）、<strong>价值模型</strong>（估计每个位置的长期收益，降方差）。四个模型同时在显存里——<strong>这就是 RLHF 贵的账本根源</strong>（Q38 说的"4 个模型"现在你能叫出每个的名字和职责）。</li>
+</ol>
+<h4 id="34-dpo-rm-rl">3.4 DPO：把 RM 和 RL 塌缩成一条损失</h4>
+<p>Q38 讲过表层，这里给机制：DPO 的洞察是"RM 的本质是从偏好对里学排序，那可以直接用偏好对优化策略"。拿同一个 prompt 的<strong>好答案 y_w 和差答案 y_l</strong>，直接最大化两者相对参考模型的似然差。<strong>省掉</strong> RM 训练 + 在线采样 + 价值模型，显存账从"4 模型"变"2 模型"（actor + ref）。代价：离线（只能学人类给过的对比数据，不能像 RL 那样边生成边探索）。</p>
+<h4 id="35-rlaifai">3.5 RLAIF：把"人类反馈"换成"AI 反馈"</h4>
+<p>RLHF 里最贵的不是算力，是<strong>人类标注</strong>。RLAIF 用强模型代替人类打分/排序（Constitutional AI 思路：先给 AI 一部"宪法"原则，让它按原则批评和修改回答，再拿这些偏好训练）。账本：成本骤降、可无限扩展；风险：AI 评审员的偏见会被继承进学生模型。实践中常是<strong>混合</strong>：关键领域人类把关、长尾 AI 批量产。</p>
+<h4 id="36-rlvr-grpo">3.6 RLVR 与 GRPO：推理能力的来源</h4>
+<p>数学和代码题的奖励<strong>不需要人类偏好，可以机器自动验证</strong>（答案对不对、测试过不过）——这叫 RLVR（可验证奖励 RL）。这类 RL 常用 <strong>GRPO</strong> 一类算法：每个 prompt 采样一组（比如 8 个）回答，用<strong>组内平均分当基线</strong>算每个回答的优势（比组均分好就是正、差就是负），从而<strong>砍掉了价值模型</strong>。Qwen3、DeepSeek-R1 的"思考链"能力主要由此炼成——<strong>thinking 模式不是提示词魔法，是 RL 训出来的行为</strong>。</p>
+<h4 id="37-qwen3">3.7 Qwen3 的后训练配方（据公开技术报告，细节以报告为准）</h4>
+<p>四阶段：① 长 CoT 冷启动 SFT（先教会"想"的格式）→ ② 推理 RL（数学/代码可验证奖励，GRPO 类）→ ③ thinking 模式融合（把会思考的模型和普通对话能力合并，支持双模式开关）→ ④ 通用 RL（有用性/安全性等人类与 AI 混合偏好）。<strong>你未来接手模型时，第一件事就是问清它停在这条流水线的哪一站。</strong></p>
+<hr />
+<h3 id="4">第 4 章：蒸馏——把大模型的本事"抄"给小模型</h3>
+<h4 id="41-logits">4.1 白盒蒸馏（logits 蒸馏）的机制</h4>
+<p>大模型（老师）对小模型（学生）的每一份输出，教的不是"正确答案"这个硬标签，而是<strong>老师完整的概率分布</strong>（soft targets）：</p>
+<ul>
+<li>用温度 T 把老师的分布"加热"——比如"猫 0.7 / 狗 0.2 / 狼 0.05"这组<strong>暗知识</strong>（狗比狼像猫多了）在硬标签里全丢了，在软标签里全在；</li>
+<li>学生用 KL 散度去逼近这份软分布，学的是老师的"判断方式"而不只是答案；</li>
+<li>进阶做法（on-policy，Qwen3 公开报告用的路线）：<strong>学生自己采样句子，老师在线给这些句子打软标签</strong>——学生练的是自己会写出来的句子，纠正自己的错误，而不是抄老师的作业本。</li>
+</ul>
+<h4 id="42">4.2 数据蒸馏（黑盒/弱定义）</h4>
+<p>不碰 logits，直接让老师<strong>生成 SFT 教材</strong>喂学生——你将来给垂直领域造数据时用的就是这招（便宜、可量产，但学不到概率级的暗知识）。</p>
+<h4 id="43">4.3 四种"改造"的定位表（终于能放一张总账了）</h4>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>手段</th>
+<th>动的是什么</th>
+<th>产物</th>
+<th>何时用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="手段"><strong>蒸馏</strong></td>
+<td data-label="动的是什么">抄老师的能力分布</td>
+<td data-label="产物">一个更小的新模型</td>
+<td data-label="何时用">端侧部署、降本、要"小而全"</td>
+</tr>
+<tr>
+<td data-label="手段"><strong>量化</strong></td>
+<td data-label="动的是什么">压数值精度（不学新东西）</td>
+<td data-label="产物">同一模型的小文件</td>
+<td data-label="何时用">显存/内存不够（Q40、你玩过的 Q4_K_M）</td>
+</tr>
+<tr>
+<td data-label="手段"><strong>剪枝</strong></td>
+<td data-label="动的是什么">删结构（层/头/通道）</td>
+<td data-label="产物">瘦身模型（常需再训练恢复）</td>
+<td data-label="何时用">极限压缩、结构级冗余</td>
+</tr>
+<tr>
+<td data-label="手段"><strong>LoRA 微调</strong></td>
+<td data-label="动的是什么">外挂能力便签（原著不动）</td>
+<td data-label="产物">adapter 文件</td>
+<td data-label="何时用">教新行为/新身份（你已亲训两轮）</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h3 id="_1">章末自检（答案都在本章里）</h3>
+<ol>
+<li>你的 0.5B 有 14 个注意力头却只有 2 组 KV 头，省了什么、省了多少？（GQA；KV cache ×7）</li>
+<li><code>rope_theta: 1000000</code> 为什么有利于长上下文？（低频转得慢、外推远）</li>
+<li>SFT 的 loss mask 在防什么？（防模型学着"出题"而不是"答题"）</li>
+<li>PPO 的四个模型各叫什么、谁冻结谁更新？（actor 更新；ref/reward/value 监工，ref 冻结）</li>
+<li>GRPO 砍掉了谁？（价值模型——用组内均值当基线）</li>
+<li>蒸馏和量化都在"变小"，本质区别是什么？（蒸馏换了个更小的模型学能力；量化是同一个模型压数值）</li>
+</ol>
+<blockquote>
+<p>下一册《深水区（下）》：这些零件拼好后，<strong>推理时怎么跑得快（KV cache/FlashAttention/vLLM/投机解码）</strong>、<strong>微调的所有姿势（PEFT 全家福）</strong>、<strong>多模态家族全景</strong>。</p>
+</blockquote></div>
+    </article>
+
+    <nav class="learn-pager" aria-label="章节导航"><a href="/learn/qwen-s5-vl.html"><span class="lp-dir">← 上一篇 · 阶段 5 · 视觉模型与深水区</span><span class="lp-title">阶段 5 教材：视觉大模型（Qwen3-VL）三站实战</span></a><a href="/learn/qwen-s5-accel.html" style="text-align:right;"><span class="lp-dir">下一篇 · 阶段 5 · 视觉模型与深水区 →</span><span class="lp-title">阶段 5 深水区（下）：推理加速与高效微调全景</span></a></nav>
+
+    <section class="note-comments" aria-label="讨论与纠错">
+      <h2>💬 讨论与纠错</h2>
+      <p class="note-comments-hint">发现错误、有补充？评论区由 GitHub Discussions 驱动。
+        打不开就<a href="https://github.com/sdh0219/susu-tools/discussions" target="_blank" rel="noopener">直接去仓库讨论 →</a></p>
+      <div id="comments"></div>
+    </section>
+  </div></section>
+  </main>
+
+  <footer class="footer"><div class="container"><p>© 2026 Susu · 所有工具永久免费 · ＼(^o^)／</p></div></footer>
+
+  <script src="/assets/js/main.js"></script>
+  <script defer src="/assets/js/starfield.js"></script>
+  <script defer src="/assets/js/anime-ui.js"></script>
+  <script defer src="/assets/js/extras.js"></script>
+  <script defer src="/assets/js/comments.js"></script>
+  <script defer src="/assets/js/reader-ux.js"></script>
+  
+</body>
+</html>

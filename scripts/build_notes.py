@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""build_notes.py — 把 1_learning/rivew-应大 下的复习笔记转成静态站点页面。
+"""build_notes.py — 把 3_coursework/2026-autumn 下的复习笔记转成静态站点页面。
 
 用法:
     python scripts/build_notes.py [--source DIR] [--out DIR]
 
-默认源目录:  <仓库>/../../1_learning/rivew-应大  (仓库外, 只读)
+默认源目录:  <仓库>/../../3_coursework/2026-autumn  (仓库外, 只读)
 默认输出:    <仓库>/web/notes/{slug}.html + {slug}.md (md 原样拷贝, 供下载)
 重复运行幂等: 输出不依赖时间戳, 内容只由源文件决定。
 
@@ -25,7 +25,7 @@ from pathlib import Path
 import markdown
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
-DEFAULT_SOURCE = REPO_ROOT.parent.parent / "1_learning" / "rivew-应大"
+DEFAULT_SOURCE = REPO_ROOT.parent.parent / "3_coursework" / "2026-autumn"
 DEFAULT_OUT = REPO_ROOT / "web" / "notes"
 
 # slug / 课程名 —— 见任务说明
@@ -295,6 +295,7 @@ PAGE_TEMPLATE = """<!DOCTYPE html>
   <script defer src="/assets/js/anime-ui.js"></script>
   <script defer src="/assets/js/extras.js"></script>
   <script defer src="/assets/js/comments.js"></script>
+  <script defer src="/assets/js/reader-ux.js"></script>
   {{HEAD_EXTRA}}
 </body>
 </html>

@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>阶段 5 教材：视觉大模型（Qwen3-VL）三站实战 - 学习中心 - Susu</title>
+  <meta name="description" content="大模型从零到微调（Qwen 实战线） · 阶段 5 · 视觉模型与深水区：从 Ollama 跑视觉模型、transformers 解剖图像 token 到 Colab LoRA 微调。">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="阶段 5 教材：视觉大模型（Qwen3-VL）三站实战 - Susu 学习中心">
+  <meta property="og:url" content="https://susu-2x9.pages.dev/learn/qwen-s5-vl.html">
+  <meta property="og:image" content="https://susu-2x9.pages.dev/assets/img/og-cover.jpg">
+  <meta property="og:description" content="大模型从零到微调（Qwen 实战线） · 阶段 5 · 视觉模型与深水区：从 Ollama 跑视觉模型、transformers 解剖图像 token 到 Colab LoRA 微调。">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://susu-2x9.pages.dev/learn/qwen-s5-vl.html">
+  <link rel="alternate" type="application/rss+xml" title="工具随笔 RSS" href="https://susu-2x9.pages.dev/rss.xml">
+  <link rel="stylesheet" href="/assets/css/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌸</text></svg>">
+  <script>(function(){document.documentElement.className+=' js';try{var t=localStorage.getItem('susu-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}})();</script>
+  <style>
+    .note-toc { background: var(--bg-secondary); border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 18px 22px; margin: 20px 0 26px; }
+    .note-toc-title { font-size: .95rem; font-weight: 600; color: var(--text-primary); margin-bottom: 10px; }
+    .note-toc ul { list-style: none; margin: 0; padding: 0; }
+    .note-toc ul ul { padding-left: 1.3em; margin-top: 4px; }
+    .note-toc li { margin-bottom: 5px; font-size: .92rem; }
+    .note-toc a { color: var(--text-secondary); }
+    .note-toc a:hover { color: var(--accent-purple); }
+    .note-toc .toc-l1 > a { color: var(--text-primary); font-weight: 600; }
+    .essay-body { overflow-wrap: anywhere; }
+    .essay-body h2 { margin: 30px 0 14px; padding-bottom: 8px; border-bottom: 1px solid var(--border-color); }
+    .essay-body h3 { margin: 24px 0 10px; }
+    .essay-body h4 { margin: 18px 0 8px; }
+    .essay-body ul, .essay-body ol { margin: 0 0 14px 1.6em; }
+    .essay-body li { margin-bottom: 6px; color: var(--text-soft); font-size: .95rem; line-height: 1.85; }
+    .essay-body a { color: var(--accent-blue); }
+    .essay-body a:hover { text-decoration: underline; }
+    .essay-body strong { color: var(--text-primary); }
+    .essay-body blockquote { margin: 0 0 16px; padding: 10px 16px; border-left: 3px solid var(--accent-purple); background: var(--bg-secondary); border-radius: 0 8px 8px 0; color: var(--text-secondary); }
+    .essay-body blockquote p { font-size: .92rem; margin-bottom: 6px; }
+    .essay-body hr { border: 0; border-top: 1px solid var(--border-color); margin: 26px 0; }
+    .essay-body code { font-family: Consolas, 'JetBrains Mono', Menlo, monospace; font-size: .88em; background: var(--bg-secondary); border: 1px solid var(--border-color); border-radius: 6px; padding: 1px 6px; color: var(--accent-orange); }
+    .essay-body pre { background: #10131a; border: 1px solid var(--border-color); border-radius: 10px; padding: 16px 18px; overflow-x: auto; margin: 0 0 16px; line-height: 1.6; }
+    .essay-body pre code { background: none; border: 0; padding: 0; color: #d7dce5; font-size: .88rem; }
+    .essay-body .math-block { background: var(--bg-secondary); border: 1px solid var(--border-color); border-radius: 10px; padding: 14px 18px; margin: 0 0 16px; overflow-x: auto; text-align: center; font-family: 'Cambria Math', 'STIX Two Math', 'Times New Roman', serif; font-size: 1rem; color: var(--text-primary); }
+    .essay-body table { display: table; min-width: 100%; border-collapse: collapse; margin: 0; font-size: .9rem; }
+    .essay-body .table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 0 0 16px; border-radius: 10px; }
+    .essay-body .table-scroll table { margin: 0; }
+    .essay-body th, .essay-body td { overflow-wrap: anywhere; border: 1px solid var(--border-color); padding: 8px 12px; text-align: left; vertical-align: top; }
+    .essay-body th { background: var(--bg-secondary); color: var(--text-primary); font-weight: 600; }
+    .essay-body tbody tr:nth-child(even) { background: rgba(128, 128, 128, 0.06); }
+    .katex-mathml { position: absolute; clip: rect(1px, 1px, 1px, 1px); width: 1px; height: 1px; overflow: hidden; }
+    .learn-pager { display: flex; justify-content: space-between; gap: 14px; margin-top: 28px; flex-wrap: wrap; }
+    .learn-pager a { flex: 1 1 220px; padding: 14px 18px; background: var(--bg-card); border: 1px solid var(--border-color); border-radius: var(--radius-md); text-decoration: none; transition: var(--transition); }
+    .learn-pager a:hover { border-color: var(--accent-purple); transform: translateY(-2px); }
+    .learn-pager .lp-dir { display: block; font-size: .78rem; color: var(--text-muted); margin-bottom: 4px; }
+    .learn-pager .lp-title { display: block; font-size: .95rem; font-weight: 600; color: var(--text-primary); }
+    @media (max-width: 768px) {
+      .essay-body .table-scroll { overflow: visible; }
+      .essay-body table { display: block; min-width: 0; font-size: .85rem; }
+      .essay-body thead { display: none; }
+      .essay-body tbody, .essay-body tr, .essay-body td { display: block; }
+      .essay-body tr { border: 1px solid var(--border-color); border-radius: 10px; margin: 0 0 12px; padding: 4px 0; background: var(--bg-secondary); }
+      .essay-body td { border: 0; padding: 6px 12px; }
+      .essay-body td[data-label]::before { content: attr(data-label); display: block; color: var(--text-muted); font-size: .75rem; font-weight: 600; margin-bottom: 2px; }
+      .essay-body td:first-child { font-weight: 600; color: var(--text-primary); font-size: .92rem; }
+      .essay-body td:first-child::before { display: none; }
+      .essay-body pre { white-space: pre-wrap; word-break: break-word; }
+      .essay-body table code { white-space: normal; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主内容</a>
+  <nav class="nav" id="nav"><div class="container">
+    <a href="/index.html" class="nav-logo">Susu</a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="/index.html">首页</a></li>
+      <li><a href="/works.html">作品</a></li>
+      <li><a href="/study.html" class="active" aria-current="page">学习</a></li>
+      <li><a href="/tools.html">工具</a></li>
+      <li><a href="/gallery.html">画廊</a></li>
+      <li><a href="/blog.html">随笔</a></li>
+      <li><a href="/contribute.html">社区</a></li>
+    </ul>
+    <div class="nav-right">
+      <a class="qr-btn" href="/qr.html" title="扫码打开" aria-label="扫码打开">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><path d="M14 14h3v3h-3zM20 14v2M20 19v1M17 20h.01"/></svg>
+      </a>
+      <button class="theme-toggle" id="themeToggle" aria-label="切换主题" title="切换主题">☀️</button>
+      <button class="nav-toggle" id="navToggle" type="button" aria-label="打开菜单" aria-expanded="false" aria-controls="navLinks"><span></span><span></span><span></span></button>
+    </div>
+  </div></nav>
+
+  <main id="main">
+  <section class="blog-hero"><div class="container"><div class="section-header">
+    <div class="section-tag">阶段 5 · 视觉模型与深水区</div>
+    <h1 class="section-title">阶段 5 教材：视觉大模型（Qwen3-VL）三站实战</h1>
+    <p class="section-desc">大模型从零到微调（Qwen 实战线） · <a href="/learn/qwen-s5-vl.md">下载 Markdown</a> · <a href="/learn/track.html?t=qwen-finetune">← 返回专题目录</a> · <a href="/study.html">学习中心</a></p>
+  </div></div></section>
+
+  <section class="essays"><div class="container">
+    <article class="essay note-page">
+      <div class="essay-head">
+        <span class="essay-num" aria-hidden="true">📖</span>
+        <div class="essay-title-wrap"><h2>阶段 5 教材：视觉大模型（Qwen3-VL）三站实战</h2>
+        <div class="essay-meta"><span>主教材</span><span>阅读约 13 分钟</span></div></div>
+      </div>
+      <nav class="note-toc" aria-label="本页目录"><div class="note-toc-title" aria-hidden="true">📑 本页目录</div><ul><li><a href="#0">第 0 章：概念地基（先读再动手）</a><ul><li><a href="#01">0.1 多模态大家族地图</a></li><li><a href="#02-vlm">0.2 VLM 三件套（视觉语言模型的解剖图）</a></li><li><a href="#03">0.3 本阶段最重要的反直觉事实</a></li></ul></li><li><a href="#1-ollama-30">第 1 章：第一站——Ollama 玩视觉（本机，30 分钟）</a></li><li><a href="#2-transformers-or-colab">第 2 章：第二站——transformers 解剖（本机 or Colab，一个下午）</a><ul><li><a href="#21">2.1 下载模型（走魔搭，你的老货架）</a></li><li><a href="#22-chat_05bpy">2.2 代码骨架（和你的 chat_0.5b.py 逐行对照，只有五处不同）</a></li><li><a href="#23-token">2.3 本站的核心实验：抓住图像 token</a></li><li><a href="#24">2.4 解剖模型目录</a></li></ul></li><li><a href="#3-colab-t4-llama-factory">第 3 章：第三站——微调毕业设计（Colab T4 + LLaMA-Factory）</a></li><li><a href="#_1">常见坑预判表（开站前过一遍）</a></li><li><a href="#5">阶段 5 验收清单</a></li></ul></nav>
+      <div class="essay-body"><h2 id="5-qwen3-vl">阶段 5 教材：视觉模型实战（Qwen3-VL · 多模态入门）</h2>
+<blockquote>
+<p><strong>前置</strong>：阶段 4 结业（v2 验收通过 + 答辩 6/8）——视觉模型的每个动作都踩在阶段 4 的概念上，跳过答辩直接来会变成"贴命令 2.0"。
+<strong>三站走</strong>：第一站 Ollama 玩起来（建直觉）→ 第二站 transformers 解剖（看新装箱）→ 第三站 LoRA 微调（毕业设计）。
+<strong>好消息</strong>：这条站线上 70% 的东西你全都会——真正的新大陆只有一块：<strong>图片怎么变成 token</strong>。
+<strong>深水区配套</strong>（三站跑完后精读）：<strong>《阶段5-深水区上-网络架构与后训练.md》</strong>（把 Qwen 拆到零件级：GQA/RoPE/SwiGLU/RMSNorm/MoE + SFT/RLHF/DPO/RLAIF/GRPO + 蒸馏）+ <strong>《阶段5-深水区下-推理加速与高效微调.md》</strong>（KV cache/FlashAttention/vLLM/投机解码 + PEFT 全家福 + 多模态家族全景）——这两本回答"Qwen 到底是怎么构成的、怎么训出来的、怎么跑得快的"。</p>
+</blockquote>
+<hr />
+<h3 id="0">第 0 章：概念地基（先读再动手）</h3>
+<h4 id="01">0.1 多模态大家族地图</h4>
+<p>"多模态"是一个大家族，先分清两个支线：</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>支线</th>
+<th>干什么</th>
+<th>代表</th>
+<th>和你的关系</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="支线"><strong>理解侧</strong></td>
+<td data-label="干什么">看图说话、看图答题、看视频总结</td>
+<td data-label="代表">Qwen-VL 系列</td>
+<td data-label="和你的关系">✅ 你的阶段 5，LLM 家族的正统延伸</td>
+</tr>
+<tr>
+<td data-label="支线"><strong>生成侧</strong></td>
+<td data-label="干什么">文生图、画图</td>
+<td data-label="代表">Stable Diffusion 等</td>
+<td data-label="和你的关系">另一个家族（扩散模型），原理另起炉灶，将来想玩是全新支线</td>
+</tr>
+</tbody>
+</table></div>
+<h4 id="02-vlm">0.2 VLM 三件套（视觉语言模型的解剖图）</h4>
+<p>一个 Qwen3-VL = 三个部件拼起来的：</p>
+<ol>
+<li><strong>视觉编码器</strong>（ViT，视觉 Transformer）——把图片切成一个个小方块（<strong>patch</strong>，比如 16×16 像素一块），每个方块算出一个向量。它就是"图像版的切词器+查词典"；</li>
+<li><strong>投影层</strong>（projector/merger）——两个世界语言不通：视觉编码器输出的是"视觉向量"，语言模型只认"文本 embedding"。投影层是中间的<strong>翻译官</strong>，把图像向量翻译成语言模型能懂的 embeddings；</li>
+<li><strong>LLM 本体</strong>——就是你已经解剖过的那套：自回归、逐 token 生成，一个字都没变。</li>
+</ol>
+<h4 id="03">0.3 本阶段最重要的反直觉事实</h4>
+<p><strong>VLM 没有"眼睛"。</strong> 它看图的方式是：图 → patch 方块 → 图像 token → 混进文本 token 的队伍 → 照常自回归。你在 Q32/Q33 学的"装箱"完全适用于它——只是箱子里的序列变成了<strong>图文混装</strong>，比如：</p>
+<pre><code>[system] ... [user] &lt;图1 的 200 个图像token&gt; 这张图里有什么？ [assistant] ...
+</code></pre>
+<p>对 LLM 来说，图像 token 和"你好"的 token 没有本质区别——都是查表得来的向量。<strong>所谓"看懂"，就是把像素翻译成了 token。</strong> 这句话在第 2 章你会亲手验证。</p>
+<hr />
+<h3 id="1-ollama-30">第 1 章：第一站——Ollama 玩视觉（本机，30 分钟）</h3>
+<p>目标：不碰任何新理论，先用起来，建立"它真的能看图"的直觉。</p>
+<pre><code class="language-bash">ollama run qwen3-vl:2b
+</code></pre>
+<ul>
+<li>首次运行自动从官方库拉模型（2B 量化后约 3GB，喝口水等着）；</li>
+<li>这就是阶段 0 教程方式④预告过的坑的解法：<strong>Ollama 的 Modelfile 不支持手动挂 mmproj（视觉权重）</strong>，所以视觉模型只能从官方库/hf.co 直拉现成的，不能用 gguf 源文件自己 create——和文本模型的玩法差异，记住这条；</li>
+<li><strong>发图方式</strong>（CLI）：把图片路径直接写进消息里发送，比如：</li>
+</ul>
+<pre><code>这张图里有什么？ ~/Qwen/attachments/test.png
+</code></pre>
+<p>（桌面版则直接把图拖进对话框。）</p>
+<p><strong>三个小实验</strong>：
+1. 发一张你的截图问"这是什么软件的界面"；
+2. 发一张手写数字照片问"写的什么"；
+3. 连发两问测试它是否记得上一张图（多模态的多轮记忆和阶段 2 的 messages 原理相同）。</p>
+<p><strong>应该看到什么</strong>：你的 MX450 只有 2G 显存帮不上忙，模型跑在 CPU 上——回复每秒几个字，<strong>慢是正常的</strong>（0.5B 文本模型当时也这个速度，2B 再慢四倍而已）。</p>
+<p>玩完 <code>ollama stop qwen3-vl:2b</code> 卸载（第一层纪律）。</p>
+<hr />
+<h3 id="2-transformers-or-colab">第 2 章：第二站——transformers 解剖（本机 or Colab，一个下午）</h3>
+<p>目标：亲眼看到"图片变 token"的装箱现场。本机 conda <code>llm</code> 环境的 transformers 5.17 版本足够新，直接可用。</p>
+<h4 id="21">2.1 下载模型（走魔搭，你的老货架）</h4>
+<pre><code class="language-bash">conda activate llm
+modelscope download --model Qwen/Qwen3-VL-2B-Instruct --local_dir ~/Qwen/models/Qwen3-VL-2B-Instruct
+</code></pre>
+<p>约 4~5GB，比文本 0.5B 大五倍——视觉编码器 + 更大的 LLM 的代价，先在账本上有个数。</p>
+<h4 id="22-chat_05bpy">2.2 代码骨架（和你的 chat_0.5b.py 逐行对照，只有五处不同）</h4>
+<pre><code class="language-python">from transformers import AutoProcessor, AutoModelForImageTextToText
+
+MODEL_PATH = r&quot;~/Qwen/models\Qwen3-VL-2B-Instruct&quot;
+
+processor = AutoProcessor.from_pretrained(MODEL_PATH)          # ① 不再是 AutoTokenizer
+model = AutoModelForImageTextToText.from_pretrained(MODEL_PATH)
+
+messages = [{
+    &quot;role&quot;: &quot;user&quot;,
+    &quot;content&quot;: [
+        {&quot;type&quot;: &quot;image&quot;, &quot;image&quot;: r&quot;~/Qwen/attachments\test.png&quot;},   # ② 消息里多了图片条目
+        {&quot;type&quot;: &quot;text&quot;, &quot;text&quot;: &quot;这张图里有什么？&quot;}
+    ]
+}]
+
+text = processor.apply_chat_template(messages, tokenize=False, add_generation_prompt=True)  # ③ 渲染逻辑同款
+inputs = processor(text=[text], images=[...], return_tensors=&quot;pt&quot;)   # ④ 编码：文本+图片一起装箱
+
+outputs = model.generate(**inputs, max_new_tokens=200)               # ⑤ 自回归，原封不动
+print(processor.batch_decode(outputs[:, inputs[&quot;input_ids&quot;].shape[1]:], skip_special_tokens=True)[0])
+</code></pre>
+<p>写的时候<strong>照着 chat_0.5b.py 改</strong>——你能指出每一处"为什么改"，第二站就赢了一半。</p>
+<p><strong>小白逐行讲解</strong>（对照你阶段 2 的老代码，只有五处变了）：</p>
+<ol>
+<li><code>from transformers import AutoProcessor, AutoModelForImageTextToText</code> ——进货单变了：Tokenizer（只管文字）换成 <strong>Processor</strong>（文字+图片一起管），模型类换成"图+文→文"的专用类。名字长，但意思就是"我要加载的是带眼睛的模型"；</li>
+<li><code>messages</code> 里的 <code>"content"</code> 从一个字符串变成了<strong>一个列表</strong>——因为一条消息现在可以由多个零件拼成：先一张图，再一句话。就像微信消息里"一张照片 + 配文"是同一条消息；</li>
+<li><code>{"type": "image", "image": r"..."}</code> ——图片零件的标准写法：type 说明这是什么零件，image 给路径；</li>
+<li><code>processor(text=[text], images=[...], return_tensors="pt")</code> ——装箱时要把图片也喂进去（阶段 2 只装箱了文字）；装完的箱子里多了一个 <code>pixel_values</code>（图片切块后的数字实体）；</li>
+<li>最后解码用 <code>processor.batch_decode(...)</code> ——和 Processor 配对的取货方式，功能和你熟悉的 decode 一样。</li>
+</ol>
+<p><strong>没变的部分才是重点</strong>：<code>apply_chat_template</code>（渲染）、<code>generate</code>（自回归逐字生成）、切片取新字 <code>[..., input_ids.shape[1]:]</code>——全部原样。<strong>给模型接上眼睛，不需要换脑子。</strong></p>
+<h4 id="23-token">2.3 本站的核心实验：抓住图像 token</h4>
+<p>生成之前加两行打印（你 Q32 学的透视打印法）：</p>
+<pre><code class="language-python">print(&quot;文本 token 数:&quot;, inputs[&quot;input_ids&quot;].shape)
+print(&quot;图像装箱:&quot;, inputs[&quot;pixel_values&quot;].shape if &quot;pixel_values&quot; in inputs else &quot;没有图像张量&quot;)
+</code></pre>
+<p><strong>应该看到什么</strong>：<code>pixel_values</code> 是个新张量（形状类似 <code>(1, 通道数, patch数...)</code>)——这就是图片被切块后的实体；<code>input_ids</code> 比纯文本时多出一截——多出来的就是图像 token 的占位。把同一张图换成更大分辨率再看一次 shape 变化：图越大 → patch 越多 → 图像 token 越多 → 账单越贵。<strong>0.3 的论断在此验证完毕。</strong></p>
+<h4 id="24">2.4 解剖模型目录</h4>
+<p><code>ls</code> 下载目录，对照文本模型找不同：config.json 里多出 <code>vision_config</code> 段（视觉编码器的结构说明书）；权重里能找到 visual 相关的分片。三件套的纸面证据全在这里。</p>
+<hr />
+<h3 id="3-colab-t4-llama-factory">第 3 章：第三站——微调毕业设计（Colab T4 + LLaMA-Factory）</h3>
+<p>目标：把阶段 4 的完整流水线在视觉模型上再跑一遍——<strong>流程一模一样，只换三样东西</strong>。</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>换掉的</th>
+<th>阶段 4 用</th>
+<th>阶段 5 用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="换掉的">模型</td>
+<td data-label="阶段 4 用">Qwen2.5-0.5B-Instruct</td>
+<td data-label="阶段 5 用">Qwen3-VL-2B-Instruct</td>
+</tr>
+<tr>
+<td data-label="换掉的">数据集</td>
+<td data-label="阶段 4 用">identity（纯文本问答）</td>
+<td data-label="阶段 5 用">LLaMA-Factory 自带的 <strong>mllm 多模态示例数据集</strong>（图文问答对）</td>
+</tr>
+<tr>
+<td data-label="换掉的">验收方式</td>
+<td data-label="阶段 4 用">问"你是谁"</td>
+<td data-label="阶段 5 用">发一张图，看回答是否符合教材训练目标</td>
+</tr>
+</tbody>
+</table></div>
+<p>流程照抄《阶段4-LLaMA-Factory微调实战.md》：恢复现场五格（附 1）→ 数据准备 → WebUI/CLI 训练（还是 lora + sft）→ Chat 页发图验收 → Drive 存档 → 断开运行时。</p>
+<p><strong>两个新账本数字</strong>：2B 视觉模型 LoRA 微调在 T4 16G 上够用（还是便签省显存的功劳）；4B 可以试，8B 就紧张了——选规格前先算账，你已经有这个肌肉了。</p>
+<p><strong>毕业标准</strong>：训完的模型对你发出的图，给出明显带着"教材风味"的回答（比如教材教它某种描述格式/某个识别目标，它照做了）= 你已经是"训过多模态模型的人"。</p>
+<hr />
+<h3 id="_1">常见坑预判表（开站前过一遍）</h3>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>症状</th>
+<th>原因与解法</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="症状">Ollama 拉不动/报错</td>
+<td data-label="原因与解法">检查代理；模型名带 <code>:2b</code> 后缀；本机磁盘留够 5G</td>
+</tr>
+<tr>
+<td data-label="症状">发图没反应/说看不到图</td>
+<td data-label="原因与解法">CLI 里图片<strong>路径</strong>要写进消息文本；或换桌面版拖图</td>
+</tr>
+<tr>
+<td data-label="症状">transformers 加载 VLM 报不认识类</td>
+<td data-label="原因与解法">版本太老——本机 llm 环境 5.17 已够；Colab 上装 LF 时会自动带新版</td>
+</tr>
+<tr>
+<td data-label="症状">CPU 生成极慢</td>
+<td data-label="原因与解法">正常（MX450 帮不上忙）；要快就切 Colab</td>
+</tr>
+<tr>
+<td data-label="症状">mllm 数据集的图片下载失败</td>
+<td data-label="原因与解法">网络问题；手动下载图片放到 data 对应目录，或换数据集</td>
+</tr>
+<tr>
+<td data-label="症状">Colab 训练显存吃紧</td>
+<td data-label="原因与解法">确认 lora（不是全量）+ fp16；2B 不行就降量化 4bit（QLoRA，Q37）</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h3 id="5">阶段 5 验收清单</h3>
+<ul>
+<li>[ ] Ollama 玩过 qwen3-vl，发图问答成功，玩完卸载</li>
+<li>[ ] Qwen3-VL-2B 已下载解剖，config 里找到 vision_config</li>
+<li>[ ] 抓到 pixel_values 装箱现场，验证"图越大 token 越多"</li>
+<li>[ ] 能口述三件套：视觉编码器→投影层→LLM</li>
+<li>[ ] Colab 上完成多模态 LoRA 微调 + 发图验收</li>
+<li>[ ] 配套练习题《练习题-阶段5验收-带答案.md》达标</li>
+<li>[ ] 打卡表登记 → <strong>全路线毕业：从 ls 到多模态，全部搞透</strong></li>
+</ul>
+<blockquote>
+<p>学完阶段 5，你手里的是：文本模型会用会解剖会微调 + 视觉模型同款三连 + 一条完整的自学方法论。接手任何"基于 Qwen 底座开发"的模型——文本的还是多模态的——你都有能力把它拆开、看懂、改造。</p>
+</blockquote></div>
+    </article>
+
+    <nav class="learn-pager" aria-label="章节导航"><a href="/learn/qwen-s4-quiz.html"><span class="lp-dir">← 上一篇 · 阶段 4 · 微调实战</span><span class="lp-title">阶段 4 毕业答辩题（带答案）</span></a><a href="/learn/qwen-s5-arch.html" style="text-align:right;"><span class="lp-dir">下一篇 · 阶段 5 · 视觉模型与深水区 →</span><span class="lp-title">阶段 5 深水区（上）：网络架构与后训练</span></a></nav>
+
+    <section class="note-comments" aria-label="讨论与纠错">
+      <h2>💬 讨论与纠错</h2>
+      <p class="note-comments-hint">发现错误、有补充？评论区由 GitHub Discussions 驱动。
+        打不开就<a href="https://github.com/sdh0219/susu-tools/discussions" target="_blank" rel="noopener">直接去仓库讨论 →</a></p>
+      <div id="comments"></div>
+    </section>
+  </div></section>
+  </main>
+
+  <footer class="footer"><div class="container"><p>© 2026 Susu · 所有工具永久免费 · ＼(^o^)／</p></div></footer>
+
+  <script src="/assets/js/main.js"></script>
+  <script defer src="/assets/js/starfield.js"></script>
+  <script defer src="/assets/js/anime-ui.js"></script>
+  <script defer src="/assets/js/extras.js"></script>
+  <script defer src="/assets/js/comments.js"></script>
+  <script defer src="/assets/js/reader-ux.js"></script>
+  
+</body>
+</html>

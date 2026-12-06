@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>阶段 0 验收练习题（带答案） - 学习中心 - Susu</title>
+  <meta name="description" content="大模型从零到微调（Qwen 实战线） · 阶段 0 · Ollama 本地部署：19 道阶段 0 通关自测题与详尽解析。">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="阶段 0 验收练习题（带答案） - Susu 学习中心">
+  <meta property="og:url" content="https://susu-2x9.pages.dev/learn/qwen-s0-quiz.html">
+  <meta property="og:image" content="https://susu-2x9.pages.dev/assets/img/og-cover.jpg">
+  <meta property="og:description" content="大模型从零到微调（Qwen 实战线） · 阶段 0 · Ollama 本地部署：19 道阶段 0 通关自测题与详尽解析。">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://susu-2x9.pages.dev/learn/qwen-s0-quiz.html">
+  <link rel="alternate" type="application/rss+xml" title="工具随笔 RSS" href="https://susu-2x9.pages.dev/rss.xml">
+  <link rel="stylesheet" href="/assets/css/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌸</text></svg>">
+  <script>(function(){document.documentElement.className+=' js';try{var t=localStorage.getItem('susu-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}})();</script>
+  <style>
+    .note-toc { background: var(--bg-secondary); border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 18px 22px; margin: 20px 0 26px; }
+    .note-toc-title { font-size: .95rem; font-weight: 600; color: var(--text-primary); margin-bottom: 10px; }
+    .note-toc ul { list-style: none; margin: 0; padding: 0; }
+    .note-toc ul ul { padding-left: 1.3em; margin-top: 4px; }
+    .note-toc li { margin-bottom: 5px; font-size: .92rem; }
+    .note-toc a { color: var(--text-secondary); }
+    .note-toc a:hover { color: var(--accent-purple); }
+    .note-toc .toc-l1 > a { color: var(--text-primary); font-weight: 600; }
+    .essay-body { overflow-wrap: anywhere; }
+    .essay-body h2 { margin: 30px 0 14px; padding-bottom: 8px; border-bottom: 1px solid var(--border-color); }
+    .essay-body h3 { margin: 24px 0 10px; }
+    .essay-body h4 { margin: 18px 0 8px; }
+    .essay-body ul, .essay-body ol { margin: 0 0 14px 1.6em; }
+    .essay-body li { margin-bottom: 6px; color: var(--text-soft); font-size: .95rem; line-height: 1.85; }
+    .essay-body a { color: var(--accent-blue); }
+    .essay-body a:hover { text-decoration: underline; }
+    .essay-body strong { color: var(--text-primary); }
+    .essay-body blockquote { margin: 0 0 16px; padding: 10px 16px; border-left: 3px solid var(--accent-purple); background: var(--bg-secondary); border-radius: 0 8px 8px 0; color: var(--text-secondary); }
+    .essay-body blockquote p { font-size: .92rem; margin-bottom: 6px; }
+    .essay-body hr { border: 0; border-top: 1px solid var(--border-color); margin: 26px 0; }
+    .essay-body code { font-family: Consolas, 'JetBrains Mono', Menlo, monospace; font-size: .88em; background: var(--bg-secondary); border: 1px solid var(--border-color); border-radius: 6px; padding: 1px 6px; color: var(--accent-orange); }
+    .essay-body pre { background: #10131a; border: 1px solid var(--border-color); border-radius: 10px; padding: 16px 18px; overflow-x: auto; margin: 0 0 16px; line-height: 1.6; }
+    .essay-body pre code { background: none; border: 0; padding: 0; color: #d7dce5; font-size: .88rem; }
+    .essay-body .math-block { background: var(--bg-secondary); border: 1px solid var(--border-color); border-radius: 10px; padding: 14px 18px; margin: 0 0 16px; overflow-x: auto; text-align: center; font-family: 'Cambria Math', 'STIX Two Math', 'Times New Roman', serif; font-size: 1rem; color: var(--text-primary); }
+    .essay-body table { display: table; min-width: 100%; border-collapse: collapse; margin: 0; font-size: .9rem; }
+    .essay-body .table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 0 0 16px; border-radius: 10px; }
+    .essay-body .table-scroll table { margin: 0; }
+    .essay-body th, .essay-body td { overflow-wrap: anywhere; border: 1px solid var(--border-color); padding: 8px 12px; text-align: left; vertical-align: top; }
+    .essay-body th { background: var(--bg-secondary); color: var(--text-primary); font-weight: 600; }
+    .essay-body tbody tr:nth-child(even) { background: rgba(128, 128, 128, 0.06); }
+    .katex-mathml { position: absolute; clip: rect(1px, 1px, 1px, 1px); width: 1px; height: 1px; overflow: hidden; }
+    .learn-pager { display: flex; justify-content: space-between; gap: 14px; margin-top: 28px; flex-wrap: wrap; }
+    .learn-pager a { flex: 1 1 220px; padding: 14px 18px; background: var(--bg-card); border: 1px solid var(--border-color); border-radius: var(--radius-md); text-decoration: none; transition: var(--transition); }
+    .learn-pager a:hover { border-color: var(--accent-purple); transform: translateY(-2px); }
+    .learn-pager .lp-dir { display: block; font-size: .78rem; color: var(--text-muted); margin-bottom: 4px; }
+    .learn-pager .lp-title { display: block; font-size: .95rem; font-weight: 600; color: var(--text-primary); }
+    @media (max-width: 768px) {
+      .essay-body .table-scroll { overflow: visible; }
+      .essay-body table { display: block; min-width: 0; font-size: .85rem; }
+      .essay-body thead { display: none; }
+      .essay-body tbody, .essay-body tr, .essay-body td { display: block; }
+      .essay-body tr { border: 1px solid var(--border-color); border-radius: 10px; margin: 0 0 12px; padding: 4px 0; background: var(--bg-secondary); }
+      .essay-body td { border: 0; padding: 6px 12px; }
+      .essay-body td[data-label]::before { content: attr(data-label); display: block; color: var(--text-muted); font-size: .75rem; font-weight: 600; margin-bottom: 2px; }
+      .essay-body td:first-child { font-weight: 600; color: var(--text-primary); font-size: .92rem; }
+      .essay-body td:first-child::before { display: none; }
+      .essay-body pre { white-space: pre-wrap; word-break: break-word; }
+      .essay-body table code { white-space: normal; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主内容</a>
+  <nav class="nav" id="nav"><div class="container">
+    <a href="/index.html" class="nav-logo">Susu</a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="/index.html">首页</a></li>
+      <li><a href="/works.html">作品</a></li>
+      <li><a href="/study.html" class="active" aria-current="page">学习</a></li>
+      <li><a href="/tools.html">工具</a></li>
+      <li><a href="/gallery.html">画廊</a></li>
+      <li><a href="/blog.html">随笔</a></li>
+      <li><a href="/contribute.html">社区</a></li>
+    </ul>
+    <div class="nav-right">
+      <a class="qr-btn" href="/qr.html" title="扫码打开" aria-label="扫码打开">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><path d="M14 14h3v3h-3zM20 14v2M20 19v1M17 20h.01"/></svg>
+      </a>
+      <button class="theme-toggle" id="themeToggle" aria-label="切换主题" title="切换主题">☀️</button>
+      <button class="nav-toggle" id="navToggle" type="button" aria-label="打开菜单" aria-expanded="false" aria-controls="navLinks"><span></span><span></span><span></span></button>
+    </div>
+  </div></nav>
+
+  <main id="main">
+  <section class="blog-hero"><div class="container"><div class="section-header">
+    <div class="section-tag">阶段 0 · Ollama 本地部署</div>
+    <h1 class="section-title">阶段 0 验收练习题（带答案）</h1>
+    <p class="section-desc">大模型从零到微调（Qwen 实战线） · <a href="/learn/qwen-s0-quiz.md">下载 Markdown</a> · <a href="/learn/track.html?t=qwen-finetune">← 返回专题目录</a> · <a href="/study.html">学习中心</a></p>
+  </div></div></section>
+
+  <section class="essays"><div class="container">
+    <article class="essay note-page">
+      <div class="essay-head">
+        <span class="essay-num" aria-hidden="true">📖</span>
+        <div class="essay-title-wrap"><h2>阶段 0 验收练习题（带答案）</h2>
+        <div class="essay-meta"><span>验收题</span><span>阅读约 13 分钟</span></div></div>
+      </div>
+      <nav class="note-toc" aria-label="本页目录"><div class="note-toc-title" aria-hidden="true">📑 本页目录</div><ul><li><a href="#a-23">A 组：概念题（用你自己的话回答，每题 2~3 句）</a></li><li><a href="#b-git-bash">B 组：命令操作题（在 Git Bash 里真敲一遍验证）</a></li><li class="toc-l1"><a href="#find-qwen-name-gguf-exec-ls-lh">或全盘范围：find ~/Qwen/ -name &quot;*.gguf&quot; -exec ls -lh {} \;</a></li><li class="toc-l1"><a href="#-c-grep-i-error-wc-l">-c 直接计数；等价写法：grep -i error 文件 | wc -l</a></li><li class="toc-l1"><a href="#3-serve-ctrlc">③ 到 serve 窗口 Ctrl+C（或关窗口）</a></li><li class="toc-l1"><a href="#taskkill-f-im-ollamaexe">保险：taskkill //F //IM ollama.exe</a><ul><li><a href="#c">C 组：排错情景题（先自己诊断，再看答案）</a></li><li><a href="#d-modelfile">D 组：Modelfile 阅读题</a></li><li><a href="#e-2-python">E 组：加分题（衔接阶段 2 的 Python）</a></li><li><a href="#_1">评分与下一步</a></li></ul></li></ul></nav>
+      <div class="essay-body"><h2 id="0">阶段 0 验收练习题（带答案）</h2>
+<blockquote>
+<p>用途：自测《全流程学习文档》+《Linux命令指南》掌握程度。<strong>先遮住答案自己做</strong>，做完对照。
+评分建议：A 组全对才算阶段 0 通关；错题回对应章节重学。</p>
+</blockquote>
+<hr />
+<h3 id="a-23">A 组：概念题（用你自己的话回答，每题 2~3 句）</h3>
+<p><strong>A1.</strong> <code>ollama serve</code> 和 <code>ollama run</code> 分别是什么？为什么能开两个终端窗口同时用它们？</p>
+<blockquote>
+<p><strong>答案</strong>：serve 是<strong>服务</strong>（后厨）——后台常驻的程序，负责管理模型文件、占用 11434 端口、调动内存和 CPU 做真正的计算；run 是<strong>客户端</strong>（服务员）——把你的话发给服务，再把回复端回来。能同时开是因为它们本来就是两个程序：服务一直跑着不占你的对话窗口，任何新窗口都能开新的客户端来"点单"。serve 关了，run 就会报 could not connect。</p>
+</blockquote>
+<p><strong>A2.</strong> <code>ollama list</code> 和 <code>ollama ps</code> 有什么区别？各举一个使用场景。</p>
+<blockquote>
+<p><strong>答案</strong>：list 看<strong>硬盘上装了哪些模型</strong>（库存清单，关机重开也在），ps 看<strong>此刻内存里正在跑哪些模型</strong>（灶上炖着的，退出/超时/重启服务就没了）。想知道自己有什么模型、查模型准确名字 → list；感觉内存吃紧、想确认卸载是否成功 → ps。</p>
+</blockquote>
+<p><strong>A3.</strong> 为什么第一次 <code>ollama run</code> 要等十几秒，之后对话就不等了，而退出几分钟后再进来又要等？</p>
+<blockquote>
+<p><strong>答案</strong>：第一次是把 1.8GB 的模型权重从硬盘<strong>整体读进内存</strong>（书架→书桌），受硬盘速度限制所以慢；加载完之后计算直接在内存里进行，不再读硬盘；退出后闲置约 5 分钟，服务自动把模型从内存卸载以释放资源（keep_alive 机制），下次再 run 就要重新加载一遍。硬盘文件始终不受影响。</p>
+</blockquote>
+<p><strong>A4.</strong> <code>ollama stop qwen3-1.7b</code> 之后，为什么 <code>curl http://localhost:11434</code> 仍然返回 "Ollama is running"？这算卸载成功了吗？</p>
+<blockquote>
+<p><strong>答案</strong>：stop 只负责把<strong>模型</strong>从内存卸下（书桌清空），<strong>服务</strong>本身还在运行（后厨还开着门），所以 curl 返回 running 是正常的、且说明卸载成功（服务活着+模型不在了）。想让 curl 也变成 connection refused，需要再做一步：到 serve 窗口按 Ctrl+C 或直接关掉那个窗口。</p>
+</blockquote>
+<p><strong>A5.</strong> Q4_K_M 和 Q8_0 两种量化版本，各牺牲了什么、换来了什么？16GB 内存的机器选哪个更稳？</p>
+<blockquote>
+<p><strong>答案</strong>：Q4 把参数压到 4 bit，体积约省一半、跑得更快，但精度有损失（模型"变笨"一点）；Q8 接近原版精度但体积大、更吃内存。16GB 内存选型原则：4B 模型用 Q4_K_M（约 2.5GB，留足余量给系统和上下文），小模型（≤2B）可以放心用 Q8_0 换取更好的质量。</p>
+</blockquote>
+<p><strong>A6.</strong> 视觉模型（如 Qwen3-VL）为什么是"两个 GGUF 文件"？多出来的那个是干嘛的？</p>
+<blockquote>
+<p><strong>答案</strong>：视觉模型 = 文本大模型（大脑）+ 视觉编码器（眼睛）+ 把"看到的东西"翻译成语言模型能理解的向量的<strong>投影器（mmproj 文件）</strong>。所以 GGUF 发布时是主模型一个文件 + mmproj 一个文件，两个都要。</p>
+</blockquote>
+<hr />
+<h3 id="b-git-bash">B 组：命令操作题（在 Git Bash 里真敲一遍验证）</h3>
+<p><strong>B1.</strong> 一条命令查看你的模型目录占了多少磁盘空间；再一条命令查看 D 盘剩余空间。</p>
+<blockquote>
+<p><strong>答案</strong>：
+<code>bash
+du -sh ~/Qwen/ollama/models     # 实测约 2.4G
+df -h                                  # 看 D: 那一行的 Avail 列</code></p>
+</blockquote>
+<p><strong>B2.</strong> 不打开文件编辑器，查出"小Q"模型（qwen3-0.6b）的人设内容。给出两种方法（一个用 Linux 命令，一个用 Ollama 命令）。</p>
+<blockquote>
+<p><strong>答案</strong>：
+<code>bash
+cat ~/Qwen/ollama/gguf/Modelfile-qwen3-0.6b   # 方法一：看导入时的 Modelfile
+ollama show qwen3-0.6b                               # 方法二：直接问 Ollama（看 System 字段）</code></p>
+</blockquote>
+<p><strong>B3.</strong> 在你的模型文件里找出所有 <code>.gguf</code> 文件并列出它们的大小（用管道组合两个命令）。</p>
+<blockquote>
+<p><strong>答案</strong>：
+```bash
+ls -lh ~/Qwen/ollama/gguf | grep gguf</p>
+<h2 id="find-qwen-name-gguf-exec-ls-lh">或全盘范围：find ~/Qwen/ -name "*.gguf" -exec ls -lh {} \;</h2>
+<p>```</p>
+</blockquote>
+<p><strong>B4.</strong> 一行命令统计 Ollama 服务日志文件里有多少行包含 "error"（不分大小写）。日志路径：<code>C:\Users\&lt;用户名&gt;/AppData/Local/Ollama/server.log</code></p>
+<blockquote>
+<p><strong>答案</strong>：
+```bash
+grep -ci error C:\Users\&lt;用户名&gt;/AppData/Local/Ollama/server.log</p>
+<h2 id="-c-grep-i-error-wc-l">-c 直接计数；等价写法：grep -i error 文件 | wc -l</h2>
+<p>```</p>
+</blockquote>
+<p><strong>B5.</strong> 写出完整的"三步彻底关闭 Ollama 并验证"命令序列。</p>
+<blockquote>
+<p><strong>答案</strong>：
+```bash
+/bye                        # ① 退出对话（如果开着）
+ollama stop qwen3-1.7b      # ② 卸载模型（名字照 ollama ps 抄）</p>
+<h2 id="3-serve-ctrlc">③ 到 serve 窗口 Ctrl+C（或关窗口）</h2>
+<p>curl http://localhost:11434 # 验证：connection refused = 全关干净</p>
+<h2 id="taskkill-f-im-ollamaexe">保险：taskkill //F //IM ollama.exe</h2>
+<p>```</p>
+</blockquote>
+<hr />
+<h3 id="c">C 组：排错情景题（先自己诊断，再看答案）</h3>
+<p><strong>C1.</strong> 你敲 <code>ollama run qwen3-1.7b</code>，报 <code>Error: listen tcp 127.0.0.1:11434: bind: Only one usage of each socket address...</code>。发生了什么？两种处理方案？</p>
+<blockquote>
+<p><strong>答案</strong>：端口 11434 已被占——后台已经有一个 Ollama 服务在跑（很可能是开机自启拉起的）。方案 A：不需要再开服务，curl 验证一下直接 run 即可；方案 B：想亲手开新服务就先 <code>taskkill //F //IM ollama.exe</code>（和 <code>taskkill //F //IM "ollama app.exe"</code>）再 serve。</p>
+</blockquote>
+<p><strong>C2.</strong> <code>ollama stop qwen3-1.7</code> 报 model not found。错在哪？怎么避免？</p>
+<blockquote>
+<p><strong>答案</strong>：模型名少了 <code>b</code>，正确是 <code>qwen3-1.7b</code>。避免方法：不凭记忆敲名字，先 <code>ollama list</code> / <code>ollama ps</code>，照 NAME 列原样复制（Tab 补全也行）。</p>
+</blockquote>
+<p><strong>C3.</strong> 你 rm 掉了一个模型，然后 <code>ollama list</code> 里它确实没了，但磁盘空间没变化。最可能的原因？</p>
+<blockquote>
+<p><strong>答案</strong>：models 目录之外还有副本——比如 <code>~/Qwen/ollama/gguf/</code> 里的 gguf 源文件（导入时会复制进 models，删模型不删源文件）；或者回收站/别的目录还有下载文件。用 <code>du -sh</code> 逐个目录核对。</p>
+</blockquote>
+<p><strong>C4.</strong> 你按教程要从魔搭导入视觉模型 Qwen3-VL，下载了主模型和 mmproj 两个文件，写 Modelfile 用两行 FROM 导入，结果 <code>ollama create</code> 卡住或报错。为什么？正确做法？</p>
+<blockquote>
+<p><strong>答案</strong>：Ollama 的 Modelfile <strong>暂不支持</strong>手动挂载 mmproj 投影器文件（官方 issue #17491，截至 2026 年中未解决）——双文件手动导入是文本模型的教程、不适用视觉模型。正确做法：走官方库 <code>ollama run qwen3-vl:2b</code> 或 HF 直拉 <code>ollama run hf.co/Qwen/Qwen3-VL-4B-Instruct-GGUF:Q4_K_M</code>（服务进程需带代理变量），让 Ollama 自己处理两个文件。</p>
+</blockquote>
+<hr />
+<h3 id="d-modelfile">D 组：Modelfile 阅读题</h3>
+<p><strong>D1.</strong> 指出下面 Modelfile 的三处问题：</p>
+<pre><code class="language-dockerfile">FROM Qwen3-1.7B-Q8_0.gguf
+SYSTEM &quot;&quot;&quot;你是一个助手
+PARAMETER temperature 1.5
+PARAMETER num_ctx 4096
+</code></pre>
+<blockquote>
+<p><strong>答案</strong>：
+① <code>FROM</code> 路径少了 <code>./</code>（应为 <code>./Qwen3-1.7B-Q8_0.gguf</code>，确保相对当前目录）；此条为风格问题，真正致命的是后两条。
+② <code>SYSTEM</code> 的三引号<strong>没有闭合</strong>——会直接报错，必须补上 <code>"""</code>。
+③ <code>temperature 1.5</code> 过高（合理范围一般 0~1，超过 1 输出会严重胡言乱语），应设 0~1 之间。</p>
+</blockquote>
+<p><strong>D2.</strong> 写一个 Modelfile：基于 qwen3-1.7b 创建"文言文翻译官"——用户说白话，它翻成文言文，回答不超过两句，temperature 设 0.3（翻译要稳定）。</p>
+<blockquote>
+<p><strong>答案</strong>（用对话内偷懒法也行：<code>/set system "..."</code> 后 <code>/save</code>）：
+<code>dockerfile
+FROM qwen3-1.7b
+SYSTEM """你是文言文翻译官。用户输入现代白话文，你翻译成文言文。
+只输出译文，不超过两句，不要解释。"""
+PARAMETER temperature 0.3</code>
+保存为 <code>Modelfile-translator</code> 后：<code>ollama create translator -f Modelfile-translator</code></p>
+</blockquote>
+<hr />
+<h3 id="e-2-python">E 组：加分题（衔接阶段 2 的 Python）</h3>
+<p><strong>E1.</strong> 读代码：下面这段代码在干什么？如果模型文件夹在 <code>~/Qwen/models/qwen3-1.7b</code>，应该怎么改？</p>
+<pre><code class="language-python">from transformers import AutoModelForCausalLM, AutoTokenizer
+
+model = AutoModelForCausalLM.from_pretrained(&quot;Qwen/Qwen2.5-7B&quot;)
+tokenizer = AutoTokenizer.from_pretrained(&quot;Qwen/Qwen2.5-7B&quot;)
+</code></pre>
+<blockquote>
+<p><strong>答案</strong>：这段代码用 transformers 库从 Hugging Face 在线仓库拉取 Qwen2.5-7B 并分别加载"模型本体"和"分词器"（词典）——这会触发几十 GB 的下载且远超 16GB 内存。改本地路径即可离线加载：
+<code>python
+model = AutoModelForCausalLM.from_pretrained("~/Qwen/models/qwen3-1.7b")
+tokenizer = AutoTokenizer.from_pretrained("~/Qwen/models/qwen3-1.7b")</code>
+两个 from_pretrained 的参数换成<strong>本地文件夹路径</strong>后就不会联网。这正是阶段 2 要亲手做的事。</p>
+</blockquote>
+<p><strong>E2.</strong> 微调数据集通常是"一行一条 JSON"的 .jsonl 文件。写一段 Python：读取 <code>train.jsonl</code>，统计有多少条数据，并打印第一条的 content 字段。</p>
+<blockquote>
+<p><strong>答案</strong>：
+```python
+import json</p>
+<p>count = 0
+first = None
+with open("train.jsonl", encoding="utf-8") as f:
+    for line in f:
+        if first is None:
+            first = json.loads(line)
+        count += 1</p>
+<p>print("共", count, "条数据")
+print("第一条 content:", first["content"])
+```
+考点：逐行读文件（jsonl 不是整体一个 JSON）、json.loads 解析每行、字典取字段——这正是阶段 4 准备微调数据时每天要写的代码。</p>
+</blockquote>
+<hr />
+<h3 id="_1">评分与下一步</h3>
+<ul>
+<li><strong>A 组 6 题 + B 组 5 题</strong>全对 → 阶段 0 正式通关，拿《全流程学习文档》练习 3、4 收尾，然后全力 Python，学完开阶段 2；</li>
+<li>C、D 组错 1~2 题 → 正常，把对应文档章节重读即可；</li>
+<li>E 组做出来 → 你已经摸到阶段 2 的门了。</li>
+</ul></div>
+    </article>
+
+    <nav class="learn-pager" aria-label="章节导航"><a href="/learn/qwen-s0-linux.html"><span class="lp-dir">← 上一篇 · 阶段 0 · Ollama 本地部署</span><span class="lp-title">跑大模型常用的 Linux / 终端命令指南</span></a><a href="/learn/qwen-s1-lab.html" style="text-align:right;"><span class="lp-dir">下一篇 · 阶段 1 · Python 基础 →</span><span class="lp-title">阶段 1 热身实验手册：Python 生存级 5 连</span></a></nav>
+
+    <section class="note-comments" aria-label="讨论与纠错">
+      <h2>💬 讨论与纠错</h2>
+      <p class="note-comments-hint">发现错误、有补充？评论区由 GitHub Discussions 驱动。
+        打不开就<a href="https://github.com/sdh0219/susu-tools/discussions" target="_blank" rel="noopener">直接去仓库讨论 →</a></p>
+      <div id="comments"></div>
+    </section>
+  </div></section>
+  </main>
+
+  <footer class="footer"><div class="container"><p>© 2026 Susu · 所有工具永久免费 · ＼(^o^)／</p></div></footer>
+
+  <script src="/assets/js/main.js"></script>
+  <script defer src="/assets/js/starfield.js"></script>
+  <script defer src="/assets/js/anime-ui.js"></script>
+  <script defer src="/assets/js/extras.js"></script>
+  <script defer src="/assets/js/comments.js"></script>
+  <script defer src="/assets/js/reader-ux.js"></script>
+  
+</body>
+</html>

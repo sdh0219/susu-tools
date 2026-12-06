@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>阶段 0 主教程：Ollama 从下载到配置模型 - 学习中心 - Susu</title>
+  <meta name="description" content="大模型从零到微调（Qwen 实战线） · 阶段 0 · Ollama 本地部署：从安装 Ollama、理解服务与客户端，到拉取并运行第一个本地 Qwen 模型。">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="阶段 0 主教程：Ollama 从下载到配置模型 - Susu 学习中心">
+  <meta property="og:url" content="https://susu-2x9.pages.dev/learn/qwen-s0-ollama-full.html">
+  <meta property="og:image" content="https://susu-2x9.pages.dev/assets/img/og-cover.jpg">
+  <meta property="og:description" content="大模型从零到微调（Qwen 实战线） · 阶段 0 · Ollama 本地部署：从安装 Ollama、理解服务与客户端，到拉取并运行第一个本地 Qwen 模型。">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://susu-2x9.pages.dev/learn/qwen-s0-ollama-full.html">
+  <link rel="alternate" type="application/rss+xml" title="工具随笔 RSS" href="https://susu-2x9.pages.dev/rss.xml">
+  <link rel="stylesheet" href="/assets/css/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌸</text></svg>">
+  <script>(function(){document.documentElement.className+=' js';try{var t=localStorage.getItem('susu-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}})();</script>
+  <style>
+    .note-toc { background: var(--bg-secondary); border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 18px 22px; margin: 20px 0 26px; }
+    .note-toc-title { font-size: .95rem; font-weight: 600; color: var(--text-primary); margin-bottom: 10px; }
+    .note-toc ul { list-style: none; margin: 0; padding: 0; }
+    .note-toc ul ul { padding-left: 1.3em; margin-top: 4px; }
+    .note-toc li { margin-bottom: 5px; font-size: .92rem; }
+    .note-toc a { color: var(--text-secondary); }
+    .note-toc a:hover { color: var(--accent-purple); }
+    .note-toc .toc-l1 > a { color: var(--text-primary); font-weight: 600; }
+    .essay-body { overflow-wrap: anywhere; }
+    .essay-body h2 { margin: 30px 0 14px; padding-bottom: 8px; border-bottom: 1px solid var(--border-color); }
+    .essay-body h3 { margin: 24px 0 10px; }
+    .essay-body h4 { margin: 18px 0 8px; }
+    .essay-body ul, .essay-body ol { margin: 0 0 14px 1.6em; }
+    .essay-body li { margin-bottom: 6px; color: var(--text-soft); font-size: .95rem; line-height: 1.85; }
+    .essay-body a { color: var(--accent-blue); }
+    .essay-body a:hover { text-decoration: underline; }
+    .essay-body strong { color: var(--text-primary); }
+    .essay-body blockquote { margin: 0 0 16px; padding: 10px 16px; border-left: 3px solid var(--accent-purple); background: var(--bg-secondary); border-radius: 0 8px 8px 0; color: var(--text-secondary); }
+    .essay-body blockquote p { font-size: .92rem; margin-bottom: 6px; }
+    .essay-body hr { border: 0; border-top: 1px solid var(--border-color); margin: 26px 0; }
+    .essay-body code { font-family: Consolas, 'JetBrains Mono', Menlo, monospace; font-size: .88em; background: var(--bg-secondary); border: 1px solid var(--border-color); border-radius: 6px; padding: 1px 6px; color: var(--accent-orange); }
+    .essay-body pre { background: #10131a; border: 1px solid var(--border-color); border-radius: 10px; padding: 16px 18px; overflow-x: auto; margin: 0 0 16px; line-height: 1.6; }
+    .essay-body pre code { background: none; border: 0; padding: 0; color: #d7dce5; font-size: .88rem; }
+    .essay-body .math-block { background: var(--bg-secondary); border: 1px solid var(--border-color); border-radius: 10px; padding: 14px 18px; margin: 0 0 16px; overflow-x: auto; text-align: center; font-family: 'Cambria Math', 'STIX Two Math', 'Times New Roman', serif; font-size: 1rem; color: var(--text-primary); }
+    .essay-body table { display: table; min-width: 100%; border-collapse: collapse; margin: 0; font-size: .9rem; }
+    .essay-body .table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 0 0 16px; border-radius: 10px; }
+    .essay-body .table-scroll table { margin: 0; }
+    .essay-body th, .essay-body td { overflow-wrap: anywhere; border: 1px solid var(--border-color); padding: 8px 12px; text-align: left; vertical-align: top; }
+    .essay-body th { background: var(--bg-secondary); color: var(--text-primary); font-weight: 600; }
+    .essay-body tbody tr:nth-child(even) { background: rgba(128, 128, 128, 0.06); }
+    .katex-mathml { position: absolute; clip: rect(1px, 1px, 1px, 1px); width: 1px; height: 1px; overflow: hidden; }
+    .learn-pager { display: flex; justify-content: space-between; gap: 14px; margin-top: 28px; flex-wrap: wrap; }
+    .learn-pager a { flex: 1 1 220px; padding: 14px 18px; background: var(--bg-card); border: 1px solid var(--border-color); border-radius: var(--radius-md); text-decoration: none; transition: var(--transition); }
+    .learn-pager a:hover { border-color: var(--accent-purple); transform: translateY(-2px); }
+    .learn-pager .lp-dir { display: block; font-size: .78rem; color: var(--text-muted); margin-bottom: 4px; }
+    .learn-pager .lp-title { display: block; font-size: .95rem; font-weight: 600; color: var(--text-primary); }
+    @media (max-width: 768px) {
+      .essay-body .table-scroll { overflow: visible; }
+      .essay-body table { display: block; min-width: 0; font-size: .85rem; }
+      .essay-body thead { display: none; }
+      .essay-body tbody, .essay-body tr, .essay-body td { display: block; }
+      .essay-body tr { border: 1px solid var(--border-color); border-radius: 10px; margin: 0 0 12px; padding: 4px 0; background: var(--bg-secondary); }
+      .essay-body td { border: 0; padding: 6px 12px; }
+      .essay-body td[data-label]::before { content: attr(data-label); display: block; color: var(--text-muted); font-size: .75rem; font-weight: 600; margin-bottom: 2px; }
+      .essay-body td:first-child { font-weight: 600; color: var(--text-primary); font-size: .92rem; }
+      .essay-body td:first-child::before { display: none; }
+      .essay-body pre { white-space: pre-wrap; word-break: break-word; }
+      .essay-body table code { white-space: normal; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主内容</a>
+  <nav class="nav" id="nav"><div class="container">
+    <a href="/index.html" class="nav-logo">Susu</a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="/index.html">首页</a></li>
+      <li><a href="/works.html">作品</a></li>
+      <li><a href="/study.html" class="active" aria-current="page">学习</a></li>
+      <li><a href="/tools.html">工具</a></li>
+      <li><a href="/gallery.html">画廊</a></li>
+      <li><a href="/blog.html">随笔</a></li>
+      <li><a href="/contribute.html">社区</a></li>
+    </ul>
+    <div class="nav-right">
+      <a class="qr-btn" href="/qr.html" title="扫码打开" aria-label="扫码打开">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><path d="M14 14h3v3h-3zM20 14v2M20 19v1M17 20h.01"/></svg>
+      </a>
+      <button class="theme-toggle" id="themeToggle" aria-label="切换主题" title="切换主题">☀️</button>
+      <button class="nav-toggle" id="navToggle" type="button" aria-label="打开菜单" aria-expanded="false" aria-controls="navLinks"><span></span><span></span><span></span></button>
+    </div>
+  </div></nav>
+
+  <main id="main">
+  <section class="blog-hero"><div class="container"><div class="section-header">
+    <div class="section-tag">阶段 0 · Ollama 本地部署</div>
+    <h1 class="section-title">阶段 0 主教程：Ollama 从下载到配置模型</h1>
+    <p class="section-desc">大模型从零到微调（Qwen 实战线） · <a href="/learn/qwen-s0-ollama-full.md">下载 Markdown</a> · <a href="/learn/track.html?t=qwen-finetune">← 返回专题目录</a> · <a href="/study.html">学习中心</a></p>
+  </div></div></section>
+
+  <section class="essays"><div class="container">
+    <article class="essay note-page">
+      <div class="essay-head">
+        <span class="essay-num" aria-hidden="true">📖</span>
+        <div class="essay-title-wrap"><h2>阶段 0 主教程：Ollama 从下载到配置模型</h2>
+        <div class="essay-meta"><span>主教材</span><span>阅读约 26 分钟</span></div></div>
+      </div>
+      <nav class="note-toc" aria-label="本页目录"><div class="note-toc-title" aria-hidden="true">📑 本页目录</div><ul><li><a href="#_1">目录</a></li><li><a href="#0">第 0 章 开始之前</a><ul><li><a href="#01">0.1 五个必须懂的概念</a></li><li><a href="#02-powershell">0.2 终端生存命令（PowerShell）</a></li><li><a href="#03">0.3 看看你的硬件（决定你能玩多大的模型）</a></li></ul></li><li><a href="#1-ollama">第 1 章 下载 Ollama 安装包 ⭐（已帮你完成，读懂即可）</a><ul><li><a href="#11">1.1 官方下载地址</a></li><li><a href="#12">1.2 你的网络现实（重要）</a></li><li><a href="#13">1.3 下载校验（安全习惯）</a></li></ul></li><li><a href="#2">第 2 章 安装与环境配置 ⭐（已帮你完成，读懂即可）</a><ul><li><a href="#21">2.1 两种安装方式</a></li><li><a href="#22-ollama_models">2.2 最重要的环境变量：OLLAMA_MODELS</a></li><li><a href="#23">2.3 验证安装：服务与客户端</a></li><li><a href="#24-path-ollama">2.4 PATH：为什么敲 ollama 就能用</a></li></ul></li><li><a href="#3-5">第 3 章 第一次对话（热身，5 分钟）</a></li><li><a href="#4">第 4 章 模型从哪里来（三大来源）</a><ul><li><a href="#41-ollama">4.1 Ollama 官方库（最省事，但你的网络直连很慢）</a></li><li><a href="#42-modelscope">4.2 魔搭 ModelScope（国内主力，满速）⭐推荐</a></li><li><a href="#43-hugging-face">4.3 Hugging Face（全球最大，需代理）</a></li><li><a href="#44">4.4 给你机器的选型表</a></li></ul></li><li><a href="#5">第 5 章 下载模型的三种方法（核心）</a><ul><li><a href="#_2">先背一张表：三个终端里设环境变量的写法不同</a></li><li><a href="#aollama-pull">方法 A：ollama pull（官方库直下）</a></li><li><a href="#b-gguf">方法 B：手动下 GGUF + 导入（国内主力，完整六步）⭐</a></li><li><a href="#c-hugging-face-gguf">方法 C：直拉 Hugging Face 的 GGUF（一条命令版）</a></li></ul></li><li><a href="#6-modelfile">第 6 章 Modelfile：定制你自己的模型（核心）</a><ul><li><a href="#61">6.1 完整可用的模板（逐行注释）</a></li><li><a href="#62">6.2 制作流程</a></li><li><a href="#63">6.3 偷懒版：对话中直接改人设（不写文件）</a></li><li><a href="#64">6.4 查看一个模型的配置</a></li></ul></li><li><a href="#7">第 7 章 模型日常管理</a></li><li><a href="#8">第 8 章 常见报错排查（按症状查）</a><ul><li><a href="#1could-not-connect-to-ollama-error-timed-out-waiting-for-server-to-start">症状 1：could not connect to ollama... / Error: timed out waiting for server to start</a></li><li><a href="#2c-ollama">症状 2：C 盘冒出 .ollama 文件夹</a></li><li><a href="#3model-requires-more-system-memory">症状 3：model requires more system memory</a></li><li><a href="#4_1">症状 4：回复特别慢</a></li><li><a href="#5_1">症状 5：下载中断/速度归零</a></li><li><a href="#6error-listen-tcp-12700111434-bind-only-one-usage-of-each-socket-address">症状 6：Error: listen tcp 127.0.0.1:11434: bind: Only one usage of each socket address...</a></li><li><a href="#_3">查日志</a></li></ul></li><li><a href="#9">第 9 章 练习任务清单（全做完 = 出师）</a></li><li><a href="#a">附录 A：命令速查表</a></li><li><a href="#b2026-09-25">附录 B：本机现状（2026-09-25）</a></li><li><a href="#c">附录 C：网络备忘（这台机器实测）</a></li></ul></nav>
+      <div class="essay-body"><h2 id="ollama">Ollama 全流程学习文档（从下载到配置模型）</h2>
+<blockquote>
+<p>写给要在终端里亲手学习的你。用法：<strong>打开终端，照着文档一个字一个字敲</strong>，每个命令都有"为什么"和"应该看到什么"。
+⭐ 标记的章节是你机器上我已经帮你装好的部分——<strong>读一遍理解即可，不用重做</strong>；其余章节全部留给你亲手练。
+推荐终端：<strong>PowerShell</strong>（Windows 自带，按 <code>Win + X</code> 再按 <code>A</code>，或 <code>Win + R</code> 输入 <code>powershell</code> 回车）。</p>
+</blockquote>
+<hr />
+<h3 id="_1">目录</h3>
+<ul>
+<li>第 0 章 开始之前：概念 + 终端基础</li>
+<li>第 1 章 下载 Ollama 安装包 ⭐</li>
+<li>第 2 章 安装与环境配置 ⭐</li>
+<li>第 3 章 第一次对话（热身）</li>
+<li>第 4 章 模型从哪里来（三大来源）</li>
+<li>第 5 章 下载模型的三种方法（核心章节）</li>
+<li>第 6 章 Modelfile：定制你自己的模型（核心章节）</li>
+<li>第 7 章 模型日常管理</li>
+<li>第 8 章 常见报错排查</li>
+<li>第 9 章 练习任务清单（检验学会没有）</li>
+<li>附录 A 命令速查表 / 附录 B 本机现状 / 附录 C 网络备忘</li>
+</ul>
+<hr />
+<h3 id="0">第 0 章 开始之前</h3>
+<h4 id="01">0.1 五个必须懂的概念</h4>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>概念</th>
+<th>一句话解释</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="概念"><strong>大模型（LLM）</strong></td>
+<td data-label="一句话解释">一个读过海量文本的"预测下一个词"的程序，文件大小从几百 MB 到几百 GB</td>
+</tr>
+<tr>
+<td data-label="概念"><strong>参数量（B）</strong></td>
+<td data-label="一句话解释">模型"脑容量"。0.6B=6亿，1.7B=17亿。越大越聪明也越慢，你的 16GB 内存跑 ≤4B 舒适</td>
+</tr>
+<tr>
+<td data-label="概念"><strong>量化（Q4/Q8）</strong></td>
+<td data-label="一句话解释">把参数从高精度压成低精度来省内存。Q8≈原版，Q4 体积减半略降智。同一模型会有 Q4_K_M、Q8_0 等版本</td>
+</tr>
+<tr>
+<td data-label="概念"><strong>GGUF</strong></td>
+<td data-label="一句话解释">Ollama 使用的模型文件格式，一个 <code>.gguf</code> 文件就是模型的全部</td>
+</tr>
+<tr>
+<td data-label="概念"><strong>token</strong></td>
+<td data-label="一句话解释">模型处理文字的单位，约 1 个汉字 = 1~2 token。"回复速度"就是每秒吐多少 token</td>
+</tr>
+</tbody>
+</table></div>
+<h4 id="02-powershell">0.2 终端生存命令（PowerShell）</h4>
+<pre><code class="language-powershell">cd ~/Qwen/        # 进入某个文件夹（change directory）
+dir                     # 列出当前文件夹内容
+mkdir test              # 新建文件夹
+del test.txt            # 删除文件
+curl.exe --version      # 确认 curl 存在（下载工具，Windows 10+ 自带）
+</code></pre>
+<p>⚠️ <strong>新手大坑</strong>：在 PowerShell 里直接敲 <code>curl</code> 会调到另一个完全不同的工具！<strong>永远写 <code>curl.exe</code></strong>（带 .exe 后缀），才是真正的下载工具。</p>
+<h4 id="03">0.3 看看你的硬件（决定你能玩多大的模型）</h4>
+<p>按 <code>Ctrl + Shift + Esc</code> 打开任务管理器 → "性能"标签：
+- <strong>内存</strong>：16GB → 模型文件 ≤4GB 的都能跑（模型要整个装进内存）；
+- <strong>GPU</strong>：MX450 只有 2GB 显存，基本帮不上忙 → 模型主要用 <strong>CPU + 内存</strong>跑，回复速度是每秒十几个字，正常现象，不是坏了。</p>
+<hr />
+<h3 id="1-ollama">第 1 章 下载 Ollama 安装包 ⭐（已帮你完成，读懂即可）</h3>
+<blockquote>
+<p>本机现状：安装包已在 <code>~/Qwen/downloads\OllamaSetup.exe</code>。本章教你"如果换一台电脑，怎么下载"。</p>
+</blockquote>
+<h4 id="11">1.1 官方下载地址</h4>
+<ul>
+<li>官网：<code>https://ollama.com/download/windows</code> → 点按钮下载 <code>OllamaSetup.exe</code>（约 1.5GB）</li>
+<li>备用：GitHub 发布页 <code>https://github.com/ollama/ollama/releases</code>（和官网是同一个文件，官网会跳转到这里）</li>
+</ul>
+<h4 id="12">1.2 你的网络现实（重要）</h4>
+<p>这台机器实测：直连 ollama.com 约 <strong>28 KB/s</strong>（下载要十几个小时），直连 GitHub 经常干脆连不上。两条出路：</p>
+<p><strong>出路 A：走本机代理。</strong> 你电脑上有代理软件，本地端口 <code>127.0.0.1:7897</code>。curl 加 <code>-x</code> 参数即可借用：</p>
+<pre><code class="language-powershell">curl.exe -L -x http://127.0.0.1:7897 -o OllamaSetup.exe &quot;https://ollama.com/download/OllamaSetup.exe&quot;
+</code></pre>
+<p><code>-L</code> 表示跟随跳转（下载地址经常中转几次），<code>-x</code> 指定代理。</p>
+<p><strong>出路 B：先测速再决定。</strong> 用"只下载前 4MB"的方式快速试某个源快不快：</p>
+<pre><code class="language-powershell">curl.exe -L -r 0-4194303 -o NUL -w &quot;速度: %{speed_download} 字节/秒`n&quot; &quot;网址&quot;
+</code></pre>
+<p><code>-r 0-4194303</code> 表示只取前 4MB，<code>-o NUL</code> 表示下下来直接扔掉（只为测速度），<code>-w</code> 打印统计。多测几个源，挑最快的。</p>
+<h4 id="13">1.3 下载校验（安全习惯）</h4>
+<p>从非官方镜像下载安装包后，<strong>必须</strong>验证数字签名（PowerShell）：</p>
+<pre><code class="language-powershell">Get-AuthenticodeSignature .\OllamaSetup.exe | Format-List Status, SignerCertificate
+</code></pre>
+<p><code>Status: Valid</code> 且签名者是 <code>Ollama Inc.</code> 才算真货。本机的安装包已验证过：✅ Valid。</p>
+<hr />
+<h3 id="2">第 2 章 安装与环境配置 ⭐（已帮你完成，读懂即可）</h3>
+<h4 id="21">2.1 两种安装方式</h4>
+<pre><code class="language-powershell"># 方式一：双击 OllamaSetup.exe，一路下一步（图形界面）
+# 方式二：静默安装（不弹窗口，一条命令装完）
+.\OllamaSetup.exe /S
+</code></pre>
+<p><strong>必须知道的事实</strong>：Ollama 的 Windows 安装器<strong>不支持选择安装目录</strong>，默认装到 <code>C:\Users\你的用户名\AppData\Local\Programs\Ollama</code>。本机因为你不许占 C 盘，我是"装完 → 整体复制到 D 盘 → 卸载 C 盘副本"实现便携化的（见 <code>~/Qwen/ollama\app\</code>）。</p>
+<h4 id="22-ollama_models">2.2 最重要的环境变量：OLLAMA_MODELS</h4>
+<p>模型文件动辄几个 GB，默认会存到 C 盘！用环境变量把它指到 D 盘：</p>
+<pre><code class="language-powershell">setx OLLAMA_MODELS &quot;~/Qwen/ollama\models&quot;
+</code></pre>
+<ul>
+<li><code>setx</code> = 永久设置（写入注册表，以后新开的程序都生效）；</li>
+<li>⚠️ setx 只对<strong>之后新开</strong>的窗口生效，当前窗口感知不到；</li>
+<li>⚠️ 这个变量要<strong>启动服务的那个进程</strong>带着才行（服务读它来决定模型存哪）——本机的 <code>双击和Qwen聊天.bat</code> 里已经写好了。</li>
+</ul>
+<h4 id="23">2.3 验证安装：服务与客户端</h4>
+<p>Ollama 分两部分：<strong>客户端</strong>（你敲的 ollama 命令）和<strong>服务</strong>（后台默默运行的 ollama serve，负责真正跑模型，监听 11434 端口）。验证：</p>
+<pre><code class="language-powershell">ollama --version                          # 客户端在不在（本机应显示 0.34.4）
+ollama serve                              # 手动启动服务（会一直占着这个窗口，属正常）
+# 新开一个窗口：
+curl.exe http://localhost:11434           # 服务活着吗？应返回 &quot;Ollama is running&quot;
+</code></pre>
+<h4 id="24-path-ollama">2.4 PATH：为什么敲 ollama 就能用</h4>
+<p>你敲 <code>ollama</code> 时，系统会去 PATH 环境变量列出的文件夹里找这个程序。本机 PATH 已加入 <code>~/Qwen/ollama\app</code>，所以在任何位置都能直接敲 <code>ollama</code>。查看方法：</p>
+<pre><code class="language-powershell">$env:PATH -split ';'      # PowerShell 里逐行显示 PATH
+</code></pre>
+<hr />
+<h3 id="3-5">第 3 章 第一次对话（热身，5 分钟）</h3>
+<p>模型 <code>qwen3-1.7b</code> 本机已装好，直接对话：</p>
+<pre><code class="language-powershell">ollama run qwen3-1.7b
+</code></pre>
+<ul>
+<li>第一次会加载 1.8GB 进内存，等 10~30 秒出现 <code>&gt;&gt;&gt;</code> 提示符；</li>
+<li>随便聊几句，感受一下 CPU 推理速度；</li>
+<li>试试这些<strong>对话内命令</strong>（都是斜杠开头）：</li>
+</ul>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>命令</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="命令"><code>/bye</code></td>
+<td data-label="作用">退出对话</td>
+</tr>
+<tr>
+<td data-label="命令"><code>/clear</code></td>
+<td data-label="作用">清空当前对话历史（模型会"失忆"）</td>
+</tr>
+<tr>
+<td data-label="命令"><code>/show info</code></td>
+<td data-label="作用">看当前模型的配置信息</td>
+</tr>
+<tr>
+<td data-label="命令"><code>/help</code></td>
+<td data-label="作用">所有可用命令</td>
+</tr>
+</tbody>
+</table></div>
+<p>退出后再看内存占用：</p>
+<pre><code class="language-powershell">ollama ps     # NAME 列有模型 = 它还在内存里占着；退出对话后一小会儿会自动卸载
+</code></pre>
+<hr />
+<h3 id="4">第 4 章 模型从哪里来（三大来源）</h3>
+<h4 id="41-ollama">4.1 Ollama 官方库（最省事，但你的网络直连很慢）</h4>
+<p>网址：<code>https://ollama.com/library</code>。像逛应用商店一样搜索模型。</p>
+<p><strong>命名规律</strong>（重要，看得懂才能选对）：</p>
+<pre><code>qwen3:4b           → Qwen3 系列，40亿参数，默认量化
+qwen3:4b-q4_K_M    → 明确指定 Q4_K_M 量化（体积更小）
+qwen3:1.7b         → 17亿参数
+qwen2.5-coder:7b   → Qwen2.5 的代码特化版
+</code></pre>
+<p><code>:</code> 前是名字，<code>:</code> 后是标签；不写标签默认 <code>latest</code>。</p>
+<h4 id="42-modelscope">4.2 魔搭 ModelScope（国内主力，满速）⭐推荐</h4>
+<p>网址：<code>https://modelscope.cn</code>，阿里办的"中国的 Hugging Face"，免费注册。<strong>Qwen 官方全家桶都在上面，国内下载满速。</strong></p>
+<p>找 GGUF 模型的步骤：
+1. 搜索框搜 <code>Qwen3-4B-GGUF</code>（模型名 + GGUF 后缀）；
+2. 认准发布者是 <strong>Qwen</strong> 官方账号；
+3. 进模型页 → 点 <strong>"模型文件"</strong> 标签 → 看到一排 <code>.gguf</code> 文件，文件名里带量化等级（Q4_K_M、Q8_0…）；
+4. 下载链接有固定规律：
+   <code>https://modelscope.cn/models/组织名/仓库名/resolve/master/文件名.gguf</code>
+   例（今天实测过的真实链接）：
+   <code>https://modelscope.cn/models/Qwen/Qwen3-0.6B-GGUF/resolve/master/Qwen3-0.6B-Q8_0.gguf</code></p>
+<p><strong>查校验值</strong>（用于下载后核对）：浏览器打开</p>
+<pre><code>https://modelscope.cn/api/v1/models/Qwen/Qwen3-0.6B-GGUF/repo/files
+</code></pre>
+<p>在返回的 JSON 里找对应文件的 <code>"Sha256"</code> 字段。</p>
+<h4 id="43-hugging-face">4.3 Hugging Face（全球最大，需代理）</h4>
+<p>网址：<code>https://huggingface.co</code>。模型最全，但不挂代理基本打不开。新版 Ollama 支持直接拉它家的 GGUF（见第 5 章方法 C）。</p>
+<h4 id="44">4.4 给你机器的选型表</h4>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>模型</th>
+<th>建议量化</th>
+<th>文件大小</th>
+<th>体验</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="模型">Qwen3-0.6B</td>
+<td data-label="建议量化">Q8_0</td>
+<td data-label="文件大小">0.6GB</td>
+<td data-label="体验">秒回，练手折腾首选 ✅已装</td>
+</tr>
+<tr>
+<td data-label="模型">Qwen3-1.7B</td>
+<td data-label="建议量化">Q8_0</td>
+<td data-label="文件大小">1.8GB</td>
+<td data-label="体验">流畅，日常问答 ✅已装</td>
+</tr>
+<tr>
+<td data-label="模型">Qwen3-4B</td>
+<td data-label="建议量化">Q4_K_M</td>
+<td data-label="文件大小">2.3GB</td>
+<td data-label="体验">可用，略慢（推荐作为你的练习对象）</td>
+</tr>
+<tr>
+<td data-label="模型">Qwen3-8B</td>
+<td data-label="建议量化">Q4_K_M</td>
+<td data-label="文件大小">4.7GB</td>
+<td data-label="体验">偏慢，不推荐</td>
+</tr>
+<tr>
+<td data-label="模型">更大</td>
+<td data-label="建议量化">—</td>
+<td data-label="文件大小">—</td>
+<td data-label="体验">本机劝退</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h3 id="5">第 5 章 下载模型的三种方法（核心）</h3>
+<h4 id="_2">先背一张表：三个终端里设环境变量的写法不同</h4>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>终端</th>
+<th>临时设置环境变量</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="终端">PowerShell</td>
+<td data-label="临时设置环境变量"><code>$env:HTTPS_PROXY = "http://127.0.0.1:7897"</code></td>
+</tr>
+<tr>
+<td data-label="终端">CMD</td>
+<td data-label="临时设置环境变量"><code>set HTTPS_PROXY=http://127.0.0.1:7897</code></td>
+</tr>
+<tr>
+<td data-label="终端">Git Bash</td>
+<td data-label="临时设置环境变量"><code>export HTTPS_PROXY=http://127.0.0.1:7897</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>都只对<strong>当前窗口</strong>有效，关窗即失效。</p>
+<h4 id="aollama-pull">方法 A：ollama pull（官方库直下）</h4>
+<pre><code class="language-powershell">ollama pull qwen3:0.6b          # 只下载不运行
+ollama run qwen3:0.6b           # 下载 + 直接对话（一条顶两条）
+</code></pre>
+<ul>
+<li>下载进度条断了不用慌，重新执行同一命令会<strong>断点续传</strong>；</li>
+<li>你网络直连官方源很慢，要走代理：
+  <code>powershell
+  $env:HTTPS_PROXY = "http://127.0.0.1:7897"
+  ollama pull qwen3:0.6b</code>
+  ⚠️ 坑：如果服务已经在后台跑着，pull 的下载其实由<strong>服务进程</strong>执行，光在客户端窗口设代理可能不生效。最稳的做法：杀掉服务 → 带着变量重启服务 → 再 pull（见第 8 章排错流程）。</li>
+</ul>
+<h4 id="b-gguf">方法 B：手动下 GGUF + 导入（国内主力，完整六步）⭐</h4>
+<p><strong>第 1 步·找</strong>：第 4.2 节的方法，在魔搭确定文件名和下载链接。</p>
+<p><strong>第 2 步·下载</strong>：</p>
+<pre><code class="language-powershell">cd ~/Qwen/ollama\gguf
+curl.exe -L -o Qwen3-4B-Q4_K_M.gguf &quot;https://modelscope.cn/models/Qwen/Qwen3-4B-GGUF/resolve/master/Qwen3-4B-Q4_K_M.gguf&quot;
+</code></pre>
+<ul>
+<li><code>-o</code> 后面是保存成本地的文件名；</li>
+<li>下载中途断了？加 <code>-C -</code> 从断点接着下：<code>curl.exe -L -C - -o 同样的文件名 "同样的网址"</code>。</li>
+</ul>
+<p><strong>第 3 步·校验</strong>（安全习惯，10 秒）：</p>
+<pre><code class="language-powershell"># PowerShell 没有 sha256sum 命令，用这个：
+Get-FileHash .\Qwen3-4B-Q4_K_M.gguf -Algorithm SHA256
+</code></pre>
+<p>输出的 Hash 值和魔搭页面/API 提供的 <strong>逐字符对比</strong>，不一致就删掉重下。</p>
+<p><strong>第 4 步·写 Modelfile</strong>：在同目录新建文本文件 <code>Modelfile-qwen3-4b</code>（记事本或 VS Code 都行），最简版只需一行：</p>
+<pre><code class="language-dockerfile">FROM ./Qwen3-4B-Q4_K_M.gguf
+</code></pre>
+<p><strong>第 5 步·导入</strong>（名字自己起）：</p>
+<pre><code class="language-powershell">cd ~/Qwen/ollama\gguf
+ollama create qwen3-4b -f Modelfile-qwen3-4b
+</code></pre>
+<p>看到 <code>success</code> 即成。它会自动把 gguf 收进 <code>~/Qwen/ollama\models\</code>。</p>
+<p><strong>第 6 步·运行</strong>：</p>
+<pre><code class="language-powershell">ollama run qwen3-4b &quot;你好，介绍一下你自己&quot;
+</code></pre>
+<blockquote>
+<p>今天的真实战例：我就是用这六步导入的 qwen3-0.6b（610MB，几秒下完，校验一致，导入 success）。</p>
+</blockquote>
+<h4 id="c-hugging-face-gguf">方法 C：直拉 Hugging Face 的 GGUF（一条命令版）</h4>
+<pre><code class="language-powershell">ollama run hf.co/Qwen/Qwen3-1.7B-GGUF:Q8_0
+</code></pre>
+<p>格式：<code>hf.co/组织/仓库:量化版本</code>。同样受网络限制，需按方法 A 的方式处理代理。</p>
+<hr />
+<h3 id="6-modelfile">第 6 章 Modelfile：定制你自己的模型（核心）</h3>
+<h4 id="61">6.1 完整可用的模板（逐行注释）</h4>
+<pre><code class="language-dockerfile"># 第 1 行：基于哪个模型文件（必填）
+FROM ./Qwen3-1.7B-Q8_0.gguf
+
+# 人设（可选）：模型的&quot;性格说明书&quot;，每次对话它都会先读
+SYSTEM &quot;&quot;&quot;
+你是一位耐心的英语口语陪练。规则：
+1. 我说中文，你先纠正我的表达再给英文说法；
+2. 每次回复不超过 5 句话；
+3. 结尾用英语向我提一个追问。
+&quot;&quot;&quot;
+
+# 参数（可选）：控制生成行为
+PARAMETER temperature 0.8      # 创造力：0=死板精确，1=天马行空
+PARAMETER num_ctx 8192         # 上下文窗口：能记住多少内容（token 数）
+PARAMETER repeat_penalty 1.1   # 重复惩罚：&gt;1 减少车轱辘话
+</code></pre>
+<h4 id="62">6.2 制作流程</h4>
+<pre><code class="language-powershell">cd ~/Qwen/ollama\gguf
+notepad Modelfile-oral-english      # 写入上面的内容，保存
+ollama create oral-english -f Modelfile-oral-english
+ollama run oral-english
+</code></pre>
+<p>导入很快（几秒），因为它不复制模型本体，只是给现有模型"套了一层配置"。</p>
+<h4 id="63">6.3 偷懒版：对话中直接改人设（不写文件）</h4>
+<pre><code class="language-powershell">ollama run qwen3-1.7b
+&gt;&gt;&gt; /set system &quot;你是一个只会用文言文回答的助手&quot;
+&gt;&gt;&gt; 你好
+&gt;&gt;&gt; /save wenchang-assistant        # 把当前配置存成新模型
+&gt;&gt;&gt; /bye
+ollama run wenchang-assistant       # 新模型随时可用
+</code></pre>
+<h4 id="64">6.4 查看一个模型的配置</h4>
+<pre><code class="language-powershell">ollama show qwen3-0.6b              # 本机已装的&quot;小Q&quot;，看它的 SYSTEM 和参数
+</code></pre>
+<hr />
+<h3 id="7">第 7 章 模型日常管理</h3>
+<pre><code class="language-powershell">ollama list                 # 装了哪些模型（NAME / ID / SIZE / 更新时间）
+ollama ps                   # 哪些正在内存里跑（占不占内存看这里）
+ollama stop qwen3-1.7b      # 把某个模型从内存卸下（磁盘文件不动）
+ollama cp qwen3-1.7b my-test   # 复制出一个副本模型
+ollama rm my-test           # 删除模型（真正释放磁盘，慎用但可重装）
+ollama show qwen3-1.7b      # 查看详细信息
+</code></pre>
+<p><strong>模型到底存在哪</strong>：<code>~/Qwen/ollama\models\</code> 下有两个目录——
+- <code>blobs\</code>：真正的模型数据，文件名就是内容的 SHA256（所以同样的模型只存一份）；
+- <code>manifests\</code>：索引，记录"qwen3-1.7b 这个名字对应哪些 blob"。</p>
+<p>看磁盘占用：</p>
+<pre><code class="language-powershell">&quot;{0:N1} GB&quot; -f ((Get-ChildItem ~/Qwen/ollama\models -Recurse | Measure-Object Length -Sum).Sum / 1GB)
+</code></pre>
+<hr />
+<h3 id="8">第 8 章 常见报错排查（按症状查）</h3>
+<h4 id="1could-not-connect-to-ollama-error-timed-out-waiting-for-server-to-start">症状 1：<code>could not connect to ollama...</code> / <code>Error: timed out waiting for server to start</code></h4>
+<p>服务没在跑，或者起了一半。<strong>排查三板斧</strong>：</p>
+<pre><code class="language-powershell"># ① 服务活着吗？
+curl.exe http://localhost:11434
+# ② 有没有残留进程打架？
+Get-Process ollama* -ErrorAction SilentlyContinue
+# ③ 全杀掉，手动重启服务
+taskkill /F /IM ollama.exe; taskkill /F /IM &quot;ollama app.exe&quot;
+ollama serve
+# 看到日志滚动、新窗口 curl 有响应后，再去执行你的操作
+</code></pre>
+<h4 id="2c-ollama">症状 2：C 盘冒出 <code>.ollama</code> 文件夹</h4>
+<p>某个服务进程启动时没带 <code>OLLAMA_MODELS</code> 变量，回到了默认 C 盘位置。若里面只是几 KB 的空目录/密钥文件，直接删；以后固定用 <code>双击和Qwen聊天.bat</code> 启动。</p>
+<h4 id="3model-requires-more-system-memory">症状 3：<code>model requires more system memory</code></h4>
+<p>模型超过 16GB 内存能承受的范围，换小参数量或 Q4 量化版本。</p>
+<h4 id="4_1">症状 4：回复特别慢</h4>
+<p>不是故障。CPU 推理就这个速度（每秒十几 token）。想快：换更小的模型（0.6B），或把 <code>num_ctx</code> 调小。</p>
+<h4 id="5_1">症状 5：下载中断/速度归零</h4>
+<p>官方源网络问题。方法 B 的 <code>curl.exe -C - -L -o ...</code> 断点续传，或者干脆换魔搭。</p>
+<h4 id="6error-listen-tcp-12700111434-bind-only-one-usage-of-each-socket-address">症状 6：<code>Error: listen tcp 127.0.0.1:11434: bind: Only one usage of each socket address...</code></h4>
+<p>含义：<strong>端口已经被占了——说明后台本来就有一个 Ollama 服务在跑</strong>（一个端口同时只能被一个程序监听，就像一个电话号码不能两人同时接）。这台机器的 Ollama 设了开机自启，开机后服务通常已经就位。
+解法分两种情况：</p>
+<pre><code class="language-powershell"># 情况 A（最常见）：服务是活的，根本不用再手动 serve——
+curl.exe http://localhost:11434     # 返回 &quot;Ollama is running&quot; 就直接去 ollama run 模型
+
+# 情况 B：你就是想亲手开一个新服务（比如想看日志），先把老实例杀掉再开：
+taskkill /F /IM ollama.exe
+taskkill /F /IM &quot;ollama app.exe&quot;    # 托盘程序也可能占着端口
+ollama serve                        # 现在就能起来了
+</code></pre>
+<h4 id="_3">查日志</h4>
+<pre><code class="language-powershell">notepad $env:LOCALAPPDATA\Ollama\server.log    # 服务日志（报错详情在这）
+</code></pre>
+<hr />
+<h3 id="9">第 9 章 练习任务清单（全做完 = 出师）</h3>
+<ul>
+<li>[ ] <strong>练习 1（热身）</strong>：和 qwen3-1.7b 对话 3 轮；用 <code>/show info</code> 看它的配置；<code>/bye</code> 退出后用 <code>ollama ps</code> 观察它何时从内存卸载。</li>
+<li>[ ] <strong>练习 2（官方库）</strong>：执行 <code>ollama pull qwen3:0.6b</code>（官方库版本，注意它和已装的 qwen3-0.6b 是不同来源的同款），观察下载速度，体会为什么日常要用方法 B。</li>
+<li>[ ] <strong>练习 3（魔搭实战）</strong>：按第 5 章方法 B 完整走一遍——把 <strong>Qwen3-4B-GGUF 的 Q4_K_M</strong> 从魔搭下载、校验、导入为 <code>qwen3-4b</code> 并对话。验收标准：<code>ollama list</code> 里出现它，且能回答问题。</li>
+<li>[ ] <strong>练习 4（定制）</strong>：照第 6 章做一个属于你的人设模型（名字里带上你的标识，如 <code>lisi-coder</code>），并让它做一个只有你的人设才会做的事。验收标准：<code>ollama show 你的模型名</code> 能看到你写的 SYSTEM。</li>
+<li>[ ] <strong>练习 5（参数实验）</strong>：做 temperature=0 和 temperature=1.5 两个版本的同人设模型，问同一个"编一个小故事"，对比回答差异，体会参数的作用。</li>
+<li>[ ] <strong>练习 6（API 调用，进阶）</strong>：不进对话界面，直接用 HTTP 接口让模型干活：
+  <code>powershell
+  curl.exe http://localhost:11434/api/generate -d '{"model": "qwen3-1.7b", "prompt": "用一句话解释什么是量化", "stream": false}'</code>
+  这就是所有应用程序调用本地大模型的方式——你未来微调出的模型也是这样被使用的。</li>
+<li>[ ] <strong>练习 7（清理能力）</strong>：用 <code>ollama rm</code> 删掉练习 2 装的官方库版本，再用 <code>ollama list</code> 确认、用 <code>ollama cp</code> 恢复备份（先 cp 再 rm）。</li>
+<li>[ ] <strong>练习 8（思考题）</strong>：你在手动 <code>ollama serve</code> 时遇到过 <code>bind: Only one usage of each socket address</code> 报错。问：报错时你的窗口一行服务日志都没滚，后台那个（开机自启的）服务的日志去哪了？"我看到的日志"和"后台服务的日志"是什么关系？</li>
+</ul>
+<p><strong>答案</strong>：端口的主人只有一个，所以<strong>服务只有一份、日志也只有一份</strong>。serve 成功时，你的窗口就是服务本体，滚动日志就是服务日志（同时写入 <code>%LOCALAPPDATA%\Ollama\server.log</code>）；serve 报 bind 错时，端口被开机自启的服务占着，你的 serve 没当成服务、自然不滚日志，后台服务的日志只写进 server.log 文件。想实时看它：<code>tail -f $env:LOCALAPPDATA\Ollama\server.log</code>。一句话：<strong>窗口滚日志 ⇔ 它是服务；窗口报 bind 错 ⇔ 它没当成服务。</strong></p>
+<hr />
+<h3 id="a">附录 A：命令速查表</h3>
+<pre><code class="language-powershell"># 客户端命令
+ollama serve                  # 启动服务
+ollama run 模型名 [提问]       # 对话（自动下载缺失的模型）
+ollama pull 模型名             # 只下载
+ollama create 名字 -f 文件     # 从 Modelfile 创建模型
+ollama list / ps / stop / rm / cp / show
+
+# 对话内命令
+/bye /clear /help /show info /set system &quot;...&quot; /save 名字
+
+# 下载工具
+curl.exe -L -o 保存名 &quot;网址&quot;     # 下载
+curl.exe -L -C - -o ...         # 断点续传
+curl.exe -x http://127.0.0.1:7897 ...   # 走代理
+Get-FileHash 文件 -Algorithm SHA256      # 校验
+</code></pre>
+<h3 id="b2026-09-25">附录 B：本机现状（2026-09-25）</h3>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>项目</th>
+<th>状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="项目">Ollama 程序</td>
+<td data-label="状态"><code>~/Qwen/ollama\app\</code>，v0.34.4，便携运行，C 盘零占用</td>
+</tr>
+<tr>
+<td data-label="项目">模型目录</td>
+<td data-label="状态"><code>~/Qwen/ollama\models\</code>（OLLAMA_MODELS 已永久指向）</td>
+</tr>
+<tr>
+<td data-label="项目">已装模型</td>
+<td data-label="状态">qwen3-1.7b（1.8GB）、qwen3-0.6b（639MB，带"小Q"人设）</td>
+</tr>
+<tr>
+<td data-label="项目">gguf 源文件</td>
+<td data-label="状态"><code>~/Qwen/ollama\gguf\</code>（0.6B 和 1.7B 的源文件，可删）</td>
+</tr>
+<tr>
+<td data-label="项目">一键聊天</td>
+<td data-label="状态"><code>~/Qwen/双击和Qwen聊天.bat</code></td>
+</tr>
+<tr>
+<td data-label="项目">PATH</td>
+<td data-label="状态">已含 <code>~/Qwen/ollama\app</code>，任何位置可直接敲 ollama</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="c">附录 C：网络备忘（这台机器实测）</h3>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>目标</th>
+<th>直连</th>
+<th>建议</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="目标">ollama.com / GitHub</td>
+<td data-label="直连">~28KB/s / 经常不通</td>
+<td data-label="建议">走代理 <code>127.0.0.1:7897</code></td>
+</tr>
+<tr>
+<td data-label="目标">魔搭 modelscope.cn</td>
+<td data-label="直连">满速 ~6MB/s</td>
+<td data-label="建议"><strong>模型下载一律走这里</strong></td>
+</tr>
+<tr>
+<td data-label="目标">Hugging Face</td>
+<td data-label="直连">基本不通</td>
+<td data-label="建议">走代理，或用魔搭替代</td>
+</tr>
+</tbody>
+</table></div></div>
+    </article>
+
+    <nav class="learn-pager" aria-label="章节导航"><a href="/learn/qwen-roadmap.html"><span class="lp-dir">← 上一篇 · 路线总览</span><span class="lp-title">学习路线总览：从零到微调</span></a><a href="/learn/qwen-s0-setup.html" style="text-align:right;"><span class="lp-dir">下一篇 · 阶段 0 · Ollama 本地部署 →</span><span class="lp-title">阶段 0 实战：一步一步配置模型</span></a></nav>
+
+    <section class="note-comments" aria-label="讨论与纠错">
+      <h2>💬 讨论与纠错</h2>
+      <p class="note-comments-hint">发现错误、有补充？评论区由 GitHub Discussions 驱动。
+        打不开就<a href="https://github.com/sdh0219/susu-tools/discussions" target="_blank" rel="noopener">直接去仓库讨论 →</a></p>
+      <div id="comments"></div>
+    </section>
+  </div></section>
+  </main>
+
+  <footer class="footer"><div class="container"><p>© 2026 Susu · 所有工具永久免费 · ＼(^o^)／</p></div></footer>
+
+  <script src="/assets/js/main.js"></script>
+  <script defer src="/assets/js/starfield.js"></script>
+  <script defer src="/assets/js/anime-ui.js"></script>
+  <script defer src="/assets/js/extras.js"></script>
+  <script defer src="/assets/js/comments.js"></script>
+  <script defer src="/assets/js/reader-ux.js"></script>
+  <link rel="stylesheet" href="/assets/vendor/katex/katex.min.css">
+  <script defer src="/assets/vendor/katex/katex.min.js"></script>
+  <script defer src="/assets/vendor/katex/auto-render.min.js"></script>
+  <script>document.addEventListener("DOMContentLoaded", function () {try { renderMathInElement(document.querySelector(".essay-body"), {delimiters: [{ left: "$$", right: "$$", display: true }, { left: "$", right: "$", display: false }]}); } catch (e) {}});</script>
+</body>
+</html>

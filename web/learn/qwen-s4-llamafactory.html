@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>阶段 4 实战：LLaMA-Factory 亲手微调第一个模型 - 学习中心 - Susu</title>
+  <meta name="description" content="大模型从零到微调（Qwen 实战线） · 阶段 4 · 微调实战：Colab T4 + LLaMA-Factory 完成 identity LoRA 微调、CLI 验收与避坑。">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="阶段 4 实战：LLaMA-Factory 亲手微调第一个模型 - Susu 学习中心">
+  <meta property="og:url" content="https://susu-2x9.pages.dev/learn/qwen-s4-llamafactory.html">
+  <meta property="og:image" content="https://susu-2x9.pages.dev/assets/img/og-cover.jpg">
+  <meta property="og:description" content="大模型从零到微调（Qwen 实战线） · 阶段 4 · 微调实战：Colab T4 + LLaMA-Factory 完成 identity LoRA 微调、CLI 验收与避坑。">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://susu-2x9.pages.dev/learn/qwen-s4-llamafactory.html">
+  <link rel="alternate" type="application/rss+xml" title="工具随笔 RSS" href="https://susu-2x9.pages.dev/rss.xml">
+  <link rel="stylesheet" href="/assets/css/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌸</text></svg>">
+  <script>(function(){document.documentElement.className+=' js';try{var t=localStorage.getItem('susu-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}})();</script>
+  <style>
+    .note-toc { background: var(--bg-secondary); border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 18px 22px; margin: 20px 0 26px; }
+    .note-toc-title { font-size: .95rem; font-weight: 600; color: var(--text-primary); margin-bottom: 10px; }
+    .note-toc ul { list-style: none; margin: 0; padding: 0; }
+    .note-toc ul ul { padding-left: 1.3em; margin-top: 4px; }
+    .note-toc li { margin-bottom: 5px; font-size: .92rem; }
+    .note-toc a { color: var(--text-secondary); }
+    .note-toc a:hover { color: var(--accent-purple); }
+    .note-toc .toc-l1 > a { color: var(--text-primary); font-weight: 600; }
+    .essay-body { overflow-wrap: anywhere; }
+    .essay-body h2 { margin: 30px 0 14px; padding-bottom: 8px; border-bottom: 1px solid var(--border-color); }
+    .essay-body h3 { margin: 24px 0 10px; }
+    .essay-body h4 { margin: 18px 0 8px; }
+    .essay-body ul, .essay-body ol { margin: 0 0 14px 1.6em; }
+    .essay-body li { margin-bottom: 6px; color: var(--text-soft); font-size: .95rem; line-height: 1.85; }
+    .essay-body a { color: var(--accent-blue); }
+    .essay-body a:hover { text-decoration: underline; }
+    .essay-body strong { color: var(--text-primary); }
+    .essay-body blockquote { margin: 0 0 16px; padding: 10px 16px; border-left: 3px solid var(--accent-purple); background: var(--bg-secondary); border-radius: 0 8px 8px 0; color: var(--text-secondary); }
+    .essay-body blockquote p { font-size: .92rem; margin-bottom: 6px; }
+    .essay-body hr { border: 0; border-top: 1px solid var(--border-color); margin: 26px 0; }
+    .essay-body code { font-family: Consolas, 'JetBrains Mono', Menlo, monospace; font-size: .88em; background: var(--bg-secondary); border: 1px solid var(--border-color); border-radius: 6px; padding: 1px 6px; color: var(--accent-orange); }
+    .essay-body pre { background: #10131a; border: 1px solid var(--border-color); border-radius: 10px; padding: 16px 18px; overflow-x: auto; margin: 0 0 16px; line-height: 1.6; }
+    .essay-body pre code { background: none; border: 0; padding: 0; color: #d7dce5; font-size: .88rem; }
+    .essay-body .math-block { background: var(--bg-secondary); border: 1px solid var(--border-color); border-radius: 10px; padding: 14px 18px; margin: 0 0 16px; overflow-x: auto; text-align: center; font-family: 'Cambria Math', 'STIX Two Math', 'Times New Roman', serif; font-size: 1rem; color: var(--text-primary); }
+    .essay-body table { display: table; min-width: 100%; border-collapse: collapse; margin: 0; font-size: .9rem; }
+    .essay-body .table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 0 0 16px; border-radius: 10px; }
+    .essay-body .table-scroll table { margin: 0; }
+    .essay-body th, .essay-body td { overflow-wrap: anywhere; border: 1px solid var(--border-color); padding: 8px 12px; text-align: left; vertical-align: top; }
+    .essay-body th { background: var(--bg-secondary); color: var(--text-primary); font-weight: 600; }
+    .essay-body tbody tr:nth-child(even) { background: rgba(128, 128, 128, 0.06); }
+    .katex-mathml { position: absolute; clip: rect(1px, 1px, 1px, 1px); width: 1px; height: 1px; overflow: hidden; }
+    .learn-pager { display: flex; justify-content: space-between; gap: 14px; margin-top: 28px; flex-wrap: wrap; }
+    .learn-pager a { flex: 1 1 220px; padding: 14px 18px; background: var(--bg-card); border: 1px solid var(--border-color); border-radius: var(--radius-md); text-decoration: none; transition: var(--transition); }
+    .learn-pager a:hover { border-color: var(--accent-purple); transform: translateY(-2px); }
+    .learn-pager .lp-dir { display: block; font-size: .78rem; color: var(--text-muted); margin-bottom: 4px; }
+    .learn-pager .lp-title { display: block; font-size: .95rem; font-weight: 600; color: var(--text-primary); }
+    @media (max-width: 768px) {
+      .essay-body .table-scroll { overflow: visible; }
+      .essay-body table { display: block; min-width: 0; font-size: .85rem; }
+      .essay-body thead { display: none; }
+      .essay-body tbody, .essay-body tr, .essay-body td { display: block; }
+      .essay-body tr { border: 1px solid var(--border-color); border-radius: 10px; margin: 0 0 12px; padding: 4px 0; background: var(--bg-secondary); }
+      .essay-body td { border: 0; padding: 6px 12px; }
+      .essay-body td[data-label]::before { content: attr(data-label); display: block; color: var(--text-muted); font-size: .75rem; font-weight: 600; margin-bottom: 2px; }
+      .essay-body td:first-child { font-weight: 600; color: var(--text-primary); font-size: .92rem; }
+      .essay-body td:first-child::before { display: none; }
+      .essay-body pre { white-space: pre-wrap; word-break: break-word; }
+      .essay-body table code { white-space: normal; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主内容</a>
+  <nav class="nav" id="nav"><div class="container">
+    <a href="/index.html" class="nav-logo">Susu</a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="/index.html">首页</a></li>
+      <li><a href="/works.html">作品</a></li>
+      <li><a href="/study.html" class="active" aria-current="page">学习</a></li>
+      <li><a href="/tools.html">工具</a></li>
+      <li><a href="/gallery.html">画廊</a></li>
+      <li><a href="/blog.html">随笔</a></li>
+      <li><a href="/contribute.html">社区</a></li>
+    </ul>
+    <div class="nav-right">
+      <a class="qr-btn" href="/qr.html" title="扫码打开" aria-label="扫码打开">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><path d="M14 14h3v3h-3zM20 14v2M20 19v1M17 20h.01"/></svg>
+      </a>
+      <button class="theme-toggle" id="themeToggle" aria-label="切换主题" title="切换主题">☀️</button>
+      <button class="nav-toggle" id="navToggle" type="button" aria-label="打开菜单" aria-expanded="false" aria-controls="navLinks"><span></span><span></span><span></span></button>
+    </div>
+  </div></nav>
+
+  <main id="main">
+  <section class="blog-hero"><div class="container"><div class="section-header">
+    <div class="section-tag">阶段 4 · 微调实战</div>
+    <h1 class="section-title">阶段 4 实战：LLaMA-Factory 亲手微调第一个模型</h1>
+    <p class="section-desc">大模型从零到微调（Qwen 实战线） · <a href="/learn/qwen-s4-llamafactory.md">下载 Markdown</a> · <a href="/learn/track.html?t=qwen-finetune">← 返回专题目录</a> · <a href="/study.html">学习中心</a></p>
+  </div></div></section>
+
+  <section class="essays"><div class="container">
+    <article class="essay note-page">
+      <div class="essay-head">
+        <span class="essay-num" aria-hidden="true">📖</span>
+        <div class="essay-title-wrap"><h2>阶段 4 实战：LLaMA-Factory 亲手微调第一个模型</h2>
+        <div class="essay-meta"><span>实战手册</span><span>阅读约 18 分钟</span></div></div>
+      </div>
+      <nav class="note-toc" aria-label="本页目录"><div class="note-toc-title" aria-hidden="true">📑 本页目录</div><ul><li><a href="#0">第 0 步：路线选择（先做一个决定）</a></li><li><a href="#1-colab-gpu5">第 1 步：打开 Colab 并连上 GPU（5 分钟）</a></li><li><a href="#2-llama-factory510">第 2 步：安装 LLaMA-Factory（5~10 分钟）</a></li><li><a href="#3-2-hf">第 3 步：下载模型（2 分钟，HF 机房直连满速）</a></li><li><a href="#4-identity-5">第 4 步：改 identity 数据集（5 分钟）</a></li><li><a href="#5-webui-1020">第 5 步：启动 WebUI 并训练（10~20 分钟）</a></li><li><a href="#6-5">第 6 步：验收（5 分钟）</a></li><li><a href="#7-5-colab">第 7 步：存档！然后断开运行时（5 分钟，Colab 版&quot;关机纪律&quot;）</a></li><li><a href="#colab">常见坑排查（Colab 版）</a></li><li><a href="#4">阶段 4 验收清单</a></li><li><a href="#1-15">附 1：断线恢复速查（免费版断线/删运行时后，按序重跑五格，约 15 分钟恢复现场）</a></li><li><a href="#2-b-gpu">附 2：备选路线 B——魔搭免费 GPU 实例（要点版）</a></li></ul></nav>
+      <div class="essay-body"><h2 id="4-llama-factory">阶段 4 实战：用 LLaMA-Factory 亲手微调你的第一个模型</h2>
+<blockquote>
+<p>目标：把 Qwen2.5-0.5B-Instruct 训练成一个"有新身份"的模型——问它"你是谁"，它回答你给它设定的名字和性格。
+任务名：<strong>identity 微调</strong>（教模型认识自己）——数据自带、效果直观、流程完整，是全世界新手的第一堂微调课。
+本阶段将把阶段 3 的所有概念<strong>变成你点过的按钮</strong>。
+<strong>全程网页操作</strong>：命令敲在 Colab 单元格里，文件在左侧文件树里，WebUI 是一个网页页签——本地终端、VS Code、conda 一概不用开，一个浏览器走完全程。</p>
+</blockquote>
+<hr />
+<h3 id="0">第 0 步：路线选择（先做一个决定）</h3>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>路线</th>
+<th>费用</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="路线"><strong>A. Google Colab（主推）</strong></td>
+<td data-label="费用"><strong>免费</strong></td>
+<td data-label="说明">免费 T4 16G 显存，机房直连 GitHub/HF 满速，界面清爽就是一个笔记本；断线清盘问题<strong>挂 Google Drive 解决</strong>（第 7 步方案一）；英文界面、需要魔法上网</td>
+</tr>
+<tr>
+<td data-label="路线">B. 魔搭免费 GPU 实例（备选）</td>
+<td data-label="费用">免费</td>
+<td data-label="说明">中文界面，<code>/mnt/workspace</code> 数据盘关机不丢；代价：每日免费时长限制、实例可能排队、JupyterLab 界面功能杂</td>
+</tr>
+<tr>
+<td data-label="路线">C. AutoDL 租 4090</td>
+<td data-label="费用">约 5~10 元</td>
+<td data-label="说明">体验最完整、无忧排队；想省事随时切这条</td>
+</tr>
+<tr>
+<td data-label="路线">D. 本机 CPU 硬跑 0.5B</td>
+<td data-label="费用">免费</td>
+<td data-label="说明">最后手段：量化库 Windows 坑多、纯 CPU 极慢</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>选 A 的理由</strong>：identity 微调全程只要 10~20 分钟 GPU，T4 完全够；训练产物（LoRA 便签）才几十 MB，训练完立刻下载到本地即可，"断线丢数据"这个代价几乎为零。Colab 上 GitHub 和 HuggingFace 都是机房直连满速，装环境比魔搭还快。（以下按路线 A 展开，魔搭流程压在文末备选区。）</p>
+<hr />
+<h3 id="1-colab-gpu5">第 1 步：打开 Colab 并连上 GPU（5 分钟）</h3>
+<ol>
+<li>浏览器（挂好代理）打开 <a href="https://colab.research.google.com">colab.research.google.com</a> → <strong>新建笔记本</strong>；</li>
+<li>顶部菜单「<strong>代码执行程序</strong>」→「<strong>更改运行时类型</strong>」→ 硬件加速器选 <strong>T4 GPU</strong> → 保存；</li>
+<li>点右上角「<strong>连接</strong>」，等它变绿打勾。</li>
+</ol>
+<blockquote>
+<p>硬件列表里 TPU（v5e-1 等）可能也能选——<strong>别碰</strong>：TPU 是谷歌自研芯片，走 XLA 生态；而 transformers、LLaMA-Factory、量化库这一整套 PyTorch 工具链都是 CUDA（N 卡）生态的，选 TPU 训练直接跑不起来。免费版真正可选的就是 CPU 和 T4 GPU，我们只要 T4。H100/A100/L4 那些灰色选项是付费专属，同样无视。</p>
+</blockquote>
+<ol start="4">
+<li>验证 GPU 连上了没有——在第一个单元格里敲入并运行（Shift+Enter）：</li>
+</ol>
+<pre><code class="language-python">!nvidia-smi
+</code></pre>
+<p>应该看到一张 <strong>Tesla T4，显存 15360MiB (15G)</strong> 的表格。看到它 = 你已经在一台免费 GPU 机器上了。</p>
+<blockquote>
+<p>Colab 命令规则：<strong>shell 命令前加 <code>!</code></strong>（如 <code>!git clone</code>）；<strong>切换目录必须用 <code>%cd</code></strong>——这是 Colab 第一大坑，下面细说。</p>
+</blockquote>
+<hr />
+<h3 id="2-llama-factory510">第 2 步：安装 LLaMA-Factory（5~10 分钟）</h3>
+<p>在<strong>新的单元格</strong>里整段敲入：</p>
+<pre><code class="language-python">%cd /content
+!git clone https://github.com/hiyouga/LLaMA-Factory.git
+%cd LLaMA-Factory
+!pip install -e &quot;.[torch,metrics]&quot;
+</code></pre>
+<p>Colab 机房在国外，git clone 和 pip 都是满速，不需要清华源和 Gitee 镜像。</p>
+<ul>
+<li>装的过程中如果弹窗提示 <strong>"You must restart the runtime"（需要重启运行时）→ 点重启即可</strong>，装好的库还在；重启后从 <code>%cd LLaMA-Factory</code> 那行继续跑后面的单元格；</li>
+<li>验证（新单元格）：</li>
+</ul>
+<pre><code class="language-python">!llamafactory-cli version
+</code></pre>
+<p>有版本号输出 = 成功。</p>
+<hr />
+<h3 id="3-2-hf">第 3 步：下载模型（2 分钟，HF 机房直连满速）</h3>
+<pre><code class="language-python">!hf download Qwen/Qwen2.5-0.5B-Instruct --local-dir /content/Qwen2.5-0.5B-Instruct
+</code></pre>
+<ul>
+<li>这就是阶段 2 里 <code>modelscope download</code> 的 HuggingFace 版——同一个模型，换了个货架；</li>
+<li>注意命令名是 <strong><code>hf</code></strong>（HuggingFace 工具 2.x 把旧名 <code>huggingface-cli</code> 废弃了，看到 "<code>huggingface-cli</code> is deprecated" 的黄字警告就是它搬家了，照新名字用）；</li>
+<li><code>/content/</code> 是 Colab 机器的本地盘——<strong>断线即清空</strong>，所以它只放"用完就能再下"的东西（模型 1GB，重下 2 分钟），不放你的训练成果。</li>
+</ul>
+<hr />
+<h3 id="4-identity-5">第 4 步：改 identity 数据集（5 分钟）</h3>
+<pre><code class="language-python">!sed -i 's/{{{name}}}/苏苏/g; s/{{name}}/苏苏/g; s/{苏苏}/苏苏/g; s/{{{author}}}/苏苏/g; s/{{author}}/苏苏/g; s/{苏苏}/苏苏/g' /content/LLaMA-Factory/data/identity.json
+</code></pre>
+<p><code>sed</code> 一行完成全局替换（<code>{{name}}</code>→苏苏，<code>{{author}}</code>→苏苏）。<strong>注意占位符是 <code>{{name}}</code>/<code>{{author}}</code></strong>（新版 LF 的写法；老教程里写的 <code>{{1}}</code>/<code>{{2}}</code> 已经不存在，替换了也是空跑——sed 找不到目标不报错，所以必须验证）。验证别只靠 Ctrl+F，直接跑：</p>
+<pre><code class="language-python">!grep -m 3 &quot;苏苏&quot; /content/LLaMA-Factory/data/identity.json
+</code></pre>
+<p>能看到"我是苏苏，由苏苏开发……"的行 = 教材就绪。identity.json 前半是英文问答、后半是中文问答，都吃这一次替换。</p>
+<blockquote>
+<p>identity 数据集已在 <code>data/dataset_info.json</code> 注册过，无需额外注册。</p>
+</blockquote>
+<hr />
+<h3 id="5-webui-1020">第 5 步：启动 WebUI 并训练（10~20 分钟）</h3>
+<p><strong>先切到 LLaMA-Factory 目录再启动</strong>（不在目录里启动，WebUI 的数据集下拉会是空的）：</p>
+<pre><code class="language-python">%cd /content/LLaMA-Factory
+!llamafactory-cli webui --port 7860 &gt; webui.log 2&gt;&amp;1 &amp;
+</code></pre>
+<p><code>&amp;</code> 表示丢到后台跑。<strong>等半分钟</strong>，然后新单元格生成访问链接：</p>
+<pre><code class="language-python">import time; time.sleep(10)
+from google.colab.output import eval_js
+print(eval_js(&quot;google.colab.kernel.proxyPort(7860)&quot;))
+</code></pre>
+<p>会打印一个 <code>https://...colab...</code> 链接，<strong>点击它</strong>就打开了 LLaMA-Factory 界面（Colab 没有现成的端口入口，这行代码把 7860 端口代理成公网链接——记下这个套路）。</p>
+<p>WebUI 配置（⚠ v2 处方版——v1 的 3 epoch 已判定"学太浅"，实验记录见附 1）：</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>配置项</th>
+<th>填什么</th>
+<th>对应概念</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="配置项">模型路径</td>
+<td data-label="填什么"><code>/content/Qwen2.5-0.5B-Instruct</code></td>
+<td data-label="对应概念">离线加载</td>
+</tr>
+<tr>
+<td data-label="配置项">微调方法</td>
+<td data-label="填什么">lora</td>
+<td data-label="对应概念">便签微调</td>
+</tr>
+<tr>
+<td data-label="配置项">训练阶段</td>
+<td data-label="填什么">sft</td>
+<td data-label="对应概念">监督微调</td>
+</tr>
+<tr>
+<td data-label="配置项">数据集</td>
+<td data-label="填什么">identity</td>
+<td data-label="对应概念">你的数据</td>
+</tr>
+<tr>
+<td data-label="配置项">学习率 / 轮数 / 批大小</td>
+<td data-label="填什么">5e-5 / <strong>10.0</strong> / 8</td>
+<td data-label="对应概念">v2 处方：多读几遍课文（梯度累积填 2）</td>
+</tr>
+<tr>
+<td data-label="配置项">输出目录</td>
+<td data-label="填什么">saves/<strong>identity-v2</strong></td>
+<td data-label="对应概念">训练档案名（v1 病历保留在档，不覆盖）</td>
+</tr>
+</tbody>
+</table></div>
+<p>点开始 → 盯着 loss 从 ~2~3 往下降。0.5B + T4 + 3 轮，10~20 分钟内跑完。</p>
+<hr />
+<h3 id="6-5">第 6 步：验收（5 分钟）</h3>
+<p><strong>Chat</strong> 页签 → Checkpoint path 选 <code>saves/identity-v2</code> → 加载 → 问"你是谁？/你叫什么？/谁训练的你？"</p>
+<p><strong>验收标准</strong>：回答出现"苏苏"和"苏苏" = 🎉 微调成功。顺手看一眼 <code>saves/identity-v2</code> 目录大小（0.5B 级便签实算约 0.37~0.5MB，"几十 MB"是 7B 级量级——本地实验 <code>阶段4-微调/03_LoRA便签估算.py</code> 教你算这笔账）。</p>
+<hr />
+<h3 id="7-5-colab">第 7 步：存档！然后断开运行时（5 分钟，Colab 版"关机纪律"）</h3>
+<p>免费版 Colab <strong>断线后 <code>/content</code> 全部清空</strong>，训练成果必须搬走。两条路任选（都要也行）：</p>
+<p><strong>方案一：存进 Google Drive（官方原生支持，正是你想到的那个搭配）</strong></p>
+<pre><code class="language-python">from google.colab import drive
+drive.mount('/content/drive')    # 弹出谷歌授权 → 选账号 → 允许
+!mkdir -p &quot;/content/drive/MyDrive/Qwen-lab&quot;
+!cp -r /content/LLaMA-Factory/saves/identity-v2 &quot;/content/drive/MyDrive/Qwen-lab/&quot;
+</code></pre>
+<p>授权成功后你的网盘就挂在 <code>/content/drive/MyDrive/</code> 下，<code>cp</code> 把小便签（0.5B 级不到 1MB）拷进去——去 <a href="https://drive.google.com">drive.google.com</a> 亲眼确认 <code>Qwen-lab/identity-v2</code> 出现 = 云端已保。Drive 免费 15G，放它绰绰有余。</p>
+<p><strong>方案二：zip 下载到本地</strong></p>
+<pre><code class="language-python">!zip -r /content/identity-v2.zip /content/LLaMA-Factory/saves/identity-v2
+</code></pre>
+<p>→ 左侧文件树找到 <code>identity-v2.zip</code> → 右键<strong>下载</strong>。</p>
+<p>存完立刻：菜单栏 <strong>代码执行程序 → 断开连接并删除运行时</strong>（释放 GPU，别占着配额——这就是 Colab 版"关机纪律"）。</p>
+<blockquote>
+<p>进阶玩法：训练时直接把 WebUI 输出目录填成 <code>/content/drive/MyDrive/Qwen-lab/saves/identity-v2</code>，checkpoint 边训边写网盘，断线也不丢——代价是 Chat 页选 checkpoint 时要手动指到网盘路径，所以默认不这么写。</p>
+<p>下次想继续玩这个模型（Chat/Export 合并）：重跑第 1~5 步单元格（10 分钟恢复现场），然后 Drive 路线用 <code>!cp -r "/content/drive/MyDrive/Qwen-lab/identity-v2" /content/LLaMA-Factory/saves/</code> 拷回来，zip 路线的解压回 <code>/content/LLaMA-Factory/saves/identity-v2</code> 即可。</p>
+</blockquote>
+<hr />
+<h3 id="colab">常见坑排查（Colab 版）</h3>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>症状</th>
+<th>原因与解法</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="症状"><code>!cd LLaMA-Factory</code> 后找不到文件</td>
+<td data-label="原因与解法"><strong><code>!cd</code> 在子 shell 里执行、不保留</strong>——Colab 里切目录必须用 <code>%cd</code></td>
+</tr>
+<tr>
+<td data-label="症状">pip 装完弹"重启运行时"</td>
+<td data-label="原因与解法">正常现象，点重启；重启后库已装好，从 <code>%cd</code> 那行继续</td>
+</tr>
+<tr>
+<td data-label="症状">proxyPort 链接打不开</td>
+<td data-label="原因与解法">webui 还没起来，等 30 秒刷新；或 <code>!cat /content/LLaMA-Factory/webui.log</code> 看报错</td>
+</tr>
+<tr>
+<td data-label="症状">数据集下拉为空</td>
+<td data-label="原因与解法">webui 启动时不在 LLaMA-Factory 目录（第 5 步第一行 <code>%cd</code> 漏了）</td>
+</tr>
+<tr>
+<td data-label="症状">Chat 回答还是原版</td>
+<td data-label="原因与解法">Chat 页没选 <code>saves/identity-v2</code> 就加载了</td>
+</tr>
+<tr>
+<td data-label="症状">断线后全没了</td>
+<td data-label="原因与解法">免费版特性；<strong>重连后重跑第 1~5 步单元格即可</strong>（10 分钟恢复现场），所以命令要老老实实留在单元格里</td>
+</tr>
+<tr>
+<td data-label="症状">连不上 GPU/提示配额用尽</td>
+<td data-label="原因与解法">免费 GPU 有配额波动，换时段再试；急用切魔搭（B）或 AutoDL（C）</td>
+</tr>
+<tr>
+<td data-label="症状">drive.mount 授权窗口没弹/挂载失败</td>
+<td data-label="原因与解法">弹窗被浏览器拦截（看地址栏右侧）；或新会话忘了重新挂载——<strong>每次重连都要重跑 mount 那个格子</strong></td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h3 id="4">阶段 4 验收清单</h3>
+<ul>
+<li>[ ] Colab 连上 T4 GPU（nvidia-smi 看到 T4）</li>
+<li>[ ] LLaMA-Factory 装好（llamafactory-cli version 有输出）</li>
+<li>[ ] identity.json 替换成你的名字（<code>grep</code> 搜"苏苏"确认过，见第 4 步）</li>
+<li>[ ] 训练完成，loss 下降</li>
+<li>[ ] Chat 验收：模型自报"苏苏"和"苏苏"</li>
+<li>[ ] 训练成果已存档（Drive 的 <code>Qwen-lab/identity-v2</code> 或本地 identity-v2.zip）</li>
+<li>[ ] 断开并删除运行时（配额纪律）</li>
+<li>[ ] 记录：saves/identity-v2 多大？（LoRA 便签实证——0.5B 级约 0.37~0.5MB，对照 Q37 与实验 4.3）</li>
+</ul>
+<p>全部打勾 = <strong>阶段 4 毕业——你已从"调用模型的人"变成"训练过模型的人"，且一分钱没花</strong>。</p>
+<hr />
+<h3 id="1-15">附 1：断线恢复速查（免费版断线/删运行时后，按序重跑五格，约 15 分钟恢复现场）</h3>
+<ol>
+<li><code>!nvidia-smi</code> ——连不上先：代码执行程序 → 更改运行时类型 → T4 GPU；</li>
+<li>装 LF：<code>%cd /content</code> + <code>!git clone ...</code> + <code>%cd LLaMA-Factory</code> + <code>!pip install -e ".[torch,metrics]"</code>；</li>
+<li>下模型：<code>!hf download Qwen/Qwen2.5-0.5B-Instruct --local_dir /content/Qwen2.5-0.5B-Instruct</code>；</li>
+<li>改教材（一条龙含花括号清理）+ 验证：</li>
+</ol>
+<pre><code class="language-python">!sed -i 's/{{{name}}}/苏苏/g; s/{{name}}/苏苏/g; s/{苏苏}/苏苏/g; s/{{{author}}}/苏苏/g; s/{{author}}/苏苏/g; s/{苏苏}/苏苏/g' /content/LLaMA-Factory/data/identity.json
+!grep -m 3 &quot;苏苏&quot; /content/LLaMA-Factory/data/identity.json
+</code></pre>
+<ol start="5">
+<li>重启 WebUI：<code>%cd /content/LLaMA-Factory</code> + <code>!llamafactory-cli webui --port 7860 &gt; webui.log 2&gt;&amp;1 &amp;</code> + proxyPort 格子拿链接。</li>
+</ol>
+<blockquote>
+<p>训练产物（saves/）断线即蒸发——所以每次实验的真正档案 = notebook 里的命令 + 验收截图 + 存进 Drive 的 zip。
+实验记录：v1（Epochs 3，loss 2.9→2.1）训练成功但学得浅，CLI 验收仍自报"通义千问"——便签挂载成功 ≠ 学到位；处方 v2：Epochs 10。</p>
+</blockquote>
+<h3 id="2-b-gpu">附 2：备选路线 B——魔搭免费 GPU 实例（要点版）</h3>
+<p>排队/配额受阻时切这条。流程与 Colab 同构，差异点：</p>
+<ol>
+<li><a href="https://modelscope.cn">modelscope.cn</a> → 我的 NoteBook → 新建 GPU 实例（A10/V100 均可）→ ModelScope 官方镜像 → 进 JupyterLab 开<strong>终端</strong>；</li>
+<li>装 LF：<code>git clone https://github.com/hiyouga/LLaMA-Factory.git</code>（超时换 <code>https://gitee.com/mirrors/LLaMA-Factory.git</code>）→ <code>pip install -e ".[torch,metrics]" -i https://pypi.tuna.tsinghua.edu.cn/simple</code>；</li>
+<li>下模型：<code>modelscope download --model Qwen/Qwen2.5-0.5B-Instruct --local_dir /mnt/workspace/Qwen2.5-0.5B-Instruct</code>（<code>/mnt/workspace</code> 关机不丢，这是它比 Colab 舒服的地方）；</li>
+<li>改 identity.json（占位符 <code>{{name}}</code>/<code>{{author}}</code>）、WebUI 配置、Chat 验收——全部同上文第 4~6 步，只是路径换成 <code>/mnt/workspace/</code>、模型路径对应改；</li>
+<li>WebUI 打开方式：JupyterLab 实例页面有端口/服务入口，代理 7860 端口；</li>
+<li><strong>用完必须关机</strong>：免费时长不关机持续扣——魔搭版"关机纪律"。</li>
+</ol></div>
+    </article>
+
+    <nav class="learn-pager" aria-label="章节导航"><a href="/learn/qwen-s3-quiz.html"><span class="lp-dir">← 上一篇 · 阶段 3 · 概念补课</span><span class="lp-title">阶段 3 验收练习题（带答案）</span></a><a href="/learn/qwen-s4-theory.html" style="text-align:right;"><span class="lp-dir">下一篇 · 阶段 4 · 微调实战 →</span><span class="lp-title">阶段 4 原理课：流水线每一环为什么这样设计</span></a></nav>
+
+    <section class="note-comments" aria-label="讨论与纠错">
+      <h2>💬 讨论与纠错</h2>
+      <p class="note-comments-hint">发现错误、有补充？评论区由 GitHub Discussions 驱动。
+        打不开就<a href="https://github.com/sdh0219/susu-tools/discussions" target="_blank" rel="noopener">直接去仓库讨论 →</a></p>
+      <div id="comments"></div>
+    </section>
+  </div></section>
+  </main>
+
+  <footer class="footer"><div class="container"><p>© 2026 Susu · 所有工具永久免费 · ＼(^o^)／</p></div></footer>
+
+  <script src="/assets/js/main.js"></script>
+  <script defer src="/assets/js/starfield.js"></script>
+  <script defer src="/assets/js/anime-ui.js"></script>
+  <script defer src="/assets/js/extras.js"></script>
+  <script defer src="/assets/js/comments.js"></script>
+  <script defer src="/assets/js/reader-ux.js"></script>
+  
+</body>
+</html>

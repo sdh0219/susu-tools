@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>进阶 1：把微调模型量化打包进 Ollama - 学习中心 - Susu</title>
+  <meta name="description" content="大模型从零到微调（Qwen 实战线） · 实战出口与进阶：合并权重 → 转 GGUF → Q4 量化 → 编写 Modelfile → 本地一键运行。">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="进阶 1：把微调模型量化打包进 Ollama - Susu 学习中心">
+  <meta property="og:url" content="https://susu-2x9.pages.dev/learn/qwen-adv-ollama.html">
+  <meta property="og:image" content="https://susu-2x9.pages.dev/assets/img/og-cover.jpg">
+  <meta property="og:description" content="大模型从零到微调（Qwen 实战线） · 实战出口与进阶：合并权重 → 转 GGUF → Q4 量化 → 编写 Modelfile → 本地一键运行。">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://susu-2x9.pages.dev/learn/qwen-adv-ollama.html">
+  <link rel="alternate" type="application/rss+xml" title="工具随笔 RSS" href="https://susu-2x9.pages.dev/rss.xml">
+  <link rel="stylesheet" href="/assets/css/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌸</text></svg>">
+  <script>(function(){document.documentElement.className+=' js';try{var t=localStorage.getItem('susu-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}})();</script>
+  <style>
+    .note-toc { background: var(--bg-secondary); border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 18px 22px; margin: 20px 0 26px; }
+    .note-toc-title { font-size: .95rem; font-weight: 600; color: var(--text-primary); margin-bottom: 10px; }
+    .note-toc ul { list-style: none; margin: 0; padding: 0; }
+    .note-toc ul ul { padding-left: 1.3em; margin-top: 4px; }
+    .note-toc li { margin-bottom: 5px; font-size: .92rem; }
+    .note-toc a { color: var(--text-secondary); }
+    .note-toc a:hover { color: var(--accent-purple); }
+    .note-toc .toc-l1 > a { color: var(--text-primary); font-weight: 600; }
+    .essay-body { overflow-wrap: anywhere; }
+    .essay-body h2 { margin: 30px 0 14px; padding-bottom: 8px; border-bottom: 1px solid var(--border-color); }
+    .essay-body h3 { margin: 24px 0 10px; }
+    .essay-body h4 { margin: 18px 0 8px; }
+    .essay-body ul, .essay-body ol { margin: 0 0 14px 1.6em; }
+    .essay-body li { margin-bottom: 6px; color: var(--text-soft); font-size: .95rem; line-height: 1.85; }
+    .essay-body a { color: var(--accent-blue); }
+    .essay-body a:hover { text-decoration: underline; }
+    .essay-body strong { color: var(--text-primary); }
+    .essay-body blockquote { margin: 0 0 16px; padding: 10px 16px; border-left: 3px solid var(--accent-purple); background: var(--bg-secondary); border-radius: 0 8px 8px 0; color: var(--text-secondary); }
+    .essay-body blockquote p { font-size: .92rem; margin-bottom: 6px; }
+    .essay-body hr { border: 0; border-top: 1px solid var(--border-color); margin: 26px 0; }
+    .essay-body code { font-family: Consolas, 'JetBrains Mono', Menlo, monospace; font-size: .88em; background: var(--bg-secondary); border: 1px solid var(--border-color); border-radius: 6px; padding: 1px 6px; color: var(--accent-orange); }
+    .essay-body pre { background: #10131a; border: 1px solid var(--border-color); border-radius: 10px; padding: 16px 18px; overflow-x: auto; margin: 0 0 16px; line-height: 1.6; }
+    .essay-body pre code { background: none; border: 0; padding: 0; color: #d7dce5; font-size: .88rem; }
+    .essay-body .math-block { background: var(--bg-secondary); border: 1px solid var(--border-color); border-radius: 10px; padding: 14px 18px; margin: 0 0 16px; overflow-x: auto; text-align: center; font-family: 'Cambria Math', 'STIX Two Math', 'Times New Roman', serif; font-size: 1rem; color: var(--text-primary); }
+    .essay-body table { display: table; min-width: 100%; border-collapse: collapse; margin: 0; font-size: .9rem; }
+    .essay-body .table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 0 0 16px; border-radius: 10px; }
+    .essay-body .table-scroll table { margin: 0; }
+    .essay-body th, .essay-body td { overflow-wrap: anywhere; border: 1px solid var(--border-color); padding: 8px 12px; text-align: left; vertical-align: top; }
+    .essay-body th { background: var(--bg-secondary); color: var(--text-primary); font-weight: 600; }
+    .essay-body tbody tr:nth-child(even) { background: rgba(128, 128, 128, 0.06); }
+    .katex-mathml { position: absolute; clip: rect(1px, 1px, 1px, 1px); width: 1px; height: 1px; overflow: hidden; }
+    .learn-pager { display: flex; justify-content: space-between; gap: 14px; margin-top: 28px; flex-wrap: wrap; }
+    .learn-pager a { flex: 1 1 220px; padding: 14px 18px; background: var(--bg-card); border: 1px solid var(--border-color); border-radius: var(--radius-md); text-decoration: none; transition: var(--transition); }
+    .learn-pager a:hover { border-color: var(--accent-purple); transform: translateY(-2px); }
+    .learn-pager .lp-dir { display: block; font-size: .78rem; color: var(--text-muted); margin-bottom: 4px; }
+    .learn-pager .lp-title { display: block; font-size: .95rem; font-weight: 600; color: var(--text-primary); }
+    @media (max-width: 768px) {
+      .essay-body .table-scroll { overflow: visible; }
+      .essay-body table { display: block; min-width: 0; font-size: .85rem; }
+      .essay-body thead { display: none; }
+      .essay-body tbody, .essay-body tr, .essay-body td { display: block; }
+      .essay-body tr { border: 1px solid var(--border-color); border-radius: 10px; margin: 0 0 12px; padding: 4px 0; background: var(--bg-secondary); }
+      .essay-body td { border: 0; padding: 6px 12px; }
+      .essay-body td[data-label]::before { content: attr(data-label); display: block; color: var(--text-muted); font-size: .75rem; font-weight: 600; margin-bottom: 2px; }
+      .essay-body td:first-child { font-weight: 600; color: var(--text-primary); font-size: .92rem; }
+      .essay-body td:first-child::before { display: none; }
+      .essay-body pre { white-space: pre-wrap; word-break: break-word; }
+      .essay-body table code { white-space: normal; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主内容</a>
+  <nav class="nav" id="nav"><div class="container">
+    <a href="/index.html" class="nav-logo">Susu</a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="/index.html">首页</a></li>
+      <li><a href="/works.html">作品</a></li>
+      <li><a href="/study.html" class="active" aria-current="page">学习</a></li>
+      <li><a href="/tools.html">工具</a></li>
+      <li><a href="/gallery.html">画廊</a></li>
+      <li><a href="/blog.html">随笔</a></li>
+      <li><a href="/contribute.html">社区</a></li>
+    </ul>
+    <div class="nav-right">
+      <a class="qr-btn" href="/qr.html" title="扫码打开" aria-label="扫码打开">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><path d="M14 14h3v3h-3zM20 14v2M20 19v1M17 20h.01"/></svg>
+      </a>
+      <button class="theme-toggle" id="themeToggle" aria-label="切换主题" title="切换主题">☀️</button>
+      <button class="nav-toggle" id="navToggle" type="button" aria-label="打开菜单" aria-expanded="false" aria-controls="navLinks"><span></span><span></span><span></span></button>
+    </div>
+  </div></nav>
+
+  <main id="main">
+  <section class="blog-hero"><div class="container"><div class="section-header">
+    <div class="section-tag">实战出口与进阶</div>
+    <h1 class="section-title">进阶 1：把微调模型量化打包进 Ollama</h1>
+    <p class="section-desc">大模型从零到微调（Qwen 实战线） · <a href="/learn/qwen-adv-ollama.md">下载 Markdown</a> · <a href="/learn/track.html?t=qwen-finetune">← 返回专题目录</a> · <a href="/study.html">学习中心</a></p>
+  </div></div></section>
+
+  <section class="essays"><div class="container">
+    <article class="essay note-page">
+      <div class="essay-head">
+        <span class="essay-num" aria-hidden="true">📖</span>
+        <div class="essay-title-wrap"><h2>进阶 1：把微调模型量化打包进 Ollama</h2>
+        <div class="essay-meta"><span>进阶教程</span><span>阅读约 6 分钟</span></div></div>
+      </div>
+      <nav class="note-toc" aria-label="本页目录"><div class="note-toc-title" aria-hidden="true">📑 本页目录</div><ul><li><a href="#1-gguf-colab">第 1 步：把合并版转成 GGUF（在 Colab 上做，磁盘和速度都合适）</a></li><li><a href="#2-q4_k_mollama">第 2 步：量化（压成 Q4_K_M，Ollama 友好体积）</a></li><li><a href="#3-create">第 3 步：带回本机，写配方卡，create</a></li><li><a href="#_1">常见坑</a></li><li><a href="#qwen-lab">完成后的档案清单（存进 Qwen-lab）</a></li></ul></nav>
+      <div class="essay-body"><h2 id="1-ollama">进阶 1：把苏苏装进 Ollama——自己训的模型，用自己的播放器放</h2>
+<blockquote>
+<p><strong>前置</strong>：阶段 4 毕业 + 《阶段4-Export合并导出.md》做完（手里有 <code>/content/susu-merged</code> 合并版，或它的 zip）。
+<strong>小白定位</strong>：这是整条学习路线最浪漫的闭环——阶段 0 你用 Ollama 放别人的 Qwen，现在放<strong>自己微调出来的苏苏</strong>。全程两步：<strong>合并版 → GGUF → Ollama</strong>。
+<strong>概念对照</strong>：GGUF 是什么（阶段 0 下过的 610MB Q8_0 就是）、Modelfile 是配方卡 ≠ 微调（你最早的概念题）——本篇全部用上。</p>
+</blockquote>
+<hr />
+<h3 id="1-gguf-colab">第 1 步：把合并版转成 GGUF（在 Colab 上做，磁盘和速度都合适）</h3>
+<p>GGUF = llama.cpp/Ollama 生态的模型格式（量化打包）。转换工具在 llama.cpp 仓库里：</p>
+<pre><code class="language-python">%cd /content
+!git clone https://github.com/ggerganov/llama.cpp.git
+%cd llama.cpp
+!pip install -r requirements.txt   # 转换脚本的依赖
+# 如果 susu-merged.zip 在 Drive：先挂载并解压回 /content/susu-merged
+!python convert_hf_to_gguf.py /content/susu-merged --outfile /content/susu-f16.gguf --outtype f16
+</code></pre>
+<p><strong>应该看到</strong>：转换日志逐个张量刷屏，最后 <code>WROTE /content/susu-f16.gguf</code>。f16 版约 1GB（未量化的保真基准）。</p>
+<h3 id="2-q4_k_mollama">第 2 步：量化（压成 Q4_K_M，Ollama 友好体积）</h3>
+<pre><code class="language-python">!make -j4                            # 编译 llama.cpp 的量化工具（Colab 上约 2~5 分钟）
+!./llama-quantize /content/susu-f16.gguf /content/susu-q4.gguf Q4_K_M
+</code></pre>
+<p><strong>应该看到</strong>：逐层量化表 + 最后的体积对比（约 400MB 上下——和阶段 0 你下的 0.6B Q8 量级相当）。<strong>概念落地</strong>：这一步就是你 Q40 量化概念里"FP16 → Q4_K_M"的亲手复刻。</p>
+<h3 id="3-create">第 3 步：带回本机，写配方卡，create</h3>
+<p>下载 <code>susu-q4.gguf</code> 到 <code>~/Qwen/gguf\</code>（阶段 0 的老目录），然后新建文本文件存为 <code>Modelfile.susu</code>：</p>
+<pre><code>FROM ~/Qwen/gguf/susu-q4.gguf
+SYSTEM 你是苏苏，由苏苏训练的AI助手。
+PARAMETER temperature 0.7
+</code></pre>
+<p>（SYSTEM 和 PARAMETER 都是可选装饰——本领已经在权重里了，这里只是出厂设置。）</p>
+<pre><code class="language-bash">cd ~/Qwen/gguf
+ollama create susu -f Modelfile.susu
+ollama run susu
+&gt;&gt;&gt; 你是谁？
+</code></pre>
+<p><strong>验收标准</strong>：本机 Ollama 里，<code>ollama run susu</code> 对"你是谁"答出"苏苏/苏苏"——<strong>自己的模型、自己的播放器、自己的电脑，闭环完成</strong>。🎉</p>
+<h3 id="_1">常见坑</h3>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>症状</th>
+<th>原因与解法</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="症状"><code>convert_hf_to_gguf.py</code> 报不认识模型类型</td>
+<td data-label="原因与解法">transformers/依赖版本旧——<code>pip install -U transformers</code> 后重试；确认转的是<strong>合并版</strong>（susu-merged）不是 adapter 目录</td>
+</tr>
+<tr>
+<td data-label="症状"><code>make</code> 失败</td>
+<td data-label="原因与解法">Colab 缺编译工具时 <code>!apt install -y build-essential</code>；或跳过 make，用 Colab 里 <code>pip install llama-cpp-python</code> 之外的路子——最省事替代：不量化，直接用 f16 gguf（0.5B 扛得住）</td>
+</tr>
+<tr>
+<td data-label="症状">ollama create 报 tokenizer 缺失</td>
+<td data-label="原因与解法">新版 convert 脚本已带上 tokenizer；若报错，检查转换时用的是完整合并目录（含 tokenizer.json）</td>
+</tr>
+<tr>
+<td data-label="症状">本机跑起来答非所问</td>
+<td data-label="原因与解法">先在 Colab 用 llama.cpp 跑同一 gguf 验证文件本身没问题，再排查 Modelfile 路径</td>
+</tr>
+<tr>
+<td data-label="症状">显存/内存不够</td>
+<td data-label="原因与解法">MX450 带不动就纯 CPU 跑（慢但能跑，0.5B Q4 约 400MB 内存压力）</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="qwen-lab">完成后的档案清单（存进 Qwen-lab）</h3>
+<ul>
+<li>[ ] susu-q4.gguf（本机 gguf/ 目录）</li>
+<li>[ ] Modelfile.susu（配方卡原件）</li>
+<li>[ ] 验收对话截图（"你是谁"→"苏苏"）</li>
+<li>[ ] 一条总结记进 Obsidian：从 identity.json 的 94 行教材，到本机 <code>ollama run susu</code>——完整链路上你亲手碰过的每个环节</li>
+</ul>
+<blockquote>
+<p>这条链路 = <strong>教材 → LoRA 便签 → 合并 → GGUF → 量化 → Modelfile → create</strong>。将来接手的任何 Qwen 底座模型，走的是同一条路——只是模型更大、教材换成业务数据。你已经提前毕业了一半。</p>
+</blockquote></div>
+    </article>
+
+    <nav class="learn-pager" aria-label="章节导航"><a href="/learn/qwen-model-checklist.html"><span class="lp-dir">← 上一篇 · 实战出口与进阶</span><span class="lp-title">接手第三方模型检查清单（0~5 关）</span></a></nav>
+
+    <section class="note-comments" aria-label="讨论与纠错">
+      <h2>💬 讨论与纠错</h2>
+      <p class="note-comments-hint">发现错误、有补充？评论区由 GitHub Discussions 驱动。
+        打不开就<a href="https://github.com/sdh0219/susu-tools/discussions" target="_blank" rel="noopener">直接去仓库讨论 →</a></p>
+      <div id="comments"></div>
+    </section>
+  </div></section>
+  </main>
+
+  <footer class="footer"><div class="container"><p>© 2026 Susu · 所有工具永久免费 · ＼(^o^)／</p></div></footer>
+
+  <script src="/assets/js/main.js"></script>
+  <script defer src="/assets/js/starfield.js"></script>
+  <script defer src="/assets/js/anime-ui.js"></script>
+  <script defer src="/assets/js/extras.js"></script>
+  <script defer src="/assets/js/comments.js"></script>
+  <script defer src="/assets/js/reader-ux.js"></script>
+  
+</body>
+</html>

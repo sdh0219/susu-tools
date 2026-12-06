@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>阶段 5 深水区（下）：推理加速与高效微调全景 - 学习中心 - Susu</title>
+  <meta name="description" content="大模型从零到微调（Qwen 实战线） · 阶段 5 · 视觉模型与深水区：KV Cache 显存实算、FlashAttention、vLLM、投机解码与 PEFT 全家福。">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="阶段 5 深水区（下）：推理加速与高效微调全景 - Susu 学习中心">
+  <meta property="og:url" content="https://susu-2x9.pages.dev/learn/qwen-s5-accel.html">
+  <meta property="og:image" content="https://susu-2x9.pages.dev/assets/img/og-cover.jpg">
+  <meta property="og:description" content="大模型从零到微调（Qwen 实战线） · 阶段 5 · 视觉模型与深水区：KV Cache 显存实算、FlashAttention、vLLM、投机解码与 PEFT 全家福。">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://susu-2x9.pages.dev/learn/qwen-s5-accel.html">
+  <link rel="alternate" type="application/rss+xml" title="工具随笔 RSS" href="https://susu-2x9.pages.dev/rss.xml">
+  <link rel="stylesheet" href="/assets/css/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌸</text></svg>">
+  <script>(function(){document.documentElement.className+=' js';try{var t=localStorage.getItem('susu-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}})();</script>
+  <style>
+    .note-toc { background: var(--bg-secondary); border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 18px 22px; margin: 20px 0 26px; }
+    .note-toc-title { font-size: .95rem; font-weight: 600; color: var(--text-primary); margin-bottom: 10px; }
+    .note-toc ul { list-style: none; margin: 0; padding: 0; }
+    .note-toc ul ul { padding-left: 1.3em; margin-top: 4px; }
+    .note-toc li { margin-bottom: 5px; font-size: .92rem; }
+    .note-toc a { color: var(--text-secondary); }
+    .note-toc a:hover { color: var(--accent-purple); }
+    .note-toc .toc-l1 > a { color: var(--text-primary); font-weight: 600; }
+    .essay-body { overflow-wrap: anywhere; }
+    .essay-body h2 { margin: 30px 0 14px; padding-bottom: 8px; border-bottom: 1px solid var(--border-color); }
+    .essay-body h3 { margin: 24px 0 10px; }
+    .essay-body h4 { margin: 18px 0 8px; }
+    .essay-body ul, .essay-body ol { margin: 0 0 14px 1.6em; }
+    .essay-body li { margin-bottom: 6px; color: var(--text-soft); font-size: .95rem; line-height: 1.85; }
+    .essay-body a { color: var(--accent-blue); }
+    .essay-body a:hover { text-decoration: underline; }
+    .essay-body strong { color: var(--text-primary); }
+    .essay-body blockquote { margin: 0 0 16px; padding: 10px 16px; border-left: 3px solid var(--accent-purple); background: var(--bg-secondary); border-radius: 0 8px 8px 0; color: var(--text-secondary); }
+    .essay-body blockquote p { font-size: .92rem; margin-bottom: 6px; }
+    .essay-body hr { border: 0; border-top: 1px solid var(--border-color); margin: 26px 0; }
+    .essay-body code { font-family: Consolas, 'JetBrains Mono', Menlo, monospace; font-size: .88em; background: var(--bg-secondary); border: 1px solid var(--border-color); border-radius: 6px; padding: 1px 6px; color: var(--accent-orange); }
+    .essay-body pre { background: #10131a; border: 1px solid var(--border-color); border-radius: 10px; padding: 16px 18px; overflow-x: auto; margin: 0 0 16px; line-height: 1.6; }
+    .essay-body pre code { background: none; border: 0; padding: 0; color: #d7dce5; font-size: .88rem; }
+    .essay-body .math-block { background: var(--bg-secondary); border: 1px solid var(--border-color); border-radius: 10px; padding: 14px 18px; margin: 0 0 16px; overflow-x: auto; text-align: center; font-family: 'Cambria Math', 'STIX Two Math', 'Times New Roman', serif; font-size: 1rem; color: var(--text-primary); }
+    .essay-body table { display: table; min-width: 100%; border-collapse: collapse; margin: 0; font-size: .9rem; }
+    .essay-body .table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 0 0 16px; border-radius: 10px; }
+    .essay-body .table-scroll table { margin: 0; }
+    .essay-body th, .essay-body td { overflow-wrap: anywhere; border: 1px solid var(--border-color); padding: 8px 12px; text-align: left; vertical-align: top; }
+    .essay-body th { background: var(--bg-secondary); color: var(--text-primary); font-weight: 600; }
+    .essay-body tbody tr:nth-child(even) { background: rgba(128, 128, 128, 0.06); }
+    .katex-mathml { position: absolute; clip: rect(1px, 1px, 1px, 1px); width: 1px; height: 1px; overflow: hidden; }
+    .learn-pager { display: flex; justify-content: space-between; gap: 14px; margin-top: 28px; flex-wrap: wrap; }
+    .learn-pager a { flex: 1 1 220px; padding: 14px 18px; background: var(--bg-card); border: 1px solid var(--border-color); border-radius: var(--radius-md); text-decoration: none; transition: var(--transition); }
+    .learn-pager a:hover { border-color: var(--accent-purple); transform: translateY(-2px); }
+    .learn-pager .lp-dir { display: block; font-size: .78rem; color: var(--text-muted); margin-bottom: 4px; }
+    .learn-pager .lp-title { display: block; font-size: .95rem; font-weight: 600; color: var(--text-primary); }
+    @media (max-width: 768px) {
+      .essay-body .table-scroll { overflow: visible; }
+      .essay-body table { display: block; min-width: 0; font-size: .85rem; }
+      .essay-body thead { display: none; }
+      .essay-body tbody, .essay-body tr, .essay-body td { display: block; }
+      .essay-body tr { border: 1px solid var(--border-color); border-radius: 10px; margin: 0 0 12px; padding: 4px 0; background: var(--bg-secondary); }
+      .essay-body td { border: 0; padding: 6px 12px; }
+      .essay-body td[data-label]::before { content: attr(data-label); display: block; color: var(--text-muted); font-size: .75rem; font-weight: 600; margin-bottom: 2px; }
+      .essay-body td:first-child { font-weight: 600; color: var(--text-primary); font-size: .92rem; }
+      .essay-body td:first-child::before { display: none; }
+      .essay-body pre { white-space: pre-wrap; word-break: break-word; }
+      .essay-body table code { white-space: normal; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主内容</a>
+  <nav class="nav" id="nav"><div class="container">
+    <a href="/index.html" class="nav-logo">Susu</a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="/index.html">首页</a></li>
+      <li><a href="/works.html">作品</a></li>
+      <li><a href="/study.html" class="active" aria-current="page">学习</a></li>
+      <li><a href="/tools.html">工具</a></li>
+      <li><a href="/gallery.html">画廊</a></li>
+      <li><a href="/blog.html">随笔</a></li>
+      <li><a href="/contribute.html">社区</a></li>
+    </ul>
+    <div class="nav-right">
+      <a class="qr-btn" href="/qr.html" title="扫码打开" aria-label="扫码打开">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><path d="M14 14h3v3h-3zM20 14v2M20 19v1M17 20h.01"/></svg>
+      </a>
+      <button class="theme-toggle" id="themeToggle" aria-label="切换主题" title="切换主题">☀️</button>
+      <button class="nav-toggle" id="navToggle" type="button" aria-label="打开菜单" aria-expanded="false" aria-controls="navLinks"><span></span><span></span><span></span></button>
+    </div>
+  </div></nav>
+
+  <main id="main">
+  <section class="blog-hero"><div class="container"><div class="section-header">
+    <div class="section-tag">阶段 5 · 视觉模型与深水区</div>
+    <h1 class="section-title">阶段 5 深水区（下）：推理加速与高效微调全景</h1>
+    <p class="section-desc">大模型从零到微调（Qwen 实战线） · <a href="/learn/qwen-s5-accel.md">下载 Markdown</a> · <a href="/learn/track.html?t=qwen-finetune">← 返回专题目录</a> · <a href="/study.html">学习中心</a></p>
+  </div></div></section>
+
+  <section class="essays"><div class="container">
+    <article class="essay note-page">
+      <div class="essay-head">
+        <span class="essay-num" aria-hidden="true">📖</span>
+        <div class="essay-title-wrap"><h2>阶段 5 深水区（下）：推理加速与高效微调全景</h2>
+        <div class="essay-meta"><span>深水区教材</span><span>阅读约 14 分钟</span></div></div>
+      </div>
+      <nav class="note-toc" aria-label="本页目录"><div class="note-toc-title" aria-hidden="true">📑 本页目录</div><ul><li><a href="#0">第 0 章：小白预备课（三个生活常识，读懂全册）</a></li><li><a href="#1">第 1 章：推理的两阶段——首字为什么慢、后续为什么快</a><ul><li><a href="#11-kv-cache">1.1 KV cache：没有它，自回归根本跑不动</a></li></ul></li><li><a href="#2">第 2 章：推理加速武器库</a><ul><li><a href="#21-flashattention">2.1 FlashAttention：不改数学，改&quot;搬运&quot;</a></li><li><a href="#22-vllm">2.2 批处理与 vLLM：服务级跑法</a></li><li><a href="#23">2.3 量化推理：你已经玩过的一格</a></li><li><a href="#24-speculative-decoding">2.4 投机解码（speculative decoding）：小模型起草、大模型审稿</a></li><li><a href="#25">2.5 其他武器（点到为止，知道名字即可）</a></li></ul></li><li><a href="#3-peft">第 3 章：高效微调（PEFT）全家福——所有&quot;改模型&quot;的姿势</a><ul><li><a href="#31-vs">3.1 全量微调 vs 高效微调的分水岭</a></li><li><a href="#32-lora">3.2 LoRA 深挖（你训了两轮的东西，再进一层）</a></li><li><a href="#33-qlora">3.3 QLoRA：显存极限时的组合拳</a></li><li><a href="#34">3.4 亲戚们（一句话定位表）</a></li><li><a href="#35">3.5 选择决策树（背下来）</a></li></ul></li><li><a href="#4">第 4 章：多模态家族全景（扩展视野）</a><ul><li><a href="#41-vit-transformer">4.1 ViT 内幕：视觉编码器也是 Transformer</a></li><li><a href="#42-qwen-vl">4.2 Qwen-VL 系的技术演进（据官方公开资料口径）</a></li><li><a href="#43">4.3 其他模态与生成侧</a></li></ul></li><li><a href="#5-qwen-05">第 5 章：Qwen 全景知识地图（0~5 阶段收束成一张图）</a></li><li><a href="#fg">毕业自检十问（对应验收题 F/G 组，答案都在两册深水区里）</a></li></ul></nav>
+      <div class="essay-body"><h2 id="5">阶段 5 深水区（下）：推理加速与高效微调全景</h2>
+<blockquote>
+<p><strong>定位</strong>：深水区（上）把 Qwen 拆到了零件；这一册回答"<strong>怎么跑得快</strong>"（推理加速）和"<strong>所有微调姿势</strong>"（PEFT 全家福），最后铺开<strong>多模态家族全景</strong>，收束成一张 Qwen 全景知识地图。
+<strong>证据原则</strong>：KV cache 账本直接用你 config.json 的实测参数（GQA 2 KV 头、head_dim 64、24 层）现算；工具口径标注来源。</p>
+</blockquote>
+<hr />
+<h3 id="0">第 0 章：小白预备课（三个生活常识，读懂全册）</h3>
+<blockquote>
+<p>这册讲"怎么跑得快、怎么训得省"。听起来高深，其实全靠三个生活常识：</p>
+</blockquote>
+<p><strong>① 显存 = 工作台的大小。</strong> 工人（GPU）干活要把材料摆在桌上（显存），桌子小了就得来回搬仓库（内存/硬盘）——搬一次比干一次活还慢。所以"显存不够 → 变慢"而不是"直接失败"；优化 = 少摆东西、摆得紧凑。</p>
+<p><strong>② KV cache = 会议纪要。</strong> 模型每说一个新字，都要"回看"前面所有内容。没有纪要，每说一个字就得把整场会议录音重听一遍（O(n²) 的冤枉账）；有了纪要（把看过的内容记下来），新字只需要看纪要+上一个字。代价：纪要本身占桌面（显存）——第 1 章算的就是纪要的账。</p>
+<p><strong>③ 批处理 = 顺路拼车。</strong> 一个乘客跑一趟是送，四个顺路的拼一车是"吞吐量×4"。GPU 同时伺候多个请求就是拼车——难点是乘客上下车时间不一（第 2 章 continuous batching 解决的就是"别等满员才发车"）。</p>
+<p><strong>📖 本册黑话速查卡</strong>：</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>黑话</th>
+<th>白话</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="黑话">prefill / decode</td>
+<td data-label="白话">先通读你的整段输入（prefill），再一个字一个字往外蹦（decode）</td>
+</tr>
+<tr>
+<td data-label="黑话">TTFT / TPOT</td>
+<td data-label="白话">你等第一个字的时间 / 之后每个字的时间</td>
+</tr>
+<tr>
+<td data-label="黑话">吞吐量</td>
+<td data-label="白话">单位时间能伺候完多少请求（拼车效率）</td>
+</tr>
+<tr>
+<td data-label="黑话">量化</td>
+<td data-label="白话">把每个数从"精确写法"压成"省地方写法"（4.94 亿个数占的地方就小了）</td>
+</tr>
+<tr>
+<td data-label="黑话">投机解码</td>
+<td data-label="白话">实习生先起草，老板只负责点头/摇头——点头快多了</td>
+</tr>
+<tr>
+<td data-label="黑话">LoRA 秩 r</td>
+<td data-label="白话">便签的"行数"，行数越多能记的越多、便签也越大</td>
+</tr>
+<tr>
+<td data-label="黑话">冻结策略</td>
+<td data-label="白话">哪些旋钮锁死不训、哪些放开训</td>
+</tr>
+<tr>
+<td data-label="黑话">端侧 / 服务端</td>
+<td data-label="白话">自己电脑上跑（Ollama）/ 机房里给很多人跑（vLLM）</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p>如果第 0 章的某句话你看懂了但第 1 章又卡住——正常，回来看一遍速查卡再前进。这本册子的正确读法是"来回翻"，不是"一遍过"。</p>
+</blockquote>
+<hr />
+<h3 id="1">第 1 章：推理的两阶段——首字为什么慢、后续为什么快</h3>
+<p>一次对话在 GPU 上分两段跑：</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>阶段</th>
+<th>干什么</th>
+<th>你的体感对应</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="阶段"><strong>Prefill（预填充）</strong></td>
+<td data-label="干什么">把你整条输入（含历史）一次性并行过网络，算好每个位置的 KV</td>
+<td data-label="你的体感对应">阶段 2 第一次运行的"等 10~30 秒"里的一部分</td>
+</tr>
+<tr>
+<td data-label="阶段"><strong>Decode（解码）</strong></td>
+<td data-label="干什么">自回归逐 token 生成，每步只用上一步的 KV，算一个新 token</td>
+<td data-label="你的体感对应">之后"每秒几个字"的流式输出</td>
+</tr>
+</tbody>
+</table></div>
+<p>两个行业指标：<strong>TTFT</strong>（首 token 延迟，prefill 决定）、<strong>TPOT</strong>（每 token 时间，decode 决定）。聊天产品"打字机效果"的快慢，就是这两项在表演。</p>
+<h4 id="11-kv-cache">1.1 KV cache：没有它，自回归根本跑不动</h4>
+<p>decode 每生成一个 token，都要让它"看见"之前所有 token 的 K 和 V。没有缓存的话，每生成一个字就要把整段历史重新算一遍——O(n²) 的冤枉账。<strong>KV cache 把每个位置算好的 K/V 存下来复用</strong>，代价是显存。</p>
+<p><strong>用你的 config.json 现算账本</strong>（fp16 = 每数 2 字节）：</p>
+<pre><code>每 token KV = 2(K和V) × 24层 × 2(KV头) × 64(head_dim) × 2字节 = 12,288 字节 ≈ 12 KB/token
+2K 上下文 ≈ 25 MB/条对话
+32K 满上下文 ≈ 400 MB/条
+</code></pre>
+<p>对比一笔：若没有 GQA（14 头全量 KV），同算式 ×7——32K 上下文要 2.8 GB/条，T4 上批量服务直接出局。<strong>深水区（上）第 1.3 的 GQA，账在这里落地。</strong>（参考锚点：7B 级 Qwen2.5-7B 是 28 Q 头/4 KV 头/head_dim 128 → 约 56 KB/token，32K 上下文约 1.75 GB/条。）</p>
+<hr />
+<h3 id="2">第 2 章：推理加速武器库</h3>
+<h4 id="21-flashattention">2.1 FlashAttention：不改数学，改"搬运"</h4>
+<p>注意力的瓶颈不在计算在<strong>搬数据</strong>（GPU 显存带宽）。FlashAttention 用分块计算让中间矩阵不落显存、在高速缓存里就地算完——<strong>数学结果完全一样，速度快、显存省</strong>。你 CLI 日志里那句 <code>Using torch SDPA for faster training and inference</code> 就是这套思想的实现（SDPA 是 PyTorch 内置版）。</p>
+<h4 id="22-vllm">2.2 批处理与 vLLM：服务级跑法</h4>
+<ul>
+<li><strong>continuous batching</strong>（连续批处理）：传统静态批要等一船人凑齐、最慢的到岸才卸货；连续批随时上人随时下人，GPU 不空转——吞吐量数倍提升；</li>
+<li><strong>PagedAttention</strong>（vLLM 的招牌）：把 KV cache 像操作系统内存分页一样管理，消灭"按最长预留"造成的显存碎片；</li>
+<li><strong>栈的定位</strong>：<strong>Ollama（llama.cpp 引擎）= 端侧单机播放器</strong>（你阶段 0 的那个）；<strong>vLLM/SGLang = 服务端引擎</strong>（企业 API 背后）。同一个模型文件，两种跑法的分工——将来接手模型上线，九成是后者。</li>
+</ul>
+<h4 id="23">2.3 量化推理：你已经玩过的一格</h4>
+<p>你磁盘上躺着两个历史证据：<code>Qwen3-0.6B-Q8_0.gguf 约 610M</code>、<code>Qwen3-1.7B-Q8_0.gguf 约 1.8G</code>（Linux 指南里 ls 出来的）——那就是量化推理的实物。体系化对比：</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>路线</th>
+<th>做法</th>
+<th>你的接触</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="路线">GGUF（Q8_0/Q4_K_M…）</td>
+<td data-label="做法">权重级重打包，CPU/GPU 混合友好</td>
+<td data-label="你的接触">阶段 0 Ollama 全系</td>
+</tr>
+<tr>
+<td data-label="路线"><strong>AWQ</strong></td>
+<td data-label="做法">看"激活分布"找重要权重通道重点保护（激活感知）</td>
+<td data-label="你的接触">阶段 5 货架上见过</td>
+</tr>
+<tr>
+<td data-label="路线"><strong>GPTQ</strong></td>
+<td data-label="做法">基于二阶信息的逐层校准量化</td>
+<td data-label="你的接触">同上</td>
+</tr>
+</tbody>
+</table></div>
+<p>共同思想 = Q40：权重从 FP16 压到 8/4 位，文件小数倍、速度更快，精度小损。</p>
+<h4 id="24-speculative-decoding">2.4 投机解码（speculative decoding）：小模型起草、大模型审稿</h4>
+<p>让一个草稿小模型一口气猜 5 个 token，大模型<strong>一次前向并行验证</strong>这 5 个（验证比生成便宜），对的收下、错的位置拒绝并从那里重写。效果：输出<strong>分布和大模型完全一致</strong>（数学上等价，不是近似），速度 2~3 倍。适用条件：有现成小草稿模型、目标分布匹配好。这是"用小模型加速大模型"的哲学——和蒸馏（用小模型<strong>替代</strong>）是两个方向。</p>
+<h4 id="25">2.5 其他武器（点到为止，知道名字即可）</h4>
+<p>prompt/prefix cache（系统提示词的 KV 复用）、chunked prefill（长输入切块）、算子融合、prefill/decode 分离部署——企业推理栈的常规操作。</p>
+<hr />
+<h3 id="3-peft">第 3 章：高效微调（PEFT）全家福——所有"改模型"的姿势</h3>
+<h4 id="31-vs">3.1 全量微调 vs 高效微调的分水岭</h4>
+<p>全量（所有参数解冻）只属于两种情况：预算充足的大厂重训、或任务和原模型差异巨大。你日常 99% 的场景是 PEFT——Q42 的账本已经算过为什么。</p>
+<h4 id="32-lora">3.2 LoRA 深挖（你训了两轮的东西，再进一层）</h4>
+<ul>
+<li><strong>秩 r</strong>：便签的"信息带宽"。r=8 够认身份；复杂任务（风格迁移、领域知识）要 16~64。r 越大便签越大、越能装，也越接近全量；</li>
+<li><strong>alpha</strong>：缩放系数，实际注入的增量 = (alpha/r)×BA。常见配法 alpha=2r（你 WebUI 里 LoRA configurations 折叠框没打开的那格就是这两个参数+目标模块）；</li>
+<li><strong>目标模块</strong>：<code>q_proj/k_proj/v_proj/o_proj/gate_proj/up_proj/down_proj</code>——阶段 0/1 拆零件时认识的注册名。改注意力（q,v 起步）管"行为"，带上 FFN（gate/up/down）管"知识"，全挂=最有效也最大；</li>
+<li><strong>初始化细节</strong>：A 矩阵随机高斯、<strong>B 全零</strong>——训练起点 ΔW=BA=0，保证"刚开始不扰动原著"，这是 LoRA 稳定的数学保险。</li>
+</ul>
+<h4 id="33-qlora">3.3 QLoRA：显存极限时的组合拳</h4>
+<p>冻结的原著用 <strong>NF4 4bit</strong> 加载（量化常数自适应分布）+ 双重量化（连量化常数也压）+ 分页优化器（显存爆时暂借内存）。代价：训练慢一些、且有量化误差。适用：16G 显存想微调 7B~14B。你 0.5B 时代用不上，是将来上大模型的钥匙。</p>
+<h4 id="34">3.4 亲戚们（一句话定位表）</h4>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>方法</th>
+<th>一句话</th>
+<th>何时想到它</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="方法">Prefix/Prompt tuning</td>
+<td data-label="一句话">训练一段"软提示"向量（不改权重）</td>
+<td data-label="何时想到它">极小任务、多任务切换</td>
+</tr>
+<tr>
+<td data-label="方法">Adapter</td>
+<td data-label="一句话">层间插小瓶颈模块（要改结构）</td>
+<td data-label="何时想到它">LoRA 前时代，现少用</td>
+</tr>
+<tr>
+<td data-label="方法"><strong>DoRA</strong></td>
+<td data-label="一句话">把权重分解为幅度×方向，只微调方向</td>
+<td data-label="何时想到它">LoRA 的精度增强版，r 很小时占优</td>
+</tr>
+</tbody>
+</table></div>
+<h4 id="35">3.5 选择决策树（背下来）</h4>
+<pre><code>要改什么？
+├─ 行为/格式/身份 → LoRA（r=8~16，q,v 起步）
+├─ 领域知识较重 → LoRA（r=16~64，全模块）+ 教材加量
+├─ 显存不够 → QLoRA
+├─ 只想调风格不训模型 → 提示词（阶段 2 的小智脚本）
+└─ 知识频繁更新/要溯源 → 别微调，上 RAG（Q28）
+</code></pre>
+<hr />
+<h3 id="4">第 4 章：多模态家族全景（扩展视野）</h3>
+<h4 id="41-vit-transformer">4.1 ViT 内幕：视觉编码器也是 Transformer</h4>
+<p>把图片切成 patch 后，每个 patch 拉平成一个向量（相当于"图像 token 的 embedding"）→ 加位置信息 → 过<strong>和 LLM 同款的自注意力层堆</strong>。所以"看图"的引擎和"写字"的引擎是同一种机器——VLM 的三件套（视觉编码器/投影层/LLM）里，前一件是 Transformer 换了个输入，后一件就是你的老朋友。</p>
+<h4 id="42-qwen-vl">4.2 Qwen-VL 系的技术演进（据官方公开资料口径）</h4>
+<ul>
+<li><strong>动态分辨率</strong>（Qwen2-VL 起）：不再统一缩放到固定尺寸，图多大切多少 patch——细图（文档/小字）保得住细节，代价是 token 数浮动（你在阶段 5 第二站打印 shape 时验证的就是这套机制）；</li>
+<li><strong>MRoPE</strong>：把 RoPE 从 1D（文本位置）扩到多维（图像的行/列/时间），图文视频共用一套位置语言；</li>
+<li><strong>DeepStack</strong>（Qwen3-VL）：不只把视觉信息从"门口"（输入层）塞给 LLM，而是把视觉编码器<strong>多层特征</strong>注入 LLM 的<strong>多个层级</strong>——浅层细节和深层语义都接上，识别和推理更强。</li>
+</ul>
+<h4 id="43">4.3 其他模态与生成侧</h4>
+<ul>
+<li><strong>音频</strong>：Qwen2-Audio（语音对话/声音理解）；<strong>全模态</strong> Qwen3-Omni（文本/图/音频/视频进，语音实时出）——架构思想同 VLM：各模态编码器 + 投影 + LLM，外加语音生成头；</li>
+<li><strong>视频</strong>：把时间维加进 patch 切分（时空 patch），MRoPE 再加一维；</li>
+<li><strong>生成侧</strong>（文生图/文生视频）：扩散模型家族——从噪声一步步去噪成图，和 LLM 的自回归是<strong>两种生成范式</strong>。属于你的新支线，本路线不展开，但你已有判断力：看到"生成"先问"自回归还是扩散"。</li>
+</ul>
+<hr />
+<h3 id="5-qwen-05">第 5 章：Qwen 全景知识地图（0~5 阶段收束成一张图）</h3>
+<pre><code>数据 ──► 预训练（下一词预测，base 模型）            ← Q2/Q35：ContentLoaded 复读机的出身
+          │ 中期训练/退火（高质量数据收尾）
+          ▼
+      后训练
+          ├─ SFT（教材+loss mask）                  ← 你亲手跑的 v1/v2、checkpoint-18
+          ├─ 偏好对齐（RM+PPO / DPO / RLAIF）       ← Q37/Q38
+          └─ RLVR+GRPO（推理 RL）                   ← thinking 模式的来源
+          ▼
+      （可选）蒸馏成小模型                          ← 端侧部署的前提
+          ▼
+      部署与推理
+          ├─ 量化（GGUF Q4_K_M / AWQ / GPTQ）       ← 你 Ollama 里那 610M 的 Q8_0
+          ├─ 引擎（Ollama=端侧 / vLLM=服务端）      ← 阶段 0 vs 企业栈
+          └─ 加速（KV cache/GQA/FlashAttention/投机解码） ← 本册第 1~2 章
+          ▼
+      应用与再训练回路
+          ├─ 提示词（念台词）                        ← 小智女朋友脚本
+          ├─ RAG（挂外挂知识库）                     ← Q28
+          └─ PEFT 微调（写进便签）                   ← LoRA/QLoRA，你的毕业证
+</code></pre>
+<p><strong>从 <code>ls</code> 到这张图，你走了 18 天。</strong> 图上每个节点你都亲手摸过实物或算过账——这就是"把 Qwen 全部搞明白"的完成态定义。</p>
+<hr />
+<h3 id="fg">毕业自检十问（对应验收题 F/G 组，答案都在两册深水区里）</h3>
+<ol>
+<li>GQA 省的是什么账？（KV cache ×7，12 KB/token 实算）</li>
+<li>TTFT 和 TPOT 各由哪段决定？（prefill / decode）</li>
+<li>FlashAttention 为什么快却不改结果？（IO 感知分块，数学等价）</li>
+<li>Ollama 和 vLLM 的定位差在哪？（端侧播放器 / 服务端引擎+PagedAttention）</li>
+<li>投机解码为什么敢说"分布完全一致"？（大模型逐 token 验证，拒绝采样）</li>
+<li>LoRA 的 B 矩阵为什么初始化为全零？（起点 ΔW=0，不扰动原著）</li>
+<li>什么时候 QLoRA？（NF4 冻结原著，16G 上 7B~14B）</li>
+<li>动态分辨率解决什么？（文档/小字细节 vs 固定缩放的糊）</li>
+<li>thinking 模式怎么来的？（RLVR+GRPO 训出来的行为，不是提示词）</li>
+<li>蒸馏、量化、剪枝、LoRA 四选一：想"端侧小而全"用谁？（蒸馏）</li>
+</ol></div>
+    </article>
+
+    <nav class="learn-pager" aria-label="章节导航"><a href="/learn/qwen-s5-arch.html"><span class="lp-dir">← 上一篇 · 阶段 5 · 视觉模型与深水区</span><span class="lp-title">阶段 5 深水区（上）：网络架构与后训练</span></a><a href="/learn/qwen-s5-quiz.html" style="text-align:right;"><span class="lp-dir">下一篇 · 阶段 5 · 视觉模型与深水区 →</span><span class="lp-title">阶段 5 验收练习题（带答案）</span></a></nav>
+
+    <section class="note-comments" aria-label="讨论与纠错">
+      <h2>💬 讨论与纠错</h2>
+      <p class="note-comments-hint">发现错误、有补充？评论区由 GitHub Discussions 驱动。
+        打不开就<a href="https://github.com/sdh0219/susu-tools/discussions" target="_blank" rel="noopener">直接去仓库讨论 →</a></p>
+      <div id="comments"></div>
+    </section>
+  </div></section>
+  </main>
+
+  <footer class="footer"><div class="container"><p>© 2026 Susu · 所有工具永久免费 · ＼(^o^)／</p></div></footer>
+
+  <script src="/assets/js/main.js"></script>
+  <script defer src="/assets/js/starfield.js"></script>
+  <script defer src="/assets/js/anime-ui.js"></script>
+  <script defer src="/assets/js/extras.js"></script>
+  <script defer src="/assets/js/comments.js"></script>
+  <script defer src="/assets/js/reader-ux.js"></script>
+  
+</body>
+</html>

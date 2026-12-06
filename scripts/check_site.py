@@ -51,6 +51,7 @@ for dirpath, _dirnames, filenames in os.walk(root):
             if url.startswith(SKIP_PREFIX):
                 continue
             path, _, frag = url.partition("#")
+            path = path.split("?", 1)[0]
             if not path:
                 continue  # 纯锚点，只跳转本页
             if url.startswith("/"):

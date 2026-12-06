@@ -1,0 +1,4592 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>焚决：从「什么是期刊」到「发论文流水线」全流程 - 学习中心 - Susu</title>
+  <meta name="description" content="AI 路线与科研方法 · 科研与论文方法：覆盖期刊/分区/OA 常识，以及 Search → Read → Manage → Write → Revise → Submit → Response 全流程。">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="焚决：从「什么是期刊」到「发论文流水线」全流程 - Susu 学习中心">
+  <meta property="og:url" content="https://susu-2x9.pages.dev/learn/fenjue-guide.html">
+  <meta property="og:image" content="https://susu-2x9.pages.dev/assets/img/og-cover.jpg">
+  <meta property="og:description" content="AI 路线与科研方法 · 科研与论文方法：覆盖期刊/分区/OA 常识，以及 Search → Read → Manage → Write → Revise → Submit → Response 全流程。">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://susu-2x9.pages.dev/learn/fenjue-guide.html">
+  <link rel="alternate" type="application/rss+xml" title="工具随笔 RSS" href="https://susu-2x9.pages.dev/rss.xml">
+  <link rel="stylesheet" href="/assets/css/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌸</text></svg>">
+  <script>(function(){document.documentElement.className+=' js';try{var t=localStorage.getItem('susu-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}})();</script>
+  <style>
+    .note-toc { background: var(--bg-secondary); border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 18px 22px; margin: 20px 0 26px; }
+    .note-toc-title { font-size: .95rem; font-weight: 600; color: var(--text-primary); margin-bottom: 10px; }
+    .note-toc ul { list-style: none; margin: 0; padding: 0; }
+    .note-toc ul ul { padding-left: 1.3em; margin-top: 4px; }
+    .note-toc li { margin-bottom: 5px; font-size: .92rem; }
+    .note-toc a { color: var(--text-secondary); }
+    .note-toc a:hover { color: var(--accent-purple); }
+    .note-toc .toc-l1 > a { color: var(--text-primary); font-weight: 600; }
+    .essay-body { overflow-wrap: anywhere; }
+    .essay-body h2 { margin: 30px 0 14px; padding-bottom: 8px; border-bottom: 1px solid var(--border-color); }
+    .essay-body h3 { margin: 24px 0 10px; }
+    .essay-body h4 { margin: 18px 0 8px; }
+    .essay-body ul, .essay-body ol { margin: 0 0 14px 1.6em; }
+    .essay-body li { margin-bottom: 6px; color: var(--text-soft); font-size: .95rem; line-height: 1.85; }
+    .essay-body a { color: var(--accent-blue); }
+    .essay-body a:hover { text-decoration: underline; }
+    .essay-body strong { color: var(--text-primary); }
+    .essay-body blockquote { margin: 0 0 16px; padding: 10px 16px; border-left: 3px solid var(--accent-purple); background: var(--bg-secondary); border-radius: 0 8px 8px 0; color: var(--text-secondary); }
+    .essay-body blockquote p { font-size: .92rem; margin-bottom: 6px; }
+    .essay-body hr { border: 0; border-top: 1px solid var(--border-color); margin: 26px 0; }
+    .essay-body code { font-family: Consolas, 'JetBrains Mono', Menlo, monospace; font-size: .88em; background: var(--bg-secondary); border: 1px solid var(--border-color); border-radius: 6px; padding: 1px 6px; color: var(--accent-orange); }
+    .essay-body pre { background: #10131a; border: 1px solid var(--border-color); border-radius: 10px; padding: 16px 18px; overflow-x: auto; margin: 0 0 16px; line-height: 1.6; }
+    .essay-body pre code { background: none; border: 0; padding: 0; color: #d7dce5; font-size: .88rem; }
+    .essay-body .math-block { background: var(--bg-secondary); border: 1px solid var(--border-color); border-radius: 10px; padding: 14px 18px; margin: 0 0 16px; overflow-x: auto; text-align: center; font-family: 'Cambria Math', 'STIX Two Math', 'Times New Roman', serif; font-size: 1rem; color: var(--text-primary); }
+    .essay-body table { display: table; min-width: 100%; border-collapse: collapse; margin: 0; font-size: .9rem; }
+    .essay-body .table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 0 0 16px; border-radius: 10px; }
+    .essay-body .table-scroll table { margin: 0; }
+    .essay-body th, .essay-body td { overflow-wrap: anywhere; border: 1px solid var(--border-color); padding: 8px 12px; text-align: left; vertical-align: top; }
+    .essay-body th { background: var(--bg-secondary); color: var(--text-primary); font-weight: 600; }
+    .essay-body tbody tr:nth-child(even) { background: rgba(128, 128, 128, 0.06); }
+    .katex-mathml { position: absolute; clip: rect(1px, 1px, 1px, 1px); width: 1px; height: 1px; overflow: hidden; }
+    .learn-pager { display: flex; justify-content: space-between; gap: 14px; margin-top: 28px; flex-wrap: wrap; }
+    .learn-pager a { flex: 1 1 220px; padding: 14px 18px; background: var(--bg-card); border: 1px solid var(--border-color); border-radius: var(--radius-md); text-decoration: none; transition: var(--transition); }
+    .learn-pager a:hover { border-color: var(--accent-purple); transform: translateY(-2px); }
+    .learn-pager .lp-dir { display: block; font-size: .78rem; color: var(--text-muted); margin-bottom: 4px; }
+    .learn-pager .lp-title { display: block; font-size: .95rem; font-weight: 600; color: var(--text-primary); }
+    @media (max-width: 768px) {
+      .essay-body .table-scroll { overflow: visible; }
+      .essay-body table { display: block; min-width: 0; font-size: .85rem; }
+      .essay-body thead { display: none; }
+      .essay-body tbody, .essay-body tr, .essay-body td { display: block; }
+      .essay-body tr { border: 1px solid var(--border-color); border-radius: 10px; margin: 0 0 12px; padding: 4px 0; background: var(--bg-secondary); }
+      .essay-body td { border: 0; padding: 6px 12px; }
+      .essay-body td[data-label]::before { content: attr(data-label); display: block; color: var(--text-muted); font-size: .75rem; font-weight: 600; margin-bottom: 2px; }
+      .essay-body td:first-child { font-weight: 600; color: var(--text-primary); font-size: .92rem; }
+      .essay-body td:first-child::before { display: none; }
+      .essay-body pre { white-space: pre-wrap; word-break: break-word; }
+      .essay-body table code { white-space: normal; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主内容</a>
+  <nav class="nav" id="nav"><div class="container">
+    <a href="/index.html" class="nav-logo">Susu</a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="/index.html">首页</a></li>
+      <li><a href="/works.html">作品</a></li>
+      <li><a href="/study.html" class="active" aria-current="page">学习</a></li>
+      <li><a href="/tools.html">工具</a></li>
+      <li><a href="/gallery.html">画廊</a></li>
+      <li><a href="/blog.html">随笔</a></li>
+      <li><a href="/contribute.html">社区</a></li>
+    </ul>
+    <div class="nav-right">
+      <a class="qr-btn" href="/qr.html" title="扫码打开" aria-label="扫码打开">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><path d="M14 14h3v3h-3zM20 14v2M20 19v1M17 20h.01"/></svg>
+      </a>
+      <button class="theme-toggle" id="themeToggle" aria-label="切换主题" title="切换主题">☀️</button>
+      <button class="nav-toggle" id="navToggle" type="button" aria-label="打开菜单" aria-expanded="false" aria-controls="navLinks"><span></span><span></span><span></span></button>
+    </div>
+  </div></nav>
+
+  <main id="main">
+  <section class="blog-hero"><div class="container"><div class="section-header">
+    <div class="section-tag">科研与论文方法</div>
+    <h1 class="section-title">焚决：从「什么是期刊」到「发论文流水线」全流程</h1>
+    <p class="section-desc">AI 路线与科研方法 · <a href="/learn/fenjue-guide.md">下载 Markdown</a> · <a href="/learn/track.html?t=ai-research">← 返回专题目录</a> · <a href="/study.html">学习中心</a></p>
+  </div></div></section>
+
+  <section class="essays"><div class="container">
+    <article class="essay note-page">
+      <div class="essay-head">
+        <span class="essay-num" aria-hidden="true">📖</span>
+        <div class="essay-title-wrap"><h2>焚决：从「什么是期刊」到「发论文流水线」全流程</h2>
+        <div class="essay-meta"><span>长篇指南</span><span>阅读约 157 分钟</span></div></div>
+      </div>
+      <nav class="note-toc" aria-label="本页目录"><div class="note-toc-title" aria-hidden="true">📑 本页目录</div><ul><li><a href="#_2">总目录</a></li><li class="toc-l1"><a href="#_3">上篇｜基本知识</a><ul><li><a href="#_4">一、两种发表形态：期刊论文与会议论文</a></li><li><a href="#_5">一之二、论文种类图谱：都叫「论文」，到底差在哪</a><ul><li><a href="#_6">为什么必须分清种类（三句话）</a></li><li><a href="#_7">主表：理工科常见的八种</a></li><li><a href="#_8">三组最容易混的「区别与联系」</a></li><li><a href="#_9">决策树：我要写的是哪种？</a></li><li><a href="#_10">素材地图：什么能拿去写论文（素材 → 体裁映射）</a></li><li><a href="#_11">中文期刊语境的栏目叫法</a></li><li><a href="#_12">与流水线的连接（门禁不同）</a></li><li><a href="#_13">出口检查单</a></li></ul></li><li><a href="#sciei">二、检索与收录体系：SCI、EI 与理工科核心</a></li><li><a href="#_14">三、分区、影响因子、出版模式与费用</a><ul><li><a href="#31-quartile-zoneimpact-factor-if">3.1 分区（Quartile / Zone）与影响因子（Impact Factor, IF）</a></li><li><a href="#32-oa-vs-oa">3.2 出版模式：OA 期刊 vs 非 OA 期刊（必须搞清）</a></li><li><a href="#33">3.3 真实例子：两种经费路径</a></li><li><a href="#34">3.4 选刊时费用怎么问（可复制英文）</a></li><li><a href="#35">3.5 理工科还要警惕</a></li></ul></li><li><a href="#_15">三之二、出版商版图：爱思唯尔是谁，以及你必须知道的游戏规则</a><ul><li><a href="#1-elsevier">三之二.1 爱思唯尔（Elsevier）：它是什么</a></li><li><a href="#2">三之二.2 全版图：你需要认识的出版商/平台一览</a></li><li><a href="#3">三之二.3 出版商与&quot;精准狙击&quot;的关系</a></li><li><a href="#4">三之二.4 出口自查</a></li></ul></li><li><a href="#ccf">四、计算机学科还要看 CCF</a></li><li><a href="#peer-review">五、学术出版全流程与同行评审（Peer Review）</a><ul><li><a href="#51">5.1 从投稿到检索的全链路</a></li><li><a href="#52-peer-review">5.2 同行评审（Peer Review）类型</a></li><li><a href="#53-6">5.3 真实例子：一次 6 个月的生命周期</a></li><li><a href="#54-author-guidelines-10">5.4 Author Guidelines 里必须读的 10 项</a></li></ul></li><li><a href="#ai">五之二 AI 辅助科研与投稿系统实操（理工科）</a><ul><li><a href="#5a1-ai-2020s">5A.1 生成式 AI 使用边界（2020s 主流期刊政策精神）</a></li><li><a href="#5a2-editorial-manager-scholarone-elsevier">5A.2 主流投稿系统字段清单（Editorial Manager / ScholarOne / Elsevier 等）</a></li><li><a href="#5a3">5A.3 署名与单位（协作必看）</a></li><li><a href="#5a4-funding-statement">5A.4 基金号与资助声明（Funding Statement）</a></li></ul></li><li><a href="#_17">六、学术伦理与红线（理工科必背）</a></li><li><a href="#doi-orcid">七、学术身份与元数据（DOI / ORCID / 预印本）</a><ul><li><a href="#70-doi">7.0 DOI 拆开讲（论文的身份证号）</a></li><li><a href="#71-arxiv-2025-10">7.1 arXiv 平台小传与限流新政（2025-10 起全员生效）</a></li></ul></li></ul></li><li class="toc-l1"><a href="#_18">下篇｜通用发论文流水线</a><ul><li><a href="#_19">七之二、小白生存包：没人明说、人人会撞的六件事</a><ul><li><a href="#1">七之二.1 署名博弈（中文语境高频痛点）</a></li><li><a href="#2_1">七之二.2 投稿骗局识别（小白第一雷）</a></li><li><a href="#3-decision-letter">七之二.3 Decision Letter 解读（五种决定与应对）</a></li><li><a href="#4_1">七之二.4 真实时间线（期望管理）</a></li><li><a href="#5">七之二.5 中国特有体系速查</a></li><li><a href="#6">七之二.6 工具链速配（小白第一天装什么）</a></li><li><a href="#7">七之二.7 科研认知与心态（五个误区速查）</a></li></ul></li><li><a href="#_20">八、流水线总览：通用科研流水线（方向细分见各番外分卷）</a><ul><li><a href="#81">8.1 为什么不能是「线性六步」</a></li><li><a href="#82-g1-g2-g25-g3">8.2 质量门禁（G1 / G2 / G2.5 / G3，通过才许进下一阶段）</a></li><li><a href="#83">8.3 阶段产物表（谁产出、存哪）</a></li><li><a href="#84">8.4 与「科学方法」对齐</a></li><li><a href="#85">8.5 时间盒与并行（研究生学期版）</a></li><li><a href="#86">8.6 失败分流（科学严谨的关键）</a></li><li><a href="#87-agent-9">8.7 多 Agent 协作协议（原编号 五之二.9，因内容属流水线运行层，并入本章）</a></li></ul></li><li><a href="#_21">九、查文献</a><ul><li><a href="#61">6.1 三个子问题与工具</a></li><li><a href="#62">6.2 推荐固定习惯</a></li><li><a href="#63">6.3 检查单</a></li></ul></li><li><a href="#novelty">九之二、Novelty 防御性检索（投稿前的保命工序）</a><ul><li><a href="#1_1">九之二.1 检索动作</a></li><li><a href="#2_2">九之二.2 产出三件套</a></li><li><a href="#3_1">九之二.3 铁律</a></li></ul></li><li><a href="#_22">十、读文献</a><ul><li><a href="#71">7.1 三档阅读</a></li><li><a href="#72">7.2 语言</a></li><li><a href="#73-zotero">7.3 精读笔记模板（可直接进 Zotero）</a></li><li><a href="#74">7.4 检查单</a></li></ul></li><li><a href="#_23">十一、管理文献</a><ul><li><a href="#81-zotero">8.1 Zotero 为主库</a></li><li><a href="#82">8.2 目录建议</a></li><li><a href="#83_1">8.3 检查单</a></li></ul></li><li><a href="#_24">十一之二、实验与证据管理（写论文之前的弹药库）</a><ul><li><a href="#111">11之二.1 目录与登记</a></li><li><a href="#112">11之二.2 证据表</a></li><li><a href="#113">11之二.3 三项标配检验</a></li><li><a href="#114">11之二.4 阴性结果的处理</a></li><li><a href="#115">11之二.5 交付物（本站出口）</a></li><li><a href="#116">11之二.6 实验三块（复现块 / 主块 / 分析块）</a></li></ul></li><li><a href="#write">十二、写论文（Write）</a><ul><li><a href="#90">9.0 总框架：一篇理工科论文在证明什么</a></li><li><a href="#91-idea">9.1 Idea 从哪里来（正道 + 邪修，全部可执行）</a></li><li><a href="#92">9.2 推荐写作顺序（不要从摘要硬写）</a></li><li><a href="#93">9.3 逐部分「怎么写」（含例子）</a></li><li><a href="#94">9.4 写作语言与术语（理工科）</a></li><li><a href="#95">9.5 工具（写作向）</a></li><li><a href="#96">9.6 写作检查单</a></li><li><a href="#129">12.9 【邪修】写作 · 投稿 · 返修速通（全部标注，谨慎使用）</a></li><li><a href="#1210">12.10 学术写作句式库（理工科，中英对照）</a></li></ul></li><li><a href="#idea">十二之二、按目标期刊分层反向找 Idea（分区狙击的选题法）</a><ul><li><a href="#idea_1">六条找 Idea 的实战规律</a></li><li><a href="#_26">反向流程（可执行）</a></li><li><a href="#_27">陷阱（必须写在最前面）</a></li><li><a href="#_28">综述文路径（第三种产出类型）</a></li></ul></li><li><a href="#revise">十三、改论文（Revise：把稿子磨到可投）</a><ul><li><a href="#130">13.0 模拟审稿循环协议（投稿前的最后一道工序）</a></li><li><a href="#131">13.1 三层修改（从粗到细，不要倒着做）</a></li><li><a href="#132">13.2 结构刀：五问（模拟主编）</a></li><li><a href="#133">13.3 段落刀：证据密度</a></li><li><a href="#134">13.4 句子刀：砍字规则（理工科）</a></li><li><a href="#135">13.5 图表手术</a></li><li><a href="#136-g2">13.6 统计与数字自检（进 G2）</a></li><li><a href="#137">13.7 语言终检清单</a></li><li><a href="#138">13.8 改稿节奏</a></li></ul></li><li><a href="#submit">十四、投论文（Submit）</a><ul><li><a href="#141">14.1 期刊精准选投方法（&quot;狙击&quot;的正确姿势）</a></li><li><a href="#140">14.0 中文核心期刊与国际期刊的差异清单（投前必对）</a></li><li><a href="#111-14101411">11.1 选刊执行流程（已并入 14.1.0/14.1.1——旧决策树保留于此供快速执行）</a></li><li><a href="#112-submission-package">11.2 投稿包（Submission Package）</a></li><li><a href="#113-cover-letter">11.3 Cover Letter 骨架（理工科）</a></li><li><a href="#114-desk-reject">11.4 初审被拒（Desk Reject）主因</a></li><li><a href="#115-oa-vs-oa">11.5 费用决策小抄（OA vs 非 OA）</a></li><li><a href="#142">14.2 期刊格式模板与获取（狙击时的硬约束）</a></li></ul></li><li><a href="#_29">十五、应付审稿人：返修全流程</a><ul><li><a href="#121">12.1 结果怎么读</a></li><li><a href="#122">12.2 返修项目流</a></li><li><a href="#123">12.3 逐点回复模板</a></li><li><a href="#124">12.4 意见类型 → 动作</a></li><li><a href="#125">12.5 打包</a></li><li><a href="#126">12.6 被拒后</a></li><li><a href="#157">15.7 审稿人常问问题 + 回复模板（可直接套）</a></li><li><a href="#1510">15.10 返修长信完整范例（可整体改写后粘贴）</a></li></ul></li></ul></li><li class="toc-l1"><a href="#_30">番外篇｜方向化流水线</a><ul><li><a href="#_31">十六、番外 · 地震预测之贝叶斯网络</a></li><li><a href="#_32">番外 · 【方向名】（模板已升级）</a></li><li><a href="#_33">十七、工具总论</a><ul><li><a href="#141_1">14.1 选用原则（带例子）</a></li><li><a href="#142_1">14.2 「技能化」：例子对照</a></li></ul></li><li><a href="#_34">十八、工具分册（含真实例子）</a><ul><li><a href="#a_1">A. 查文献</a></li><li><a href="#b_1">B. 读文献</a></li><li><a href="#c">C. 管理文献</a></li></ul></li></ul></li><li class="toc-l1"><a href="#_35">附录</a><ul><li><a href="#a-abbreviations">附录 A 缩略语表（Abbreviations）</a></li></ul></li><li class="toc-l1"><a href="#_36"></a></li><li class="toc-l1"><a href="#b_2">附录 B 一页纸速查（可打印）</a><ul><li><a href="#_37">收束</a></li></ul></li></ul></nav>
+      <div class="essay-body"><h2 id="_1">焚决：从「什么是期刊」到「发论文流水线」全流程</h2>
+<blockquote>
+<p><strong>定位（先读这三行）</strong></p>
+<ol>
+<li><strong>读者</strong>：<strong>理工科</strong>（自然科学 Natural Science / 工程技术 Engineering / 计算机 Computer Science / 地学 Geoscience 等）硕博与青年教师。  </li>
+<li><strong>不展开</strong>：纯文科 / 人文社科的 CSSCI 体系、艺术类作品集等（文中最多一句带过）。  </li>
+<li><strong>术语</strong>：<strong>专业名词一律「中文（English）」</strong>，便于对照原文与投稿系统。</li>
+</ol>
+<p><strong>教材结构</strong></p>
+<ul>
+<li><strong>上篇</strong>：基本知识——期刊 Journal、会议 Conference、SCI / EI、分区 Quartile、<strong>出版模式 OA 与版面费 APC</strong>。  </li>
+<li><strong>下篇</strong>：通用流水线——查 Search → 读 Read → 管 Manage → 写 Write → 改 Revise → 投 Submit → 审稿返修 Peer Review Response。  </li>
+<li><strong>番外篇</strong>：方向化流水线（本篇：<strong>地震预测 Earthquake Prediction · 贝叶斯网络 Bayesian Network</strong>）。  </li>
+<li><strong>工具篇</strong>：工具是什么、干什么、高效用法、下载配置、<strong>真实例子</strong>。  </li>
+<li><strong>问题篇</strong>：常见翻车点 FAQ。</li>
+</ul>
+<p>写作原则：<strong>通用方法 + 具体实例 + 可执行检查单</strong>。</p>
+</blockquote>
+<hr />
+<blockquote>
+<p><strong>分卷导航（点击跳转 · 分类）</strong></p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>类</th>
+<th>分卷</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="类">导航</td>
+<td data-label="分卷"><a href="/learn/fenjue-index.html">索引卷 · 分类目录</a></td>
+</tr>
+<tr>
+<td data-label="类">实战</td>
+<td data-label="分卷">A 审稿 50 问 ｜ C 返修长信集 ｜ E 工具安装 ｜ H AI 提示词</td>
+</tr>
+<tr>
+<td data-label="类">番外</td>
+<td data-label="分卷">B 计算机视觉 ｜ D 机械故障诊断</td>
+</tr>
+<tr>
+<td data-label="类">通关</td>
+<td data-label="分卷">F 开题组会预答辩 ｜ G 时间与项目管理</td>
+</tr>
+<tr>
+<td data-label="类">相关</td>
+<td data-label="分卷">贝叶斯 idea ｜ 学术黑话 ｜ GitHub 图教</td>
+</tr>
+<tr>
+<td data-label="类">贝叶斯 idea ｜ 学术黑话 ｜ GitHub 图教</td>
+<td data-label="分卷"></td>
+</tr>
+</tbody>
+</table></div>
+</blockquote>
+<h3 id="_2">总目录</h3>
+<p><strong>上篇｜基本知识</strong></p>
+<blockquote>
+<p>各知识章末配「📚 章末练习」（训练用）；各站检查单是验收用。两者配合：先练再验。
+一、期刊与会议｜一之二、论文种类图谱｜二、SCI / EI｜三、分区 / IF / OA·APC｜四、CCF｜五、出版与同行评审｜六、学术伦理｜七、DOI / ORCID / 预印本</p>
+</blockquote>
+<p><strong>下篇｜通用发论文流水线</strong>
+八、流水线（门禁 G1–G3）｜九、查文献｜十、读文献｜十一、管理文献｜十二、写论文（Idea + 邪修）｜十三、改论文｜十四、投论文｜十五、返修（问答模板 + 长信）</p>
+<p><strong>番外 / 工具 / 问题 / 附录</strong>
+十六、番外 · 地震预测·BN｜十七、工具总论｜十八、工具分册｜十九、FAQ｜二十、检查单｜附录 A 缩略语｜附录 B 一页纸速查</p>
+<hr />
+<h2 id="_3">上篇｜基本知识</h2>
+<h3 id="_4">一、两种发表形态：期刊论文与会议论文</h3>
+<p>很多人连期刊、会议、SCI、EI 都没搞清楚就急着写论文，后面选刊、分区、毕业要求会全乱。先立地基。</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>类型</th>
+<th>载体</th>
+<th>形态</th>
+<th>周期</th>
+<th>国内语境</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="类型"><strong>期刊论文</strong></td>
+<td data-label="载体">学术期刊</td>
+<td data-label="形态">投稿→审稿→录用→见刊/上线</td>
+<td data-label="周期">数月～一年以上</td>
+<td data-label="国内语境">「小论文」最常见</td>
+</tr>
+<tr>
+<td data-label="类型"><strong>会议论文</strong></td>
+<td data-label="载体">会议论文集</td>
+<td data-label="形态">投稿→评审→录用→宣读/Poster</td>
+<td data-label="周期">有截稿日，相对快</td>
+<td data-label="国内语境">计算机 / AI / 电子极看重</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>期刊</strong>：卷、期、页码/DOI，同行评审多轮；<strong>会议</strong>：deadline、录用、会期，社区集中。<br />
+计算机等领域，<strong>高水平会议 ≠ 低级</strong>，很多 CCF-A 会议高于普通 SCI。</p>
+<pre><code class="language-mermaid">flowchart TB
+  A[学术成果] --&gt; B{发表形态}
+  B --&gt; C[期刊论文]
+  B --&gt; D[会议论文]
+  C --&gt; C1[IF / 分区 / 核心]
+  D --&gt; D1[CCF 档 / 会议声誉]
+</code></pre>
+<blockquote>
+<p><strong>图 1</strong>：1：1：先定形态，再谈收录。</p>
+</blockquote>
+<p><strong>📚 章末练习</strong>（训练用——检查单管验收，练习管练手）</p>
+<ol>
+<li>查你课题组近三年发表的 5 篇论文，列表标注：期刊还是会议、从投稿到见刊各多久（投稿记录问师兄师姐要）。</li>
+<li>假设把 06 号论文改投会议，写出两条时间线的里程碑差异（一条期刊、一条会议）。</li>
+<li>翻培养方案原文，确认你的毕业要求里"小论文"是否必须期刊、会议算不算——截图存档到 Z0 文件夹。</li>
+</ol>
+<hr />
+<h3 id="_5">一之二、论文种类图谱：都叫「论文」，到底差在哪</h3>
+<blockquote>
+<p>"综述不算论文吗？""研究论文是什么意思？""Letter 又是什么？"——这一节把种类一次分清。
+上一章讲的是<strong>发在哪</strong>（期刊 vs 会议，形态）；这一章讲的是<strong>写的是什么</strong>（种类，贡献类型）。两个维度相互独立：综述和原创研究都可以发期刊或会议。</p>
+</blockquote>
+<h4 id="_6">为什么必须分清种类（三句话）</h4>
+<ol>
+<li><strong>栏目即契约</strong>：投稿系统第一个要选的就是 Article Type（文章类型），它决定编辑送谁审、按什么标准审、允许多长；选错种类是 desk reject 的常见原因之一（§11.4）；</li>
+<li><strong>写法完全不同</strong>：研究论文证明"我发现了一个东西"，综述论证"领域已知什么、还缺什么"——引言、结构、证据类型全部不同，拿研究论文的模板写综述必翻车；</li>
+<li><strong>评价不同</strong>：综述引用率高，但难在批判与综合；研究论文看创新与严谨；快报看速度与优先权。</li>
+</ol>
+<h4 id="_7">主表：理工科常见的八种</h4>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>种类</th>
+<th>英文（投稿系统常见叫法）</th>
+<th>回答的问题</th>
+<th>核心资产</th>
+<th>典型篇幅</th>
+<th>难点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="种类"><strong>原创研究</strong></td>
+<td data-label="英文（投稿系统常见叫法）">Original Research / Full Article</td>
+<td data-label="回答的问题">我发现了一个新现象/新方法有效</td>
+<td data-label="核心资产">新数据 + 新结论</td>
+<td data-label="典型篇幅">8–20 版</td>
+<td data-label="难点">创新与严谨</td>
+</tr>
+<tr>
+<td data-label="种类"><strong>快报/短文</strong></td>
+<td data-label="英文（投稿系统常见叫法）">Letter / Short Communication / Express</td>
+<td data-label="回答的问题">先占坑，快速报告一个关键结果</td>
+<td data-label="核心资产">优先权</td>
+<td data-label="典型篇幅">2–4 版</td>
+<td data-label="难点">用极短篇幅讲清完整证据</td>
+</tr>
+<tr>
+<td data-label="种类"><strong>方法论文</strong></td>
+<td data-label="英文（投稿系统常见叫法）">Methods Article / Protocol</td>
+<td data-label="回答的问题">提供一个可复用的新工具/流程</td>
+<td data-label="核心资产">可复用性 + 验证</td>
+<td data-label="典型篇幅">中</td>
+<td data-label="难点">证明方法好用到别人愿意换</td>
+</tr>
+<tr>
+<td data-label="种类"><strong>综述</strong></td>
+<td data-label="英文（投稿系统常见叫法）">Review（叙事/系统/Meta 三亚型）</td>
+<td data-label="回答的问题">领域已知什么、缺什么</td>
+<td data-label="核心资产">综合 + 批判框架</td>
+<td data-label="典型篇幅">长（常最长）</td>
+<td data-label="难点">批判综合，不是摘要堆砌</td>
+</tr>
+<tr>
+<td data-label="种类"><strong>数据论文</strong></td>
+<td data-label="英文（投稿系统常见叫法）">Data Paper / Data Descriptor</td>
+<td data-label="回答的问题">这份数据长什么样、怎么用、质量如何</td>
+<td data-label="核心资产">数据 + 元数据 + 质检</td>
+<td data-label="典型篇幅">短中</td>
+<td data-label="难点">数据质量与文档完备</td>
+</tr>
+<tr>
+<td data-label="种类"><strong>负面结果/案例</strong></td>
+<td data-label="英文（投稿系统常见叫法）">Negative Results / Case Study</td>
+<td data-label="回答的问题">这条路走不通，证据是什么</td>
+<td data-label="核心资产">诚实 + 增益归属</td>
+<td data-label="典型篇幅">中</td>
+<td data-label="难点">让审稿人相信"没检出"不等于"没做"</td>
+</tr>
+<tr>
+<td data-label="种类"><strong>观点/评论</strong></td>
+<td data-label="英文（投稿系统常见叫法）">Perspective / Commentary / 观点</td>
+<td data-label="回答的问题">我认为领域该往哪走</td>
+<td data-label="核心资产">论证力 + 资历</td>
+<td data-label="典型篇幅">短</td>
+<td data-label="难点">通常需受邀或资历背书</td>
+</tr>
+<tr>
+<td data-label="种类"><strong>会议论文</strong></td>
+<td data-label="英文（投稿系统常见叫法）">Conference Paper</td>
+<td data-label="回答的问题">同原创研究，但载体是会议（→章一）</td>
+<td data-label="核心资产">同上</td>
+<td data-label="典型篇幅">短</td>
+<td data-label="难点">deadline 硬、修改轮次少</td>
+</tr>
+</tbody>
+</table></div>
+<h4 id="_8">三组最容易混的「区别与联系」</h4>
+<p><strong>1. 研究论文 vs 综述（最高频混淆）</strong></p>
+<ul>
+<li><strong>研究对象不同</strong>：研究论文研究<strong>世界</strong>（做实验、采数据）；综述研究<strong>文献</strong>（分析别人已发表的结果）；</li>
+<li><strong>证据类型不同</strong>：自己的实验证据 vs 检索到的证据（检索式、筛选、质量评价）；</li>
+<li><strong>"创新"的定义不同</strong>：新结论 vs 新综合框架（分类学、矛盾整合、路线图）；</li>
+<li><strong>联系</strong>：研究论文的引言就是一个微型综述；综述作者通常要写过多篇研究论文才有综合的资本。二者组合是常见打法——<strong>本组实例</strong>：04 号综述 + 05/06/07 三篇研究论文互引，综述为后续论文供框架，研究论文为综述供弹药。</li>
+</ul>
+<p><strong>2. 综述 vs Meta 分析</strong></p>
+<p>叙事综合（不合并数字）vs 统计合并（把各研究的效应量加权合并成一个总效应）。Meta 的硬前提是<strong>效应量可合并</strong>——研究对象、指标、对照同质；不可合并就退回系统综述或叙事综述。全套流程见<strong>分卷 M</strong>。</p>
+<p><strong>3. 快报 vs 完整论文 vs 会议论文</strong></p>
+<p>快报和完整论文是<strong>种类</strong>差异（占坑 vs 完整论证，之后可扩展成长文）；会议论文和期刊论文是<strong>形态</strong>差异（→章一）。不要混为一谈：会议快报（conference short paper）两个维度同时压缩。</p>
+<h4 id="_9">决策树：我要写的是哪种？</h4>
+<pre><code class="language-text">你的核心贡献是什么？
+├─ 新数据 / 新方法 / 新结论        → 原创研究（单点突破抢时间 → 快报）
+├─ 领域成果需要系统整理            → 综述（叙事/系统/Meta → 分卷 M）
+├─ 一份值得公开的数据集            → 数据论文
+├─ 「这条路走不通」的诚实证据      → 负面结果（本组论文 06 就是先例）
+└─ 我认为领域该往哪走              → Perspective / 评论（新人慎选，需资历背书）
+</code></pre>
+<h4 id="_10">素材地图：什么能拿去写论文（素材 → 体裁映射）</h4>
+<p>上面的决策树回答"我手里有个想法属于哪种"，这一节回答更前置的问题：<strong>我手里这些东西，哪些够格长出一篇论文</strong>。研究生最常见的情况不是没论文写，是守着能写的素材不自知（或反过来，把不够格的东西硬凑）。</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>你手里的素材</th>
+<th>长得成的体裁</th>
+<th>够格的最低条件</th>
+<th>不够格时的去向</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="你手里的素材">课程大作业 / 小项目</td>
+<td data-label="长得成的体裁">会议短文 / Workshop / 中文普刊</td>
+<td data-label="够格的最低条件">有对比实验 + 至少一个自己的改进点</td>
+<td data-label="不够格时的去向">纯调包跑分不算改进 → 补实验或放弃</td>
+</tr>
+<tr>
+<td data-label="你手里的素材">本科毕业设计</td>
+<td data-label="长得成的体裁">会议 / 普刊 / 中文核心</td>
+<td data-label="够格的最低条件">系统完整 + 有技术点（"XX管理系统"这类题目要提炼出方法层面的问题）</td>
+<td data-label="不够格时的去向">题目太工程 → 提炼其中一个小技术点单独写</td>
+</tr>
+<tr>
+<td data-label="你手里的素材">竞赛项目（数模/挑战杯/AI 赛）</td>
+<td data-label="长得成的体裁">应用型期刊 / 会议</td>
+<td data-label="够格的最低条件">把竞赛报告<strong>改写成学术结构</strong>：动机-方法-对比实验-讨论，补上基线对比</td>
+<td data-label="不够格时的去向">竞赛报告 ≠ 论文，直接投必被拒</td>
+</tr>
+<tr>
+<td data-label="你手里的素材">复现他人论文 + 改进</td>
+<td data-label="长得成的体裁">方法论文 / 快报</td>
+<td data-label="够格的最低条件">改进点过 G1（novelty 检索九之二）</td>
+<td data-label="不够格时的去向">只复现无改进 → 写复现报告归档，别硬投</td>
+</tr>
+<tr>
+<td data-label="你手里的素材">做砸的实验 / 失败路线</td>
+<td data-label="长得成的体裁">负面结果论文（06 号先例）</td>
+<td data-label="够格的最低条件">严谨、可复现、有对照——"失败"本身是证据</td>
+<td data-label="不够格时的去向">排查是自己的错（数据泄漏等）→ 修好继续</td>
+</tr>
+<tr>
+<td data-label="你手里的素材">自建/整理数据集</td>
+<td data-label="长得成的体裁">数据论文 Data Paper</td>
+<td data-label="够格的最低条件">数据质检（覆盖/缺失/版本）+ 许可 + 文档</td>
+<td data-label="不够格时的去向">质检没做 → 先过数据声明（§五之二）</td>
+</tr>
+<tr>
+<td data-label="你手里的素材">开源工具 / 框架</td>
+<td data-label="长得成的体裁">软件论文（如 JOSS）/ 工具文</td>
+<td data-label="够格的最低条件">他人可安装、有文档、解决明确问题</td>
+<td data-label="不够格时的去向">半成品 → 补 README 和测试再算素材</td>
+</tr>
+<tr>
+<td data-label="你手里的素材">实习 / 横向项目</td>
+<td data-label="长得成的体裁">应用型期刊</td>
+<td data-label="够格的最低条件">企业数据<strong>授权脱敏</strong>后可用</td>
+<td data-label="不够格时的去向">没授权 → 一个字都不能写（六、保密红线）</td>
+</tr>
+<tr>
+<td data-label="你手里的素材">大量文献精读</td>
+<td data-label="长得成的体裁">综述</td>
+<td data-label="够格的最低条件">有自己的分类学 + 议程（分卷 M 全套）</td>
+<td data-label="不够格时的去向">只有摘要堆砌 → 回到分卷 M §1 模仿框架</td>
+</tr>
+<tr>
+<td data-label="你手里的素材">长期领域观察</td>
+<td data-label="长得成的体裁">Perspective / 评论</td>
+<td data-label="够格的最低条件">资历背书，新人慎选</td>
+<td data-label="不够格时的去向">先攒一作积累</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>三条反向红线</strong>（对照分卷 K）：数据不够<strong>不能编</strong>；"包录用"渠道<strong>一律不碰</strong>；素材涉密/未授权<strong>一个字不写</strong>。素材不够格就回 §12之二 找 Idea、§11之二 攒证据——<strong>硬凑出来的论文省下的三个月，要用三年的学术信用来还</strong>。</p>
+<p><strong>📚 练手</strong>：
+1. 盘点你手头全部素材（竞赛、毕设、大作业、数据集、代码），每项写一句"最可能长成的体裁 + 还缺什么条件"，对照本表；
+2. 找一篇你方向里你最喜欢的论文，倒推它的素材最初是什么（数据集？竞赛？复现改进？），验证素材地图的判断。</p>
+<h4 id="_11">中文期刊语境的栏目叫法</h4>
+<p>中文刊不叫 Article Type，叫<strong>栏目</strong>：研究论文（学术论文）、综述、研究快报/简报、学术讨论（商榷）、进展、技术报道等。<strong>栏目名以目标刊近一年目录为准</strong>（查法见 §14.1）；同名栏目在不同刊的篇幅、摘要、图表要求可能不同（§14.2 模板核对）。</p>
+<h4 id="_12">与流水线的连接（门禁不同）</h4>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>种类</th>
+<th>G2 门禁的证据类型</th>
+<th>证据管理形态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="种类">原创研究/方法/负面结果</td>
+<td data-label="G2 门禁的证据类型">实验证据（对照、零分布、功效）</td>
+<td data-label="证据管理形态">§11之二 实验证据表</td>
+</tr>
+<tr>
+<td data-label="种类">综述</td>
+<td data-label="G2 门禁的证据类型">检索证据（检索式、筛选、PRISMA、核验记录）</td>
+<td data-label="证据管理形态">文献证据表（分卷 M）</td>
+</tr>
+<tr>
+<td data-label="种类">数据论文</td>
+<td data-label="G2 门禁的证据类型">数据质检（覆盖、缺失、版本、许可）</td>
+<td data-label="证据管理形态">数据声明（§五之二）</td>
+</tr>
+</tbody>
+</table></div>
+<p>实例：04 号综述的表 10/11 就是文献证据表（含定向核验记录），与 06 号论文的实验证据表形态不同、作用相同。</p>
+<h4 id="_13">出口检查单</h4>
+<ul>
+<li>[ ] 我能一句话说出本文的 Article Type 和它回答的问题</li>
+<li>[ ] 目标刊栏目表里近一年登过这个类型</li>
+<li>[ ] 我核对了该栏目的篇幅/摘要/图表/参考文献要求（§14.2）</li>
+<li>[ ] 选综述 → 已读分卷 M 全套；选负面结果 → 已读 §11之二.4；选数据论文 → 已备数据声明</li>
+</ul>
+<p><strong>📚 章末练习</strong>（训练用——检查单管验收，练习管练手）</p>
+<ol>
+<li>打开 3_paper 的 04-07 四个文件夹，各写一句本文的 Article Type 和"回答的问题"，对照 README 一句话检查是否一致。</li>
+<li>用本章决策树判断「后续论文拆分路线」里的论文①属于哪一种类，并写出它的"回答的问题"一句话。</li>
+<li>翻《地球科学进展》近一年目录，数一下研究论文/综述/其他栏目各登了多少篇——这决定你投综述的把握。</li>
+</ol>
+<hr />
+<h3 id="sciei">二、检索与收录体系：SCI、EI 与理工科核心</h3>
+<blockquote>
+<p><strong>本文主线（理工科）</strong>：<strong>SCI / SCIE → EI → CSCD / 北大核心 → CCF（计算机）</strong>。<br />
+SSCI / CSSCI 属社科检索，本文不展开，理工科同学一般只需知道名称即可。</p>
+</blockquote>
+<p>![[Pasted image 20260922174822.png]]</p>
+<p>![[Pasted image 20260922175029.png]]</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>名称</th>
+<th>英文/全称</th>
+<th>理工科是否常用</th>
+<th>要点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="名称"><strong>SCI / SCIE</strong></td>
+<td data-label="英文/全称">Science Citation Index (Expanded)</td>
+<td data-label="理工科是否常用">★★★</td>
+<td data-label="要点">国际自然科学 <strong>期刊 Journal</strong> 被引文索引收录；<strong>不是给单篇打分</strong></td>
+</tr>
+<tr>
+<td data-label="名称"><strong>EI</strong></td>
+<td data-label="英文/全称">Engineering Index</td>
+<td data-label="理工科是否常用">★★★</td>
+<td data-label="要点"><strong>务必分清 EI 期刊 vs EI 会议（EI Conference）</strong></td>
+</tr>
+<tr>
+<td data-label="名称"><strong>CSCD</strong></td>
+<td data-label="英文/全称">Chinese Science Citation Database</td>
+<td data-label="理工科是否常用">★★</td>
+<td data-label="要点">中文理工医引文库</td>
+</tr>
+<tr>
+<td data-label="名称"><strong>北大核心</strong></td>
+<td data-label="英文/全称">Peking University Core Journal</td>
+<td data-label="理工科是否常用">★★</td>
+<td data-label="要点">中文「核心」默认入口</td>
+</tr>
+<tr>
+<td data-label="名称"><strong>CCF 目录</strong></td>
+<td data-label="英文/全称">CCF Recommended List</td>
+<td data-label="理工科是否常用">计算机 ★★★</td>
+<td data-label="要点">看 <strong>A / B / C</strong> 档</td>
+</tr>
+<tr>
+<td data-label="名称">SSCI / CSSCI</td>
+<td data-label="英文/全称">Social science indexes</td>
+<td data-label="理工科是否常用">文科为主</td>
+<td data-label="要点">本文从略</td>
+</tr>
+</tbody>
+</table></div>
+<pre><code class="language-mermaid">flowchart LR
+  P[理工科论文] --&gt; Q{方向}
+  Q --&gt;|自然科学/地学| S[SCI/SCIE 期刊]
+  Q --&gt;|工程/电子| E[EI 期刊 / EI 会议]
+  Q --&gt;|中文理工| N[CSCD / 北大核心]
+  Q --&gt;|计算机/AI| R[CCF 会议/期刊]
+</code></pre>
+<blockquote>
+<p><strong>图 2</strong>：2：2：多套检索体系（Indexing Systems），不要混成一条排名。</p>
+</blockquote>
+<p><strong>📚 章末练习</strong>（训练用——检查单管验收，练习管练手）</p>
+<ol>
+<li>在 Web of Science Master Journal List 和 LetPub 各查一次 Earthquake Science 的收录状态，两处截图存档对比。</li>
+<li>列出你领域三个常投期刊，逐个标注 SCI/EI/CSCD/北大核心归属，并写明信息来源与查询日期。</li>
+<li>用 EI Compendex 搜一篇你组里已发表的论文，确认它属于 EI 期刊还是 EI 会议收录。</li>
+</ol>
+<hr />
+<h3 id="_14">三、分区、影响因子、出版模式与费用</h3>
+<h4 id="31-quartile-zoneimpact-factor-if">3.1 分区（Quartile / Zone）与影响因子（Impact Factor, IF）</h4>
+<p><strong>两种分区直观对比表（按你提供的口径整理）</strong></p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>项目</th>
+<th>JCR 分区（Q1–Q4）</th>
+<th>中科院分区（1–4 区）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="项目">发布方</td>
+<td data-label="JCR 分区（Q1–Q4）">科睿唯安 Clarivate</td>
+<td data-label="中科院分区（1–4 区）">中科院文献情报中心</td>
+</tr>
+<tr>
+<td data-label="项目">划分比例</td>
+<td data-label="JCR 分区（Q1–Q4）">均分，每档约 25%</td>
+<td data-label="中科院分区（1–4 区）">金字塔：1 区约前 5%</td>
+</tr>
+<tr>
+<td data-label="项目">计算依据</td>
+<td data-label="JCR 分区（Q1–Q4）">单年 IF（影响因子）</td>
+<td data-label="中科院分区（1–4 区）">3 年平均 IF / 期刊超越指数</td>
+</tr>
+<tr>
+<td data-label="项目">学科</td>
+<td data-label="JCR 分区（Q1–Q4）">偏细的小类（Subject Categories）</td>
+<td data-label="中科院分区（1–4 区）">大类（约 13 个）+ 小类</td>
+</tr>
+<tr>
+<td data-label="项目">国内毕业认可度</td>
+<td data-label="JCR 分区（Q1–Q4）">大多不看，仅作参考</td>
+<td data-label="中科院分区（1–4 区）"><strong>绝大多数高校作为硬性标准</strong></td>
+</tr>
+<tr>
+<td data-label="项目">适用场景</td>
+<td data-label="JCR 分区（Q1–Q4）">国际交流、海外申博</td>
+<td data-label="中科院分区（1–4 区）">国内毕业、评奖、基金、绩效</td>
+</tr>
+<tr>
+<td data-label="项目">英文说法</td>
+<td data-label="JCR 分区（Q1–Q4）">JCR Quartile (Q1–Q4)</td>
+<td data-label="中科院分区（1–4 区）">CAS Zone 1–4</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>IF（Impact Factor）</strong> 是 <strong>期刊层</strong> 平均影响力，不是你那一篇的分数。<br />
+<strong>务必以本单位文件原词为准</strong>；同时看：学科匹配、预警名单、审稿周期、出版费用。</p>
+<h4 id="32-oa-vs-oa">3.2 出版模式：OA 期刊 vs 非 OA 期刊（必须搞清）</h4>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>模式</th>
+<th>英文</th>
+<th>谁付费</th>
+<th>读者</th>
+<th>论文状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="模式"><strong>完全开放获取</strong></td>
+<td data-label="英文">Gold Open Access (Gold OA)</td>
+<td data-label="谁付费">多为作者/单位付 <strong>APC</strong></td>
+<td data-label="读者">全球免费下载</td>
+<td data-label="论文状态">全文立即开放</td>
+</tr>
+<tr>
+<td data-label="模式"><strong>混合期刊</strong></td>
+<td data-label="英文">Hybrid Journal</td>
+<td data-label="谁付费">订阅 + 可选 OA</td>
+<td data-label="读者">订阅户全文；OA 文开放</td>
+<td data-label="论文状态">可选是否付 APC</td>
+</tr>
+<tr>
+<td data-label="模式"><strong>订阅制（非 OA）</strong></td>
+<td data-label="英文">Subscription / Paywall</td>
+<td data-label="谁付费">机构订刊</td>
+<td data-label="读者">无权限则看摘要</td>
+<td data-label="论文状态">全文在付费墙后</td>
+</tr>
+<tr>
+<td data-label="模式"><strong>绿色开放获取</strong></td>
+<td data-label="英文">Green OA</td>
+<td data-label="谁付费">通常不另收 APC</td>
+<td data-label="读者">可放作者接受稿到机构库</td>
+<td data-label="论文状态">出版商版本可能仍受限</td>
+</tr>
+<tr>
+<td data-label="模式"><strong>钻石/白金 OA</strong></td>
+<td data-label="英文">Diamond / Platinum OA</td>
+<td data-label="谁付费">无作者无读者费</td>
+<td data-label="读者">全文免费</td>
+<td data-label="论文状态">较少，靠学会/资助</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>版面费 / 文章处理费（Article Processing Charge, APC）</strong></p>
+<ul>
+<li>是什么：论文<strong>录用后</strong>为「开放获取 + 出版服务」向出版社缴纳的费用。  </li>
+<li>谁出：导师课题 / 科研基金 / 学院政策 / 作者自付（务必事先问清）。  </li>
+<li>量级（仅供直觉，<strong>以期刊官网为准</strong>）：部分开源刊数千～数万人民币；顶刊 OA 可达数千美元。  </li>
+<li><strong>注意</strong>：APC ≠ 传统「版面费」的全部历史含义，但在国内语境常混用；有的期刊还有 <strong>超页费（Page Charges）</strong>、<strong>彩图费（Color Charges）</strong>——彩图费在电子版时代常可减免，要邮件问。</li>
+</ul>
+<h4 id="33">3.3 真实例子：两种经费路径</h4>
+<p><strong>例子 A（单位报销 OA）</strong><br />
+目标刊：某地学 SCI，官网 <em>Article Publishing Charge</em> 写明 <strong>USD 2,800</strong>。<br />
+你需核对：学院是否允许列支、发票怎么开、是否要求 <strong>CC-BY</strong> 许可。</p>
+<p><strong>例子 B（走非 OA）</strong><br />
+同一出版社 Hybrid 刊，选 <em>Subscription</em>：<strong>录用后不交 APC</strong>，读者机构订阅。<br />
+注意：有的学校认定 <strong>「非 OA 也可」</strong>；有的基金要求成果开放——提前看基金指南。</p>
+<p><strong>例子 C（避开隐性费用）</strong><br />
+期刊指南写 <em>No submission fee</em>，但有 <em>Color figure charges apply to print</em>。<br />
+你投 <strong>电子版全彩不收费</strong> → 投稿信里写明 <em>Figures will be online color only</em>。</p>
+<h4 id="34">3.4 选刊时费用怎么问（可复制英文）</h4>
+<pre><code class="language-text">Dear Editorial Office,
+
+We are preparing a manuscript for possible submission.
+1) Is there an Article Processing Charge (APC) for Gold OA?
+2) If we choose the subscription option, is any APC required?
+3) Are there page charges or color figure charges?
+4) Do you offer waivers/discounts for corresponding authors from ...?
+
+Thank you!
+</code></pre>
+<h4 id="35">3.5 理工科还要警惕</h4>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>名称</th>
+<th>英文</th>
+<th>是什么</th>
+<th>怎么躲</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="名称">掠夺性期刊</td>
+<td data-label="英文">Predatory Journal</td>
+<td data-label="是什么">审稿极松、狂收 APC</td>
+<td data-label="怎么躲">查 <strong>预警名单</strong>、看编委、看是否被 SCI 稳定收录</td>
+</tr>
+<tr>
+<td data-label="名称">垃圾会议</td>
+<td data-label="英文">Predatory Conference</td>
+<td data-label="是什么">只收注册费、无真实评审</td>
+<td data-label="怎么躲">看往届程序册、是否被 EI 稳定收录</td>
+</tr>
+<tr>
+<td data-label="名称">影子网站</td>
+<td data-label="英文">Phishing Site</td>
+<td data-label="是什么">仿冒投稿系统</td>
+<td data-label="怎么躲"><strong>只从期刊官网 DOI/主页进入</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>一句话</strong>：先定 <strong>检索与分区是否达标</strong>，再算 <strong>总拥有费用（APC + 彩图 + 超页 + 出差宣读）</strong>，最后看周期。</p>
+<p><strong>📚 章末练习</strong>（训练用——检查单管验收，练习管练手）</p>
+<ol>
+<li>查 Earthquake Science 与《地球科学进展》的最新 IF 和中科院分区，写下数据年份与查询路径（分区表每年变，必须留痕）。</li>
+<li>假设 07 号论文被录为 OA，按 §3.3 的两种经费路径各算一笔账（导师课题出 vs 无经费版面费协商）。</li>
+<li>用 §3.4 的英文模板给目标刊起草一封 APC 咨询邮件（练习稿，不真发，放 07/submission/ 备用）。</li>
+</ol>
+<hr />
+<h3 id="_15">三之二、出版商版图：爱思唯尔是谁，以及你必须知道的游戏规则</h3>
+<blockquote>
+<p>写给完全没接触过投稿的小白。<strong>期刊不是散落的，是出版商旗下的产品线</strong>——看懂出版商，
+投稿系统的操作、费用逻辑、格式要求就全通了。本节以爱思唯尔为主角讲透一家，其余并列讲清。</p>
+</blockquote>
+<h4 id="1-elsevier">三之二.1 爱思唯尔（Elsevier）：它是什么</h4>
+<ul>
+<li><strong>身份</strong>：荷兰阿姆斯特丹的学术出版集团（属 RELX 集团），全球最大的学术出版商之一，
+  旗下 <strong>2800+ 期刊</strong>（The Lancet、Cell 及其子刊、大量理工科刊），年发文数十万篇；</li>
+<li><strong>四大平台</strong>（投稿和检索都会碰到）：
+  | 平台 | 是什么 | 你在哪用它 |
+  |---|---|---|
+  | ScienceDirect | 旗下期刊的全文托管库 | 下载 PDF、看「近期目录」狙击匹配度 |
+  | Scopus | 文摘与引文数据库（不含全文） | 查收录、查分区依据、找审稿人 |
+  | Engineering Village | EI Compendex 工程索引 | 确认 EI 收录 |
+  | Editorial Manager | <strong>投稿系统</strong>（多数爱思唯尔刊用它） | 注册账号、传稿件、查状态 |</li>
+<li><strong>商业模式</strong>：订阅制（机构付费，作者免费）+ OA 混合（作者可选付 APC 开放）——
+  同一本刊两种模式并存；</li>
+<li><strong>争议与 boycott</strong>：因利润率过高与付费墙被学界抵制（2012 年「知识的代价」运动，
+  逾 1.7 万学者签名拒投拒审拒编）。<strong>对小白的意义</strong>：不必站队，但要明白"发它的刊"
+  与"被它赚走 APC"是两笔账，投稿前算清费用（回看 §3）。</li>
+</ul>
+<h4 id="2">三之二.2 全版图：你需要认识的出版商/平台一览</h4>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>出版商</th>
+<th>代表刊/平台</th>
+<th>投稿系统</th>
+<th>风格提示</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="出版商">Elsevier 爱思唯尔</td>
+<td data-label="代表刊/平台">Lancet/Cell 系；ScienceDirect/Scopus</td>
+<td data-label="投稿系统">Editorial Manager</td>
+<td data-label="风格提示">工科主力；YPYW 首投格式宽松（见 §14.2）</td>
+</tr>
+<tr>
+<td data-label="出版商">Springer Nature</td>
+<td data-label="代表刊/平台">Nature 系/大量 LNCS</td>
+<td data-label="投稿系统">Editorial Manager / Snapp</td>
+<td data-label="风格提示">sn-jnl 模板</td>
+</tr>
+<tr>
+<td data-label="出版商">Wiley</td>
+<td data-label="代表刊/平台">Advanced 系列</td>
+<td data-label="投稿系统">ScholarOne / Research Exchange</td>
+<td data-label="风格提示">老牌综合</td>
+</tr>
+<tr>
+<td data-label="出版商">Taylor &amp; Francis</td>
+<td data-label="代表刊/平台">tandfonline</td>
+<td data-label="投稿系统">Editorial Manager</td>
+<td data-label="风格提示">地学社科多</td>
+</tr>
+<tr>
+<td data-label="出版商">SAGE</td>
+<td data-label="代表刊/平台">SAGE Journals</td>
+<td data-label="投稿系统">SAGE Track</td>
+<td data-label="风格提示">社科+部分理工</td>
+</tr>
+<tr>
+<td data-label="出版商">IEEE</td>
+<td data-label="代表刊/平台">Xplore</td>
+<td data-label="投稿系统">ScholarOne / IEEE Author Portal</td>
+<td data-label="风格提示">电子/通信/计算机，格式最严</td>
+</tr>
+<tr>
+<td data-label="出版商">ACM</td>
+<td data-label="代表刊/平台">ACM DL</td>
+<td data-label="投稿系统">TAPS</td>
+<td data-label="风格提示">计算机顶会源</td>
+</tr>
+<tr>
+<td data-label="出版商">MDPI</td>
+<td data-label="代表刊/平台">Sustainability 等</td>
+<td data-label="投稿系统">MDPI Submission System</td>
+<td data-label="风格提示">纯 OA、APC 必付、出刊快——投前查口碑与预警名单</td>
+</tr>
+<tr>
+<td data-label="出版商">Frontiers</td>
+<td data-label="代表刊/平台">Frontiers 系列</td>
+<td data-label="投稿系统">自有系统</td>
+<td data-label="风格提示">纯 OA，互动评审模式</td>
+</tr>
+<tr>
+<td data-label="出版商">国内</td>
+<td data-label="代表刊/平台">知网/万方/维普收录</td>
+<td data-label="投稿系统">各刊自建或腾云采编</td>
+<td data-label="风格提示">中文核心走这条线</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>小白必修的十件事</strong>（上篇其他节没展开、投稿时会撞上的）：
+1. <strong>投稿系统账号是通用的</strong>：Editorial Manager 一个账号常覆盖同一出版商几十本刊，邮箱要用机构邮箱；
+2. <strong>稿件状态词典</strong>：Submitted → With Editor → Under Review → Required Reviews Complete → Decision in Process；"Under Review" 卡 3 个月正常，"With Editor" 超 1 月可礼貌催编辑；
+3. <strong>稿件类型别选错</strong>：Research Article / Review / Letter（短快）/ Comment（评论他人文章）——Review 不好发（除非被约稿），Letter 是快速占坑；
+4. <strong>版权协议在录用后签</strong>：订阅制签转让或独占许可；OA 签 CC 协议（CC BY 允许转载，CC BY-NC-ND 更保守）——想放 arXiv/学位库，选允许的协议；
+5. <strong>预印本合法且建议用</strong>：arXiv（物理/CS/部分地学）、ChinaXiv（国内）、SSRN（社科）——先占坑不影响多数期刊投稿（投稿前查该刊预印本政策一条）；
+6. <strong>ORCID 投稿必填</strong>（§7），审稿系统会自动拉你的发表记录；
+7. <strong>推荐审稿人</strong>：多数刊要求 3—5 名，避开利益相关（同机构、近 5 年合作者），给机构邮箱；
+8. <strong>催稿礼仪</strong>：状态超周期（如 Under Review 超 4 月）邮件编辑部，一句话+稿件号，两周一次以内；
+9. <strong>拒稿信里常藏金子</strong>：editor 的 desk-reject 理由是最便宜的修改指南；
+10. <strong>中科院国际期刊预警名单</strong>（文献情报中心发布，每年更新）：投前必查，上名单的刊 = 论文白写（分卷 K §3 的下场联动）。</p>
+<h4 id="3">三之二.3 出版商与"精准狙击"的关系</h4>
+<p>§14.1 的匹配度矩阵里，"审稿人社区"和"费用"两项都由<strong>出版商决定</strong>：同是地震方法学文，
+投 Elsevier 旗下的 Tectonophysics 与投 SRL（GSA）遇到的是完全不同的审稿人池与系统。
+<strong>狙击顺序：先定方向（分卷 I/B/D）→ 再选刊 → 出版商身份决定你的投稿系统与格式模板（§14.2）。</strong></p>
+<h4 id="4">三之二.4 出口自查</h4>
+<ul>
+<li>[ ] 能说出目标期刊属于哪家出版商、用哪个投稿系统</li>
+<li>[ ] 查过中科院分区与预警名单</li>
+<li>[ ] 算清费用（订阅制/OA/APC）</li>
+<li>[ ] ORCID 已注册、机构邮箱可用</li>
+<li>[ ] 稿件状态词典已了解（催稿有礼有节）</li>
+</ul>
+<p><strong>📚 章末练习</strong>（训练用——检查单管验收，练习管练手）</p>
+<ol>
+<li>写出 04 号综述投稿全链路会接触的系统名（投稿系统、出版社平台各是什么），每个配一行作用说明。</li>
+<li>从投稿状态词典挑 5 个状态（如 Under Review / Required Reviews Completed），写出收到每个状态时你该做什么、不该做什么。</li>
+<li>找一篇你读过的论文，判断它的出版商与 OA 状态，并验证你下载它用的是不是合法渠道。</li>
+</ol>
+<h3 id="ccf">四、计算机学科还要看 CCF</h3>
+<p>计算机 / AI（Computer Science / Artificial Intelligence）只说「SCI」不够：很多 <strong>CCF-A 会议</strong> 顶于普通 SCI 期刊。<br />
+写成果时写全：<strong>期刊名 + 分区口径</strong> 或 <strong>会议名 + CCF 档（Rank A/B/C）</strong>。</p>
+<hr />
+<p><strong>📚 章末练习</strong>（训练用——检查单管验收，练习管练手）</p>
+<ol>
+<li>查你方向最相关的一个 CCF-B 会议的下一届 deadline，写进日历并设两个提醒（截稿前 30 天/7 天）。</li>
+<li>把 05/06/07 三篇的目标期刊在 CCF 目录里各查一遍：在不在、哪一档——写进各自 README 的目标期刊行。</li>
+</ol>
+<hr />
+<h3 id="peer-review">五、学术出版全流程与同行评审（Peer Review）</h3>
+<p>上篇前四章解决「发在哪、算什么级」；本章解决「<strong>投稿后世界上到底发生了什么</strong>」。</p>
+<h4 id="51">5.1 从投稿到检索的全链路</h4>
+<pre><code class="language-mermaid">flowchart LR
+  A[投稿 Submit] --&gt; B[技术检查 Admin/Desk]
+  B --&gt; C[编辑派审 Editor Assign]
+  C --&gt; D[同行评审 Review]
+  D --&gt; E{Decision}
+  E --&gt;|Reject| R[拒稿/转投]
+  E --&gt;|Major/Minor| F[返修 Revision]
+  F --&gt; D
+  E --&gt;|Accept| G[录用 Accept]
+  G --&gt; H[在线发表 Online First]
+  H --&gt; I[见刊 Issue / 赋码]
+  I --&gt; J[检索 Indexing]
+</code></pre>
+<blockquote>
+<p><strong>图 3</strong>：3：出版链路：「录用 Accept」≠「见刊」≠「被 SCI/EI 检索」，毕业文件常卡在最后一环。</p>
+</blockquote>
+<h4 id="52-peer-review">5.2 同行评审（Peer Review）类型</h4>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>类型</th>
+<th>英文</th>
+<th>审稿人知道作者？</th>
+<th>作者知道审稿人？</th>
+<th>理工科常见</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="类型">单盲</td>
+<td data-label="英文">Single-blind</td>
+<td data-label="审稿人知道作者？">知</td>
+<td data-label="作者知道审稿人？">不知</td>
+<td data-label="理工科常见">很常见</td>
+</tr>
+<tr>
+<td data-label="类型">双盲</td>
+<td data-label="英文">Double-blind</td>
+<td data-label="审稿人知道作者？">不知</td>
+<td data-label="作者知道审稿人？">不知</td>
+<td data-label="理工科常见">会议/部分刊</td>
+</tr>
+<tr>
+<td data-label="类型">公开评审</td>
+<td data-label="英文">Open review</td>
+<td data-label="审稿人知道作者？">知</td>
+<td data-label="作者知道审稿人？">知</td>
+<td data-label="理工科常见">部分开源刊</td>
+</tr>
+<tr>
+<td data-label="类型">评审后公开</td>
+<td data-label="英文">Transparent</td>
+<td data-label="审稿人知道作者？">知</td>
+<td data-label="作者知道审稿人？">之后公开报告</td>
+<td data-label="理工科常见">越来越多</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>编辑决策常见枚举</strong>：Desk Reject / Reject / Reject &amp; Resubmit / Major Revision / Minor Revision / Accept。</p>
+<h4 id="53-6">5.3 真实例子：一次 6 个月的生命周期</h4>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>月份</th>
+<th>事件</th>
+<th>你要做什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="月份">0</td>
+<td data-label="事件">投稿</td>
+<td data-label="你要做什么">备份稿件版本 v1.0</td>
+</tr>
+<tr>
+<td data-label="月份">0.5</td>
+<td data-label="事件"><em>With Editor</em></td>
+<td data-label="你要做什么">不要催；改投是另一条线</td>
+</tr>
+<tr>
+<td data-label="月份">2</td>
+<td data-label="事件"><em>Under Review</em></td>
+<td data-label="你要做什么">继续下一篇/做新实验</td>
+</tr>
+<tr>
+<td data-label="月份">4</td>
+<td data-label="事件"><em>Major Revision</em></td>
+<td data-label="你要做什么">按第十二章返修</td>
+</tr>
+<tr>
+<td data-label="月份">5</td>
+<td data-label="事件">二审</td>
+<td data-label="你要做什么">准备快速小修</td>
+</tr>
+<tr>
+<td data-label="月份">6</td>
+<td data-label="事件"><em>Accepted</em> → Online</td>
+<td data-label="你要做什么">存 DOI；要检索时间线</td>
+</tr>
+<tr>
+<td data-label="月份">6+</td>
+<td data-label="事件">被 WoS/EI 收录</td>
+<td data-label="你要做什么">开检索证明</td>
+</tr>
+</tbody>
+</table></div>
+<h4 id="54-author-guidelines-10">5.4 Author Guidelines 里必须读的 10 项</h4>
+<ol>
+<li>文章类型 Article Type  </li>
+<li>字数/页数限制 Word limit  </li>
+<li>结构要求（是否强制 Data Availability）  </li>
+<li>图分辨率与格式 Figure specs  </li>
+<li>参考文献格式 Reference style  </li>
+<li>是否要求 <strong>Open Data / Code</strong>  </li>
+<li><strong>AI 使用披露</strong>政策  </li>
+<li>费用（APC / page / color）  </li>
+<li>署名与 CRediT 作者贡献  </li>
+<li>是否允许预印本 Preprint  </li>
+</ol>
+<hr />
+<p><strong>📚 章末练习</strong>（训练用——检查单管验收，练习管练手）</p>
+<ol>
+<li>给你手上走得最远的一篇（07 号）画出状态流转图：已到哪一步、卡在哪、下一步动作与预计日期。</li>
+<li>从 §5.4 投稿前必读 10 项里挑 3 项，对照 07 号投稿包逐项打勾并列出缺项。</li>
+<li>反着练：假设你是编辑，给 04 综述的当前稿写一封 desk reject 信，挑 3 个最可能的理由——写完逐条想防线。</li>
+</ol>
+<hr />
+<h3 id="ai">五之二　AI 辅助科研与投稿系统实操（理工科）</h3>
+<h4 id="5a1-ai-2020s">5A.1 生成式 AI 使用边界（2020s 主流期刊政策精神）</h4>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>允许</th>
+<th>禁止 / 须披露</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="允许">语法润色、代码辅助（可核验）</td>
+<td data-label="禁止 / 须披露">把 AI 列为作者</td>
+</tr>
+<tr>
+<td data-label="允许">文献线索检索（人工核对）</td>
+<td data-label="禁止 / 须披露">用 AI 生成虚假数据/图表</td>
+</tr>
+<tr>
+<td data-label="允许">结构建议、英文改写</td>
+<td data-label="禁止 / 须披露">未披露的实质性写作代笔</td>
+</tr>
+<tr>
+<td data-label="允许">调试与可视化脚本</td>
+<td data-label="禁止 / 须披露">翻译后不核对科学表述</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>实操建议</strong></p>
+<ol>
+<li>投稿前读期刊 <em>AI policy</em>（Author Guidelines）；  </li>
+<li>如需要，在 Acknowledgments 或 Methods 写：<em>We used X for language polishing; authors take full responsibility for the content.</em>  </li>
+<li><strong>数值、公式、结论句</strong>必须作者负责。</li>
+</ol>
+<h4 id="5a2-editorial-manager-scholarone-elsevier">5A.2 主流投稿系统字段清单（Editorial Manager / ScholarOne / Elsevier 等）</h4>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>节</th>
+<th>常见字段</th>
+<th>你准备的材料</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="节">Article Type</td>
+<td data-label="常见字段">Research Article / Letter</td>
+<td data-label="你准备的材料">对照稿约</td>
+</tr>
+<tr>
+<td data-label="节">Title / Running title</td>
+<td data-label="常见字段">标题与短标题</td>
+<td data-label="你准备的材料">≤ 期刊限制</td>
+</tr>
+<tr>
+<td data-label="节">Authors</td>
+<td data-label="常见字段">姓名、单位、ORCID</td>
+<td data-label="你准备的材料">单位英文名统一</td>
+</tr>
+<tr>
+<td data-label="节">Abstract / Keywords</td>
+<td data-label="常见字段">摘要与关键词</td>
+<td data-label="你准备的材料">与正文一致</td>
+</tr>
+<tr>
+<td data-label="节">Cover Letter</td>
+<td data-label="常见字段">投稿信</td>
+<td data-label="你准备的材料">见第十四章骨架</td>
+</tr>
+<tr>
+<td data-label="节">Suggested reviewers</td>
+<td data-label="常见字段">推荐审稿人</td>
+<td data-label="你准备的材料">同领域、无利益冲突</td>
+</tr>
+<tr>
+<td data-label="节">Excluded reviewers</td>
+<td data-label="常见字段">排除对象</td>
+<td data-label="你准备的材料">有理由</td>
+</tr>
+<tr>
+<td data-label="节">Files</td>
+<td data-label="常见字段">Manuscript, Figures, Tables, Supp</td>
+<td data-label="你准备的材料">命名清晰</td>
+</tr>
+<tr>
+<td data-label="节">Funds</td>
+<td data-label="常见字段">基金号</td>
+<td data-label="你准备的材料">中英文都可能要（为什么标/格式/坑 → 5A.4）</td>
+</tr>
+<tr>
+<td data-label="节">COI</td>
+<td data-label="常见字段">利益冲突</td>
+<td data-label="你准备的材料">无则写 None</td>
+</tr>
+<tr>
+<td data-label="节">Data / Code</td>
+<td data-label="常见字段">可用性声明</td>
+<td data-label="你准备的材料">链接或 Upon request</td>
+</tr>
+<tr>
+<td data-label="节">Approval</td>
+<td data-label="常见字段">作者同意</td>
+<td data-label="你准备的材料">通讯作者勾选</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>命名真实例子</strong></p>
+<pre><code class="language-text">MS_v3_20260928_clean.pdf
+Fig1_framework.pdf
+Fig2_results.pdf
+Supplementary.pdf
+CoverLetter.docx
+</code></pre>
+<h4 id="5a3">5A.3 署名与单位（协作必看）</h4>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>概念</th>
+<th>英文</th>
+<th>注意</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="概念">第一作者</td>
+<td data-label="英文">First author</td>
+<td data-label="注意">主要执笔与实验</td>
+</tr>
+<tr>
+<td data-label="概念">通讯作者</td>
+<td data-label="英文">Corresponding author</td>
+<td data-label="注意">对投稿、版本负责</td>
+</tr>
+<tr>
+<td data-label="概念">共同一作</td>
+<td data-label="英文">Co-first authors</td>
+<td data-label="注意">脚注注明 equal contribution</td>
+</tr>
+<tr>
+<td data-label="概念">单位</td>
+<td data-label="英文">Affiliation</td>
+<td data-label="注意">与学籍/工号单位一致</td>
+</tr>
+</tbody>
+</table></div>
+<h5 id="_16">作者位置全景表（每个位置是什么、值多少）</h5>
+<p>署名不是"按人头排"，每个位置是一份<strong>责任声明</strong>，也是一张<strong>信用凭证</strong>。中文语境下的含金量以你单位文件为准（七之二.5），下表是通行行情：</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>位置</th>
+<th>是谁/干什么</th>
+<th>含金量（中文语境）</th>
+<th>常见坑</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="位置">第一作者</td>
+<td data-label="是谁/干什么">干主要活+写主要稿，论文的第一责任人</td>
+<td data-label="含金量（中文语境）"><strong>学生成果认定的主体</strong>：评奖学金、毕业成果默认数这个</td>
+<td data-label="常见坑">共同一作要写明，否则按排位算第二</td>
+</tr>
+<tr>
+<td data-label="位置">共同一作</td>
+<td data-label="是谁/干什么">贡献并列，脚注 equal contribution</td>
+<td data-label="含金量（中文语境）">部分单位"共一视同一作"，<strong>部分只认排第一那位</strong>——评奖前查文件</td>
+<td data-label="常见坑">简历里只写"二作"不提共一 = 自降身价</td>
+</tr>
+<tr>
+<td data-label="位置">第二作者（非共一）</td>
+<td data-label="是谁/干什么">贡献次之（常为具体实验/数据支持）</td>
+<td data-label="含金量（中文语境）">有的单位评奖学金计分打折，有的不计——查文件</td>
+<td data-label="常见坑">别默认"二作=半个一作"</td>
+</tr>
+<tr>
+<td data-label="位置">中间作者</td>
+<td data-label="是谁/干什么">按贡献递减排列</td>
+<td data-label="含金量（中文语境）">理工科基本只算"参与"</td>
+<td data-label="常见坑">别为人情挂名（六、不当署名红线）</td>
+</tr>
+<tr>
+<td data-label="位置">通讯作者</td>
+<td data-label="是谁/干什么">对外联络人：投稿系统账号持有人、定稿签字、数据与伦理承诺</td>
+<td data-label="含金量（中文语境）"><strong>教师考核硬通货</strong>；学生一般不当通讯（单位不认+期刊常要求通讯有编制/邮箱）</td>
+<td data-label="常见坑">学生挂通讯但导师实际不管，出事没人兜</td>
+</tr>
+<tr>
+<td data-label="位置">末位作者</td>
+<td data-label="是谁/干什么">部分领域（医学/部分工科）末位=总监督</td>
+<td data-label="含金量（中文语境）">通常与通讯重合（导师既通讯又末位）</td>
+<td data-label="常见坑">领域差异大，看目标刊已发论文惯例</td>
+</tr>
+<tr>
+<td data-label="位置">单作者</td>
+<td data-label="是谁/干什么">全包</td>
+<td data-label="含金量（中文语境）">含金量高但风险自担</td>
+<td data-label="常见坑">—</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>硕士生的默认格局</strong>：学生一作 + 导师通讯（常兼末位）。这不丢人也不吃亏——你的毕业认定看一作，导师的考核看通讯，各取所需。<strong>变格两种情况</strong>：导师实际主导思路时导师可能要求一作（提前书面确认，七之二.1）；合作单位互挂作者时各自挂通讯。</p>
+<p><strong>姓名拼写规范</strong>：姓全大写 + 名首字母大写（<code>SU Denghui</code> 或按刊风格 <code>Su Denghui</code>），全文一致；中文名重名多，靠 ORCID 区分（§7）；学位、学号<strong>不写</strong>在作者栏——作者栏只有姓名+单位+邮箱+ORCID。</p>
+<p><strong>真实例子脚注</strong></p>
+<pre><code class="language-text">These authors contributed equally to this work.
+*Corresponding author: xxx@example.edu.cn
+</code></pre>
+<p><strong>投稿后还能改吗</strong>：能，但很麻烦——增删作者或改顺序需<strong>全体作者签字同意</strong>+编辑部审批，还可能触发利益审查。所以<strong>投稿前把署名顺序书面定死</strong>（邮件确认即可），返修阶段才发现"师兄也该挂上"是最贵的那种教训。</p>
+<h4 id="5a4-funding-statement">5A.4 基金号与资助声明（Funding Statement）</h4>
+<p><strong>论文页脚那串"国家自然科学基金项目（62XXXXXX）"是什么</strong>：资助声明（Funding Statement / Acknowledgments）——声明这项工作由哪些科研项目资助、批准号是多少。投稿系统的 Funds 字段填的就是它（5A.2 表）。</p>
+<p><strong>为什么论文都要标</strong>：</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>谁要求</th>
+<th>图什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="谁要求">资助方（NSFC/教育部/省科技厅）</td>
+<td data-label="图什么">问责：花了国家的钱要见成果，结题报告要列"论文 XX 篇（均标注本基金）"——<strong>不标号 = 这篇论文不算项目成果</strong>，导师结题就少一篇</td>
+</tr>
+<tr>
+<td data-label="谁要求">出版商</td>
+<td data-label="图什么">合规：OA 论文 APC 由基金付的要核对资助信息；部分期刊要求声明利益相关</td>
+</tr>
+<tr>
+<td data-label="谁要求">单位/导师</td>
+<td data-label="图什么">考核：职称、评优、结题全看"代表作+受资助情况"，论文上的基金号是官方盖章的关联证据</td>
+</tr>
+</tbody>
+</table></div>
+<p>一句话：<strong>标基金号 = 给导师的项目成果账本记账，也是期刊证明"这研究有人掏钱背书"</strong>。</p>
+<p><strong>标谁的号</strong>：谁出钱标谁。研究生论文通常标<strong>导师的项目</strong>（国家自然科学基金 NSFC 面上/青年/重点、省自然科学基金、省部级专项、校级、重点实验室开放基金）——你自己没有主持的项目就不用标自己的。</p>
+<p><strong>标准格式（抄这两条）</strong>：</p>
+<pre><code class="language-text">英文刊：This work was supported by the National Natural Science
+Foundation of China (Grant No. 6237XXXXX); and the Natural Science
+Foundation of XX Province (Grant No. 2026JXXXXX).
+
+中文刊：基金项目：国家自然科学基金项目（62XXXXXX）；XX省自然科学基金项目（2026JXXXXX）
+</code></pre>
+<p><strong>学生的四个坑</strong>：</p>
+<ol>
+<li><strong>别编号</strong>：基金号造假=学术不端（六），且 NSFC 批准号全网可查（nsfc.gov.cn 结果查询），一查一个准；</li>
+<li><strong>用导师的号先问一声</strong>：标号=把论文记进导师项目，有的导师对"哪些论文进哪个项目"有安排（比如留给结题后的新项目）；</li>
+<li><strong>号要抄全抄对</strong>：批准号错一位数字，结题审计就挂——从导师的立项通知书/结题材料里复制，别凭记忆敲；</li>
+<li><strong>没有基金很正常</strong>：投稿系统 Funds 填 "This research received no specific grant from any funding agency" 或 None，不影响评审；找不到号的硕士论文让导师给，导师也没有就照实填无。</li>
+</ol>
+<p><strong>📚 练手</strong>：翻导师近三年两篇论文的 Funding 节，各抄下标了几个号、分别是什么级别的基金（国家/省部/校级）、格式抄一遍——以后你的论文模板直接复用。</p>
+<p><strong>📚 章末练习</strong>（训练用——检查单管验收，练习管练手）</p>
+<ol>
+<li>去 Earthquake Science 和《地球科学进展》官网找 AI 使用政策原文，摘录关键句到 04/07 的投稿核对单。</li>
+<li>对照 §5A.2 投稿系统字段清单，预填一遍 04 综述的投稿字段表（真投时直接复制）。</li>
+<li>为 04 综述写一句 AI 使用披露声明（ CP3 检查点用），并让师弟/导师读一遍是否透明得体。</li>
+</ol>
+<h3 id="_17">六、学术伦理与红线（理工科必背）</h3>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>红线</th>
+<th>英文</th>
+<th>后果</th>
+<th>正确做法</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="红线">一稿多投</td>
+<td data-label="英文">Duplicate submission</td>
+<td data-label="后果">直接拒+通报</td>
+<td data-label="正确做法">同时只投一家</td>
+</tr>
+<tr>
+<td data-label="红线">重复发表</td>
+<td data-label="英文">Duplicate publication</td>
+<td data-label="后果">撤稿风险</td>
+<td data-label="正确做法">会议扩展要有实质新增</td>
+</tr>
+<tr>
+<td data-label="红线">数据造假</td>
+<td data-label="英文">Fabrication / Falsification</td>
+<td data-label="后果">撤稿、学位不保</td>
+<td data-label="正确做法">原始数据可追溯</td>
+</tr>
+<tr>
+<td data-label="红线">图片不当处理</td>
+<td data-label="英文">Image manipulation</td>
+<td data-label="后果">撤稿</td>
+<td data-label="正确做法">禁止拼贴、不可逆调对比度冒充信号</td>
+</tr>
+<tr>
+<td data-label="红线">篡改结果</td>
+<td data-label="英文">Data dredging / p-hacking</td>
+<td data-label="后果">不可信</td>
+<td data-label="正确做法">预注册假设、报告全部实验</td>
+</tr>
+<tr>
+<td data-label="红线">抄袭</td>
+<td data-label="英文">Plagiarism</td>
+<td data-label="后果">学术处分</td>
+<td data-label="正确做法">引用+查重；文字与思想都防</td>
+</tr>
+<tr>
+<td data-label="红线">不当署名</td>
+<td data-label="英文">Gift / ghost authorship</td>
+<td data-label="后果">纠纷</td>
+<td data-label="正确做法">按 CRediT 贡献署名</td>
+</tr>
+<tr>
+<td data-label="红线">掠夺性投稿</td>
+<td data-label="英文">Predatory publishing</td>
+<td data-label="后果">学历不认</td>
+<td data-label="正确做法">查预警名单、查正规数据库</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>作者贡献 CRediT 示例（理工科常用）</strong></p>
+<pre><code class="language-text">Conceptualization; Methodology; Software; Validation;
+Formal analysis; Investigation; Data curation;
+Writing – original draft; Writing – review &amp; editing;
+Visualization; Supervision; Funding acquisition
+</code></pre>
+<p><strong>真实例子：图像处理边界</strong></p>
+<ul>
+<li>允许：线性对比度拉伸、伪彩、裁剪无关背景（需说明）；  </li>
+<li>禁止：克隆印章“画出”峰值、删除差异条带、把噪声 P 成信号。</li>
+</ul>
+<p><strong>查重工具</strong>：Turnitin / iThenticate / 知网查重（按单位）。目标：多数单位要求总相似度 &lt;15–20%（以文件为准）。</p>
+<p><strong>📚 章末练习</strong>（训练用——检查单管验收，练习管练手）</p>
+<ol>
+<li>拿 06 号论文摘要逐句对照本章禁语清单：有没有"证明不存在"类表述？逐句标注。</li>
+<li>用分卷 K 的灰色地带自查清单过一遍 04 综述的 AI 辅助流程，记录哪几条踩线、怎么改。</li>
+<li>用一句话写出你组的数据留存规则（runs/ 在哪、保留多久、谁负责），贴到 3_paper 顶层 README。</li>
+</ol>
+<hr />
+<blockquote>
+<p><strong>深化版</strong>：典型不端手法图鉴、鉴别信号、真实下场与合规替代——见分卷 K：焚决分卷K-学术诚信邪修图鉴与红线.md。</p>
+<p><strong>综述伦理</strong>：综述的引用密度更高，遗漏关键文献与过度自引是综述特有的不端形态；
+预登记检索式（类似分卷 L 的 SOP1）是防「挑文献」指控的最佳防御。详见分卷 M。</p>
+</blockquote>
+<h3 id="doi-orcid">七、学术身份与元数据（DOI / ORCID / 预印本）</h3>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>名称</th>
+<th>英文</th>
+<th>是什么</th>
+<th>为何要做</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="名称">数字对象标识符</td>
+<td data-label="英文">Digital Object Identifier (DOI)</td>
+<td data-label="是什么">论文永久链接</td>
+<td data-label="为何要做">引用、检索、申报</td>
+</tr>
+<tr>
+<td data-label="名称">开放研究者与贡献者身份</td>
+<td data-label="英文">ORCID</td>
+<td data-label="是什么">作者唯一身份</td>
+<td data-label="为何要做">投稿系统必填；防止同名混淆</td>
+</tr>
+<tr>
+<td data-label="名称">预印本</td>
+<td data-label="英文">Preprint</td>
+<td data-label="是什么">未经同行评审的公开稿</td>
+<td data-label="为何要做">arXiv 等；注意期刊预印本政策</td>
+</tr>
+<tr>
+<td data-label="名称">开放获取许可</td>
+<td data-label="英文">Creative Commons (CC-BY 等)</td>
+<td data-label="是什么">版权许可</td>
+<td data-label="为何要做">OA 投稿要选</td>
+</tr>
+<tr>
+<td data-label="名称">替代计量</td>
+<td data-label="英文">Altmetric</td>
+<td data-label="是什么">新闻/代码/政策提及</td>
+<td data-label="为何要做">补充引用之外的影响</td>
+</tr>
+</tbody>
+</table></div>
+<h4 id="70-doi">7.0 DOI 拆开讲（论文的身份证号）</h4>
+<p>上表里 DOI 只有一行，但它出现的频率最高——引用要填、毕业材料要填、Zotero 靠它抓文献，值得单独讲透。</p>
+<p><strong>是什么</strong>：DOI（Digital Object Identifier，数字对象标识符）是一串全球唯一、永不改变的字符，用来给一个数字对象（论文、数据集、预印本、软件版本）发"身份证"。期刊网站会改版、URL 会失效，但 DOI 永远指向同一个对象——这就是"永久链接"的含义。</p>
+<p><strong>长什么样</strong>（拆开看）：</p>
+<pre><code class="language-text">10.1016/j.eswa.2026.123456
+│  │     │
+│  │     └─ 后缀：出版商自定义（常含年份+流水号）
+│  └─ 前缀：注册方代码（10.1016 = Elsevier，10.1109 = IEEE）
+└─ 固定开头 10.
+</code></pre>
+<p><strong>怎么用（三件常事）</strong>：</p>
+<ol>
+<li><strong>解析</strong>：浏览器输入 <code>doi.org/10.xxxx/yyyy</code> 直接跳到论文页——比搜标题快且不会撞同名；</li>
+<li><strong>抓文献</strong>：Zotero 的"通过标识符添加"（魔棒图标）粘贴 DOI 即可入库，比手填准确；</li>
+<li><strong>填表</strong>：投稿系统、毕业成果登记、简历里<strong>优先填 DOI 而不是 URL</strong>——URL 三年后可能失效，DOI 不会。</li>
+</ol>
+<p><strong>你什么时候有自己的</strong>：论文<strong>在线发表（Online First / Early Access）当天</strong>就分配正式 DOI；之后补卷期页码都不改。引用一篇"还没排到卷期的论文"，用 DOI 引用即可。</p>
+<p><strong>四个高频误区</strong>：</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>误区</th>
+<th>真相</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="误区">有 DOI = 已正式发表</td>
+<td data-label="真相">不对——Early Access 阶段就有 DOI，但单位认定"正式发表"常以见刊/检索为准，毕业材料按你单位口径（七之二.5）</td>
+</tr>
+<tr>
+<td data-label="误区">有 DOI = SCI</td>
+<td data-label="真相">不对——DOI 只是编号，掠夺性期刊照样能给每篇论文买到 DOI。<strong>查刊看分区/预警名单，别看有没有 DOI</strong></td>
+</tr>
+<tr>
+<td data-label="误区">预印本 DOI = 论文 DOI</td>
+<td data-label="真相">arXiv 现在也给预印本发 DOI（DataCite 系），但它和正式发表的期刊 DOI 是<strong>两个号</strong>。简历里把预印本写成"已发表论文"是给自己埋雷</td>
+</tr>
+<tr>
+<td data-label="误区">中文期刊没有 DOI</td>
+<td data-label="真相">多数核心中文刊有（常以 <code>10.xxxx/</code> 开头配 CN 号），但覆盖率不如英文刊；引用中文文献仍以"刊名+年卷期页"为主，DOI 有则附上</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>查 DOI 的方法</strong>：出版商论文页标题下方（最快）→ search.crossref.org 按标题搜（覆盖最全）→ doi.org 验证（拿到号后反向确认能跳转）。</p>
+<p><strong>📚 练手</strong>：从 04 综述参考文献里抽 3 条有 DOI 的，逐条在 doi.org 解析，记录哪条跳错/失效——失败条目进核对单（这条与 §七末尾练习 2 重合，做其一即可）。</p>
+<p><strong>ORCID 注册 3 步</strong></p>
+<ol>
+<li><code>orcid.org</code> 注册（用机构邮箱）；  </li>
+<li>填工作单位、资助号、论文；  </li>
+<li>投稿时绑定出版社账号。</li>
+</ol>
+<p><strong>预印本注意</strong></p>
+<ul>
+<li>可加速传播；部分单位承认，部分「毕业文件」要求正式检索；  </li>
+<li>有的期刊要求 preprint 链接写在 Acknowledgments；  </li>
+<li>更新版本（v2）与正式 DOI 要互相挂上。</li>
+</ul>
+<h4 id="71-arxiv-2025-10">7.1 arXiv 平台小传与限流新政（2025-10 起全员生效）</h4>
+<p><strong>它是什么</strong>：康奈尔大学运营的预印本库，1991 年从物理学起家，现覆盖数学、计算机、统计、定量生物学、电气工程、经济学等；免费上传、不做同行评审，moderator 只把合格性关（主题归属、明显滥稿）。理工科默认的"占时间戳、宣优先权"阵地。</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>机制</th>
+<th>规则</th>
+<th>对你的影响</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="机制">endorsement 背书</td>
+<td data-label="规则">新账号（部分分类）首投需已发表作者给背书码</td>
+<td data-label="对你的影响">第一篇之前提前找导师/师兄要码，别卡在投稿当天</td>
+</tr>
+<tr>
+<td data-label="机制">审核节奏</td>
+<td data-label="规则">moderator 逐篇核，几小时到数天不等</td>
+<td data-label="对你的影响">时间戳以过审放行为准，赶节点要留缓冲</td>
+</tr>
+<tr>
+<td data-label="机制"><strong>限流（2025-10 起）</strong></td>
+<td data-label="规则">每人每自然月 ≤2 篇新投稿，同时在审（active）≤3 篇，<strong>全员适用含老账号</strong></td>
+<td data-label="对你的影响">单作者正常节奏用不完；被拒稿件据报道也占配额</td>
+</tr>
+<tr>
+<td data-label="机制">AI 内容红线</td>
+<td data-label="规则">据报道：查实未核实 AI 生成文本/捏造内容 → 封禁 1 年，解封需先在正规期刊过一篇</td>
+<td data-label="对你的影响">AI 辅助要披露、每句能自己辩护（详见分卷 K §4B）</td>
+</tr>
+<tr>
+<td data-label="机制">版本与 DOI</td>
+<td data-label="规则">v1/v2/v3 累积，改稿重传不占新投稿配额；正式发表后挂期刊 DOI</td>
+<td data-label="对你的影响">返修定稿后同步更新 preprint，两版互链</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>怎么用（本组实操）</strong></p>
+<ol>
+<li>时机：期刊投稿前挂 v1 占优先权；返修定稿后挂 v2；</li>
+<li>语言：标题与摘要必须英文——中文稿（论文 B/C）挂 arXiv 没有意义，中文预印本走 ChinaXiv；论文 A（英文）建议挂；</li>
+<li>政策：预印本不算"正式发表"，单位毕业/考核是否承认看各自文件；投稿前查目标期刊的预印本政策（§5.4 的必读 10 项之一）。</li>
+</ol>
+<p>官方口径：arXiv 博客《arXiv has updated our policy on rate limiting》（2025-10-02）与 info.arxiv.org 帮助页；平台红线细节见分卷 K §4B。</p>
+<p><strong>📚 章末练习</strong>（训练用——检查单管验收，练习管练手）</p>
+<ol>
+<li>注册或完善你的 ORCID：绑定机构邮箱、录入 04-07 四篇（在投作品也可录入）、设三方权限。</li>
+<li>从 04 综述文献表抽 5 条 DOI，在 doi.org 逐条解析，验证能否落到正确页面——有失败条目记入核对单。</li>
+<li>判断 05 号论文该不该挂 arXiv：谁能给你 endorsement？写出办理路径与时间点（§7.1）。</li>
+</ol>
+<hr />
+<h2 id="_18">下篇｜通用发论文流水线</h2>
+<h3 id="_19">七之二、小白生存包：没人明说、人人会撞的六件事</h3>
+<blockquote>
+<p>写给第一次投稿的你。这六件事没人正式教你，但每一件都可能让你卡住或受伤。</p>
+</blockquote>
+<h4 id="1">七之二.1 署名博弈（中文语境高频痛点）</h4>
+<ul>
+<li><strong>通讯作者</strong>：负责 correspondence、数据承诺、伦理责任——通常是有编制的老师；学生一作+导师通讯是默认格局；</li>
+<li><strong>一作之争</strong>：贡献最大者一作；"导师一作学生二作"在某些单位评奖不算学生成果——<strong>投稿前与导师书面确认署名顺序</strong>（邮件即可，白纸黑字）；</li>
+<li><strong>贡献声明</strong>：CRediT 分类（概念化/方法/数据/写作/监督…），按实际填，这是你未来被引用的"贡献凭证"；</li>
+<li><strong>赠名/幽灵名</strong>都是不端（分卷 K §2.4）：挂了就要担责，没参与就别挂；</li>
+<li><strong>学生自保</strong>：数据与代码留底（个人盘+时间戳），万一有纠纷这是唯一凭证。</li>
+</ul>
+<h4 id="2_1">七之二.2 投稿骗局识别（小白第一雷）</h4>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>骗局</th>
+<th>识别信号</th>
+<th>一句话应对</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="骗局">假期刊（掠夺性刊）</td>
+<td data-label="识别信号">邮件主动邀稿+承诺"一周录用"+APC 高+官网粗糙</td>
+<td data-label="一句话应对">查中科院预警名单；主动邀稿的正刊极少</td>
+</tr>
+<tr>
+<td data-label="骗局">假会议</td>
+<td data-label="识别信号">"国际学术交流会"邮件轰炸、大牌 keyword 拼凑、无往届记录</td>
+<td data-label="一句话应对">查往届论文集是否可检索</td>
+</tr>
+<tr>
+<td data-label="骗局">论文工厂/代写广告</td>
+<td data-label="识别信号">QQ群/淘宝"包录用"</td>
+<td data-label="一句话应对">参与即不端（分卷 K §2.1），代写与被代写同责</td>
+</tr>
+<tr>
+<td data-label="骗局">钓鱼邮件</td>
+<td data-label="识别信号">伪装编辑部要"审稿费/版面费"到私人账户</td>
+<td data-label="一句话应对">官方费用只走对公+官网流程核对</td>
+</tr>
+<tr>
+<td data-label="骗局">数据倒卖</td>
+<td data-label="识别信号">"付费购买数据集"来路不明</td>
+<td data-label="一句话应对">用官方渠道（§方向分卷数据节）</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>原则</strong>：真正的编辑部不会在首次投稿前主动收你钱；所有费用以期刊官网公示为准。</p>
+<h4 id="3-decision-letter">七之二.3 Decision Letter 解读（五种决定与应对）</h4>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>决定</th>
+<th>含义</th>
+<th>正确应对</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="决定">Accept</td>
+<td data-label="含义">极罕见首投即录</td>
+<td data-label="正确应对">按校样流程走</td>
+</tr>
+<tr>
+<td data-label="决定">Minor Revision</td>
+<td data-label="含义">小修，通常无需再审</td>
+<td data-label="正确应对"><strong>逐条改</strong>，2—4 周内返回</td>
+</tr>
+<tr>
+<td data-label="决定">Major Revision</td>
+<td data-label="含义">大修，审稿人重新评审</td>
+<td data-label="正确应对">当作拒稿对待：逐条回复+补实验，限时（常 1—3 月）</td>
+</tr>
+<tr>
+<td data-label="决定">Reject &amp; Resubmit</td>
+<td data-label="含义">拒稿但欢迎重投</td>
+<td data-label="正确应对">消化全部意见，改头换面再来，cover letter 说明前稿关系</td>
+</tr>
+<tr>
+<td data-label="决定">Reject</td>
+<td data-label="含义">拒稿</td>
+<td data-label="正确应对">消化意见 → 阶梯降投（§14.1.3）；<strong>申诉仅在明确审稿事实错误时</strong>，且成功率低</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>措辞细节</strong>：审稿人语气刻薄≠意见错误；逐条回应时先谢后答，"同意并已改/不同意+证据"二选一，永不吵架。</p>
+<h4 id="4_1">七之二.4 真实时间线（期望管理）</h4>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>阶段</th>
+<th>现实周期</th>
+<th>可压缩空间</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="阶段">想法→证据齐</td>
+<td data-label="现实周期"><strong>数月</strong>（实验本性，无法加速）</td>
+<td data-label="可压缩空间">靠预登记/证据表避免返工</td>
+</tr>
+<tr>
+<td data-label="阶段">证据齐→投稿稿</td>
+<td data-label="现实周期"><strong>数天</strong>（流水线 §12+§13 的强项）</td>
+<td data-label="可压缩空间">模拟审稿+模板</td>
+</tr>
+<tr>
+<td data-label="阶段">首审</td>
+<td data-label="现实周期">1—6 月（刊而异）</td>
+<td data-label="可压缩空间">不可压缩</td>
+</tr>
+<tr>
+<td data-label="阶段">大修→二审→录用</td>
+<td data-label="现实周期">1—6 月</td>
+<td data-label="可压缩空间">回复信质量决定轮数</td>
+</tr>
+<tr>
+<td data-label="阶段">录用→见刊（在线）</td>
+<td data-label="现实周期">数周—数月</td>
+<td data-label="可压缩空间">校样及时回</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>总计</strong>：从证据齐到见刊，顺利也要 6—12 个月。<strong>任何承诺"一个月见刊"的都是骗局</strong>（见七之二.2）。</p>
+<h4 id="5">七之二.5 中国特有体系速查</h4>
+<ul>
+<li><strong>高质量科技期刊分级目录</strong>（T1/T2/T3，中国科协发布）：部分单位按此认定成果，查你单位的认定口径；</li>
+<li><strong>中科院分区 vs JCR Q1-Q4</strong>：两套分区不同（前者按学科划档、后者均分），单位认哪套查文件；</li>
+<li><strong>代表作制度</strong>：多数单位已从"数篇数"转向"代表作"，重质量；</li>
+<li><strong>学位成果要求</strong>：毕业条件以本单位研究生院文件为准，<strong>入学第一学期就查</strong>（决定你几年内的投稿策略）；</li>
+<li><strong>专利 vs 论文</strong>：先公开（论文/预印本）会破坏专利新颖性——先专利后论文，或同日申请，找导师与知识产权老师确认顺序。</li>
+</ul>
+<h4 id="6">七之二.6 工具链速配（小白第一天装什么）</h4>
+<p>写：Word/Overleaf（分卷 J）｜文献：Zotero（§11）｜英文润色：DeepL+Quillbot（分卷 J D2）｜
+版本：Git 或 Overleaf History（论文版本也要管理）｜备份：机构盘+个人盘双备份。
+原则：<strong>第一天就建规范的文件命名与备份，比后面补救省十倍</strong>。</p>
+<h4 id="7">七之二.7 科研认知与心态（五个误区速查）</h4>
+<blockquote>
+<p>来源标注：外部知识库目录「科研认知建立：游戏规则 / 五个误区 / 身份转变 / 心态」（K博士在科研《AI时代的科研方法与实战指南》公开目录，2026-10；焚决化整合）。</p>
+</blockquote>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>误区</th>
+<th>真相</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="误区">等想清楚再动手</td>
+<td data-label="真相">科研是做出来的：先用最小实验把问题摸真，再谈清晰</td>
+</tr>
+<tr>
+<td data-label="误区">每篇文献都精读</td>
+<td data-label="真相">八成文献是扫描，两成才精读（§十 三档阅读）</td>
+</tr>
+<tr>
+<td data-label="误区">idea 靠灵光一闪</td>
+<td data-label="真相">idea 是采矿，问题决定上限（§9.1-E），没效果是常态（§8.6）</td>
+</tr>
+<tr>
+<td data-label="误区">导师会给完整指导</td>
+<td data-label="真相">导师是资源不是保姆：带着方案和证据去谈（分卷 G）</td>
+</tr>
+<tr>
+<td data-label="误区">被拒 = 被否定</td>
+<td data-label="真相">拒稿信是免费审稿，意见是资产（§15.7；归档机制）</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>身份转变</strong>：从"听课的学生"变成"生产证据的人"——你的产出不是作业，而是可被引用、可被复现的记录；
+<strong>心态机制</strong>：用流水线和门禁对抗焦虑——G1/G2/G2.5/G3 把"能不能毕业"拆成"今天过不过这一站"。</p>
+<p><strong>📚 章末练习</strong>（训练用——检查单管验收，练习管练手）</p>
+<ol>
+<li>演练 Decision Letter：对 04 综述各写一句五种决定（大修/小修/拒/转投/直收）下的第一反应话术。</li>
+<li>按 §七之二.1 署名博弈规则，写出 05 号论文的作者顺序草案和每人贡献一句话——先内部过一遍再定稿。</li>
+<li>真的完成一次 §七之二.6 工具链速配清单：装齐、备份双份、把清单勾完拍照存档。</li>
+</ol>
+<h3 id="_20">八、流水线总览：通用科研流水线（方向细分见各番外分卷）</h3>
+<p><strong>产出速度的诚实账（先读）</strong>：本流水线能大幅压缩「证据齐 → 投稿稿」段（实测论文 C
+证据齐后数天出投稿包），显著减少「返修轮数」（模拟审稿协议）；但它<strong>不能加速
+「想法 → 证据」段</strong>——实验、数据获取、同行评审的时间是科研本性，门禁的价值是
+防翻车（翻车=最大延误），不是跳过科研。合理预期：管线让"从证据到投稿"变成天级，
+让"从想法到证据"少走弯路，但没有任何流水线能凭空生产论文。</p>
+<h4 id="81">8.1 为什么不能是「线性六步」</h4>
+<p>常见误区：查→读→写→投 像流水线工人。真实科研是 <strong>迭代环 + 质量门禁（Quality Gate）</strong>：</p>
+<pre><code class="language-mermaid">flowchart TB
+  subgraph 规划
+    P[问题与假设 Hypothesis]
+    L[文献地图 Literature Map]
+    P --- L
+  end
+  subgraph 主环 Loop
+    D[实验/数据 Experiment]
+    W[写作 Write]
+    A[分析/作图 Analyze]
+    D --&gt; A --&gt; W
+    W -.发现问题.-&gt; D
+  end
+  G1{门禁G1&lt;br/&gt;贡献可说清?} --&gt;|No| P
+  G2{门禁G2&lt;br/&gt;证据闭环?} --&gt;|No| D
+  G3{门禁G3&lt;br/&gt;可投?} --&gt;|No| W
+  G3 --&gt;|Yes| S[投稿 Submit]
+  S --&gt; R[返修 Response]
+  R --&gt;|Major| D
+  R --&gt;|Minor| W
+  R --&gt;|Accept| E[录用/检索]
+</code></pre>
+<blockquote>
+<p><strong>图 4</strong>：4：严谨流水线 = 主环 + 三道门禁 + 返修回边。</p>
+</blockquote>
+<h4 id="82-g1-g2-g25-g3">8.2 质量门禁（G1 / G2 / G2.5 / G3，通过才许进下一阶段）</h4>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>门禁</th>
+<th>英文</th>
+<th>通过标准（理工科）</th>
+<th>不过的代价</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="门禁"><strong>G1 问题门禁</strong></td>
+<td data-label="英文">Problem Gate</td>
+<td data-label="通过标准（理工科）">一句话问题 + 可检验假设 + 至少 1 个基线；<strong>立项时预估最小可检效应量</strong>（功效是否支持投入，方法见 §11之二与论文 C P2）</td>
+<td data-label="不过的代价">写到一半发现贡献是空的，或效应小到检不出来</td>
+</tr>
+<tr>
+<td data-label="门禁"><strong>G2 证据门禁</strong></td>
+<td data-label="英文">Evidence Gate</td>
+<td data-label="通过标准（理工科）">主表数字来自可复现实验；有消融；统计量 mean±std</td>
+<td data-label="不过的代价">审稿人一问「n=?」就崩</td>
+</tr>
+<tr>
+<td data-label="门禁"><strong>G2.5 实验可信度门禁</strong></td>
+<td data-label="英文">Evidence Credibility Gate</td>
+<td data-label="通过标准（理工科）">预登记已冻结（清单+SHA256）｜证据表每行有 runs 出处｜零分布/功效对照完成｜消融齐全｜泄漏自查通过｜阴性结论表述为「未检出」（§11之二）</td>
+<td data-label="不过的代价">断点表与存档不一致被一击</td>
+</tr>
+<tr>
+<td data-label="门禁"><strong>G3 出口门禁</strong></td>
+<td data-label="英文">Exit Gate</td>
+<td data-label="通过标准（理工科）">模拟审稿 Major≤2；图表/格式/伦理齐</td>
+<td data-label="不过的代价">Desk Reject</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>真实例子（地震 BN）</strong></p>
+<ul>
+<li>G1：「用策略搜索优化 BN 节点阈值，能否在同等预算下提高 R？」——可证伪。  </li>
+<li>G2：20 随机种子、公平预算 38400 次、BS/R/Molchan 齐。  </li>
+<li>G3：模拟审稿只剩「补目录完备性讨论」。</li>
+</ul>
+<h4 id="83">8.3 阶段产物表（谁产出、存哪）</h4>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>阶段</th>
+<th>产物 Artifact</th>
+<th>路径示例</th>
+<th>质检</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="阶段">查</td>
+<td data-label="产物 Artifact">核心文清单</td>
+<td data-label="路径示例"><code>notes/core-list.md</code></td>
+<td data-label="质检">3 奠基 + 2 最新</td>
+</tr>
+<tr>
+<td data-label="阶段">读</td>
+<td data-label="产物 Artifact">精读卡片</td>
+<td data-label="路径示例"><code>notes/papers/xxx.md</code></td>
+<td data-label="质检">有页码引用</td>
+</tr>
+<tr>
+<td data-label="阶段">管</td>
+<td data-label="产物 Artifact">文献库</td>
+<td data-label="路径示例">Zotero</td>
+<td data-label="质检">无重复、有 DOI</td>
+</tr>
+<tr>
+<td data-label="阶段">写</td>
+<td data-label="产物 Artifact">稿件</td>
+<td data-label="路径示例">Overleaf / <code>paper/</code></td>
+<td data-label="质检">G1/G2</td>
+</tr>
+<tr>
+<td data-label="阶段">改</td>
+<td data-label="产物 Artifact">模拟审稿表</td>
+<td data-label="路径示例"><code>notes/pre-review.md</code></td>
+<td data-label="质检">Major 清单</td>
+</tr>
+<tr>
+<td data-label="阶段">投</td>
+<td data-label="产物 Artifact">投稿包</td>
+<td data-label="路径示例"><code>submit/</code></td>
+<td data-label="质检">清单 20 条</td>
+</tr>
+<tr>
+<td data-label="阶段">审</td>
+<td data-label="产物 Artifact">返修包</td>
+<td data-label="路径示例"><code>response/</code></td>
+<td data-label="质检">逐点 100% 覆盖</td>
+</tr>
+</tbody>
+</table></div>
+<h4 id="84">8.4 与「科学方法」对齐</h4>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>科研步骤</th>
+<th>流水线阶段</th>
+<th>防错</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="科研步骤">观察/问题</td>
+<td data-label="流水线阶段">查 + Idea</td>
+<td data-label="防错">不是「领导让我做」的执行</td>
+</tr>
+<tr>
+<td data-label="科研步骤">假设</td>
+<td data-label="流水线阶段">写 Introduction 贡献</td>
+<td data-label="防错">可检验</td>
+</tr>
+<tr>
+<td data-label="科研步骤">实验</td>
+<td data-label="流水线阶段">主环 D</td>
+<td data-label="防错">预登记关键协议</td>
+</tr>
+<tr>
+<td data-label="科研步骤">分析</td>
+<td data-label="流水线阶段">作图 + 统计</td>
+<td data-label="防错">禁 p-hacking</td>
+</tr>
+<tr>
+<td data-label="科研步骤">发表</td>
+<td data-label="流水线阶段">投 + 审</td>
+<td data-label="防错">伦理红线</td>
+</tr>
+</tbody>
+</table></div>
+<h4 id="85">8.5 时间盒与并行（研究生学期版）</h4>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>周类型</th>
+<th>主任务</th>
+<th>并行</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="周类型">探索周</td>
+<td data-label="主任务">读文、小实验</td>
+<td data-label="并行">订阅自动化</td>
+</tr>
+<tr>
+<td data-label="周类型">攻坚周</td>
+<td data-label="主任务">主实验、消融</td>
+<td data-label="并行">打磨图</td>
+</tr>
+<tr>
+<td data-label="周类型">写作周</td>
+<td data-label="主任务">G2→初稿</td>
+<td data-label="并行">组会预讲</td>
+</tr>
+<tr>
+<td data-label="周类型">返修周</td>
+<td data-label="主任务">逐点回复</td>
+<td data-label="并行">做下篇 idea</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>纪律</strong>：每天「写作 ≥30 min」比一周突击一天更能过 G3。</p>
+<h4 id="86">8.6 失败分流（科学严谨的关键）</h4>
+<pre><code class="language-text">实验失败 → 记入 lab-notebook（含超参）→ 分析是 bug / 方法不行 / 问题错
+若方法不行 → 可写 negative result 讨论或换切片
+若问题错 → 回 G1，不要用写作硬拗
+</code></pre>
+<p><strong>📚 章末练习</strong>（训练用——检查单管验收，练习管练手）</p>
+<ol>
+<li>给 05 号论文标注：它现在站在第几站、G1/G2/G2.5/G3 各过没过、最近的卡点是什么。</li>
+<li>用 §8.3 产物表逐行检查 3_paper/07 文件夹：哪些交付物齐、哪些缺、缺的谁补何时补。</li>
+<li>为「后续论文拆分路线」的论文①起草 SOP0 的 CP1 确认卡（一句话做什么 + 主张清单 + 证伪条件）。</li>
+</ol>
+<hr />
+<p><strong>各站交付物速查</strong>：查文献→检索式与纳排标准｜读文献→证据卡｜管文献→库+去重记录｜
+实验→runs/ 全记录+预登记指纹+三项标配检验（§11之二）｜写→稿件+证据表｜改→模拟审稿意见清单｜
+投→投稿包（正文/图/cover letter/核对单）｜返修→逐条回复信+修改对照。</p>
+<h4 id="87-agent-9">8.7 多 Agent 协作协议（原编号 五之二.9，因内容属流水线运行层，并入本章）</h4>
+<h5 id="agent-claude-code-zcode">多 Agent 协作协议（Claude Code / 小米智能体 / ZCode 等共操作同一目录）</h5>
+<blockquote>
+<p>实战教训全部来自真实事故，条条有出处。</p>
+</blockquote>
+<ol>
+<li><strong>同质化自查有盲区</strong>：某 agent 对同一稿件自查 400 轮仍漏"AI生成"残留与计数矛盾；
+   换一个独立视角（不同 agent 或不同透镜）一轮即中。→ 关键稿件必须换眼睛终检。</li>
+<li><strong>并发限额</strong>：同一账号的后台 agent 通常只允许 1 个并发，且主会话活跃会挤掉后台任务；
+   agent 失败报"concurrency limit"时，先查产物是否已落盘，再决定接手或重发。</li>
+<li><strong>文件冲突</strong>：多 agent 禁止同时编辑同一文件（md 合并冲突是静默的）；分工时声明各自
+   的文件边界；移动/改名文件前确认对方没在 Obsidian/编辑器里开着它（开着的文件被移动
+   会被 Obsidian 挪进 attachments/，产生旧副本）。</li>
+<li><strong>外部 agent 产物必须独立复核</strong>：数字与 runs/ 存档逐一对账、红线逐条对照、
+   残留物（"AI生成"标记、TODO、内部口吻）grep 扫描。产物质量与产出速度无关。</li>
+<li><strong>接口约定</strong>：agent 任务书要写明（可读文件清单、禁改文件、输出路径、种子、
+   "读不到就明说，不编造"）；验收时先跑自己的独立验证脚本，再采信其总结。</li>
+</ol>
+<h3 id="_21">九、查文献</h3>
+<blockquote>
+<p><strong>执行器</strong>：nature-academic-search（多源检索与引用审计）· nature-literature-pipeline（全自动发现管线）· nature-downloader（ lawful 全文获取，含 CNKI 机构通道）。人工路径见本节。</p>
+</blockquote>
+<h4 id="61">6.1 三个子问题与工具</h4>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>问题</th>
+<th>做法</th>
+<th>工具</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="问题">核心文是哪几篇</td>
+<td data-label="做法">种子文 → 引用网络</td>
+<td data-label="工具"><strong>Connected Papers</strong>（关系图，节点深浅≈时间）</td>
+</tr>
+<tr>
+<td data-label="问题">最新进展</td>
+<td data-label="做法">关键词订阅</td>
+<td data-label="工具"><strong>文献鸟</strong>等，定期发邮箱</td>
+</tr>
+<tr>
+<td data-label="问题">全面检索</td>
+<td data-label="做法">中英双库</td>
+<td data-label="工具"><strong>Google Scholar / Web of Science</strong>；<strong>知网 / 万方</strong></td>
+</tr>
+</tbody>
+</table></div>
+<h4 id="62">6.2 推荐固定习惯</h4>
+<ol>
+<li>先读综述/学位论文绪论，建术语表。  </li>
+<li>Connected Papers 圈出核心簇。  </li>
+<li>文献鸟订阅（每周 1 次足够，防过载）。  </li>
+<li>新领域可先用公众号建认知，再回到正式文献。  </li>
+<li>检索时记下：期刊/会议、作者组、数据集、基线、指标。</li>
+</ol>
+<p>分区参考：<strong>EasyScholar</strong>（浏览器插件，看分区/预警）。</p>
+<h4 id="63">6.3 检查单</h4>
+<ul>
+<li>[ ] 3 篇奠基 + 2 篇最新代表  </li>
+<li>[ ] 知道主要课题组与术语  </li>
+<li>[ ] 订阅已建立  </li>
+<li>[ ] 核心 PDF 已入库  </li>
+</ul>
+<p><strong>📚 章末练习</strong>（训练用——检查单管验收，练习管练手）</p>
+<ol>
+<li>按三个子问题（找什么/在哪找/怎么组合）为论文①各写一条真实检索式，存入 05/01-novelty。</li>
+<li>建一个每周 30 分钟的文献巡逻提醒（日历循环），第一次巡逻就按 §6.2 的固定习惯跑一遍。</li>
+</ol>
+<hr />
+<h3 id="novelty">九之二、Novelty 防御性检索（投稿前的保命工序）</h3>
+<blockquote>
+<p>目标：投稿前主动找到"会抢在你前面"的文献，把审稿人可能的 novelty 一击提前消化。
+实战依据：论文 A 被 Shi et al. (2001) 否掉"首次零分布"；论文 C 被 Habermann (1987)
+顶在人为变更检测的鼻祖位——两份备忘录换来了两篇稿件的措辞安全。</p>
+</blockquote>
+<h4 id="1_1">九之二.1 检索动作</h4>
+<ol>
+<li><strong>五处扫</strong>：主题邻域各扫一遍（本领域 + 相邻应用领域 + 统计/方法学 + 综述 + 近三年新作）；
+   工具：Crossref/OpenAlex API（带 DOI 可溯源）+ Connected Papers 图谱；</li>
+<li><strong>两类目标</strong>：(a) 抢主张的（必须划界）；(b) 方法近邻（并列引用即可）；</li>
+<li><strong>逐条核验</strong>：作者/年份/卷期页/DOI，用两个独立来源；核不到的书目<strong>不引</strong>。</li>
+</ol>
+<h4 id="2_2">九之二.2 产出三件套</h4>
+<ul>
+<li><strong>竞争文献划界表</strong>：条目 | 核验状态 | 与本文关系（一句话差别）；</li>
+<li><strong>措辞红线清单</strong>：❌禁止句式（"首次…""缺少…"）与 ✅安全句式（"在 X 传统上…增量是…"）；</li>
+<li><strong>引用措辞段</strong>（可直接粘进引言）：主动引用最强竞争者，把本文定位为其延伸/补充。</li>
+</ul>
+<h4 id="3_1">九之二.3 铁律</h4>
+<ul>
+<li>检索受限（数据库打不开）如实写入稿件"检索限制声明"，不装作查全了；</li>
+<li>novelty 备忘不随稿公开，但其红线必须过一遍全文自查。</li>
+</ul>
+<p><strong>📚 章末练习</strong>（训练用——检查单管验收，练习管练手）</p>
+<ol>
+<li>为论文①跑一遍五区检索，产出三件套草稿（划界表/红线清单/引用段），挂到 05/01-novelty/。</li>
+<li>用分卷 K 的"莫须有取证"标准审查你写的划界句：有没有一条是没证据的"首次"。</li>
+</ol>
+<h3 id="_22">十、读文献</h3>
+<blockquote>
+<p><strong>执行器</strong>：nature-reader（中英对照全卷精读）· nature-paper-card（源扎根的深度文献卡）</p>
+</blockquote>
+<h4 id="71">7.1 三档阅读</h4>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>档</th>
+<th>时间</th>
+<th>做什么</th>
+<th>工具</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="档">扫读</td>
+<td data-label="时间">5–10 分钟</td>
+<td data-label="做什么">标题/摘要/图/结论</td>
+<td data-label="工具"><strong>Paper Digest</strong></td>
+</tr>
+<tr>
+<td data-label="档">通读</td>
+<td data-label="时间">30–60 分钟</td>
+<td data-label="做什么">方法与实验结构</td>
+<td data-label="工具">知云 / 小绿鲸 / 微信读书</td>
+</tr>
+<tr>
+<td data-label="档">精读</td>
+<td data-label="时间">半天+</td>
+<td data-label="做什么">公式、消融、局限</td>
+<td data-label="工具"><strong>Elicit</strong> 对话提信息</td>
+</tr>
+</tbody>
+</table></div>
+<h4 id="72">7.2 语言</h4>
+<ul>
+<li>英文 PDF：<strong>知云 / 小绿鲸</strong> 即时学术翻译。  </li>
+<li>碎片：<strong>微信读书</strong> 中英对照、多端同步。  </li>
+<li><strong>引用与术语以原文为准</strong>，译文只辅助理解。</li>
+</ul>
+<h4 id="73-zotero">7.3 精读笔记模板（可直接进 Zotero）</h4>
+<pre><code class="language-markdown">#### 元信息（笔记模板）（笔记模板）
+题目/作者/年份/刊物/DOI；一句话贡献
+#### 问题与动机
+#### 方法（自己的话 + 一张图；与基线本质差别）
+#### 实验与证据（数据集、指标、关键数字、消融是否撑声称）
+#### 边界与批判（适用范围、统计规范）
+#### 对我的用处（可借点、可比基线、可写进 RW 的句子）
+</code></pre>
+<h4 id="74">7.4 检查单</h4>
+<ul>
+<li>[ ] 能口头复述贡献与方法  </li>
+<li>[ ] 至少指出 1 个局限  </li>
+<li>[ ] 笔记已入库可引用  </li>
+</ul>
+<p><strong>📚 章末练习</strong>（训练用——检查单管验收，练习管练手）</p>
+<ol>
+<li>把你最近读的 10 篇文献按三档标准重新分档：几篇该精读？几篇其实浏览就够？——砍掉下周的精读计划。</li>
+<li>对 R1 文件夹里的精读②（Zhan NMRP）用 §7.3 模板写一张完整精读卡，存入 R1/summary/。</li>
+</ol>
+<hr />
+<h3 id="_23">十一、管理文献</h3>
+<blockquote>
+<p><strong>执行器</strong>：Zotero（人工库）+ nature-citation（正文严格引用插入）</p>
+</blockquote>
+<h4 id="81-zotero">8.1 Zotero 为主库</h4>
+<ul>
+<li>浏览器插件一键抓 PDF/元数据。  </li>
+<li>标签：<code>TODO / 在读 / 引用池 / 已精读 / 方法 / 数据</code>。  </li>
+<li>与 Overleaf/Word 插件联动，一键插入引用。  </li>
+<li>投稿前做<strong>参考文献交叉验证</strong>（防作者/卷期编造）。</li>
+</ul>
+<h4 id="82">8.2 目录建议</h4>
+<pre><code class="language-text">literature/
+├── inbox/  reading/  core/  methods/  written/
+</code></pre>
+<h4 id="83_1">8.3 检查单</h4>
+<ul>
+<li>[ ] 目标刊引用格式已配置  </li>
+<li>[ ] 核心文有结构化笔记  </li>
+<li>[ ] 无重复、无缺 DOI  </li>
+</ul>
+<p><strong>📚 章末练习</strong>（训练用——检查单管验收，练习管练手）</p>
+<ol>
+<li>把 05 号论文的 31 条文献全部灌进 Zotero，按"方法/数据/对照"打三色标签。</li>
+<li>检查 Zotero：找出"只有题录没有 PDF"的悬空条目，本周补齐 3 条。</li>
+</ol>
+<hr />
+<h3 id="_24">十一之二、实验与证据管理（写论文之前的弹药库）</h3>
+<blockquote>
+<p><strong>执行器</strong>：nature-experiment-log（标准化实验日志）· nature-statistics（统计报告审查）；本节为地震/小样本方向特化规则</p>
+<p>本站是流水线里最容易缺失、事后最难补的一站。写论文的底气来自这里，不来自文笔。</p>
+</blockquote>
+<h4 id="111">11之二.1 目录与登记</h4>
+<ul>
+<li>实验目录：<code>runs/&lt;实验名&gt;_&lt;日期&gt;/</code>，每个实验必须有 results.json + summary.txt（中文结论）；</li>
+<li>预登记：正式运行前冻结"已知答案/对照清单"（文件 + SHA256 指纹），防止事后挑选；</li>
+<li>随机种子写进代码头与结果记录；历史结果不可复现时，同环境重跑并注明。</li>
+<li><strong>原始数据保留政策</strong>：原始目录/输出与中间产物双份留存（机构盘+个人盘），保留至论文发表后 ≥5 年（或按单位规定）；可访问范围与备份策略写入数据可得性声明——分卷 K 的自查与审稿质疑都以原始数据备查为后盾。</li>
+</ul>
+<h4 id="112">11之二.2 证据表</h4>
+<ul>
+<li>稿件每个关键数字都要能回答"出处是哪个 runs 目录哪一行"；</li>
+<li>建一张证据表：数字 → runs 路径 → 生成脚本 → 核验状态；</li>
+<li>口径统一（样本数、指标定义、划分种子），发现口径不一致立即升级为课题级问题。</li>
+</ul>
+<h4 id="113">11之二.3 三项标配检验</h4>
+<ol>
+<li><strong>零分布/功效标定</strong>：任何"超出随机"的主张必须对照随机基线的分布；先算最小可检效应；</li>
+<li><strong>消融</strong>：结构改进类主张必须附"仅对齐超参数"的中间对照（每级只改一件事）；</li>
+<li><strong>泄漏自查</strong>：测试集是否参与选择、统计量是否只由训练集计算、初始化是否注入先验、
+   多折是否逐折平均、目标是否跨窗重叠——逐项过一遍，按实测幅度表述，不按名目定性。程序化门禁搜索关键词应扩展为概念组（泄漏/leakage/近重复/purge/随机划分/区块交叉验证），单一关键词搜索会漏检。</li>
+</ol>
+<h4 id="114">11之二.4 阴性结果的处理</h4>
+<ul>
+<li>表述一律为"未能检出"，禁止"证明不存在"；附功效分析说明多大效应能被检出；</li>
+<li>反常结果（比预期好太多）优先怀疑泄漏，构造"干净版"对照实验去裁决。</li>
+</ul>
+<h4 id="115">11之二.5 交付物（本站出口）</h4>
+<p><code>runs/ 全记录 + 证据表 + 预登记文件及指纹 + 三项标配检验结果 + 阴性结论措辞检查</code>
+——齐了才允许进入 §12 写论文。</p>
+<h4 id="116">11之二.6 实验三块（复现块 / 主块 / 分析块）</h4>
+<blockquote>
+<p>来源标注：外部知识库目录「实验设置与安排：三块实验」（K博士在科研《AI时代的科研方法与实战指南》公开目录，2026-10；焚决化整合）。</p>
+</blockquote>
+<p>实验按<strong>三个目的</strong>分块，缺一块，审稿人就在对应位置发难：</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>块</th>
+<th>目的</th>
+<th>比较对象</th>
+<th>典型内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="块">第一块：复现实验</td>
+<td data-label="目的">让审稿人相信你的流程可信</td>
+<td data-label="比较对象"><strong>别人</strong>的方法，在你条件下跑通</td>
+<td data-label="典型内容">基线复现 + 参数对齐说明</td>
+</tr>
+<tr>
+<td data-label="块">第二块：主实验</td>
+<td data-label="目的">回答核心问题</td>
+<td data-label="比较对象"><strong>别人</strong>（同数据、同预算对照）</td>
+<td data-label="典型内容">主表 + 主图</td>
+</tr>
+<tr>
+<td data-label="块">第三块：分析实验</td>
+<td data-label="目的">解释为什么好、何时失效</td>
+<td data-label="比较对象"><strong>自己</strong>（消融、敏感性、失败案例）</td>
+<td data-label="典型内容">消融表 + 误差分析</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>口诀：<strong>主实验和别人比，分析实验和自己比</strong>；</li>
+<li>顺序：复现块最先（否则后面全悬空），分析块最后（否则解释是猜的）；</li>
+<li>门禁衔接：第二块达标才过 G2；第三块支撑 §13.0 模拟审稿的"为什么"拷问。</li>
+</ul>
+<p><strong>📚 章末练习</strong>（训练用——检查单管验收，练习管练手）</p>
+<ol>
+<li>给 06 号论文按 §11之二.2 字段补一张证据表：每个数字对应 runs/ 哪个文件哪次实验。</li>
+<li>用三项标配检验（零分布/消融/泄漏自查）过一遍 05 号的实验，列出缺哪项。</li>
+<li>措辞训练：拿 06 号摘要里"无显著贡献"一句对照 .4 阴性结果规范，写出合规版与违规版各一。</li>
+</ol>
+<h3 id="write">十二、写论文（Write）</h3>
+<blockquote>
+<p>注：本章内部小节编号沿用旧方案（9.0—9.6、12.9、12.10），检索/引用以标题为准。</p>
+<p><strong>执行器</strong>：nature-writing（Nature 风格成文）· researchwrite（proposal-first）；中文稿主写人工 + humanizer-zh 去 AI 味（终稿一轮）</p>
+<p>本章回答两件事：<strong>Idea 从哪来</strong>、<strong>每个部分具体怎么写</strong>。<br />
+参考理工科常见论证框架（IMRaD 及其扩展），但<strong>不必拘泥</strong>：地质、计算机、交叉学科可增删模块，逻辑链不能断。</p>
+</blockquote>
+<h4 id="90">9.0 总框架：一篇理工科论文在证明什么</h4>
+<pre><code class="language-mermaid">flowchart TB
+  G[Gap: 存在未解决问题] --&gt; Q[Question: 本文问题可检验]
+  Q --&gt; M[Method: 能回答该问题的方法]
+  M --&gt; E[Evidence: 实验/数据/图]
+  E --&gt; C[Claim: 结论强度匹配证据]
+  C --&gt; L[Limits: 边界与未来工作]
+</code></pre>
+<blockquote>
+<p><strong>图 5</strong>：5：论证链：缺一环，审稿人就会打「动机不清 / 实验不支撑结论」。</p>
+</blockquote>
+<h5 id="_25">逻辑闭环自检：六环断链症状表</h5>
+<blockquote>
+<p>来源标注：外部短视频主题「研究生第一篇论文，基本功：逻辑闭环」（抖音，2026-10；原视频未能访问，本节为按该主题的焚决化整合，非原文转述）。</p>
+</blockquote>
+<p><strong>闭环的定义</strong>：每一环都能用<strong>上一环的产出</strong>回答"凭什么"——问"凭什么说这是个问题"指 Gap，问"凭什么用这个方法"指 Question，问"凭什么信这个结论"指 Evidence。答不上来，链就断在那。</p>
+<p><strong>诊断表</strong>：审稿人的抱怨是症状，断点是病灶——照表焊，不要逐句吵架（§15.3）。</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>审稿人抱怨（症状）</th>
+<th>断在哪一环</th>
+<th>焊法</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="审稿人抱怨（症状）">"动机不清/意义不大"</td>
+<td data-label="断在哪一环">Gap→Question</td>
+<td data-label="焊法">用动机四件套（§9.3.3A）重铺：事实/缺口/代价/承诺</td>
+</tr>
+<tr>
+<td data-label="审稿人抱怨（症状）">"问题定义模糊/指标不对"</td>
+<td data-label="断在哪一环">Question→Method</td>
+<td data-label="焊法">把问题改写成可检验命题：对象+时间窗+判据+δ</td>
+</tr>
+<tr>
+<td data-label="审稿人抱怨（症状）">"方法像拼凑/为什么是它"</td>
+<td data-label="断在哪一环">Method 无锚</td>
+<td data-label="焊法">方法每个模块回指某个缺口（§9.1-E 技术五步）</td>
+</tr>
+<tr>
+<td data-label="审稿人抱怨（症状）">"实验不支撑结论"</td>
+<td data-label="断在哪一环">Evidence→Claim</td>
+<td data-label="焊法">补对照/补基线/降结论强度（实验三块，§11之二.6）</td>
+</tr>
+<tr>
+<td data-label="审稿人抱怨（症状）">"结论过强/过度概括"</td>
+<td data-label="断在哪一环">Claim→Limits</td>
+<td data-label="焊法">加适用条件，把"证明"降级为"在 X 条件下检出"</td>
+</tr>
+<tr>
+<td data-label="审稿人抱怨（症状）">"创新点在哪/与 X 何异"</td>
+<td data-label="断在哪一环">整链无差异点</td>
+<td data-label="焊法">回 Gap 重划界（§9.3.4 对比表 + novelty 划界）</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>闭环检查单（投稿前逐环打勾）</strong>：</p>
+<ul>
+<li>[ ] 每个实验都能指回一个 Question（答不了 → 砍掉或补问题）</li>
+<li>[ ] 每个结论都能指回一个实验（答不了 → 删结论或补证据）</li>
+<li>[ ] 摘要里的每个数字都能在实验节找到出处（结果↔方法倒查，§9.2）</li>
+<li>[ ] Limitations 说的边界与实际证据强度一致（§9.3.7）</li>
+</ul>
+<p><strong>第一篇论文三原则</strong>（写给刚开题的你）：①<strong>小切口</strong>——一个问题、一个场景、一个贡献，闭环优先于宏大；②<strong>先闭环再打磨</strong>——六环全通的最小稿，胜过五环断链的漂亮稿；③<strong>断链清单当返修预案</strong>——初稿写完自己按诊断表过一遍，审稿人还没问你就先焊。</p>
+<p><strong>常用写作框架（可打勾）</strong></p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>模块</th>
+<th>英文</th>
+<th>回答的问题</th>
+<th>是否必须</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="模块">标题</td>
+<td data-label="英文">Title</td>
+<td data-label="回答的问题">这是什么工作</td>
+<td data-label="是否必须">必须</td>
+</tr>
+<tr>
+<td data-label="模块">摘要</td>
+<td data-label="英文">Abstract</td>
+<td data-label="回答的问题">贡献与关键数字</td>
+<td data-label="是否必须">必须</td>
+</tr>
+<tr>
+<td data-label="模块">引言</td>
+<td data-label="英文">Introduction</td>
+<td data-label="回答的问题">为何值得做</td>
+<td data-label="是否必须">必须</td>
+</tr>
+<tr>
+<td data-label="模块">相关工作</td>
+<td data-label="英文">Related Work</td>
+<td data-label="回答的问题">与别人何不同</td>
+<td data-label="是否必须">常独立或并入引言</td>
+</tr>
+<tr>
+<td data-label="模块">方法</td>
+<td data-label="英文">Method</td>
+<td data-label="回答的问题">怎么做、能否复现</td>
+<td data-label="是否必须">必须</td>
+</tr>
+<tr>
+<td data-label="模块">实验</td>
+<td data-label="英文">Experiments</td>
+<td data-label="回答的问题">证据是否闭环</td>
+<td data-label="是否必须">必须</td>
+</tr>
+<tr>
+<td data-label="模块">讨论</td>
+<td data-label="英文">Discussion</td>
+<td data-label="回答的问题">意义与边界</td>
+<td data-label="是否必须">常与结论合并</td>
+</tr>
+<tr>
+<td data-label="模块">结论</td>
+<td data-label="英文">Conclusion</td>
+<td data-label="回答的问题">一句话收束</td>
+<td data-label="是否必须">必须</td>
+</tr>
+<tr>
+<td data-label="模块">附录</td>
+<td data-label="英文">Supplementary</td>
+<td data-label="回答的问题">证明、细节</td>
+<td data-label="是否必须">按需</td>
+</tr>
+</tbody>
+</table></div>
+<h4 id="91-idea">9.1 Idea 从哪里来（正道 + 邪修，全部可执行）</h4>
+<blockquote>
+<p><strong>图例</strong>：<code>正道</code> = 可写进研究计划的正规路径；<code>【邪修】</code> = 社区里流传的效率/冷门技巧，<strong>有用但有边界</strong>——用了要自己扛风险，且不得触碰学术伦理红线（造假、抄袭、一稿多投不算邪修，是作死）。</p>
+</blockquote>
+<h5 id="a">A. 正道七法（主路径）</h5>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>路径</th>
+<th>操作</th>
+<th>真实例子（地震 BN）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="#">1</td>
+<td data-label="路径"><strong>缺口法 Gap</strong></td>
+<td data-label="操作">精读综述→列未解决 3 条→选 1 条</td>
+<td data-label="真实例子（地震 BN）">「节点阈值多凭经验」</td>
+</tr>
+<tr>
+<td data-label="#">2</td>
+<td data-label="路径"><strong>交叉法 Hybrid</strong></td>
+<td data-label="操作">方法 A × 问题 B</td>
+<td data-label="真实例子（地震 BN）">RL × BN 离散化</td>
+</tr>
+<tr>
+<td data-label="#">3</td>
+<td data-label="路径"><strong>复现+改进 Repro+</strong></td>
+<td data-label="操作">复现开源文→打一个消融</td>
+<td data-label="真实例子（地震 BN）">固定分位点 → 策略搜索</td>
+</tr>
+<tr>
+<td data-label="#">4</td>
+<td data-label="路径"><strong>失败分析 Failure</strong></td>
+<td data-label="操作">把失败写成研究</td>
+<td data-label="真实例子（地震 BN）">稀疏 CPT 崩溃 → 平滑+搜索</td>
+</tr>
+<tr>
+<td data-label="#">5</td>
+<td data-label="路径"><strong>数据驱动 Data</strong></td>
+<td data-label="操作">新数据/新场景</td>
+<td data-label="真实例子（地震 BN）">监控视频 → 烈度</td>
+</tr>
+<tr>
+<td data-label="#">6</td>
+<td data-label="路径"><strong>指标驱动 Metric</strong></td>
+<td data-label="操作">旧指标误导 → 新评价</td>
+<td data-label="真实例子（地震 BN）">只用 AUC → 补 R/Molchan</td>
+</tr>
+<tr>
+<td data-label="#">7</td>
+<td data-label="路径"><strong>项目切片 Project</strong></td>
+<td data-label="操作">任务书拆可发表单元</td>
+<td data-label="真实例子（地震 BN）">项目概率预测 → 阈值篇</td>
+</tr>
+</tbody>
+</table></div>
+<h5 id="b">B. 【邪修】速成与冷门技巧（标注清楚，谨慎使用）</h5>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>名称</th>
+<th>怎么操作</th>
+<th>为什么有时灵</th>
+<th>风险/边界</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="名称"><strong>【邪修】摘要反推法</strong></td>
+<td data-label="怎么操作">只精读顶刊 <strong>Abstract+图</strong>，用一句话写「他们没做 X」</td>
+<td data-label="为什么有时灵">顶会顶刊故事密度高</td>
+<td data-label="风险/边界">没读方法就立项容易撞车或误判</td>
+</tr>
+<tr>
+<td data-label="名称"><strong>【邪修】综述目录钓鱼</strong></td>
+<td data-label="怎么操作">从综述 <strong>Future work / Open challenges</strong> 段直接选题</td>
+<td data-label="为什么有时灵">作者已帮你筛选过问题</td>
+<td data-label="风险/边界">大热方向竞争激烈，要找到你的数据/角度</td>
+</tr>
+<tr>
+<td data-label="名称"><strong>【邪修】撤稿/勘误掘金</strong></td>
+<td data-label="怎么操作">看 <em>Retraction / Corrigendum</em> 与后续 comment</td>
+<td data-label="为什么有时灵">争议点=缺口</td>
+<td data-label="风险/边界">不要写成「打假文」除非你专业</td>
+</tr>
+<tr>
+<td data-label="名称"><strong>【邪修】审稿意见考古</strong></td>
+<td data-label="怎么操作">Nature/Science 等公开审稿报告、F1000、期刊 transparent peer review</td>
+<td data-label="为什么有时灵">直接看到「什么被打」</td>
+<td data-label="风险/边界">注意权限与转载规定</td>
+</tr>
+<tr>
+<td data-label="名称"><strong>【邪修】代码 Issue 当课题</strong></td>
+<td data-label="怎么操作">开源库高频 Issue/限制说明 = 工程问题</td>
+<td data-label="为什么有时灵">可快速出工程文</td>
+<td data-label="风险/边界">学术期刊可能嫌「工程修补」</td>
+</tr>
+<tr>
+<td data-label="名称"><strong>【邪修】工具迁移</strong></td>
+<td data-label="怎么操作">把 A 领域成熟方法几乎平移到 B 领域</td>
+<td data-label="为什么有时灵">发表快</td>
+<td data-label="风险/边界">顶刊看「是否回答科学问题」</td>
+</tr>
+<tr>
+<td data-label="名称"><strong>【邪修】节日假期冲刺</strong></td>
+<td data-label="怎么操作">锁定会议 deadline 倒排 6 周写作</td>
+<td data-label="为什么有时灵">截止日逼出产量</td>
+<td data-label="风险/边界">质量靠提前门禁 G1/G2</td>
+</tr>
+<tr>
+<td data-label="名称"><strong>【邪修】一页纸假说</strong></td>
+<td data-label="怎么操作">强制 1 页写：问题-假设-三图-两表</td>
+<td data-label="为什么有时灵">防止题目越写越大</td>
+<td data-label="风险/边界">坚持不了会又变大工程</td>
+</tr>
+<tr>
+<td data-label="名称"><strong>【邪修】组会「找茬」</strong></td>
+<td data-label="怎么操作">请同门只挑弱点 15 分钟</td>
+<td data-label="为什么有时灵">模拟审稿人</td>
+<td data-label="风险/边界">同门太客气则没用</td>
+</tr>
+<tr>
+<td data-label="名称"><strong>【邪修】旧数据新问题</strong></td>
+<td data-label="怎么操作">师兄/公开数据集换假设</td>
+<td data-label="为什么有时灵">零成本数据</td>
+<td data-label="风险/边界">署名与数据授权必须合规</td>
+</tr>
+<tr>
+<td data-label="名称"><strong>【邪修】负结果也能发</strong></td>
+<td data-label="怎么操作">把「我们试了但无效」写成 short/benchmark</td>
+<td data-label="为什么有时灵">诚实科学</td>
+<td data-label="风险/边界">期刊类型要匹配</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>【邪修】使用守则（必须遵守）</strong></p>
+<ol>
+<li>邪修只加速<strong>发现与写作</strong>，不能加速<strong>造假</strong>；  </li>
+<li>用公开审稿/开源数据要守许可；  </li>
+<li>「平移」仍要有一处真差异；  </li>
+<li>最终仍过 <strong>G1/G2/G3 三道门禁</strong>。</li>
+</ol>
+<h5 id="c-idea-30">C. Idea 30 分钟练习（正道默认）</h5>
+<ol>
+<li>写下精读文的 1 个<strong>可检验</strong>局限；  </li>
+<li>我是否有数据/算力补上？  </li>
+<li>一句话问题：<em>Can ___ improve ___ under ___?</em>  </li>
+<li>画问题-方法-实验三框；  </li>
+<li>若 2 周做不出对照实验 → 换 idea（或先用<strong>【邪修】一页纸假说</strong>压缩）。</li>
+</ol>
+<h5 id="d-idea">D. Idea 合格标准</h5>
+<ul>
+<li>能说出<strong>差异点</strong>（不是「用了深度学习」）；  </li>
+<li>有基线、有数据、有证伪条件；  </li>
+<li>与毕业/课题时间匹配；  </li>
+<li>不踩伦理红线。</li>
+</ul>
+<h5 id="e">E. 采矿观与技术五步（外部方法论焚决化）</h5>
+<blockquote>
+<p>来源标注：外部知识库目录「idea 是采矿，不是灵光一闪 / 想出创新技术的五个步骤与四个坑」（K博士在科研《AI时代的科研方法与实战指南》公开目录，2026-10；焚决化整合，非原文）。</p>
+</blockquote>
+<ul>
+<li><strong>采矿观</strong>：idea 不靠灵感，靠系统开采——问题决定文章上限，解法只决定下限；没效果是常态（§8.6 失败分流），不是你不行；</li>
+<li><strong>技术五步</strong>：定准问题 → 收集现有解法 → 列出它们各自失败的原因 → 针对失败原因设计新解法 → 预留可验证的钩子（消融/对照点在 idea 阶段就想好）；</li>
+<li><strong>四坑速查</strong>：为新而新（与问题无关的花活）/ 脱离手头数据 / 不可验证（无证伪条件）/ 无基线可比（对照缺失，G2 必卡）。</li>
+</ul>
+<h4 id="92">9.2 推荐写作顺序（不要从摘要硬写）</h4>
+<pre><code class="language-text">图与表（Story）→ 方法 Method → 实验 Experiments
+→ 引言 Introduction → 相关工作 Related Work
+→ 摘要 Abstract → 标题 Title → 投稿材料
+</code></pre>
+<p><strong>为什么先写图？</strong><br />
+审稿人 5 分钟先看图。图若讲不清故事，文字救不了。</p>
+<p><strong>Methods 的倒查写法（防流水账）</strong><br />
+Methods 初稿完成后别顺着读，<strong>从结果倒查</strong>：打开每张结果图表，逐项问"这个数、这条曲线、这个点是怎么算出来的"，再去 Methods 里找对应段落——</p>
+<ul>
+<li>找不到 → 补写（漏了关键步骤）；</li>
+<li>找到但只是操作复述（无参数、无理由）→ 重写；</li>
+<li>找到且讲清了"为什么这么做" → 保留。</li>
+</ul>
+<p>这张「结果 ↔ 方法」对照清单顺手就是投稿前的一致性自检表（与 §13.6 连用）。</p>
+<h4 id="93">9.3 逐部分「怎么写」（含例子）</h4>
+<h5 id="931-title">9.3.1 标题 Title</h5>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>原则</th>
+<th>例子（差）</th>
+<th>例子（好）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="原则">名词精确</td>
+<td data-label="例子（差）">AI for Earthquakes</td>
+<td data-label="例子（好）">融合强化学习阈值优化的贝叶斯网络月尺度中强地震概率预测</td>
+</tr>
+<tr>
+<td data-label="原则">不堆黑话</td>
+<td data-label="例子（差）">Novel Novel Novel</td>
+<td data-label="例子（好）">去掉空洞形容词</td>
+</tr>
+<tr>
+<td data-label="原则">可检索</td>
+<td data-label="例子（差）"></td>
+<td data-label="例子（好）">含领域词：Bayesian network / probabilistic forecast</td>
+</tr>
+</tbody>
+</table></div>
+<h5 id="932-abstract">9.3.2 摘要 Abstract（四句骨架）</h5>
+<pre><code class="language-text">1) 背景与缺口：... remains challenging because ...
+2) 本文方法：We propose ...
+3) 关键结果：On ..., R = 0.51, Brier score = 0.15 ...
+4) 意义：This helps ... without requiring ...
+</code></pre>
+<p><strong>真实例子（地震 BN，可改）</strong></p>
+<blockquote>
+<p>Monthly probabilistic forecasting of moderate earthquakes is difficult due to sparse events and indicator-dependent thresholds. We propose to optimize Bayesian network node thresholds with policy search driven by validation feedback. On the Yunnan test set (1970–2025 catalogue), R reaches 0.51 and Brier score 0.15 under equal search budgets. The method improves event-month discrimination with stable Molchan behaviour.</p>
+</blockquote>
+<h5 id="933-introduction">9.3.3 引言 Introduction（漏斗 + 贡献列表）</h5>
+<p><strong>段落蓝图</strong></p>
+<ol>
+<li>大背景（1 段）：为何重要；  </li>
+<li>已有研究（1 段）：路线 A/B；  </li>
+<li>缺口（1 段）：However / Nevertheless...  </li>
+<li>本文方法（1 段）：To address this...  </li>
+<li><strong>贡献列表</strong>（3 条，可验证）+ 文章结构（可选）。</li>
+</ol>
+<p><strong>贡献写法模板</strong></p>
+<pre><code class="language-text">The main contributions are as follows:
+1) We formulate ... 
+2) We design ... 
+3) Extensive experiments show ...
+</code></pre>
+<p><strong>反例 vs 正例</strong></p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>反例（不可验证）</th>
+<th>正例（可验证）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="反例（不可验证）">We use deep learning to improve accuracy</td>
+<td data-label="正例（可验证）">We optimize discretization thresholds of 6 nodes and report R/BS/Molchan</td>
+</tr>
+<tr>
+<td data-label="反例（不可验证）">Our model is novel</td>
+<td data-label="正例（可验证）">Few works couple policy search with seismologically constrained BN structure</td>
+</tr>
+</tbody>
+</table></div>
+<h5 id="933a-motivation">9.3.3A 研究动机怎么写（Motivation 四件套）</h5>
+<blockquote>
+<p>来源标注：外部短视频主题「科研论文的研究动机该怎么写」（抖音，2026-10；原视频未能访问，本节为按该主题的焚决化整合，非原文转述）。</p>
+</blockquote>
+<p><strong>动机 ≠ 背景介绍。</strong> 背景说"这个领域很重要"，动机说"<strong>为什么非做这个不可、为什么是现在</strong>"。审稿人读引言时心里只有三个反问：这个问题真实存在吗？别人没解决吗？凭什么你的切入点能解决？四件套每件一段，直接铺成引言前两段：</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>件</th>
+<th>写什么</th>
+<th>句式锚点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="件">① 事实</td>
+<td data-label="写什么">用一个可查证的具体事实/数字开场，禁用"随着…的发展"</td>
+<td data-label="句式锚点">"X 在 Y 场景下造成 Z（数据/文献）"</td>
+</tr>
+<tr>
+<td data-label="件">② 缺口</td>
+<td data-label="写什么">指出既有做法在哪个<strong>具体环节</strong>失效，引最强前人并划界</td>
+<td data-label="句式锚点">"然而 A 方法在 B 条件下 C"</td>
+</tr>
+<tr>
+<td data-label="件">③ 代价</td>
+<td data-label="写什么">不解决会怎样——错误决策 / 虚高评估 / 错过时机</td>
+<td data-label="句式锚点">"若不区分 D，将导致 E"</td>
+</tr>
+<tr>
+<td data-label="件">④ 承诺</td>
+<td data-label="写什么">本文回答哪个问题、边界到哪里为止</td>
+<td data-label="句式锚点">"本文据此提出/检验 F"</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>反例 → 正例（本组真实素材改写）</strong>：</p>
+<ul>
+<li>反例：随着人工智能的快速发展，地震预测越来越重要。（①②③全无，④空喊）</li>
+<li>正例：云南月尺度 M≥5 预测样本仅 489 个（正例率 21%），前期协议报告 R=0.51，但在置换零分布下该值不可区分于噪声（①②③）——本文给出该场景的技能检出下界与可复用评估协议（④）。</li>
+</ul>
+<p><strong>自检三问</strong>：删掉动机段，读者会不会因此失去"非做不可"的理由？四件套是否各有实句？"为什么是现在"有没有答案（新数据/新方法/新规制的时点）？</p>
+<h5 id="934-related-work">9.3.4 相关工作 Related Work</h5>
+<ul>
+<li>不是「文献综述」，是 <strong>定位你的差异</strong>；  </li>
+<li>用 <strong>对比表</strong>（维度：问题设定 / 数据 / 方法 / 是否公开代码 / 评价指标）；  </li>
+<li>每段末落回一句：<em>Different from these studies, we ...</em></li>
+</ul>
+<p><strong>例子：对比表行</strong></p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Work</th>
+<th>Setting</th>
+<th>Threshold</th>
+<th>Evaluate</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Work">A</td>
+<td data-label="Setting">monthly</td>
+<td data-label="Threshold">fixed quantile</td>
+<td data-label="Evaluate">AUC</td>
+</tr>
+<tr>
+<td data-label="Work">B</td>
+<td data-label="Setting">annual</td>
+<td data-label="Threshold">learned</td>
+<td data-label="Evaluate">R</td>
+</tr>
+<tr>
+<td data-label="Work"><strong>Ours</strong></td>
+<td data-label="Setting">monthly</td>
+<td data-label="Threshold">policy search</td>
+<td data-label="Evaluate">R, BS, Molchan</td>
+</tr>
+</tbody>
+</table></div>
+<h5 id="935-method">9.3.5 方法 Method</h5>
+<p><strong>五段标准式</strong></p>
+<ol>
+<li>问题形式化（符号表）；  </li>
+<li>总体框架图；  </li>
+<li>各模块（与图编号对应）；  </li>
+<li>训练/推断/优化目标；  </li>
+<li>复杂度与实现细节（或放附录）。</li>
+</ol>
+<p><strong>符号表例子（节选）</strong></p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Symbol</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Symbol">$t$</td>
+<td data-label="Meaning">当前月份</td>
+</tr>
+<tr>
+<td data-label="Symbol">$D_{t+1}$</td>
+<td data-label="Meaning">下月是否发生目标地震（0/1）</td>
+</tr>
+<tr>
+<td data-label="Symbol">$\theta_j$</td>
+<td data-label="Meaning">节点离散化阈值</td>
+</tr>
+<tr>
+<td data-label="Symbol">$\mathcal{G}$</td>
+<td data-label="Meaning">贝叶斯网络结构</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>方法段起句模板</strong></p>
+<blockquote>
+<p>Given observations up to month $t$, the model estimates the probability of an $M_S \geq 5.0$ event in month $t+1$.</p>
+</blockquote>
+<p><strong>实验型论文的 Methods：三种单元模板</strong></p>
+<p>上面五段式适合"提出新模型"的论文。数据/实验型论文（目录质量评估、故障诊断、CV 评测）的 Methods 不是实验流水账，按<strong>三种单元</strong>组织，每种单元重复套用：</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>单元</th>
+<th>放哪</th>
+<th>模板（每项一段或一小节）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="单元">研究设计</td>
+<td data-label="放哪">Methods 开头</td>
+<td data-label="模板（每项一段或一小节）">研究对象 + 数据来源 + 总体流程图 + 各步产出（一段话讲清整个研究怎么组织）</td>
+</tr>
+<tr>
+<td data-label="单元">单项实验</td>
+<td data-label="放哪">每个处理步骤一节</td>
+<td data-label="模板（每项一段或一小节）">目的（为什么做）→ 输入 → 处理（关键参数 + 选择理由）→ 输出 → 质控/验证</td>
+</tr>
+<tr>
+<td data-label="单元">统计分析</td>
+<td data-label="放哪">Methods 末尾</td>
+<td data-label="模板（每项一段或一小节）">检验方法 + 零分布怎么构造 + 多重比较校正 + 显著性阈值 + 软件/种子/代码</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>审稿人查 Methods 的五个问题</strong>（写完自问）：研究对象和对照是什么？样本量 n 是多少、怎么定的？关键参数为什么是这个值？统计检验前提满足、多重比较校正了吗？换个人拿你的参数和种子能复现吗？</p>
+<p><strong>哪些展开、哪些压缩</strong>：成熟方法（滑动窗 b 值、BW 滤波、标准数据集流程）引原始文献 + 给关键参数即可，不抄说明书；<strong>只有本文新提出或新改造的步骤才逐步展开</strong>——审稿人要的是"决策依据"，不是操作手册。</p>
+<h5 id="936-experiments">9.3.6 实验 Experiments</h5>
+<p><strong>目录结构（理工科标配）</strong></p>
+<pre><code class="language-text">5.1 Setup: datasets, baselines, metrics, implementation
+5.2 Main results
+5.3 Ablation
+5.4 Sensitivity / case study
+5.5 Discussion (or separate section)
+</code></pre>
+<p><strong>主结果表怎么写</strong></p>
+<ul>
+<li>基线可复现、同预算；  </li>
+<li>最优 <strong>加粗</strong>，次优下划线；  </li>
+<li>表注写清：划分方式、随机种子、统计量（mean±std）。</li>
+</ul>
+<p><strong>例子：指标定义要给英文</strong></p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Metric</th>
+<th>English</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Metric">R 值</td>
+<td data-label="English">R-value</td>
+<td data-label="Meaning">TPR − FPR</td>
+</tr>
+<tr>
+<td data-label="Metric">Brier 分数</td>
+<td data-label="English">Brier Score</td>
+<td data-label="Meaning">概率均方误差</td>
+</tr>
+<tr>
+<td data-label="Metric">召回/查准</td>
+<td data-label="English">Recall / Precision</td>
+<td data-label="Meaning">覆盖 / 误报控制</td>
+</tr>
+<tr>
+<td data-label="Metric">Molchan</td>
+<td data-label="English">Molchan test</td>
+<td data-label="Meaning">异常时间占用 vs 漏报</td>
+</tr>
+</tbody>
+</table></div>
+<h5 id="937-discussion">9.3.7 讨论 Discussion</h5>
+<p>必须主动写：<strong>边界 Limitations、失效模式、统计依赖≠因果、未来工作 Future work</strong>。<br />
+主动写局限反而加分（说明你懂自己的工作）。</p>
+<h5 id="938-conclusion">9.3.8 结论 Conclusion</h5>
+<p>3～5 句：问题、方法、最强结果、意义、下一步。不引入新数据。</p>
+<h4 id="94">9.4 写作语言与术语（理工科）</h4>
+<ul>
+<li>时态：方法用一般现在/过去（We propose / We used）；结果用过去或现在完成；  </li>
+<li>强度分级：<code>suggest</code> &lt; <code>indicate</code> &lt; <code>show</code> &lt; <code>demonstrate</code>——<strong>证据不足禁止用 demonstrate</strong>；  </li>
+<li><strong>专业名词中英对照</strong>写进符号表/术语表，全文统一；  </li>
+<li>单位、变量斜体、矩阵粗体按期刊指南。</li>
+</ul>
+<h4 id="95">9.5 工具（写作向）</h4>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>需求</th>
+<th>工具</th>
+<th>解决</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="需求">排版</td>
+<td data-label="工具"><strong>Overleaf</strong></td>
+<td data-label="解决">Word 多版本混乱</td>
+</tr>
+<tr>
+<td data-label="需求">综述/框架</td>
+<td data-label="工具"><strong>licit</strong> 等</td>
+<td data-label="解决">无从下手时生成提纲</td>
+</tr>
+<tr>
+<td data-label="需求">英文</td>
+<td data-label="工具"><strong>Quillbot</strong> 等</td>
+<td data-label="解决">不地道（须人工定稿）</td>
+</tr>
+<tr>
+<td data-label="需求">引用支撑</td>
+<td data-label="工具">cite 检查类</td>
+<td data-label="解决">引文是否支持论点</td>
+</tr>
+<tr>
+<td data-label="需求">代码</td>
+<td data-label="工具"><strong>Papers with Code</strong></td>
+<td data-label="解决">基线与开源</td>
+</tr>
+<tr>
+<td data-label="需求">配色</td>
+<td data-label="工具"><strong>Adobe Color</strong></td>
+<td data-label="解决">图统一</td>
+</tr>
+</tbody>
+</table></div>
+<h4 id="96">9.6 写作检查单</h4>
+<ul>
+<li>[ ] 贡献 ≤3 且可验证  </li>
+<li>[ ] 每个主张有图/表/引用锚点  </li>
+<li>[ ] 摘要含关键数字  </li>
+<li>[ ] 图注独立可读  </li>
+<li>[ ] 结果 ↔ 方法对照：每张图表的每个数都能在 Methods 找到出处  </li>
+<li>[ ] Methods 无流水账：每步有"参数 + 理由"，成熟方法已引文献、未抄说明书  </li>
+<li>[ ] 符号与中英术语一致  </li>
+<li>[ ] 参考文献已校验  </li>
+<li>[ ] Limitations 已写  </li>
+</ul>
+<hr />
+<h4 id="129">12.9 【邪修】写作 · 投稿 · 返修速通（全部标注，谨慎使用）</h4>
+<blockquote>
+<p>再次强调：<strong>【邪修】= 效率/沟通技巧，不是造假</strong>。任何触及编造数据、抄袭、一稿多投的「捷径」都不在本节。
+与不端/灰色手法的完整图鉴、鉴别信号与下场账见分卷 K：焚决分卷K-学术诚信邪修图鉴与红线.md；
+本节「引用亲近」的边界 = 引用目标刊真实相关的近期工作，堆砌无关互引即越界（分卷 K §2.4）。</p>
+</blockquote>
+<h5 id="1291">12.9.1 写作向</h5>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>名称</th>
+<th>操作</th>
+<th>适用</th>
+<th>风险</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="名称"><strong>【邪修】先扔草稿</strong></td>
+<td data-label="操作">先写「烂初稿」再重写，禁止完美主义</td>
+<td data-label="适用">卡文</td>
+<td data-label="风险">需要隔日再改</td>
+</tr>
+<tr>
+<td data-label="名称"><strong>【邪修】反向提纲</strong></td>
+<td data-label="操作">收集 5 篇同主题论文的图表标题，反推你的章节</td>
+<td data-label="适用">组织混乱</td>
+<td data-label="风险">勿抄句子</td>
+</tr>
+<tr>
+<td data-label="名称"><strong>【邪修】数字优先</strong></td>
+<td data-label="操作">先定主表数字，再写「解释句」</td>
+<td data-label="适用">实验已做完</td>
+<td data-label="风险">结果没出别硬写</td>
+</tr>
+<tr>
+<td data-label="名称"><strong>【邪修】口述转写</strong></td>
+<td data-label="操作">对着录音讲 5 分钟方法，转文字改书面语</td>
+<td data-label="适用">英文苦手</td>
+<td data-label="风险">口语要去掉</td>
+</tr>
+<tr>
+<td data-label="名称"><strong>【邪修】三段卡壳</strong></td>
+<td data-label="操作">卡住时只写：Gap / Method / Result 三句</td>
+<td data-label="适用">引言难产</td>
+<td data-label="风险">明天必须扩写</td>
+</tr>
+</tbody>
+</table></div>
+<h5 id="1292">12.9.2 投稿向</h5>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>名称</th>
+<th>操作</th>
+<th>风险</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="名称"><strong>【邪修】梯度投稿</strong></td>
+<td data-label="操作">按「冲-稳-保」三档排转投顺序</td>
+<td data-label="风险">勿一稿多投</td>
+</tr>
+<tr>
+<td data-label="名称"><strong>【邪修】deadline 倒排</strong></td>
+<td data-label="操作">以目标会议/毕业点倒推写作日</td>
+<td data-label="风险">质量靠 G2</td>
+</tr>
+<tr>
+<td data-label="名称"><strong>【邪修】引用亲近</strong></td>
+<td data-label="操作">合理引用目标刊近年工作（证明读者匹配）</td>
+<td data-label="风险">变成堆引用就低级</td>
+</tr>
+<tr>
+<td data-label="名称"><strong>【邪修】催稿窗口</strong></td>
+<td data-label="操作">With Editor &gt; 4 周可礼貌询问</td>
+<td data-label="风险">过勤会留下差印象</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>催稿模板</strong></p>
+<pre><code class="language-text">Dear Editorial Office,
+I am writing to kindly inquire about the status of our manuscript (ID: ...).
+Thank you for your time.
+</code></pre>
+<h5 id="1293-1510">12.9.3 返修向（见也 15.10）</h5>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>名称</th>
+<th>操作</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="名称"><strong>【邪修】让步句模板</strong></td>
+<td data-label="操作">固定用 “We thank the reviewer. We have clarified…”</td>
+</tr>
+<tr>
+<td data-label="名称"><strong>【邪修】行号钉死</strong></td>
+<td data-label="操作">每条回复必须带 p./Sec./Line</td>
+</tr>
+<tr>
+<td data-label="名称"><strong>【邪修】冲突上交</strong></td>
+<td data-label="操作">R1 vs R2 分歧单独写给编辑</td>
+</tr>
+<tr>
+<td data-label="名称"><strong>【邪修】小修快打</strong></td>
+<td data-label="操作">Minor 48–72 小时内交，显专业</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>📚 章末练习</strong>（训练用——检查单管验收，练习管练手）</p>
+<ol>
+<li>用动机四件套（§9.3.3A）重写 06 号论文引言前两段，与原版做 diff，标出每一件落在哪。</li>
+<li>用"结果↔方法倒查法"（§9.2）过一遍 04 综述：每张表/图倒查 Methods，找不到出处的记入待补清单。</li>
+<li>按五段标准式检查 05 号的方法节，列出缺的三件事（符号表？复杂度？复现细节？）。</li>
+</ol>
+<hr />
+<h4 id="1210">12.10 学术写作句式库（理工科，中英对照）</h4>
+<h5 id="introduction">Introduction</h5>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>中文意图</th>
+<th>英文句式</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="中文意图">背景重要</td>
+<td data-label="英文句式">X plays a key role in Y.</td>
+</tr>
+<tr>
+<td data-label="中文意图">现有研究</td>
+<td data-label="英文句式">Recent studies have focused on X (e.g., [1]).</td>
+</tr>
+<tr>
+<td data-label="中文意图">仍有不足</td>
+<td data-label="英文句式">However, these methods suffer from A and B.</td>
+</tr>
+<tr>
+<td data-label="中文意图">引出方法</td>
+<td data-label="英文句式">To address this, we propose …</td>
+</tr>
+<tr>
+<td data-label="中文意图">贡献列表</td>
+<td data-label="英文句式">The main contributions are as follows.</td>
+</tr>
+<tr>
+<td data-label="中文意图">本文结构</td>
+<td data-label="英文句式">The remainder of this paper is organized as …</td>
+</tr>
+</tbody>
+</table></div>
+<h5 id="method">Method</h5>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>中文意图</th>
+<th>英文句式</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="中文意图">问题定义</td>
+<td data-label="英文句式">Let $t$ denote …; we aim to estimate …</td>
+</tr>
+<tr>
+<td data-label="中文意图">总体框架</td>
+<td data-label="英文句式">The overall pipeline consists of three stages.</td>
+</tr>
+<tr>
+<td data-label="中文意图">模块说明</td>
+<td data-label="英文句式">The threshold module maps raw counts into binary states.</td>
+</tr>
+<tr>
+<td data-label="中文意图">优化目标</td>
+<td data-label="英文句式">We maximize the reward $R = \mathrm{TPR} - \mathrm{FPR}$ subject to …</td>
+</tr>
+<tr>
+<td data-label="中文意图">实现细节</td>
+<td data-label="英文句式">We implement the model in Python and train it on …</td>
+</tr>
+</tbody>
+</table></div>
+<h5 id="results">Results</h5>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>中文意图</th>
+<th>英文句式</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="中文意图">主结果</td>
+<td data-label="英文句式">As shown in Table 3, our method achieves …</td>
+</tr>
+<tr>
+<td data-label="中文意图">对比</td>
+<td data-label="英文句式">Compared with baseline A, the proposed method improves …</td>
+</tr>
+<tr>
+<td data-label="中文意图">消融</td>
+<td data-label="英文句式">Removing module B leads to a drop in R from … to …</td>
+</tr>
+<tr>
+<td data-label="中文意图">稳定性</td>
+<td data-label="英文句式">Over 20 random seeds, we obtain R = 0.45 ± 0.01.</td>
+</tr>
+<tr>
+<td data-label="中文意图">个案</td>
+<td data-label="英文句式">Figure 4 shows a representative failure case.</td>
+</tr>
+</tbody>
+</table></div>
+<h5 id="discussion-conclusion">Discussion / Conclusion</h5>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>中文意图</th>
+<th>英文句式</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="中文意图">总结</td>
+<td data-label="英文句式">In this paper, we have presented …</td>
+</tr>
+<tr>
+<td data-label="中文意图">意义</td>
+<td data-label="英文句式">These results suggest that …</td>
+</tr>
+<tr>
+<td data-label="中文意图">局限</td>
+<td data-label="英文句式">This study is limited by …</td>
+</tr>
+<tr>
+<td data-label="中文意图">展望</td>
+<td data-label="英文句式">Future work will explore …</td>
+</tr>
+<tr>
+<td data-label="中文意图">降强度</td>
+<td data-label="英文句式">may / can potentially / is expected to</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="idea">十二之二、按目标期刊分层反向找 Idea（分区狙击的选题法）</h3>
+<blockquote>
+<p>先定 2—3 本目标期刊（中科院 1/2 区或 T1/T2），再从它们的近年目录与综述"未来方向"
+反向找 Idea——<strong>分区不是碰运气的结果，是选题的输入</strong>。但记住陷阱（见末尾）：
+分区是结果不是原因，idea 最终必须过 G1 门禁（问题可检验、数据可得）。</p>
+</blockquote>
+<h4 id="idea_1">六条找 Idea 的实战规律</h4>
+<ol>
+<li><strong>综述缝隙法</strong>：精读目标刊近 2—3 年综述的"Future directions / 局限与展望"——
+   这是社区自己写下的愿望清单，命中率最高；</li>
+<li><strong>邻域降维迁移法</strong>：把 1 区邻域的成熟方法（CV/NLP/PHM/统计）适配迁移到你的领域，
+   配上领域数据与领域化消融——论文 A（置换检验从诊断医学/ML 迁到地震评估）即此法；</li>
+<li><strong>批评复现法</strong>：已发表主张中挑从未被独立验证的关键结论，做复现+增益归属——
+   论文 B/C 正是此法发家（"先怀疑自己的结果，怀疑做成实验就是论文"）；</li>
+<li><strong>数据更新法</strong>：更长时序/新数据集/新版本发布 → 重测领域基准，附一致性分析；</li>
+<li><strong>组合杂交法</strong>：A 与 B 各自成熟、组合空白（如"年代指纹 × 预测分期"）——
+   组合的新颖性要用增量实验证明，防"1+1 未大于 2"；</li>
+<li><strong>尺度操作化法</strong>：把大问题切到可操作的月/周尺度，用业务能用的粒度重定义
+   （论文 C 把"目录质量"切到"月尺度断点指纹"）。</li>
+</ol>
+<h4 id="_26">反向流程（可执行）</h4>
+<pre><code>选定 2—3 本目标刊 → 精读近两年目录+综述展望 → idea 池（每条标注：
+  候选刊 | 规律编号 | 数据可得性 | G1 初筛）→ G1 门禁 → 立项
+</code></pre>
+<h4 id="_27">陷阱（必须写在最前面）</h4>
+<ul>
+<li><strong>追热点丢根基</strong>：纯为分区追题，数据/能力跟不上时会滑向 P-hacking（分卷 K §2.5 秦桧求真法）；</li>
+<li><strong>分区是结果不是输入</strong>：先问"这个 idea 对社区真有价值吗"，再问"投哪本"；</li>
+<li><strong>同刊扎堆</strong>：连续向同一本刊投同质文章会被编辑记住（§14.1 红线）。</li>
+</ul>
+<h4 id="_28">综述文路径（第三种产出类型）</h4>
+<p>研究生除了研究论文，还有一种常被忽略但性价比极高的产出：<strong>综述（Review / Survey）</strong>。
+综述不是读书报告——它是对一个领域现状的<strong>系统性梳理与批判性分析</strong>，本身是可引用的
+学术贡献。写好综述的前提恰好是本流水线 §9—§11 的积累：读过的文献、管的库、画的
+对比表——全部直接转化为综述的素材。详见分卷 M（综述文流水线）。</p>
+<p><strong>📚 章末练习</strong>（训练用——检查单管验收，练习管练手）</p>
+<ol>
+<li>用六条找 Idea 规律给「后续论文拆分路线」五篇各标一条规律来源（哪条规律孵化的）。</li>
+<li>为论文①写"陷阱预警"段：按 §十二之二 陷阱清单列出它最可能踩的两个坑与规避设计。</li>
+</ol>
+<h3 id="revise">十三、改论文（Revise：把稿子磨到可投）</h3>
+<blockquote>
+<p><strong>执行器</strong>：nature-reviewer（三隔离透镜模拟审稿，见 13.0）· nature-statistics（统计审查）；程序化门禁见 13.0 第 4 步</p>
+</blockquote>
+<h4 id="130">13.0 模拟审稿循环协议（投稿前的最后一道工序）</h4>
+<blockquote>
+<p>实战依据：论文 C 的 400 轮同质化自查仍有盲区（漏"AI生成"残留、漏计数矛盾），换成三个
+隔离视角的独立会诊一轮就抓出 7 个阻断项。同质自查抓拼写，独立新眼睛抓逻辑。</p>
+</blockquote>
+<p><strong>流程</strong>：
+1. <strong>三个隔离透镜</strong>，各自独立出意见（不看彼此）：
+   - R1 统计方法：标定逻辑、零分布/置换、多重比较、功效、消融自洽；
+   - R2 领域实质：前人界限（novelty 备忘对照）、领域事实、数据代表性、讨论深度；
+   - R3 体例与适用性：刊规要素、术语一致、图表自明、可复现性披露、读者价值。
+2. <strong>意见冻结后综合</strong>：两轮独立撞上同一问题 = 真问题（勿因重复而删）；逐条标 Blocking/非阻断。
+3. <strong>修复</strong>：核事实再改（回到 runs/ 数据，不照单全收审稿人的每一个数字主张）；
+   能用新实验回答的质疑就补实验（实测往往反转为利好）。
+4. <strong>循环门禁</strong>：每轮一组可程序化检查项（数字一致性/术语/图表引用/文献互对/措辞红线/
+   痕迹清除），全绿才算过轮；连续 2—3 轮全绿 → 定稿。</p>
+<p><strong>红线教训（论文 C 实测）</strong>：400 轮自查的通过 ≠ 无问题；"AI生成"类标记残留会被编辑
+一眼看到；计数约定（23=3+1+3+16）必须在表注写明，不能靠读者自己凑。</p>
+<h4 id="131">13.1 三层修改（从粗到细，不要倒着做）</h4>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>层</th>
+<th>英文</th>
+<th>看什么</th>
+<th>一刀</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="层">结构刀</td>
+<td data-label="英文">Structure</td>
+<td data-label="看什么">故事是否断、贡献是否空、章节是否重复</td>
+<td data-label="一刀">整段搬迁/删除</td>
+</tr>
+<tr>
+<td data-label="层">段落刀</td>
+<td data-label="英文">Paragraph</td>
+<td data-label="看什么">每段是否只做一件事、有无证据锚点</td>
+<td data-label="一刀">拆段/合段</td>
+</tr>
+<tr>
+<td data-label="层">句子刀</td>
+<td data-label="英文">Sentence</td>
+<td data-label="看什么">冗词、语态、术语漂移</td>
+<td data-label="一刀">删修饰、统一符号</td>
+</tr>
+</tbody>
+</table></div>
+<h4 id="132">13.2 结构刀：五问（模拟主编）</h4>
+<ol>
+<li>读标题+摘要+图注，能否说出 3 条贡献？  </li>
+<li>引言最后一段是否出现「本文结构」且与目录一致？  </li>
+<li>方法是否被实验「用到」（符号/模块一一对应）？  </li>
+<li>每个主表是否服务一个声明 Claim？  </li>
+<li>Limitations 是否挡住「过度外推」？</li>
+</ol>
+<h4 id="133">13.3 段落刀：证据密度</h4>
+<p><strong>好段落结构</strong>：Topic sentence → 证据（数字/引用/图）→ 解释 → 收束回贡献。</p>
+<p><strong>反例</strong></p>
+<blockquote>
+<p>This method is very good and widely used in many papers and it is important.</p>
+</blockquote>
+<p><strong>正例</strong></p>
+<blockquote>
+<p>We optimize the six discretization thresholds with policy search (Sec. 3.3). Under the same evaluation budget, R increases from 0.21 to 0.51 on the test set (Table 3).</p>
+</blockquote>
+<h4 id="134">13.4 句子刀：砍字规则（理工科）</h4>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>砍掉</th>
+<th>保留/替换</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="砍掉">very / quite / obviously</td>
+<td data-label="保留/替换">删或用数字</td>
+</tr>
+<tr>
+<td data-label="砍掉">prove / demonstrate（证据不足时）</td>
+<td data-label="保留/替换">suggest / indicate</td>
+</tr>
+<tr>
+<td data-label="砍掉">novel（空喊时）</td>
+<td data-label="保留/替换">换成「与 A 的差异是…」</td>
+</tr>
+<tr>
+<td data-label="砍掉">重复定义</td>
+<td data-label="保留/替换">符号表一次定义</td>
+</tr>
+<tr>
+<td data-label="砍掉">长难句 &gt; 35 词</td>
+<td data-label="保留/替换">拆成两句</td>
+</tr>
+</tbody>
+</table></div>
+<h4 id="135">13.5 图表手术</h4>
+<ul>
+<li><strong>一图一主张</strong>：支撑不了贡献的图移到附录或删；  </li>
+<li><strong>表优先</strong>：精确比较用表，趋势用图；  </li>
+<li><strong>图注独立可读</strong>：审稿人只读图注也能懂；  </li>
+<li><strong>色与线型</strong>：色盲安全 + 线型/标记冗余编码。</li>
+</ul>
+<h4 id="136-g2">13.6 统计与数字自检（进 G2）</h4>
+<ul>
+<li>[ ] 每个百分数有分母 n  </li>
+<li>[ ] mean±std 与种子数  </li>
+<li>[ ] p 值是否多重比较校正  </li>
+<li>[ ] 表内数字与正文一致（全文搜关键数字）  </li>
+<li>[ ] 单位统一  </li>
+</ul>
+<h4 id="137">13.7 语言终检清单</h4>
+<ul>
+<li>[ ] 时态一致  </li>
+<li>[ ] 单复数 / 冠词  </li>
+<li>[ ] 缩写首次全称  </li>
+<li>[ ] 中英术语与符号表一致  </li>
+<li>[ ] 无一稿多投痕迹、无「本项目由××再报」重复  </li>
+</ul>
+<h4 id="138">13.8 改稿节奏</h4>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>日期</th>
+<th>动作</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="日期">D0</td>
+<td data-label="动作">打印/PDF 通读只批注不改</td>
+</tr>
+<tr>
+<td data-label="日期">D1</td>
+<td data-label="动作">结构刀</td>
+</tr>
+<tr>
+<td data-label="日期">D2</td>
+<td data-label="动作">实验与数字</td>
+</tr>
+<tr>
+<td data-label="日期">D3</td>
+<td data-label="动作">图表</td>
+</tr>
+<tr>
+<td data-label="日期">D4</td>
+<td data-label="动作">语言</td>
+</tr>
+<tr>
+<td data-label="日期">D5</td>
+<td data-label="动作">模拟审稿（见 15.7）</td>
+</tr>
+<tr>
+<td data-label="日期">D6</td>
+<td data-label="动作">冷却后终读</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>📚 章末练习</strong>（训练用——检查单管验收，练习管练手）</p>
+<ol>
+<li>对 05 号跑一遍五问结构刀（§13.2），每问写一行答案——答不上来的那问就是要重写的地方。</li>
+<li>用 §13.4 砍字规则把 04 综述摘要砍 20%，对照砍前砍后读两遍。</li>
+<li>用 §13.6 统计与数字自检过 06 号全文的数字：每个数能回溯到 runs/ 吗。</li>
+</ol>
+<hr />
+<h3 id="submit">十四、投论文（Submit）</h3>
+<blockquote>
+<p>注：本章内部小节 11.x 为旧方案编号（11.1 选刊决策已并入 14.1.0/14.1.1；11.2—11.5 投稿包/Cover Letter/Desk Reject/费用小抄即本章内容），选刊新流程以 14.0/14.1 为准。</p>
+</blockquote>
+<h4 id="141">14.1 期刊精准选投方法（"狙击"的正确姿势）</h4>
+<blockquote>
+<p>读完本文先明确一件事：<strong>狙击的是"贡献与期刊的匹配度"，不是"好中"。</strong> 把稿子投给
+明显不匹配但"好发"的刊，浪费的是 2—6 个月审稿窗口和一次拒稿记录。</p>
+</blockquote>
+<h5 id="1410">14.1.0 第一步：先分国内 / 国际，再按各自标准定分区</h5>
+<p>狙击的第二层（分区）在两条分支上用<strong>不同的标准体系</strong>，不能混用：</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>分支</th>
+<th>分级标准（由高到低常用口径）</th>
+<th>查询渠道</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="分支"><strong>国际期刊</strong>（含国内主办的英文刊，如 EQS/GGD——它们在中科院分区表内）</td>
+<td data-label="分级标准（由高到低常用口径）">中科院分区（大类/小类，1—4 区）→ JCR Q1—Q4 → 影响因子</td>
+<td data-label="查询渠道">中科院文献情报中心分区表（官方小程序/LetPub），<strong>每年更新，投前查最新</strong></td>
+</tr>
+<tr>
+<td data-label="分支"><strong>国内中文期刊</strong></td>
+<td data-label="分级标准（由高到低常用口径）">中国科协高质量科技期刊分级目录（T1/T2/T3）→ 北大核心（中文核心要目总览）→ 中国科技核心（统计源）→ 普刊；社科另用 CSSCI</td>
+<td data-label="查询渠道">科协目录官网、北大核心新版、知网/万方收录标识</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>操作要点</strong>：
+1. 中文核心（如《地震学报》《地震》）<strong>没有中科院分区</strong>，认定口径看单位文件用"北大核心/科技核心/T1-T3"哪一套；
+2. 国际刊同时报"中科院大类分区 + 小类分区"（小类常更严格），单位认定口径同理；
+3. 两条分支的"好发规律"不同：中文核心重体例规范与国内实践衔接；国际 1/2 区重方法学与可复现——
+   所以 §12之二 的 idea 狙击要先选分支再找规律；
+4. 官方分级每 1—3 年调整，<strong>投稿前的最新版才是算数的那一版</strong>；同刊可能"北大核心在、科技核心不在"，
+   以单位认定文件交集为准。</p>
+<blockquote>
+<p>14.1.1 的匹配度矩阵在分支与分区确定后使用（贡献类型匹配仍是第一否决项）。</p>
+</blockquote>
+<h5 id="1411">14.1.1 匹配度矩阵（投前打分）</h5>
+<p>对候选刊（3—5 本）逐项打分，总分排序即投稿顺序：</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>维度</th>
+<th>权重</th>
+<th>怎么查</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="维度">贡献类型匹配</td>
+<td data-label="权重">★★★</td>
+<td data-label="怎么查">翻该刊近 2 年目录：<strong>它发不发你这类文章</strong>（方法学？负结果？应用？）——这是第一否决项</td>
+</tr>
+<tr>
+<td data-label="维度">审稿人社区</td>
+<td data-label="权重">★★★</td>
+<td data-label="怎么查">你引的文献是不是多为该刊/该社区？审稿人大概率从中产生</td>
+</tr>
+<tr>
+<td data-label="维度">分区与影响力</td>
+<td data-label="权重">★★</td>
+<td data-label="怎么查">中科院分区（LetPub/中科院文献情报中心表）、JCR、CCF（计算机）</td>
+</tr>
+<tr>
+<td data-label="维度">审稿周期</td>
+<td data-label="权重">★★</td>
+<td data-label="怎么查">刊物官网平均周期 + 知乎/小红书过来人帖（打七折听）</td>
+</tr>
+<tr>
+<td data-label="维度">费用</td>
+<td data-label="权重">★★</td>
+<td data-label="怎么查">订阅制免费 vs OA APC（几千到两万）；警惕"低门槛+高APC"组合</td>
+</tr>
+<tr>
+<td data-label="维度">版面/语言</td>
+<td data-label="权重">★</td>
+<td data-label="怎么查">中文核心的双语摘要图表成本；英文刊的语言润色成本</td>
+</tr>
+</tbody>
+</table></div>
+<h5 id="1412">14.1.2 信息渠道（按可靠度排）</h5>
+<ol>
+<li><strong>近两年目录人工翻</strong>（唯一可靠信号——它真发过你这类文章吗）；</li>
+<li>官方审稿周期声明 + 稿件处理系统状态流转（投稿系统首页可见）；</li>
+<li>LetPub/期刊测评社区（经验帖，主观但量大）；</li>
+<li>编辑部直接邮件问 scope fit（小刊编辑常回复，还留了印象）。</li>
+</ol>
+<h5 id="1413-cascading">14.1.3 阶梯策略（cascading，合法且常规）</h5>
+<p>先投匹配度最高的；被拒后按审稿意见升级稿件，降一级再投（如：方法学主刊 →
+领域好刊 → 综合刊）。<strong>每轮被拒必须消化全部审稿意见</strong>——带着未修复的意见降投，
+是浪费下一本刊的审稿人善意。姊妹篇/前作关系在 cover letter 里披露（防一稿多投嫌疑）。</p>
+<h5 id="1414">14.1.4 红线（狙击的反面）</h5>
+<ul>
+<li>❌ 掠夺性期刊（"好发+快+收钱"三合一：Beall 名单/CheckThink 查）；Hindawi 2023—2024
+  撤稿 8000+ 篇后，"AO 满天飞的刊"已是负资产——<strong>发这种刊比不发更伤履历</strong>；</li>
+<li>❌ 为分区硬塞不匹配的方向（审稿人不熟你的领域 → 拒稿更快）；</li>
+<li>❌ 同一分区扎堆（同刊一年连投被编辑记住）；</li>
+<li>✅ 正解：贡献定位清晰 → 匹配度打分 → 阶梯策略 → 每轮消化意见。</li>
+</ul>
+<h5 id="1415-c">14.1.5 实战案例（本组论文 C）</h5>
+<p>贡献=方法学+负结果+中文语境强 → 匹配度矩阵打分后：《地震学报》（中文核心、评估方法学
+友好、体例已打磨）&gt;《地震》&gt; SRL。这正是 §14.1.1 矩阵的活例——先算匹配度，再谈"好发"。</p>
+<h5 id="1416-2026-10-05-08">14.1.6 选刊情报的来源可信度分层（2026-10-05 增补，08 号选刊复盘）</h5>
+<p>网上查到的期刊数字<strong>必须先分层再采信</strong>——同一本刊 IF 能查出 7.5 和 12 两个"口径"，就是混层的后果：</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>层</th>
+<th>代表</th>
+<th>可信度</th>
+<th>用法</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="层">官方一手</td>
+<td data-label="代表">期刊官网 Guide for Authors、Elsevier/Springer 政策页、中科院分区表官网、JCR</td>
+<td data-label="可信度">★★★★★</td>
+<td data-label="用法">一切以这里为准；披露声明照抄官方模板</td>
+</tr>
+<tr>
+<td data-label="层">投稿经验库</td>
+<td data-label="代表">LetPub、SciRev、期刊测评社区</td>
+<td data-label="可信度">★★★★</td>
+<td data-label="用法">查审稿周期/录用难度/版面费；社区口径有样本偏差，打七折听</td>
+</tr>
+<tr>
+<td data-label="层">行业评论</td>
+<td data-label="代表">Scholarly Kitchen、出版社博客</td>
+<td data-label="可信度">★★★</td>
+<td data-label="用法">了解政策动向与争论，是观点不是数据</td>
+</tr>
+<tr>
+<td data-label="层">指标聚合站</td>
+<td data-label="代表">Resurchify、iikx、ablesci、manusights 等</td>
+<td data-label="可信度">★★</td>
+<td data-label="用法">只当线索快速过；数字常错、年份混乱，<strong>引用前必须回官方核验</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>"一区+非OA+好发"三过滤的实战认知</strong>（配合[分卷 K §4C 桌拒现实]）：
+1. 三角有张力——一区没有"好发"只有"相对好发"：应用型大刊（ESWA 类）录用宽容但桌拒 70–90%（社区口径）；
+2. <strong>scope 最对口的刊可能差半区</strong>（IJDRR 2区）、<strong>1区刊可能是全 OA</strong>（Earth's Future）——过滤条件要分开核验，别想当然；
+3. 正确姿势：先按硬条件（分区/出版模式）筛掉出局者，再按适配度（scope+读者）排主攻/备选/保底三档，档案表见[分卷 M §9.1A]。</p>
+<blockquote>
+<p><strong>执行器</strong>：docx/pptx 技能（投稿包构建）· nature-data（数据可得性声明）· nature-paper2ppt（汇报版）；中文核心差异见 14.0</p>
+</blockquote>
+<h4 id="140">14.0 中文核心期刊与国际期刊的差异清单（投前必对）</h4>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>维度</th>
+<th>中文核心（地震学报/地质类）</th>
+<th>国际刊（EQS/SRL/BSSA）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="维度">摘要</td>
+<td data-label="中文核心（地震学报/地质类）">中文 ≤400—500 字 + 英文摘要页（题名/作者/单位拼音）</td>
+<td data-label="国际刊（EQS/SRL/BSSA）">单语 200—300 词</td>
+</tr>
+<tr>
+<td data-label="维度">图表</td>
+<td data-label="中文核心（地震学报/地质类）">题注中英双语；三线表；图表引用必须出现在正文</td>
+<td data-label="国际刊（EQS/SRL/BSSA）">单语即可</td>
+</tr>
+<tr>
+<td data-label="维度">分类号</td>
+<td data-label="中文核心（地震学报/地质类）">中图分类号（如 P315.7）+ 文献标识码</td>
+<td data-label="国际刊（EQS/SRL/BSSA）">无</td>
+</tr>
+<tr>
+<td data-label="维度">文献</td>
+<td data-label="中文核心（地震学报/地质类）">GB/T 7714（类型标志码 [J]/[C]/[EB/OL]）；<strong>必须含适量中文文献</strong></td>
+<td data-label="国际刊（EQS/SRL/BSSA）">任一通行格式</td>
+</tr>
+<tr>
+<td data-label="维度">术语</td>
+<td data-label="中文核心（地震学报/地质类）">正文禁英文缩写裸用（binary segmentation → 二分分割）；"断点事件"等词在地震学语境有歧义需避用</td>
+<td data-label="国际刊（EQS/SRL/BSSA）">可用英文术语</td>
+</tr>
+<tr>
+<td data-label="维度">伦理</td>
+<td data-label="中文核心（地震学报/地质类）">利益冲突 + 作者贡献声明 + 基金号</td>
+<td data-label="国际刊（EQS/SRL/BSSA）">同类要求</td>
+</tr>
+<tr>
+<td data-label="维度">数据声明</td>
+<td data-label="中文核心（地震学报/地质类）">常要求中文"数据可得性"段</td>
+<td data-label="国际刊（EQS/SRL/BSSA）">Zenodo/仓库链接即可</td>
+</tr>
+</tbody>
+</table></div>
+<p>体例细则与实战案例见分卷 I「方向期刊与投稿返修」。</p>
+<h4 id="111-14101411">11.1 选刊执行流程（已并入 14.1.0/14.1.1——旧决策树保留于此供快速执行）</h4>
+<blockquote>
+<p>本小节为 14.1.0（国内外双轨）+ 14.1.1（六维矩阵）的<strong>执行清单版</strong>，两处口径一致。</p>
+</blockquote>
+<p><strong>五件事（顺序不能乱）</strong></p>
+<ol>
+<li><strong>单位文件口径</strong>：检索类型（SCI/EI）、分区口径（中科院/JCR）、是否要求见刊或检索证明；2. <strong>范围匹配</strong>：读 Aims &amp; Scope + 翻近两年目录；3. <strong>费用可承担</strong>：APC/彩图/超页 + 报销政策；4. <strong>周期来得及</strong>：官网首决时间 + 毕业季返修预留；5. <strong>安全核查</strong>：不在预警名单、非掠夺性、非钓鱼站。</li>
+</ol>
+<p><strong>三维打分（并入 14.1.1 矩阵使用）</strong>：把握（匹配度/审稿人社区）× 成本（费用/版面）× 时间（周期/毕业点）。</p>
+<pre><code class="language-mermaid">flowchart TB
+  S[成稿] --&gt; A{单位文件口径}
+  A --&gt; B[锁定 SCI/EI + 分区]
+  B --&gt; C[候选 2–4 刊]
+  C --&gt; D[Aims &amp; Scope + 近两年目录]
+  D --&gt; E[费用表 + 预警核查]
+  E --&gt; F[把握 × 成本 × 时间 打分]
+  F --&gt; G[第一志愿投稿]
+  G --&gt;|Reject 消化意见后| C
+</code></pre>
+<h4 id="112-submission-package">11.2 投稿包（Submission Package）</h4>
+<p>主稿 Manuscript、Cover Letter、推荐/排除审稿人 Suggested Reviewers、补充材料 Supplementary、代码/数据 Code &amp; Data、作者与基金 Funding、利益冲突 Conflict of Interest、伦理 Ethics、图片规范 Figure Quality、查重报告（如需）。</p>
+<h4 id="113-cover-letter">11.3 Cover Letter 骨架（理工科）</h4>
+<pre><code class="language-text">Dear Editors,
+
+We submit our manuscript entitled &quot;...&quot; as a Research Article.
+[背景缺口 2–3 句]
+[方法与关键数字：例如 R = 0.51, Brier score = 0.15 on the test set]
+[为何适合贵刊：Aims &amp; Scope 契合 + 贡献列表 3 条]
+This work is original and not under consideration elsewhere.
+All authors have approved the manuscript. Data and code will be shared.
+
+Sincerely,
+Corresponding author
+</code></pre>
+<h4 id="114-desk-reject">11.4 初审被拒（Desk Reject）主因</h4>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>原因</th>
+<th>英文说法</th>
+<th>预防</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="原因">范围不符</td>
+<td data-label="英文说法">Out of scope</td>
+<td data-label="预防">先读 Aims &amp; Scope</td>
+</tr>
+<tr>
+<td data-label="原因">贡献不清</td>
+<td data-label="英文说法">Unclear contribution</td>
+<td data-label="预防">摘要+引言贡献列表</td>
+</tr>
+<tr>
+<td data-label="原因">格式/字数</td>
+<td data-label="英文说法">Format / length</td>
+<td data-label="预防">用官方模板</td>
+</tr>
+<tr>
+<td data-label="原因">语言</td>
+<td data-label="英文说法">Language quality</td>
+<td data-label="预防">润色+通读</td>
+</tr>
+<tr>
+<td data-label="原因">伦理/数据缺失</td>
+<td data-label="英文说法">Ethics / data</td>
+<td data-label="预防">投稿前清单</td>
+</tr>
+</tbody>
+</table></div>
+<h4 id="115-oa-vs-oa">11.5 费用决策小抄（OA vs 非 OA）</h4>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>你的情况</th>
+<th>倾向</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="你的情况">基金要求 Open Access、单位报销 APC</td>
+<td data-label="倾向">Gold OA / Hybrid 选 OA</td>
+</tr>
+<tr>
+<td data-label="你的情况">经费紧、文件不要求 OA</td>
+<td data-label="倾向">Subscription（非 OA）</td>
+</tr>
+<tr>
+<td data-label="你的情况">要快速传播、要开放数据</td>
+<td data-label="倾向">OA + 代码仓库</td>
+</tr>
+<tr>
+<td data-label="你的情况">只求毕业达标</td>
+<td data-label="倾向">达标优先，费用次之，<strong>严防掠夺性期刊</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>📚 章末练习</strong>（训练用——检查单管验收，练习管练手）</p>
+<ol>
+<li>用 §14.1 矩阵为论文①列 3 个候选刊并排序，写出每个的一票否决检查项。</li>
+<li>对照 §14.0 中外双轨清单核对 07 号投稿包，缺项记入核对单。</li>
+<li>下载《地球科学进展》的格式模板/最新一篇 PDF，标出 07 号 docx 与它的三处格式差异。</li>
+</ol>
+<hr />
+<p><strong>对阴性结果友好的发表通道：Registered Reports（注册报告）</strong>。部分国际期刊支持"方法与假设先行送审、无论结果正负均发表"的流程——对论文 A/B 这类"未检出 + 功效分析"型研究是合法快车道（阴性结论不再是拒稿理由）。投稿前查目标刊是否开通该通道；国内刊目前少见。</p>
+<h4 id="142">14.2 期刊格式模板与获取（狙击时的硬约束）</h4>
+<p><strong>总原则：模板一律从官方渠道拿，第三方"代排版"是格式错误的最大来源。</strong></p>
+<h5 id="1421">14.2.1 获取渠道（按出版商）</h5>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>出版商/期刊</th>
+<th>模板在哪</th>
+<th>首投严格度</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="出版商/期刊">Elsevier 各刊</td>
+<td data-label="模板在哪">期刊主页 <strong>Guide for Authors</strong>（每刊独立，必读）；多数刊"Your Paper Your Way"=首投单 PDF 宽松格式，录用后才排版</td>
+<td data-label="首投严格度">★☆☆ 宽松</td>
+</tr>
+<tr>
+<td data-label="出版商/期刊">IEEE</td>
+<td data-label="模板在哪">IEEE Template Selector（选刊出 LaTeX/Word 包），IEEEtran 类</td>
+<td data-label="首投严格度">★★★ 严格</td>
+</tr>
+<tr>
+<td data-label="出版商/期刊">Springer Nature</td>
+<td data-label="模板在哪">期刊页 Submission guidelines；LaTeX 用 sn-jnl 类；Overleaf 模板库搜刊名</td>
+<td data-label="首投严格度">★★☆</td>
+</tr>
+<tr>
+<td data-label="出版商/期刊">MDPI</td>
+<td data-label="模板在哪">期刊页 Instructions for Authors，Word/LaTeX 模板强制</td>
+<td data-label="首投严格度">★★★ 排版即审</td>
+</tr>
+<tr>
+<td data-label="出版商/期刊">SAGE/T&amp;F</td>
+<td data-label="模板在哪">期刊页 Author Guidelines</td>
+<td data-label="首投严格度">★★☆</td>
+</tr>
+<tr>
+<td data-label="出版商/期刊">《地震学报》</td>
+<td data-label="模板在哪">官网下载论文模板与著录规范；中图分类号+双语摘要+GB/T 7714</td>
+<td data-label="首投严格度">★★☆</td>
+</tr>
+<tr>
+<td data-label="出版商/期刊">SRL / BSSA</td>
+<td data-label="模板在哪">官网 Author Guidelines（GSA/ScholarOne）</td>
+<td data-label="首投严格度">★★☆</td>
+</tr>
+<tr>
+<td data-label="出版商/期刊">EQS</td>
+<td data-label="模板在哪">KeAi 平台 Author Guidelines</td>
+<td data-label="首投严格度">★★☆</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>通用动作</strong>：期刊官网 → "Submit / Author Guidelines / Instructions for Authors" → 下载模板 →
+<strong>用模板重排你的稿</strong>（不是把内容粘进旧格式）；Overleaf 模板库（overleaf.com/gallery）直接搜刊名。</p>
+<h5 id="1422">14.2.2 本组常用期刊格式速查（细节以官网为准，投稿前重核）</h5>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>期刊</th>
+<th>语言</th>
+<th>篇幅惯例</th>
+<th>格式要点</th>
+<th>摘要/图表</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="期刊">《地震学报》</td>
+<td data-label="语言">中</td>
+<td data-label="篇幅惯例">中文摘要 ≤400—500 字</td>
+<td data-label="格式要点">中图分类号、GB/T 7714、三线表</td>
+<td data-label="摘要/图表">中英双语摘要+双语图表题注</td>
+</tr>
+<tr>
+<td data-label="期刊">《地震》</td>
+<td data-label="语言">中</td>
+<td data-label="篇幅惯例">类似学报</td>
+<td data-label="格式要点">同上体系</td>
+<td data-label="摘要/图表">同上</td>
+</tr>
+<tr>
+<td data-label="期刊">SRL</td>
+<td data-label="语言">英</td>
+<td data-label="篇幅惯例">短文为主（正文常 8—12 版）</td>
+<td data-label="格式要点">单栏、实用导向、数据声明必须</td>
+<td data-label="摘要/图表">1 个摘要，图表自明</td>
+</tr>
+<tr>
+<td data-label="期刊">BSSA</td>
+<td data-label="语言">英</td>
+<td data-label="篇幅惯例">长文可达</td>
+<td data-label="格式要点">双栏终排、严格参考文献格式</td>
+<td data-label="摘要/图表">结构化倾向</td>
+</tr>
+<tr>
+<td data-label="期刊">EQS</td>
+<td data-label="语言">英</td>
+<td data-label="篇幅惯例">中短</td>
+<td data-label="格式要点">KeAi/Elsevier YPYW 系</td>
+<td data-label="摘要/图表">英文摘要+要点</td>
+</tr>
+<tr>
+<td data-label="期刊">IEEE 系（CV 方向）</td>
+<td data-label="语言">英</td>
+<td data-label="篇幅惯例">会议 8 页硬</td>
+<td data-label="格式要点">IEEEtran、双栏、引用 [编号] 式</td>
+<td data-label="摘要/图表">图表全部英文化</td>
+</tr>
+<tr>
+<td data-label="期刊">MSSP（PHM 方向）</td>
+<td data-label="语言">英</td>
+<td data-label="篇幅惯例">长文</td>
+<td data-label="格式要点">Elsevier YPYW；数据与代码声明强化</td>
+<td data-label="摘要/图表">高亮 3—5 条</td>
+</tr>
+</tbody>
+</table></div>
+<h5 id="1423-141">14.2.3 格式狙击三动作（与 14.1 匹配度矩阵合并使用）</h5>
+<ol>
+<li><strong>投前</strong>：把 Author Guidelines 的"格式硬约束"清单化（篇幅/图表数/文献格式/字数），
+   超出期刊惯例的部分要么压缩、要么换刊；</li>
+<li><strong>投中</strong>：用官方模板 + 官方投稿系统；首投 YPYW 刊不要过度排版（浪费且易错）；</li>
+<li><strong>录用后</strong>：camera-ready 按终排规范（字体转曲/图分辨率/文献终校），此时才值得花一天排版。</li>
+</ol>
+<h3 id="_29">十五、应付审稿人：返修全流程</h3>
+<blockquote>
+<p>注：本章内部小节 12.x 为旧方案编号，对应本章返修内容。</p>
+<p><strong>执行器</strong>：nature-response（point-by-point 回复信）+ 分卷 C（返修长信手写集）</p>
+</blockquote>
+<h4 id="121">12.1 结果怎么读</h4>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>结果</th>
+<th>姿态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="结果">Minor</td>
+<td data-label="姿态">快、准、全</td>
+</tr>
+<tr>
+<td data-label="结果">Major</td>
+<td data-label="姿态"><strong>机会最大</strong>，当第二篇论文做</td>
+</tr>
+<tr>
+<td data-label="结果">Reject &amp; Resubmit</td>
+<td data-label="姿态">Major 升级版</td>
+</tr>
+<tr>
+<td data-label="结果">Reject</td>
+<td data-label="姿态">冷却 24h 再看，真改再转投</td>
+</tr>
+</tbody>
+</table></div>
+<h4 id="122">12.2 返修项目流</h4>
+<pre><code class="language-mermaid">flowchart LR
+  R[意见邮件] --&gt; A[备份原稿与意见] --&gt; B[拆条编号] --&gt; C[分类动作] --&gt; E[修改稿+逐点回复] --&gt; F[稿与回复一致性检查] --&gt; G[上传返修包]
+</code></pre>
+<blockquote>
+<p><strong>图 7</strong>：7：4：返修是项目管理，不是情绪管理。</p>
+</blockquote>
+<h4 id="123">12.3 逐点回复模板</h4>
+<pre><code class="language-markdown">### Reviewer 1
+**Comment 1.1**（引用原文）
+**Response:** Thank you for... We have ...
+See revised manuscript, Section X, p.Y.
+[不同意则：数据/文献依据 + 为何保留结论]
+</code></pre>
+<p><strong>铁律</strong>：逐点、可定位、先礼后兵、分歧靠数据、回复与稿一致。</p>
+<h4 id="124">12.4 意见类型 → 动作</h4>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>类型</th>
+<th>动作</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="类型">补实验</td>
+<td data-label="动作">尽量补；不能补则定量替代 + Limitations</td>
+</tr>
+<tr>
+<td data-label="类型">过度声称</td>
+<td data-label="动作">收紧结论句</td>
+</tr>
+<tr>
+<td data-label="类型">方法不清</td>
+<td data-label="动作">伪代码/框图/复杂度</td>
+</tr>
+<tr>
+<td data-label="类型">统计</td>
+<td data-label="动作">n、误差、显著性、多重比较</td>
+</tr>
+<tr>
+<td data-label="类型">文献不足</td>
+<td data-label="动作">补对比并改 RW</td>
+</tr>
+<tr>
+<td data-label="类型">理解有误</td>
+<td data-label="动作">引页行澄清，语气尊重</td>
+</tr>
+</tbody>
+</table></div>
+<h4 id="125">12.5 打包</h4>
+<p>标红稿 + 干净稿 + cover letter（3–5 条主要改动）。</p>
+<h4 id="126">12.6 被拒后</h4>
+<p>冷却 → 真改 → 更新 RW 与 cover → 记入个人写作规范。</p>
+<hr />
+<h4 id="157">15.7 审稿人常问问题 + 回复模板（可直接套）</h4>
+<blockquote>
+<p>用法：每条 = <strong>常见原话</strong> + <strong>回复骨架</strong> + <strong>必须附上的证据</strong>。语气：先谢、再证、后落点（修改位置）。</p>
+</blockquote>
+<h5 id="1571-motivation">15.7.1 动机与贡献 Motivation</h5>
+<p><strong>Q1.</strong> “The novelty is limited / this is incremental.”（新颖性不足）</p>
+<pre><code class="language-text">Thank you for this critical comment. We agree that the improvement should
+be justified against strong baselines. We have:
+(1) added a clearer comparison with [Work A/B] in Related Work (Sec. 2);
+(2) reported gains under equal search budgets (Table 3);
+(3) reframed the contribution to threshold optimization rather than a new
+network family (Abstract &amp; Sec. 1).
+</code></pre>
+<p>必须附：对比表、同预算实验。</p>
+<p><strong>Q2.</strong> “The problem statement is not clear.”（问题不清）</p>
+<pre><code class="language-text">We have rewritten the problem statement at the end of Introduction:
+'Given observations up to month t, predict whether an M&gt;=5.0 event occurs
+in t+1...'. We also added a formal definition in Sec. 3.1.
+</code></pre>
+<h5 id="1572-method">15.7.2 方法 Method</h5>
+<p><strong>Q3.</strong> “Why this method? Why not deep learning / GNN / ...?”（为何不用 XX）</p>
+<pre><code class="language-text">We thank the reviewer. Deep models typically require more balanced samples
+than our setting (event months ~20%). For completeness we added a compact
+MLP baseline (Table 4). The proposed method remains preferable when
+interpretability of conditional probability tables is required.
+</code></pre>
+<p><strong>Q4.</strong> “The method is not reproducible.”（不可复现）</p>
+<pre><code class="language-text">We have added:
+- hyper-parameter table (Table 5);
+- time-based data split (Table 6);
+- random seeds and budgets;
+- code and config at [anonymous link / Supplementary].
+</code></pre>
+<h5 id="1573-experiments">15.7.3 实验与统计 Experiments</h5>
+<p><strong>Q5.</strong> “Missing baselines / unfair comparison.”（缺基线/不公平）</p>
+<pre><code class="language-text">We now compare with fixed quantile, random search, and bald eagle search
+under the same candidate evaluation budget (38,400). Results are in Table 3
+and discussed in Sec. 5.2.
+</code></pre>
+<p><strong>Q6.</strong> “Statistical significance? Sample size? Error bars?”（统计）</p>
+<pre><code class="language-text">We repeated experiments with 20 random seeds and report mean ± std.
+A paired test on R-values yields p &lt; 0.05 against the strongest baseline
+(Table 8). We also clarified experimental units (months) in Sec. 5.1.
+</code></pre>
+<p><strong>Q7.</strong> “AUC is lower than baseline.”（某指标不如基线）</p>
+<pre><code class="language-text">We acknowledge AUC is slightly lower than [B]. However, AUC measures ranking,
+while our primary target is event identification under a decision threshold.
+We report R, Recall, Precision, and Brier score (Table 3) and discuss this
+trade-off in Sec. 5.3.
+</code></pre>
+<h5 id="1574-data">15.7.4 数据与泄漏 Data</h5>
+<p><strong>Q8.</strong> “Possible information leakage.”（疑似未来信息）</p>
+<pre><code class="language-text">No future information is used: for month t, features are computed from
+catalogs up to t, and the label is defined for t+1 (Sec. 3.2). Chronological
+split is fixed before model selection; the probability threshold is chosen
+on validation only.
+</code></pre>
+<p>必须附：时间轴示意。</p>
+<p><strong>Q9.</strong> “Catalog completeness / non-uniformity.”（目录完备性）</p>
+<pre><code class="language-text">We have expanded Limitations (Sec. 6) to discuss network densification and
+possible bias in low-magnitude counts. We also avoid causal language and
+frame findings as statistical dependencies.
+</code></pre>
+<h5 id="1575-writing">15.7.5 写作与图表 Writing</h5>
+<p><strong>Q10.</strong> “English is poor / figures are unclear.”</p>
+<pre><code class="language-text">We carefully proofread the manuscript. Figures 1–3 have been redrawn with
+larger fonts and color-blind-friendly colors. Captions are now
+self-contained.
+</code></pre>
+<p><strong>Q11.</strong> “The paper is too long / structure is unclear.”</p>
+<pre><code class="language-text">We restructured Sec. 3 into 'Problem–Indicators–Network–Threshold–Inference',
+and moved proofs to Appendix A. The main text is now within the limit.
+</code></pre>
+<h5 id="1576-over-claim">15.7.6 结论强度 Over-claim</h5>
+<p><strong>Q12.</strong> “Claims are too strong.”（过度声称）</p>
+<pre><code class="language-text">We agree and have softened conclusions: 'demonstrate' → 'suggest';
+we now state that findings apply to the study region and retrospective setup
+and should not be extrapolated to operational forecasting without
+prospective tests.
+</code></pre>
+<h5 id="1577-vs">15.7.7 同意 vs 分歧的通用句式</h5>
+<pre><code class="language-text">We thank the reviewer for this suggestion. 【已改】We have implemented it
+in Sec. X (see page Y).
+</code></pre>
+<pre><code class="language-text">We appreciate the comment. 【保留结论】We respectfully retain the original
+conclusion because [reason + evidence]; however, we have clarified the
+scope and added a discussion of alternative settings (Sec. 6).
+</code></pre>
+<pre><code class="language-text">【需补实验但受限】Due to data restrictions, we cannot include [test];
+instead we provide [analysis/ablation] and a quantitative discussion.
+</code></pre>
+<h5 id="1578">15.7.8 两位审稿人意见冲突</h5>
+<pre><code class="language-text">We thank both reviewers. Reviewer 1 suggests ... while Reviewer 2 suggests ...
+We adopted [choice] because [科学理由]. The alternative is discussed in
+Sec. 6 as future work. We hope this balanced view is acceptable.
+</code></pre>
+<h5 id="1579-cover-letter">15.7.9 给编辑的 Cover Letter（返修版）</h5>
+<pre><code class="language-text">Dear Editor,
+
+We thank you and the reviewers for the constructive comments. We have
+revised the manuscript carefully. Major changes include:
+1) added baselines and equal-budget comparisons;
+2) clarified the time-based split to avoid leakage;
+3) softened conclusions and expanded limitations.
+A point-by-point response is attached.
+
+Sincerely,
+</code></pre>
+<hr />
+<h4 id="1510">15.10 返修长信完整范例（可整体改写后粘贴）</h4>
+<blockquote>
+<p>场景：Major Revision，两位审稿人。下面给出 <strong>Response Letter 骨架全文</strong>（英文为主，可中英对照装订）。</p>
+</blockquote>
+<pre><code class="language-text">Dear Editor,
+
+We sincerely thank you and the reviewers for the constructive comments.
+We have revised the manuscript carefully. Point-by-point responses are
+listed below. Major changes include: (1) additional baselines under equal
+budgets; (2) clarification of the time-based split to avoid information
+leakage; (3) softened claims and expanded limitations.
+
+================================
+Response to Reviewer 1
+================================
+
+R1-1. Comment (quoted):
+&quot;...&quot; 
+
+Response:
+We thank the reviewer. We have ...
+See Sec. 5.2, Table 3, p. 12, lines 3–8.
+If this remains insufficient, we are willing to add further analysis.
+
+R1-2. Comment (quoted):
+&quot;...&quot;
+
+Response:
+We respectfully disagree on this point because ...
+Nevertheless, we have clarified the scope in Sec. 6 (Limitations).
+We hope this addresses the concern.
+
+================================
+Response to Reviewer 2
+================================
+
+R2-1. ...
+
+================================
+List of major revisions
+================================
+1) Added baselines A/B/C and equal-budget protocol (Table 3).
+2) Added random-seed statistics (20 runs) (Table 8).
+3) Expanded catalog completeness discussion (Sec. 6).
+4) English proofread; Figs. 1–3 redrawn.
+
+We declare that this manuscript is not under consideration elsewhere.
+
+Sincerely,
+Corresponding author on behalf of all authors
+</code></pre>
+<p><strong>中文对照写作要点</strong></p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>段</th>
+<th>要做什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="段">开头</td>
+<td data-label="要做什么">感谢 + 3 条 Major 变更摘要</td>
+</tr>
+<tr>
+<td data-label="段">逐条</td>
+<td data-label="要做什么">编号 R1-1 / R2-1，引用原话</td>
+</tr>
+<tr>
+<td data-label="段">回应</td>
+<td data-label="要做什么">已改→页行；不同意→证据+让步句</td>
+</tr>
+<tr>
+<td data-label="段">收尾</td>
+<td data-label="要做什么">声明未一稿多投 + 列主要修改</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>【邪修】话术加成（标注：非学术内容，仅沟通效率）</strong></p>
+<ul>
+<li>【邪修】「<strong>预防性让步</strong>」：即使同意 80%，也写 “We agree and have clarified…” 显得好合作；  </li>
+<li>【邪修】「<strong>数字镇压</strong>」：争议用 Table/行号回复，少用形容词；  </li>
+<li>【邪修】「<strong>编辑向</strong>」：若 R1 与 R2 冲突，单独给编辑一段 “We chose X because …” 节省编辑时间。</li>
+</ul>
+<p><strong>📚 章末练习</strong>（训练用——检查单管验收，练习管练手）</p>
+<ol>
+<li>从 §15.7 挑出最可能问 04 综述的 3 个问题，各预写一段 150 字回复（存 04/submission/返修预案）。</li>
+<li>用分卷 C 的骨架，给 04 综述写返修信开头 200 字（感谢+总体回应+修改总览表）。</li>
+</ol>
+<hr />
+<h2 id="_30">番外篇｜方向化流水线</h2>
+<h3 id="_31">十六、番外 · 地震预测之贝叶斯网络</h3>
+<p>→ 本节已独立成卷：<strong>焚决分卷I-番外·地震贝叶斯网络.md</strong>（含 §16 主体 + 阈值优化/Molchan 工作笔记）。</p>
+<h3 id="_32">番外 · 【方向名】（模板已升级）</h3>
+<blockquote>
+<p><strong>方向番外模板已升级为十节版</strong>，以三个实卷为准复制：分卷 I（地震贝叶斯网络，最完整）、
+分卷 B（CV）、分卷 D（PHM）。十节结构：方向地图 → 选题 → 数据与划分 → 方法骨架 →
+指标与实验 → 写作映射 → 审稿人攻击点 → 工具 → 检查单 → <strong>方向期刊与投稿返修</strong>，
+另加两节主卷 §11之二 的方向特化：<strong>实验与证据管理</strong>、<strong>失败案例库</strong>。
+旧 7 节模板已废弃（缺期刊投稿、证据管理、失败案例三节）。</p>
+</blockquote>
+<h3 id="_33">十七、工具总论</h3>
+<h4 id="141_1">14.1 选用原则（带例子）</h4>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>原则</th>
+<th>反例</th>
+<th>正例</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="原则">官方渠道</td>
+<td data-label="反例">网盘「破解版 Zotero」</td>
+<td data-label="正例"><code>zotero.org</code> 官网安装包</td>
+</tr>
+<tr>
+<td data-label="原则">一阶段一主工具</td>
+<td data-label="反例">同时开 5 个翻译器</td>
+<td data-label="正例">精读用知云，笔记进 Zotero</td>
+</tr>
+<tr>
+<td data-label="原则">产出可迁移</td>
+<td data-label="反例">笔记只存在聊天记录</td>
+<td data-label="正例">Markdown 笔记进库，可被检索</td>
+</tr>
+<tr>
+<td data-label="原则">结论人工负责</td>
+<td data-label="反例">直接粘贴 AI 摘要进论文</td>
+<td data-label="正例">数字、结论强度回原文核对</td>
+</tr>
+</tbody>
+</table></div>
+<h4 id="142_1">14.2 「技能化」：例子对照</h4>
+<p><strong>反例（低效一天）</strong><br />
+打开 PDF → 划词翻译 → 切浏览器搜作者 → 切 Word 乱记 → 周末发现笔记在三个软件里。</p>
+<p><strong>正例（技能化 30 分钟）</strong><br />
+<code>扫读决策单（10min）→ 若留下则</code>精读模板<code>（20min）→ 进 Zotero 打标签 → 当天口述 30 秒给同门</code>。</p>
+<p>可把 SOP 写成 Agent 技能（如 <em>nature-skills</em> 一类科研技能库的思路）：<strong>触发词 → 必备输入 → 步骤 → 产物文件 → 质检项</strong>。<br />
+例如「预投稿模拟」固定产出：三份互盲审稿意见 + 合并后的 Major/Minor 表；「返修」固定产出：逐点回复、cover letter、标红位置表。<br />
+<strong>精髓</strong>：产物能直接进 Overleaf/投稿系统，而不是「聊天里说说而已」。</p>
+<hr />
+<h3 id="_34">十八、工具分册（含真实例子）</h3>
+<h4 id="a_1">A. 查文献</h4>
+<hr />
+<h5 id="a1-connected-papers">A1 Connected Papers</h5>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>栏</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="栏"><strong>是什么</strong></td>
+<td data-label="内容">网页版文献关系图谱：从一篇种子文献展开引用邻居</td>
+</tr>
+<tr>
+<td data-label="栏"><strong>干什么</strong></td>
+<td data-label="内容">5 分钟看清「奠基文 / 同期竞品 / 后续发展」</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>真实例子（地震 BN）</strong><br />
+你手头只有司震等（2026）贝叶斯网络地震概率预测一篇。<br />
+粘贴 DOI 或标题生成图后，你应重点标出：</p>
+<ol>
+<li><strong>奠基簇</strong>：Pearl 图模型教材级文献、BN 结构学习经典文；  </li>
+<li><strong>领域簇</strong>：云南/川滇概率预测、地震活动性指标（b 值、平静）；  </li>
+<li><strong>方法簇</strong>：阈值离散化、群智能优化、Molchan 检验。</li>
+</ol>
+<p><strong>操作步骤</strong></p>
+<ol>
+<li>打开 <code>connectedpapers.com</code> → Build a graph；  </li>
+<li>粘贴：<code>Bayesian Network Probability Forecasting ... Yunnan</code> 或 DOI；  </li>
+<li>看图：<strong>深色节点≈较新</strong>；Prior works / Derivative works 页签；  </li>
+<li>点开 8～12 个节点，把标题丢进 Zotero <code>inbox</code>。</li>
+</ol>
+<p><strong>示例输出（你应记在笔记里的样子）</strong></p>
+<pre><code class="language-markdown">## Connected Papers 侦察（2026-09-28）
+- 种子文：Si et al., BN + 短期强震概率预测
+- 必读：Molchan 检验 1 篇；活动性平静指标 2 篇；BN 离散化 1 篇
+- 缺口线索：多数不优化节点阈值 → 可作为我的贡献点
+</code></pre>
+<p><strong>下载与配置</strong>：纯网页，注册 Google/GitHub 登录即可；无需安装。<br />
+<strong>坑</strong>：图谱是<strong>发现</strong>不是<strong>检索证明</strong>；不要把 Connected Papers 说成「Web of Science 检索」。</p>
+<hr />
+<h5 id="a2-stork">A2 文献鸟（Stork 类推送）</h5>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>栏</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="栏"><strong>是什么</strong></td>
+<td data-label="内容">关键词订阅，定期把新文献发到邮箱</td>
+</tr>
+<tr>
+<td data-label="栏"><strong>干什么</strong></td>
+<td data-label="内容">替你盯前沿，避免每周手动搜</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>真实例子</strong><br />
+订阅 4 组关键词（地震 BN 方向）：</p>
+<pre><code class="language-text">&quot;Bayesian network&quot; AND earthquake
+seismicity &quot;probability forecast&quot;
+&quot;intensity&quot; AND &quot;surveillance video&quot;
+&quot;Molchan&quot; earthquake prediction
+</code></pre>
+<p><strong>操作步骤</strong></p>
+<ol>
+<li>官网注册邮箱；  </li>
+<li>New Alert → 粘贴上表关键词 → 频率选 <strong>Weekly</strong>；  </li>
+<li>邮箱建文件夹 <code>文献鸟</code>，规则自动归档；  </li>
+<li>每周一早会前 15 分钟：<strong>只做淘汰</strong>（进 inbox / 忽略），不精读。</li>
+</ol>
+<p><strong>示例：一封推送如何处理</strong></p>
+<pre><code class="language-text">邮件：Stork Alert: 3 new papers for &quot;Bayesian network&quot; AND earthquake
+→ 3 篇里选 1 篇标题含 monthly forecast 的
+→ Zotero Connector 保存 PDF
+→ 标签：inbox / 方法 / 地震预测
+→ 另外 2 篇：标题相关则加 TODO，否则不进库
+</code></pre>
+<p><strong>下载与配置</strong>：网页订阅即可；配合 <strong>Google Scholar Alerts</strong> 双保险。<br />
+<strong>坑</strong>：推送频率过高会变成焦虑源；<strong>宁少勿滥</strong>。</p>
+<hr />
+<h5 id="a3-google-scholar">A3 Google Scholar</h5>
+<p><strong>真实例子：查「视频地震烈度」近三年</strong></p>
+<ol>
+<li>搜索：<code>seismic intensity video surveillance</code>  </li>
+<li>左侧 <strong>Since 2023</strong> → Sort by date 混用 Sort by relevance；  </li>
+<li>对一篇高相关文点 <strong>Cited by 42</strong> → 找「用了同一数据集」的后续；  </li>
+<li><strong>Create alert</strong> → 关键词 <code>monocular camera ground motion</code>。</li>
+</ol>
+<p><strong>示例：你应保存的线索</strong></p>
+<pre><code class="language-text">Title: ...
+Cited by: 42
+Why: 同一永清/类似城市监控场景，可作对比方法
+Cite as / BibTeX → 粘贴进 Zotero
+</code></pre>
+<p><strong>获取</strong>：<code>scholar.google.com</code>；用学校邮箱登录便于全文链接。<br />
+<strong>坑</strong>：引用数含自引；分区以 EasyScholar/官方表为准。</p>
+<hr />
+<h5 id="a4-web-of-science">A4 Web of Science</h5>
+<p><strong>真实例子：为毕业材料做「检索证明」前的自查</strong></p>
+<ol>
+<li>机构入口登录 WoS；  </li>
+<li>检索式示例：<code>TS=(Bayesian network AND earthquake*)</code>；  </li>
+<li>精炼：Document Type=Article；时间=2019-2026；  </li>
+<li><strong>Export → Full record and cited references</strong>（纯文本）；  </li>
+<li>把导出文件名记为 <code>wos_export_20260928.txt</code>，与图书馆证明编号对照。</li>
+</ol>
+<p><strong>示例检索式（可复制）</strong></p>
+<pre><code class="language-text">TS=(&quot;Bayesian network&quot; AND (earthquake OR seismicity))
+AND PY=(2019-2026)
+</code></pre>
+<p><strong>获取</strong>：学校图书馆 → Web of Science；毕业认定常要<strong>图书馆开具证明</strong>。<br />
+<strong>坑</strong>：个人版很贵；别用不明代理。</p>
+<hr />
+<h5 id="a5-easyscholar">A5 EasyScholar</h5>
+<p><strong>真实例子</strong><br />
+你在 Google Scholar 列表里看到某刊名，侧栏显示：</p>
+<pre><code class="language-text">JCR: Q2    中科院: 2 区    预警: 无
+</code></pre>
+<p>若学校文件写「中科院二区及以上」，则该刊进入候选；若显示「预警」，直接淘汰。</p>
+<p><strong>获取</strong>：Edge/Chrome 商店搜索 <strong>EasyScholar</strong> → 添加扩展。<br />
+<strong>坑</strong>：与最新官方分区偶有延迟；<strong>以学校认定表为准</strong>。</p>
+<hr />
+<h5 id="a6">A6 知网 / 万方</h5>
+<p><strong>真实例子：三小时摸清中文语境</strong></p>
+<ol>
+<li>知网主题：<code>贝叶斯网络 地震 预测</code>；  </li>
+<li>选 <strong>综述</strong> 与 <strong>博硕论文</strong>；  </li>
+<li>读两篇硕论的「1.3 国内外研究现状」画时间线；  </li>
+<li>把国内常用指标名（频次、平静、b 值）与英文术语对照表写进笔记。</li>
+</ol>
+<p><strong>示例术语对照</strong></p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>中文</th>
+<th>English</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="中文">地震活动平静</td>
+<td data-label="English">seismic quiescence</td>
+</tr>
+<tr>
+<td data-label="中文">概率预测</td>
+<td data-label="English">probabilistic forecasting</td>
+</tr>
+<tr>
+<td data-label="中文">烈度</td>
+<td data-label="English">intensity</td>
+</tr>
+<tr>
+<td data-label="中文">条件概率表</td>
+<td data-label="English">conditional probability table (CPT)</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>获取</strong>：机构 IP / 学校图书馆；导出题录（EndNote/RefWorks）再进 Zotero。<br />
+<strong>坑</strong>：中文核心名录常更新，认<strong>最新版</strong>。</p>
+<hr />
+<h5 id="a7-elicit-paper-digest">A7 Elicit / Paper Digest</h5>
+<p><strong>真实例子：扫读 20 篇候选</strong></p>
+<ol>
+<li>Paper Digest 对每篇 PDF 生成 5 行摘要；  </li>
+<li>用表格记录「有无对比实验 / 有无 Molchan / 数据是否公开」；  </li>
+<li>只有 5 篇进入精读；  </li>
+<li>Elicit 问：「该文如何划分 train/test？是否避免未来信息？」——<strong>答案必须回原文页码核对</strong>。</li>
+</ol>
+<p><strong>示例筛选表</strong></p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>篇</th>
+<th>有 Molchan</th>
+<th>有公开数据</th>
+<th>时间划分清晰</th>
+<th>结论</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="篇">P1</td>
+<td data-label="有 Molchan">✓</td>
+<td data-label="有公开数据">×</td>
+<td data-label="时间划分清晰">✓</td>
+<td data-label="结论">精读</td>
+</tr>
+<tr>
+<td data-label="篇">P2</td>
+<td data-label="有 Molchan">×</td>
+<td data-label="有公开数据">✓</td>
+<td data-label="时间划分清晰">?</td>
+<td data-label="结论">通读</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>坑</strong>：AI 摘要可能错数字；<strong>禁止直接进正文</strong>。</p>
+<hr />
+<h4 id="b_1">B. 读文献</h4>
+<hr />
+<h5 id="b1">B1 知云文献翻译 / 小绿鲸</h5>
+<p><strong>真实例子：精读一篇 20 页方法文</strong></p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>步骤</th>
+<th>动作</th>
+<th>产出</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="步骤">1</td>
+<td data-label="动作">左 PDF 右译文对照读 Method</td>
+<td data-label="产出">画节点/指标表草稿</td>
+</tr>
+<tr>
+<td data-label="步骤">2</td>
+<td data-label="动作">对公式划词，核对符号</td>
+<td data-label="产出">符号表一行</td>
+</tr>
+<tr>
+<td data-label="步骤">3</td>
+<td data-label="动作">对结果段落标注数字</td>
+<td data-label="产出">主结果抄进笔记</td>
+</tr>
+<tr>
+<td data-label="步骤">4</td>
+<td data-label="动作">关掉翻译，用中文复述</td>
+<td data-label="产出">30 秒口述</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>示例：笔记里应出现的「方法一句话」</strong></p>
+<blockquote>
+<p>在地震学先验网络下，把 6 个频次/时间间隔节点阈值参数化为分位点，用策略梯度按验证集 R 值搜索。</p>
+</blockquote>
+<p><strong>下载</strong>：官网下载 Windows/macOS 客户端 → 注册登录 → 浏览器/PDF 打开论文。<br />
+<strong>坑</strong>：涉密/未公开数据勿上传第三方；术语以英文原文为准。</p>
+<hr />
+<h5 id="b2">B2 微信读书</h5>
+<p><strong>真实例子</strong>：通勤 40 分钟<br />
+导入某篇<strong>综述 PDF</strong> → 只做标题/摘要/结论勾画 → 会后把 3 个 idea 写进 Zotero 笔记。<br />
+<strong>获取</strong>：应用商店。<br />
+<strong>坑</strong>：复杂公式与矢量图仍回桌面端。</p>
+<hr />
+<h4 id="c">C. 管理文献</h4>
+<hr />
+<h5 id="c1-zotero">C1 Zotero（重点给完整例子）</h5>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>栏</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="栏"><strong>是什么</strong></td>
+<td data-label="内容">开源文献管理器</td>
+</tr>
+<tr>
+<td data-label="栏"><strong>干什么</strong></td>
+<td data-label="内容">抓取、分类、笔记、一键引用</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>真实例子：一篇文献的完整生命周期</strong></p>
+<ol>
+<li>Scholar 打开论文 → 点浏览器 <strong>Zotero Connector</strong> → 存到 <code>项目-地震BN/inbox</code>；  </li>
+<li>打开客户端 → 标签：<code>core</code> <code>method</code> <code>threshold</code>；  </li>
+<li>按精读模板写笔记（见第七章）；  </li>
+<li>写论文时在 Word/Overleaf 插入引用 → 自动变成 <code>(Mi et al., 2026)</code> 与文末条目。</li>
+</ol>
+<p><strong>示例：库结构</strong></p>
+<pre><code class="language-text">项目-地震BN/
+├── inbox/
+├── core/          # 必引
+├── baseline/      # 对比方法
+├── data-cat/      # 目录与数据说明
+└── writing/       # 已写进正文
+</code></pre>
+<p><strong>下载与配置（逐步）</strong></p>
+<ol>
+<li>打开 <code>zotero.org/download</code> → 下载 Zotero 7（或当前稳定版）安装；  </li>
+<li>同页下载 <strong>Zotero Connector</strong> 浏览器扩展；  </li>
+<li>注册 Zotero 账号 → 客户端 <code>编辑→设置→同步</code> 登录；  </li>
+<li><code>编辑→设置→引用→获取样式</code> → 搜目标期刊（如 <code>Elsevier - Earth and Planetary Science Letters</code> 或国标 GB/T 7714）；  </li>
+<li>Word：安装 Zotero 工具条；Overleaf：用 BibTeX 导出或 <code>Better BibTeX</code> 插件。</li>
+</ol>
+<p><strong>高效用法</strong></p>
+<ul>
+<li>快捷键：<code>Ctrl+Shift+M</code> 新笔记；  </li>
+<li>搜索框 <code>tag:threshold</code> 过滤；  </li>
+<li>重复条目：<code>工具→重复项</code> 合并。  </li>
+</ul>
+<p><strong>坑</strong>：手动改 Word 引用会乱；<strong>永远用 Zotero 改</strong>。</p>
+<p><strong>示例：Zotero 笔记开头（真实可复制）</strong></p>
+<pre><code class="language-markdown"># 问题篇
+
+## 十九、常见问题汇总（FAQ）
+
+### 查文献
+
+| 问题 | 对策 |
+|------|------|
+| 不知道关键词 | 从中文综述与英文综述各抓 10 个术语；用 Connected Papers 扩展 |
+| 太多读不完 | 扫读淘汰制：只保留「方法可比 / 证据强 / 近三年」 |
+| 漏了奠基文 | 看高被引 + 教科书/手册引用；问导师组会名单 |
+
+### 读与管
+
+| 问题 | 对策 |
+|------|------|
+| 读完就忘 | 强制笔记模板；周会口述 3 篇 |
+| PDF 找不到 | Zotero 统一入口；命名 `年_第一作者_关键词` |
+| 引用格式乱 | 文献库管引用，不在 Word 手打 |
+
+### 写
+
+| 问题 | 对策 |
+|------|------|
+| 引言像综述 | 只写与**你的缺口**相关的 3～5 条线 |
+| 方法看不懂 | 老板/同学 15 分钟讲不清就要改结构 |
+| 英文痛苦 | 先写中文提纲句，再成英文；最后集中润色 |
+
+### 改与投
+
+| 问题 | 对策 |
+|------|------|
+| 不知道写完没有 | 用第十章模拟审稿六问 |
+| 投了很快被拒 | 读拒信里的范围问题；改契合度再投 |
+| 图被说丑 | 先改信息层次（大图讲故事），再改配色 |
+
+### 返修
+
+| 问题 | 对策 |
+|------|------|
+| 意见看不懂 | 按条转述成自己的话；同组互审 |
+| 两条审稿人冲突 | 分别礼貌回应；给编辑一句话说明取舍 |
+| 要补的实验太多 | 排优先级：结论相关的必须补；其余进 Limitations+讨论 |
+| 被拒后怎么办 | 24h 冷却 → 真改 → 转投并更新 cover letter |
+
+### 地震预测 · BN 番外向
+
+| 问题 | 对策 |
+|------|------|
+| 被问「能预报几次地震」 | 强调概率预测与检验（Molchan/BS），不做确定性口吻 |
+| 阈值玄学 | 参数化+公平搜索预算+对比方法 |
+| 未来信息泄漏质疑 | 附时间轴与特征截止说明 |
+| 中文目录可信度 | 写清来源、时间跨度、完备性讨论 |
+
+---
+
+## 二十、检查单与模板（可打印）
+
+### 17.1 流水线周节奏
+
+| 日 | 动作 |
+|----|------|
+| 一 | 处理订阅，入库 5–10 篇 |
+| 二 | 精读 1 篇 Paper Card |
+| 三 | 写作 ≥500 词 |
+| 四 | 写作/作图 |
+| 五 | 改稿或返修 |
+| 日 | 回顾：流水线卡在哪一段 |
+
+### 17.2 投稿前 20 条
+
+1. 贡献列表 ≤3 且可验证  
+2. 摘要含关键数字  
+3. 图注独立可读  
+4. 符号表一致  
+5. 无未来信息泄漏  
+6. 时间顺序数据划分  
+7. 基线公平  
+8. 消融完整  
+9. 统计规范（n/误差/显著性）  
+10. Limitations 真实  
+11. 参考文献已校验  
+12. 无自我抄袭/重复发表  
+13. 作者与单位确认  
+14. 基金与利益冲突  
+15. 数据可用性  
+16. 代码可复现说明  
+17. 期刊模板与字数  
+18. Cover Letter 定制  
+19. 推荐/排除审稿人  
+20. 合作者终审通过  
+
+### 17.3 返修前 10 条
+
+1. 每条意见已编号  
+2. 每条有 Response  
+3. 修改有页/行定位  
+4. 新实验进正文/附录  
+5. 结论边界已核对  
+6. 标红稿+干净稿  
+7. 回复与稿一致  
+8. 语气专业  
+9. 冲突意见已说明取舍  
+10. Cover letter 列 3–5 条改动  
+
+### 17.4 通用邮件句式
+
+```text
+We thank the reviewer for the insightful comments.
+We have revised the manuscript accordingly. Point-by-point responses are below.
+</code></pre>
+<pre><code class="language-text">We respectfully retain the original conclusion because ...
+Nevertheless, we have clarified the scope in the revised Discussion.
+</code></pre>
+<hr />
+<hr />
+<h2 id="_35">附录</h2>
+<h3 id="a-abbreviations">附录 A　缩略语表（Abbreviations）</h3>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>缩写</th>
+<th>英文</th>
+<th>中文</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="缩写">OA</td>
+<td data-label="英文">Open Access</td>
+<td data-label="中文">开放获取</td>
+</tr>
+<tr>
+<td data-label="缩写">APC</td>
+<td data-label="英文">Article Processing Charge</td>
+<td data-label="中文">文章处理费</td>
+</tr>
+<tr>
+<td data-label="缩写">IF</td>
+<td data-label="英文">Impact Factor</td>
+<td data-label="中文">影响因子</td>
+</tr>
+<tr>
+<td data-label="缩写">JCR</td>
+<td data-label="英文">Journal Citation Reports</td>
+<td data-label="中文">期刊引证报告</td>
+</tr>
+<tr>
+<td data-label="缩写">CAS</td>
+<td data-label="英文">Chinese Academy of Sciences</td>
+<td data-label="中文">中科院（分区）</td>
+</tr>
+<tr>
+<td data-label="缩写">SCI/SCIE</td>
+<td data-label="英文">Science Citation Index (Expanded)</td>
+<td data-label="中文">科学引文索引（扩展）</td>
+</tr>
+<tr>
+<td data-label="缩写">EI</td>
+<td data-label="英文">Engineering Index</td>
+<td data-label="中文">工程索引</td>
+</tr>
+<tr>
+<td data-label="缩写">CCF</td>
+<td data-label="英文">China Computer Federation</td>
+<td data-label="中文">中国计算机学会</td>
+</tr>
+<tr>
+<td data-label="缩写">DOI</td>
+<td data-label="英文">Digital Object Identifier</td>
+<td data-label="中文">数字对象标识符</td>
+</tr>
+<tr>
+<td data-label="缩写">ORCID</td>
+<td data-label="英文">Open Researcher and Contributor ID</td>
+<td data-label="中文">研究者唯一身份</td>
+</tr>
+<tr>
+<td data-label="缩写">CPT</td>
+<td data-label="英文">Conditional Probability Table</td>
+<td data-label="中文">条件概率表</td>
+</tr>
+<tr>
+<td data-label="缩写">BN</td>
+<td data-label="英文">Bayesian Network</td>
+<td data-label="中文">贝叶斯网络</td>
+</tr>
+<tr>
+<td data-label="缩写">IMRaD</td>
+<td data-label="英文">Introduction, Methods, Results, Discussion</td>
+<td data-label="中文">论文经典结构</td>
+</tr>
+<tr>
+<td data-label="缩写">G1/G2/G3</td>
+<td data-label="英文">Quality Gates</td>
+<td data-label="中文">问题 / 证据 / 出口门禁</td>
+</tr>
+<tr>
+<td data-label="缩写">TPR / FPR</td>
+<td data-label="英文">True / False Positive Rate</td>
+<td data-label="中文">真 / 假正率</td>
+</tr>
+<tr>
+<td data-label="缩写">AUC</td>
+<td data-label="英文">Area Under Curve (ROC)</td>
+<td data-label="中文">ROC 曲线下面积</td>
+</tr>
+<tr>
+<td data-label="缩写">SD</td>
+<td data-label="英文">Standard Deviation</td>
+<td data-label="中文">标准差</td>
+</tr>
+<tr>
+<td data-label="缩写">CRediT</td>
+<td data-label="英文">Contributor Roles Taxonomy</td>
+<td data-label="中文">作者贡献分类</td>
+</tr>
+<tr>
+<td data-label="缩写">CC-BY</td>
+<td data-label="英文">Creative Commons Attribution</td>
+<td data-label="中文">知识共享-署名许可</td>
+</tr>
+<tr>
+<td data-label="缩写">Preprint</td>
+<td data-label="英文">—</td>
+<td data-label="中文">预印本</td>
+</tr>
+<tr>
+<td data-label="缩写">SOP</td>
+<td data-label="英文">Standard Operating Procedure</td>
+<td data-label="中文">标准作业程序</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="_36"></h2>
+<h2 id="b_2">附录 B　一页纸速查（可打印）</h2>
+<p><strong>投前</strong>：G1 问题可检验？G2 证据闭环？G3 模拟审稿 Major≤2？预警名单？APC？范围？
+<strong>写序</strong>：图 → 方法 → 实验 → 引言 → 摘要 → 标题
+<strong>返修</strong>：逐点编号 → 先谢后证 → 页行定位 → 标红 + 干净稿
+<strong>红线</strong>：一稿多投 / 造假 / 掠夺性期刊 / 泄密
+<strong>门禁口诀</strong>：说不清问题不写，做不出证据不改，经不起模拟不投</p>
+<p>→ 继续卷：<a href="/learn/fenjue-index.html">索引卷</a> · A · C · E · F · G · H</p>
+<h3 id="_37">收束</h3>
+<blockquote>
+<p><strong>上篇</strong>让你不会连「期刊」都说错；<br />
+<strong>下篇</strong>把「查—读—管—写—改—投—审」做成工程；<br />
+<strong>番外篇</strong>证明流水线可以长在具体方向上（地震预测 · 贝叶斯网络只是第一篇）；<br />
+<strong>工具篇</strong>与<strong>问题篇</strong>保证你半年后回来仍能照着做。  </p>
+</blockquote>
+<p>流水线会升级，范式不会变：<strong>证据链、检查单、可追溯、可验证的返修。</strong></p>
+<hr />
+<p><em>焚决 · 总纲教材（知识 + 通用流水线 + 方向番外 + 工具篇 + FAQ）。</em>
+<em>可续写番外：CV 分割、NLP、地质统计、软测量……骨架与检查单可直接复用。</em></p></div>
+    </article>
+
+    <nav class="learn-pager" aria-label="章节导航"><a href="/learn/fenjue-index.html"><span class="lp-dir">← 上一篇 · 科研与论文方法</span><span class="lp-title">理工科发论文全流程 · 索引卷</span></a></nav>
+
+    <section class="note-comments" aria-label="讨论与纠错">
+      <h2>💬 讨论与纠错</h2>
+      <p class="note-comments-hint">发现错误、有补充？评论区由 GitHub Discussions 驱动。
+        打不开就<a href="https://github.com/sdh0219/susu-tools/discussions" target="_blank" rel="noopener">直接去仓库讨论 →</a></p>
+      <div id="comments"></div>
+    </section>
+  </div></section>
+  </main>
+
+  <footer class="footer"><div class="container"><p>© 2026 Susu · 所有工具永久免费 · ＼(^o^)／</p></div></footer>
+
+  <script src="/assets/js/main.js"></script>
+  <script defer src="/assets/js/starfield.js"></script>
+  <script defer src="/assets/js/anime-ui.js"></script>
+  <script defer src="/assets/js/extras.js"></script>
+  <script defer src="/assets/js/comments.js"></script>
+  <script defer src="/assets/js/reader-ux.js"></script>
+  <link rel="stylesheet" href="/assets/vendor/katex/katex.min.css">
+  <script defer src="/assets/vendor/katex/katex.min.js"></script>
+  <script defer src="/assets/vendor/katex/auto-render.min.js"></script>
+  <script>document.addEventListener("DOMContentLoaded", function () {try { renderMathInElement(document.querySelector(".essay-body"), {delimiters: [{ left: "$$", right: "$$", display: true }, { left: "$", right: "$", display: false }]}); } catch (e) {}});</script>
+</body>
+</html>

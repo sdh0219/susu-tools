@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>论文写作与学术道德笔记 - 学习中心 - Susu</title>
+  <meta name="description" content="AI 路线与科研方法 · 科研与论文方法：理工科论文结构、文献引用规范与学术不端红线梳理。">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="论文写作与学术道德笔记 - Susu 学习中心">
+  <meta property="og:url" content="https://susu-2x9.pages.dev/learn/research-writing-ethics.html">
+  <meta property="og:image" content="https://susu-2x9.pages.dev/assets/img/og-cover.jpg">
+  <meta property="og:description" content="AI 路线与科研方法 · 科研与论文方法：理工科论文结构、文献引用规范与学术不端红线梳理。">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://susu-2x9.pages.dev/learn/research-writing-ethics.html">
+  <link rel="alternate" type="application/rss+xml" title="工具随笔 RSS" href="https://susu-2x9.pages.dev/rss.xml">
+  <link rel="stylesheet" href="/assets/css/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌸</text></svg>">
+  <script>(function(){document.documentElement.className+=' js';try{var t=localStorage.getItem('susu-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}})();</script>
+  <style>
+    .note-toc { background: var(--bg-secondary); border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 18px 22px; margin: 20px 0 26px; }
+    .note-toc-title { font-size: .95rem; font-weight: 600; color: var(--text-primary); margin-bottom: 10px; }
+    .note-toc ul { list-style: none; margin: 0; padding: 0; }
+    .note-toc ul ul { padding-left: 1.3em; margin-top: 4px; }
+    .note-toc li { margin-bottom: 5px; font-size: .92rem; }
+    .note-toc a { color: var(--text-secondary); }
+    .note-toc a:hover { color: var(--accent-purple); }
+    .note-toc .toc-l1 > a { color: var(--text-primary); font-weight: 600; }
+    .essay-body { overflow-wrap: anywhere; }
+    .essay-body h2 { margin: 30px 0 14px; padding-bottom: 8px; border-bottom: 1px solid var(--border-color); }
+    .essay-body h3 { margin: 24px 0 10px; }
+    .essay-body h4 { margin: 18px 0 8px; }
+    .essay-body ul, .essay-body ol { margin: 0 0 14px 1.6em; }
+    .essay-body li { margin-bottom: 6px; color: var(--text-soft); font-size: .95rem; line-height: 1.85; }
+    .essay-body a { color: var(--accent-blue); }
+    .essay-body a:hover { text-decoration: underline; }
+    .essay-body strong { color: var(--text-primary); }
+    .essay-body blockquote { margin: 0 0 16px; padding: 10px 16px; border-left: 3px solid var(--accent-purple); background: var(--bg-secondary); border-radius: 0 8px 8px 0; color: var(--text-secondary); }
+    .essay-body blockquote p { font-size: .92rem; margin-bottom: 6px; }
+    .essay-body hr { border: 0; border-top: 1px solid var(--border-color); margin: 26px 0; }
+    .essay-body code { font-family: Consolas, 'JetBrains Mono', Menlo, monospace; font-size: .88em; background: var(--bg-secondary); border: 1px solid var(--border-color); border-radius: 6px; padding: 1px 6px; color: var(--accent-orange); }
+    .essay-body pre { background: #10131a; border: 1px solid var(--border-color); border-radius: 10px; padding: 16px 18px; overflow-x: auto; margin: 0 0 16px; line-height: 1.6; }
+    .essay-body pre code { background: none; border: 0; padding: 0; color: #d7dce5; font-size: .88rem; }
+    .essay-body .math-block { background: var(--bg-secondary); border: 1px solid var(--border-color); border-radius: 10px; padding: 14px 18px; margin: 0 0 16px; overflow-x: auto; text-align: center; font-family: 'Cambria Math', 'STIX Two Math', 'Times New Roman', serif; font-size: 1rem; color: var(--text-primary); }
+    .essay-body table { display: table; min-width: 100%; border-collapse: collapse; margin: 0; font-size: .9rem; }
+    .essay-body .table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 0 0 16px; border-radius: 10px; }
+    .essay-body .table-scroll table { margin: 0; }
+    .essay-body th, .essay-body td { overflow-wrap: anywhere; border: 1px solid var(--border-color); padding: 8px 12px; text-align: left; vertical-align: top; }
+    .essay-body th { background: var(--bg-secondary); color: var(--text-primary); font-weight: 600; }
+    .essay-body tbody tr:nth-child(even) { background: rgba(128, 128, 128, 0.06); }
+    .katex-mathml { position: absolute; clip: rect(1px, 1px, 1px, 1px); width: 1px; height: 1px; overflow: hidden; }
+    .learn-pager { display: flex; justify-content: space-between; gap: 14px; margin-top: 28px; flex-wrap: wrap; }
+    .learn-pager a { flex: 1 1 220px; padding: 14px 18px; background: var(--bg-card); border: 1px solid var(--border-color); border-radius: var(--radius-md); text-decoration: none; transition: var(--transition); }
+    .learn-pager a:hover { border-color: var(--accent-purple); transform: translateY(-2px); }
+    .learn-pager .lp-dir { display: block; font-size: .78rem; color: var(--text-muted); margin-bottom: 4px; }
+    .learn-pager .lp-title { display: block; font-size: .95rem; font-weight: 600; color: var(--text-primary); }
+    @media (max-width: 768px) {
+      .essay-body .table-scroll { overflow: visible; }
+      .essay-body table { display: block; min-width: 0; font-size: .85rem; }
+      .essay-body thead { display: none; }
+      .essay-body tbody, .essay-body tr, .essay-body td { display: block; }
+      .essay-body tr { border: 1px solid var(--border-color); border-radius: 10px; margin: 0 0 12px; padding: 4px 0; background: var(--bg-secondary); }
+      .essay-body td { border: 0; padding: 6px 12px; }
+      .essay-body td[data-label]::before { content: attr(data-label); display: block; color: var(--text-muted); font-size: .75rem; font-weight: 600; margin-bottom: 2px; }
+      .essay-body td:first-child { font-weight: 600; color: var(--text-primary); font-size: .92rem; }
+      .essay-body td:first-child::before { display: none; }
+      .essay-body pre { white-space: pre-wrap; word-break: break-word; }
+      .essay-body table code { white-space: normal; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主内容</a>
+  <nav class="nav" id="nav"><div class="container">
+    <a href="/index.html" class="nav-logo">Susu</a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="/index.html">首页</a></li>
+      <li><a href="/works.html">作品</a></li>
+      <li><a href="/study.html" class="active" aria-current="page">学习</a></li>
+      <li><a href="/tools.html">工具</a></li>
+      <li><a href="/gallery.html">画廊</a></li>
+      <li><a href="/blog.html">随笔</a></li>
+      <li><a href="/contribute.html">社区</a></li>
+    </ul>
+    <div class="nav-right">
+      <a class="qr-btn" href="/qr.html" title="扫码打开" aria-label="扫码打开">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><path d="M14 14h3v3h-3zM20 14v2M20 19v1M17 20h.01"/></svg>
+      </a>
+      <button class="theme-toggle" id="themeToggle" aria-label="切换主题" title="切换主题">☀️</button>
+      <button class="nav-toggle" id="navToggle" type="button" aria-label="打开菜单" aria-expanded="false" aria-controls="navLinks"><span></span><span></span><span></span></button>
+    </div>
+  </div></nav>
+
+  <main id="main">
+  <section class="blog-hero"><div class="container"><div class="section-header">
+    <div class="section-tag">科研与论文方法</div>
+    <h1 class="section-title">论文写作与学术道德笔记</h1>
+    <p class="section-desc">AI 路线与科研方法 · <a href="/learn/research-writing-ethics.md">下载 Markdown</a> · <a href="/learn/track.html?t=ai-research">← 返回专题目录</a> · <a href="/study.html">学习中心</a></p>
+  </div></div></section>
+
+  <section class="essays"><div class="container">
+    <article class="essay note-page">
+      <div class="essay-head">
+        <span class="essay-num" aria-hidden="true">📖</span>
+        <div class="essay-title-wrap"><h2>论文写作与学术道德笔记</h2>
+        <div class="essay-meta"><span>课程笔记</span><span>阅读约 13 分钟</span></div></div>
+      </div>
+      <nav class="note-toc" aria-label="本页目录"><div class="note-toc-title" aria-hidden="true">📑 本页目录</div><ul><li><a href="#_2">目录</a></li><li><a href="#_3">一、科技论文总览</a><ul><li><a href="#11">1.1 科技论文的分类</a></li><li><a href="#12">1.2 科技论文的特点</a></li><li><a href="#13">1.3 文献的层次</a></li><li><a href="#14">1.4 信息检索</a></li><li><a href="#15">1.5 加强学术道德规范的意义</a></li></ul></li><li><a href="#_7">二、科技论文的结构与著录格式</a><ul><li><a href="#21">2.1 科技论文的结构</a></li><li><a href="#22">2.2 选题的特点</a></li><li><a href="#23">2.3 参考文献著录格式</a></li><li><a href="#24">2.4 单位的书写</a></li></ul></li><li><a href="#_8">三、科技论文写作的基本要求</a></li><li><a href="#_9">四、学术道德规范的内容</a><ul><li><a href="#41">4.1 坚持以社会主义核心价值观为引领</a></li><li><a href="#42">4.2 弘扬科学精神</a></li><li><a href="#43">4.3 遵守职业道德，维护学术信誉</a></li><li><a href="#44">4.4 自尊自律，塑造人格风范</a></li><li><a href="#45">4.5 其他要求</a></li></ul></li><li><a href="#_10">五、学术道德规范的特征、准则与不端行为</a><ul><li><a href="#51">5.1 特征与基本准则</a></li><li><a href="#52">5.2 学术不端的主要行为</a></li></ul></li><li><a href="#_19">六、学术不端的成因与治理</a><ul><li><a href="#61">6.1 技术不端的原因</a></li><li><a href="#62">6.2 学术道德规范建设的途径</a></li></ul></li><li><a href="#_20">附录：还原度说明</a></li><li><a href="#_21">附录：原稿页码对照</a></li></ul></nav>
+      <div class="essay-body"><hr />
+<p>title: 论文写作与学术道德
+subtitle: 课堂笔记整理（手写稿 5 页 → 电子版）
+source: 2026-11-10 扫描件 第 1–5 页
+tags: [科技论文写作, 学术道德, 学术规范]</p>
+<hr />
+<h2 id="_1">论文写作与学术道德</h2>
+<blockquote>
+<p><strong>整理说明</strong>：本文按手写笔记的原有顺序与结构整理，保留原稿的术语、序号和分类方式，仅把口语化的连接词理顺；分类关系用 Mermaid 思维导图重绘，著录格式等成组信息改为表格。原稿中个别潦草字迹按上下文补足，语义未作改动。</p>
+</blockquote>
+<h3 id="_2">目录</h3>
+<ul>
+<li><a href="#一科技论文总览">一、科技论文总览</a></li>
+<li><a href="#二科技论文的结构与著录格式">二、科技论文的结构与著录格式</a></li>
+<li><a href="#三科技论文写作的基本要求">三、科技论文写作的基本要求</a></li>
+<li><a href="#四学术道德规范的内容">四、学术道德规范的内容</a></li>
+<li><a href="#五学术道德规范的特征准则与不端行为">五、学术道德规范的特征、准则与不端行为</a></li>
+<li><a href="#六学术不端的成因与治理">六、学术不端的成因与治理</a></li>
+</ul>
+<hr />
+<h3 id="_3">一、科技论文总览</h3>
+<h4 id="11">1.1 科技论文的分类</h4>
+<pre><code class="language-mermaid">mindmap
+  root((科技论文))
+    科学技术报告
+    学位论文
+    学术论文
+</code></pre>
+<p>三类文体各自的<strong>体裁</strong>要求不同，写作时的读者对象、篇幅和评价标准也随之不同。</p>
+<h4 id="12">1.2 科技论文的特点</h4>
+<ul>
+<li><strong>学术性</strong></li>
+<li><strong>科学性</strong></li>
+<li><strong>创新性</strong></li>
+<li><strong>理论性</strong></li>
+</ul>
+<h4 id="13">1.3 文献的层次</h4>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>层次</th>
+<th>内容举例</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="层次"><strong>零次文献</strong></td>
+<td data-label="内容举例">书信、手稿、笔记、会议记录、实验记录、原始数据</td>
+</tr>
+<tr>
+<td data-label="层次"><strong>一次文献</strong></td>
+<td data-label="内容举例">大部分是期刊上发表的论文，以及在科技会议上发表的论文等</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p>层次越靠前，越接近研究现场本身，未经加工；层次越往后，经过的整理与转述越多。</p>
+</blockquote>
+<h4 id="14">1.4 信息检索</h4>
+<p><strong>信息检索的类型分为：文献检索、数据检索和事实检索。</strong></p>
+<h5 id="_4">检索的分类方式</h5>
+<pre><code class="language-mermaid">mindmap
+  root((文献检索))
+    检索类型
+      印刷型检索
+      机读型检索
+      声像型检索
+    检索结果的形式
+      书目检索
+      全文检索
+      引文检索
+    检索途径
+      著者途径
+      题名途径
+      分类途径
+      主题途径
+      引文途径
+      序号途径
+      代码途径
+      专门项目途径
+</code></pre>
+<p>其中「检索类型」按<strong>文献载体形式</strong>划分，「检索结果的形式」按<strong>检出结果的性质</strong>划分。</p>
+<h5 id="_5">检索途径一览</h5>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th style="text-align: center;">序号</th>
+<th>途径</th>
+<th style="text-align: center;">序号</th>
+<th>途径</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;" data-label="序号">①</td>
+<td data-label="途径">著者途径</td>
+<td style="text-align: center;" data-label="序号">⑤</td>
+<td data-label="途径">引文途径</td>
+</tr>
+<tr>
+<td style="text-align: center;" data-label="序号">②</td>
+<td data-label="途径">题名途径</td>
+<td style="text-align: center;" data-label="序号">⑥</td>
+<td data-label="途径">序号途径</td>
+</tr>
+<tr>
+<td style="text-align: center;" data-label="序号">③</td>
+<td data-label="途径">分类途径</td>
+<td style="text-align: center;" data-label="序号">⑦</td>
+<td data-label="途径">代码途径</td>
+</tr>
+<tr>
+<td style="text-align: center;" data-label="序号">④</td>
+<td data-label="途径">主题途径</td>
+<td style="text-align: center;" data-label="序号">⑧</td>
+<td data-label="途径">专门项目途径</td>
+</tr>
+</tbody>
+</table></div>
+<h5 id="_6">文献检索的意义</h5>
+<ol>
+<li>文献检索可以促进信息资源的开发和利用；</li>
+<li>文献检索是科学研究的向导和组成部分，是科技决策的先导。</li>
+</ol>
+<h4 id="15">1.5 加强学术道德规范的意义</h4>
+<ol>
+<li>有利于全面贯彻党的教育方针，深入实施素质教育，提高高校人才培养质量；</li>
+<li>有利于推动高等教育面向现代化、面向世界、面向未来，促进高校科技创新，培育以追求真理为核心的学术探索精神，建设开展科学研究的良好学风；</li>
+<li>有利于提升全社会的道德水准，更好地服务社会、服务人民。</li>
+</ol>
+<hr />
+<h3 id="_7">二、科技论文的结构与著录格式</h3>
+<h4 id="21">2.1 科技论文的结构</h4>
+<pre><code class="language-mermaid">mindmap
+  root((科技论文结构))
+    题名
+    作者署名
+    摘要
+    关键词
+    引言
+    正文
+    结论
+    参考文献
+</code></pre>
+<h4 id="22">2.2 选题的特点</h4>
+<blockquote>
+<p><strong>新颖、深刻</strong></p>
+<p>落到具体写作上，还要做到 <strong>集中、鲜明</strong>。</p>
+</blockquote>
+<h4 id="23">2.3 参考文献著录格式</h4>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>文献类型</th>
+<th>著录格式</th>
+<th style="text-align: center;">标识</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="文献类型"><strong>专著</strong></td>
+<td data-label="著录格式">序号 著者. 书名（版本）. 出版地：出版者，出版年.</td>
+<td style="text-align: center;" data-label="标识"><code>[M]</code></td>
+</tr>
+<tr>
+<td data-label="文献类型"><strong>期刊论文</strong></td>
+<td data-label="著录格式">序号 作者. 题名. 刊名，年，卷（期）：页码.</td>
+<td style="text-align: center;" data-label="标识"><code>[J]</code></td>
+</tr>
+<tr>
+<td data-label="文献类型"><strong>学位论文</strong></td>
+<td data-label="著录格式">序号 作者. 题名. 保存地：保存者，年份.</td>
+<td style="text-align: center;" data-label="标识"><code>[D]</code></td>
+</tr>
+</tbody>
+</table></div>
+<h4 id="24">2.4 单位的书写</h4>
+<ul>
+<li>采用<strong>单位的国际通用符号</strong>，不采用单位的英文符号；</li>
+<li>国际符号指用<strong>拉丁字母</strong>表示的符号或其词头；</li>
+<li>例：<code>mm</code>（毫米）、<code>kg</code>（千克）、<code>N</code>（牛顿）、<code>kPa</code>（千帕）、<code>J</code>（焦耳）等。</li>
+</ul>
+<blockquote>
+<p>单位符号一律用<strong>正体</strong>，不用斜体；数值与单位之间留一个空格。</p>
+</blockquote>
+<hr />
+<h3 id="_8">三、科技论文写作的基本要求</h3>
+<ol>
+<li>
+<p><strong>选题要新颖，要勇于实践，深度、广度要合适</strong>
+   选题要紧扣行业新问题、新现象、新方法；避免重复别人已经研究成熟、成果较多的方向；研究问题最好来自工程实践、实验观察、现实场景，不要凭空想象；要在题目中明确研究范围——题目不能太大，导致内容空洞无物，也不能太小、研究过浅；要保证在自身能力和研究条件下可以完成。</p>
+</li>
+<li>
+<p><strong>论点要明确，论据要充分、准确，论证要严谨、合理</strong>
+   全文的核心研究观点要清楚统一，不能含糊其辞；用来支撑观点的数据、文献、实验结果必须真实可靠；分析问题的过程不能自相矛盾，要依据科学规律进行论证，不能主观臆想得出结论。</p>
+</li>
+<li>
+<p><strong>内容要丰富适当，具有一定的专业性和科学性</strong>
+   要突出专业理论，应有必要的对比、分析与讨论；文字要简练，剔除多余的字词，使用规范的技术用语，重点突出。</p>
+</li>
+<li>
+<p><strong>结构要完整，条理要清楚，逻辑要强，重点要突出</strong>
+   论文应包含引言、方法、结果、讨论、结论等必备模块；章节安排要符合研究逻辑、层层递进；要分清主次，避免冗长、散乱、内容平淡无味、没有重心。</p>
+</li>
+<li>
+<p><strong>表述要规范，格式要标准</strong>
+   专业名词、符号、图表、单位、参考文献都要按照对应的规范要求书写；体例（含图表编号、标注、引用格式）全文统一，符合期刊的技术要求。</p>
+</li>
+<li>
+<p><strong>摘要、引言要聚焦主题，突出创新点</strong>
+   摘要要写明研究目的、方法、关键结果，让人一眼看到亮点；结论要回应引言提出的研究问题，体现工作价值，清晰体现与前人研究的对比，不要简单复述正文。</p>
+</li>
+<li>
+<p><strong>注意学术道德规范，不能抄袭或篡改数据</strong>
+   要恪守学术诚信，引用他人成果必须标注来源，严禁直接抄袭；不能随意筛选、篡改、编造实验数据；避免一稿多投、不当署名等各类学术不端行为。</p>
+</li>
+<li>
+<p><strong>多征求导师意见，精益求精</strong>
+   初稿完成后要及时交给导师审阅、修改；以和同行交流的形式听取修改建议，排查遗漏问题、文字错误和实验漏洞，提升论文质量。</p>
+</li>
+</ol>
+<blockquote>
+<p>补充两条与学位论文相关的要求：</p>
+<ul>
+<li><strong>毕业论文选题报告的内容</strong>：通常由题目、选题意义（国内外研究现状与发展、文献综述）、本课题研究的主要内容与研究方法（技术路线）、创新点、研究计划及论文框架等部分构成。</li>
+<li><strong>学位论文的表述方式</strong>：规范化、格式规范；文字语言规范、标点符号规范；图表规范。</li>
+</ul>
+</blockquote>
+<hr />
+<h3 id="_9">四、学术道德规范的内容</h3>
+<blockquote>
+<p>原稿在此处称「技术道德规范」，与「学术道德规范」所指相同，以下按原文保留。</p>
+</blockquote>
+<h4 id="41">4.1 坚持以社会主义核心价值观为引领</h4>
+<p>要坚持以马克思主义、习近平新时代中国特色社会主义思想为指导，牢记为人民服务、为社会主义服务的宗旨；坚持尊重个人合法权益与承担社会责任相统一，通过诚实劳动获取正当利益，履行宪法和法律规定的各项义务；以发展科技事业、繁荣学术思想为己任，推动社会进步，把个人的学术追求融入中华民族伟大复兴，造福人类、服务社会。</p>
+<h4 id="42">4.2 弘扬科学精神</h4>
+<p>要勇于追求真理，尊重科学规律，<strong>不唯上、不唯书、只唯实</strong>；发扬淡泊名利、甘于奉献、严谨求实的学风；营造团结协作、自由探索、宽容失败、技术民主的学术环境。</p>
+<h4 id="43">4.3 遵守职业道德，维护学术信誉</h4>
+<p>要牢固树立科技诚信意识，开展负责任的技术研究活动，自觉反对和抵制学术不端行为、弄虚作假行为和其他背离学术诚信的行为；坚持把学术道德建设放在自身修养的重要位置，做尊重学术声誉、尊重他人劳动成果的良好风尚的维护者、践行者。</p>
+<h4 id="44">4.4 自尊自律，塑造人格风范</h4>
+<p>要有平等、客观、理性的自律，自觉遵守相关法律以及国家安全、保密方面的法律法规，自觉遵守学术规范；以清明端正的学术精神，树立知识分子应有的气节和品格。</p>
+<h4 id="45">4.5 其他要求</h4>
+<p>遵守学术团体、学术机构制定的学术道德自律准则、宣言、倡议等；遵守学术活动长期形成的规范，如课题立项、学术综述、文献分析、成果署名等方面的约定和条例。</p>
+<hr />
+<h3 id="_10">五、学术道德规范的特征、准则与不端行为</h3>
+<h4 id="51">5.1 特征与基本准则</h4>
+<pre><code class="language-mermaid">mindmap
+  root((学术道德规范))
+    特征
+      科学性
+      共识性
+      多样性
+      综合性
+    基本原则
+      诚实守信
+      公平公正
+      公开透明
+</code></pre>
+<h4 id="52">5.2 学术不端的主要行为</h4>
+<pre><code class="language-mermaid">mindmap
+  root((学术不端行为))
+    造假
+    篡改
+    剽窃抄袭
+    违反科研伦理
+    一稿多投
+    重复发表
+    不当署名
+</code></pre>
+<h5 id="_11">造假</h5>
+<p>指凭空臆造、伪造事实的行为。例如在技术活动中不如实记录、作出虚假描述，伪造、篡改数据或结果，破坏原始数据的完整性；在项目申请书、成果申报材料中虚报造假，在专利申请中作虚假陈述；伪造成果证明、学历证明、论文发表证明、文献引用证明等信息；伪造导师、教师等的审核签名等。</p>
+<h5 id="_12">篡改</h5>
+<p>指用不正当手段改动或曲解数据、记录、观点等的行为。例如在技术活动中，故意修改、删除、歪曲原始记录或数据；按需取舍、拼接研究实验数据（含选择性使用），使之符合自己的意愿；对图片、图像等作不当处理；断章取义，造成结论偏离事实。</p>
+<h5 id="_13">剽窃抄袭</h5>
+<p>指窃取他人成果的行为。例如在技术活动中，将他人的学术成果（包括受委托的、合作的技术成果）不加注释说明地使用；引用他人作品或学术成果却不加标注，将其列为自己的研究成果；把他人的思想、观点、方法据为己有；抄袭、剽窃他人的论文、著作等。</p>
+<h5 id="_14">违反科研伦理</h5>
+<p>指技术活动中个人或组织违背伦理道德观念和伦理准则，侵害他人或社会正当权益的行为。例如在科学研究与试验中违背知情同意原则，侵害受试者人格、隐私和权益；在动物实验中违背动物实验伦理、虐待实验动物等。</p>
+<h5 id="_15">一稿多投</h5>
+<p>指作者将同一篇文稿同时投给两家以上期刊社或出版社，或违反与期刊的约定再次投送同一作品的行为。</p>
+<h5 id="_16">重复发表</h5>
+<p>指作者将本质上相同的作品，或把同一研究内容拆分为多篇，作为多篇稿件多次发表，且不加说明的行为。</p>
+<h5 id="_17">不当署名</h5>
+<p>指署名与实质贡献不相符的行为。例如将未参加研究或未参与论文撰写的人列为作者；将上级领导、未参与技术研究和著述的人署名或代为署名；这些都属于署名不当。</p>
+<h5 id="_18">其他表现形式</h5>
+<p>如虚报冒领科研经费、装备；故意损坏、强占或扣压他人研究活动中必需的仪器设备、文献资料、数据、软件或其他与科研有关的财物等。</p>
+<hr />
+<h3 id="_19">六、学术不端的成因与治理</h3>
+<h4 id="61">6.1 技术不端的原因</h4>
+<pre><code class="language-mermaid">mindmap
+  root((学术不端的成因))
+    价值观扭曲
+      根本原因
+    技术规范教育不到位
+      重要原因
+    学术评价机制不完善
+      关键因素
+    违规成本低收益大
+      直接诱因
+</code></pre>
+<ol>
+<li><strong>价值观扭曲</strong>是引发技术不端的根本原因；</li>
+<li><strong>技术规范教育不到位</strong>是引发技术不端的重要原因；</li>
+<li><strong>学术评价机制不完善</strong>是引发技术不端的关键因素；</li>
+<li><strong>行为违规成本低、利益收益大</strong>是引发技术不端的直接诱因。</li>
+</ol>
+<h4 id="62">6.2 学术道德规范建设的途径</h4>
+<pre><code class="language-mermaid">mindmap
+  root((建设途径))
+    营造良好的社会信用环境
+    建立完善监督和惩戒机制
+    注重学术规范教育引导
+    加强学术行为自律
+    搭建科研信息资源共享平台
+    严厉查处技术不端
+</code></pre>
+<hr />
+<h3 id="_20">附录：还原度说明</h3>
+<ol>
+<li><strong>条目完整，文字经过整理</strong>。原稿的每个标题、每个编号条目、每个分类分支都已收入本文；但句子层面做过归并与理顺（口语化的连接词、重复的铺垫被压缩），<strong>不是逐字誊抄</strong>。</li>
+<li><strong>下列表述按上下文补足</strong>，与原稿字面可能有出入：第一章「加强学术道德规范的意义」第 ② 条后半句、第四章第 4 条（自尊自律）前半句、第五章「剽窃抄袭」中关于「不加注释说明」与「不加标注」的分句。</li>
+<li><strong>术语按原稿保留</strong>：第 1 页写「学术道德规范」，第 3–5 页写「技术道德规范」，两者所指相同，未作统一。</li>
+</ol>
+<h3 id="_21">附录：原稿页码对照</h3>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th style="text-align: center;">原稿页码</th>
+<th>主要内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;" data-label="原稿页码">第 1 页</td>
+<td data-label="主要内容">科技论文分类与特点；文献层次；信息检索类型与意义；学术道德规范的意义；论文结构；著录格式；单位符号</td>
+</tr>
+<tr>
+<td style="text-align: center;" data-label="原稿页码">第 2 页</td>
+<td data-label="主要内容">科技论文写作的基本要求 1)–8)</td>
+</tr>
+<tr>
+<td style="text-align: center;" data-label="原稿页码">第 3 页</td>
+<td data-label="主要内容">第 8) 条续；毕业论文选题报告内容；学位论文表述方式；文献检索（类型、结果形式、八种途径）；技术道德规范内容 1)–3)</td>
+</tr>
+<tr>
+<td style="text-align: center;" data-label="原稿页码">第 4 页</td>
+<td data-label="主要内容">技术道德规范内容 3)–5)；规范的特征及基本准则；不端行为的主要类型与「造假」「篡改」「剽窃抄袭」释义</td>
+</tr>
+<tr>
+<td style="text-align: center;" data-label="原稿页码">第 5 页</td>
+<td data-label="主要内容">「违反科研伦理」「一稿多投」「重复发表」「不当署名」及其他表现形式；不端的四条原因；六条建设途径</td>
+</tr>
+</tbody>
+</table></div></div>
+    </article>
+
+    <nav class="learn-pager" aria-label="章节导航"><a href="/learn/agent-architectures.html"><span class="lp-dir">← 上一篇 · AI 工程路线</span><span class="lp-title">AI Agent 八大常见架构速览</span></a><a href="/learn/fenjue-index.html" style="text-align:right;"><span class="lp-dir">下一篇 · 科研与论文方法 →</span><span class="lp-title">理工科发论文全流程 · 索引卷</span></a></nav>
+
+    <section class="note-comments" aria-label="讨论与纠错">
+      <h2>💬 讨论与纠错</h2>
+      <p class="note-comments-hint">发现错误、有补充？评论区由 GitHub Discussions 驱动。
+        打不开就<a href="https://github.com/sdh0219/susu-tools/discussions" target="_blank" rel="noopener">直接去仓库讨论 →</a></p>
+      <div id="comments"></div>
+    </section>
+  </div></section>
+  </main>
+
+  <footer class="footer"><div class="container"><p>© 2026 Susu · 所有工具永久免费 · ＼(^o^)／</p></div></footer>
+
+  <script src="/assets/js/main.js"></script>
+  <script defer src="/assets/js/starfield.js"></script>
+  <script defer src="/assets/js/anime-ui.js"></script>
+  <script defer src="/assets/js/extras.js"></script>
+  <script defer src="/assets/js/comments.js"></script>
+  <script defer src="/assets/js/reader-ux.js"></script>
+  
+</body>
+</html>

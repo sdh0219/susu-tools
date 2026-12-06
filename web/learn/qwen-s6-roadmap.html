@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>阶段 6 路线图：多模态纵深专线 - 学习中心 - Susu</title>
+  <meta name="description" content="大模型从零到微调（Qwen 实战线） · 阶段 6 · 多模态深入：把&#x27;会用 VLM&#x27;变成&#x27;吃透 VLM&#x27;的多模态专题路线与毕业设计方向。">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="阶段 6 路线图：多模态纵深专线 - Susu 学习中心">
+  <meta property="og:url" content="https://susu-2x9.pages.dev/learn/qwen-s6-roadmap.html">
+  <meta property="og:image" content="https://susu-2x9.pages.dev/assets/img/og-cover.jpg">
+  <meta property="og:description" content="大模型从零到微调（Qwen 实战线） · 阶段 6 · 多模态深入：把&#x27;会用 VLM&#x27;变成&#x27;吃透 VLM&#x27;的多模态专题路线与毕业设计方向。">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://susu-2x9.pages.dev/learn/qwen-s6-roadmap.html">
+  <link rel="alternate" type="application/rss+xml" title="工具随笔 RSS" href="https://susu-2x9.pages.dev/rss.xml">
+  <link rel="stylesheet" href="/assets/css/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌸</text></svg>">
+  <script>(function(){document.documentElement.className+=' js';try{var t=localStorage.getItem('susu-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}})();</script>
+  <style>
+    .note-toc { background: var(--bg-secondary); border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 18px 22px; margin: 20px 0 26px; }
+    .note-toc-title { font-size: .95rem; font-weight: 600; color: var(--text-primary); margin-bottom: 10px; }
+    .note-toc ul { list-style: none; margin: 0; padding: 0; }
+    .note-toc ul ul { padding-left: 1.3em; margin-top: 4px; }
+    .note-toc li { margin-bottom: 5px; font-size: .92rem; }
+    .note-toc a { color: var(--text-secondary); }
+    .note-toc a:hover { color: var(--accent-purple); }
+    .note-toc .toc-l1 > a { color: var(--text-primary); font-weight: 600; }
+    .essay-body { overflow-wrap: anywhere; }
+    .essay-body h2 { margin: 30px 0 14px; padding-bottom: 8px; border-bottom: 1px solid var(--border-color); }
+    .essay-body h3 { margin: 24px 0 10px; }
+    .essay-body h4 { margin: 18px 0 8px; }
+    .essay-body ul, .essay-body ol { margin: 0 0 14px 1.6em; }
+    .essay-body li { margin-bottom: 6px; color: var(--text-soft); font-size: .95rem; line-height: 1.85; }
+    .essay-body a { color: var(--accent-blue); }
+    .essay-body a:hover { text-decoration: underline; }
+    .essay-body strong { color: var(--text-primary); }
+    .essay-body blockquote { margin: 0 0 16px; padding: 10px 16px; border-left: 3px solid var(--accent-purple); background: var(--bg-secondary); border-radius: 0 8px 8px 0; color: var(--text-secondary); }
+    .essay-body blockquote p { font-size: .92rem; margin-bottom: 6px; }
+    .essay-body hr { border: 0; border-top: 1px solid var(--border-color); margin: 26px 0; }
+    .essay-body code { font-family: Consolas, 'JetBrains Mono', Menlo, monospace; font-size: .88em; background: var(--bg-secondary); border: 1px solid var(--border-color); border-radius: 6px; padding: 1px 6px; color: var(--accent-orange); }
+    .essay-body pre { background: #10131a; border: 1px solid var(--border-color); border-radius: 10px; padding: 16px 18px; overflow-x: auto; margin: 0 0 16px; line-height: 1.6; }
+    .essay-body pre code { background: none; border: 0; padding: 0; color: #d7dce5; font-size: .88rem; }
+    .essay-body .math-block { background: var(--bg-secondary); border: 1px solid var(--border-color); border-radius: 10px; padding: 14px 18px; margin: 0 0 16px; overflow-x: auto; text-align: center; font-family: 'Cambria Math', 'STIX Two Math', 'Times New Roman', serif; font-size: 1rem; color: var(--text-primary); }
+    .essay-body table { display: table; min-width: 100%; border-collapse: collapse; margin: 0; font-size: .9rem; }
+    .essay-body .table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 0 0 16px; border-radius: 10px; }
+    .essay-body .table-scroll table { margin: 0; }
+    .essay-body th, .essay-body td { overflow-wrap: anywhere; border: 1px solid var(--border-color); padding: 8px 12px; text-align: left; vertical-align: top; }
+    .essay-body th { background: var(--bg-secondary); color: var(--text-primary); font-weight: 600; }
+    .essay-body tbody tr:nth-child(even) { background: rgba(128, 128, 128, 0.06); }
+    .katex-mathml { position: absolute; clip: rect(1px, 1px, 1px, 1px); width: 1px; height: 1px; overflow: hidden; }
+    .learn-pager { display: flex; justify-content: space-between; gap: 14px; margin-top: 28px; flex-wrap: wrap; }
+    .learn-pager a { flex: 1 1 220px; padding: 14px 18px; background: var(--bg-card); border: 1px solid var(--border-color); border-radius: var(--radius-md); text-decoration: none; transition: var(--transition); }
+    .learn-pager a:hover { border-color: var(--accent-purple); transform: translateY(-2px); }
+    .learn-pager .lp-dir { display: block; font-size: .78rem; color: var(--text-muted); margin-bottom: 4px; }
+    .learn-pager .lp-title { display: block; font-size: .95rem; font-weight: 600; color: var(--text-primary); }
+    @media (max-width: 768px) {
+      .essay-body .table-scroll { overflow: visible; }
+      .essay-body table { display: block; min-width: 0; font-size: .85rem; }
+      .essay-body thead { display: none; }
+      .essay-body tbody, .essay-body tr, .essay-body td { display: block; }
+      .essay-body tr { border: 1px solid var(--border-color); border-radius: 10px; margin: 0 0 12px; padding: 4px 0; background: var(--bg-secondary); }
+      .essay-body td { border: 0; padding: 6px 12px; }
+      .essay-body td[data-label]::before { content: attr(data-label); display: block; color: var(--text-muted); font-size: .75rem; font-weight: 600; margin-bottom: 2px; }
+      .essay-body td:first-child { font-weight: 600; color: var(--text-primary); font-size: .92rem; }
+      .essay-body td:first-child::before { display: none; }
+      .essay-body pre { white-space: pre-wrap; word-break: break-word; }
+      .essay-body table code { white-space: normal; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主内容</a>
+  <nav class="nav" id="nav"><div class="container">
+    <a href="/index.html" class="nav-logo">Susu</a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="/index.html">首页</a></li>
+      <li><a href="/works.html">作品</a></li>
+      <li><a href="/study.html" class="active" aria-current="page">学习</a></li>
+      <li><a href="/tools.html">工具</a></li>
+      <li><a href="/gallery.html">画廊</a></li>
+      <li><a href="/blog.html">随笔</a></li>
+      <li><a href="/contribute.html">社区</a></li>
+    </ul>
+    <div class="nav-right">
+      <a class="qr-btn" href="/qr.html" title="扫码打开" aria-label="扫码打开">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><path d="M14 14h3v3h-3zM20 14v2M20 19v1M17 20h.01"/></svg>
+      </a>
+      <button class="theme-toggle" id="themeToggle" aria-label="切换主题" title="切换主题">☀️</button>
+      <button class="nav-toggle" id="navToggle" type="button" aria-label="打开菜单" aria-expanded="false" aria-controls="navLinks"><span></span><span></span><span></span></button>
+    </div>
+  </div></nav>
+
+  <main id="main">
+  <section class="blog-hero"><div class="container"><div class="section-header">
+    <div class="section-tag">阶段 6 · 多模态深入</div>
+    <h1 class="section-title">阶段 6 路线图：多模态纵深专线</h1>
+    <p class="section-desc">大模型从零到微调（Qwen 实战线） · <a href="/learn/qwen-s6-roadmap.md">下载 Markdown</a> · <a href="/learn/track.html?t=qwen-finetune">← 返回专题目录</a> · <a href="/study.html">学习中心</a></p>
+  </div></div></section>
+
+  <section class="essays"><div class="container">
+    <article class="essay note-page">
+      <div class="essay-head">
+        <span class="essay-num" aria-hidden="true">📖</span>
+        <div class="essay-title-wrap"><h2>阶段 6 路线图：多模态纵深专线</h2>
+        <div class="essay-meta"><span>路线图</span><span>阅读约 10 分钟</span></div></div>
+      </div>
+      <nav class="note-toc" aria-label="本页目录"><div class="note-toc-title" aria-hidden="true">📑 本页目录</div><ul><li><a href="#6_1">一、阶段 6 要补的六块纵深（现有文档缺的正是这些）</a></li><li><a href="#_1">二、逐站展开（每站的文档与实验规划，开站时逐册精写）</a><ul><li><a href="#61">6.1 图像预处理管线 🏠</a></li><li><a href="#62-vit">6.2 ViT 解剖 🏠</a></li><li><a href="#63-clip">6.3 CLIP 与对齐预训练 🏠</a></li><li><a href="#64">6.4 多模态微调深挖 ☁️</a></li><li><a href="#65">6.5 文档与视频理解 🏠</a></li><li><a href="#66">6.6 多模态评估与选型 📖</a></li></ul></li><li><a href="#7">三、阶段 7：毕业设计（三选一，多模态终局检验）</a></li><li><a href="#07-2026-10-12">四、总路线一页图（0~7 全景，2026-10-12 版）</a></li><li><a href="#_2">五、文档生产纪律（和之前一致）</a></li></ul></nav>
+      <div class="essay-body"><h2 id="6">阶段 6 路线图：多模态纵深（终局目标专线）</h2>
+<blockquote>
+<p><strong>定位</strong>：你的最终目标已明确为<strong>多模态大模型</strong>。阶段 0~5 是"通用 LLM 地基 + 多模态入门"（VLM 三件套、图像 token、微调同构）；阶段 6 是<strong>多模态纵深专线</strong>——把"会用 VLM"变成"吃透 VLM"。
+<strong>开站条件</strong>：阶段 5 结业（三站 + 深水区两册 + F/G 组验收过线）。
+<strong>节奏</strong>：六个子站 + 一个毕业设计，每站 1~2 个学习时段；标注 🏠=本机可跑、☁️=Colab、📖=纯阅读。
+<strong>小白注</strong>：这份是"地图"不是"教材"——看不懂 6.2/6.3 的黑话很正常（ViT、CLIP、对比学习都是阶段 6 才学的新词），你只需要看懂<strong>顺序</strong>和<strong>每一站补的是什么</strong>。正式教材开站时逐册精写，会像阶段 0~5 一样每个词都给你翻译成人话。</p>
+</blockquote>
+<hr />
+<h3 id="6_1">一、阶段 6 要补的六块纵深（现有文档缺的正是这些）</h3>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>子站</th>
+<th>一句话</th>
+<th>依赖</th>
+<th>实验</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="#">6.1</td>
+<td data-label="子站"><strong>图像预处理管线</strong></td>
+<td data-label="一句话">PNG 怎么变成 tensor：resize/crop/normalize/动态分辨率的每一步</td>
+<td data-label="依赖">阶段5三站</td>
+<td data-label="实验">🏠 预处理解剖实验</td>
+</tr>
+<tr>
+<td data-label="#">6.2</td>
+<td data-label="子站"><strong>ViT 解剖</strong></td>
+<td data-label="一句话">视觉编码器内部：patch embedding、位置编码、CLS token</td>
+<td data-label="依赖">6.1</td>
+<td data-label="实验">🏠 跑真 ViT 单图推理</td>
+</tr>
+<tr>
+<td data-label="#">6.3</td>
+<td data-label="子站"><strong>CLIP 与对齐预训练</strong></td>
+<td data-label="一句话">图文对比学习、双塔、零样本分类——VLM 地基中的地基</td>
+<td data-label="依赖">6.2</td>
+<td data-label="实验">🏠 零样本图像分类</td>
+</tr>
+<tr>
+<td data-label="#">6.4</td>
+<td data-label="子站"><strong>多模态微调深挖</strong></td>
+<td data-label="一句话">冻结策略（谁训谁冻）、LLaVA 式三阶段训练、挂载模块选择</td>
+<td data-label="依赖">阶段4/5</td>
+<td data-label="实验">☁️ Colab 进阶微调 + <strong>📖 读论文任务：《Visual Instruction Tuning》原文</strong>（配套《读论文导读No1》，你的第一篇开国论文）</td>
+</tr>
+<tr>
+<td data-label="#">6.5</td>
+<td data-label="子站"><strong>文档与视频理解</strong></td>
+<td data-label="一句话">OCR/表格/长图/视频 token——Qwen3-VL 的主战场</td>
+<td data-label="依赖">阶段5三站</td>
+<td data-label="实验">🏠 Ollama 业务实战</td>
+</tr>
+<tr>
+<td data-label="#">6.6</td>
+<td data-label="子站"><strong>多模态评估与选型</strong></td>
+<td data-label="一句话">MMMU/DocVQA 等 benchmark、能力矩阵、选型决策树</td>
+<td data-label="依赖">前五站</td>
+<td data-label="实验">📖 + 自测</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p><strong>进度（2026-10-12）</strong>：6.1~6.4 教材+练习题（A~D/H 组）已备齐；6.5/6.6 开站时写。</p>
+</blockquote>
+<p><strong>为什么这三块是核心（6.1~6.3）</strong>：任何 VLM = 视觉编码器 + projector + LLM。你现在只吃透了第三件（LLM，阶段 0~4 干的）。6.1/6.2 补第一件（眼睛），6.3 补"两件怎么对上话"（对齐预训练）——补完这三块，VLM 对你才没有黑箱。</p>
+<hr />
+<h3 id="_1">二、逐站展开（每站的文档与实验规划，开站时逐册精写）</h3>
+<h4 id="61">6.1 图像预处理管线 🏠</h4>
+<p><strong>新文档</strong>：《62-图像预处理管线.md》
+- 知识点：PIL 打开图 → RGB 通道 → resize/centercrop 的取舍 → 归一化（ImageNet 均值方差的来历）→ 变 tensor；<strong>动态分辨率</strong>（Qwen2-VL 起）：不缩到固定 224，图大 patch 多——和你 5.2 账本实验对上；
+- 实验：<code>01_预处理解剖.py</code>（本机秒级）——同一张图，手动走完每一步并打印 shape/数值范围，最后和 <code>processor</code> 的输出对账（两条路应殊途同归）；
+- 坑点预告：PIL 是 (宽,高,通道)，tensor 是 (通道,高,宽)——轴顺序陷阱。</p>
+<h4 id="62-vit">6.2 ViT 解剖 🏠</h4>
+<p><strong>新文档</strong>：《63-ViT解剖.md》
+- 知识点：patch 切块 → 拉平 → 线性投影成"图像词嵌入"（= 图像版的 embedding 查表）；位置编码（可学习，和 RoPE 的对比）；CLS token；多头自注意力<strong>和 LLM 同款</strong>——"看图的引擎和写字的引擎是同一种机器"的代码级验证；
+- 实验：<code>02_ViT解剖.py</code>（本机，加载 google/vit-base-patch16-224 约 350MB）——打印 patch embedding 权重形状、看一张图切成多少 patch、对比 ViT 的 config 和你 0.5B 的 config（同是 Transformer，字段几乎一家人）；
+- 衔接：这就是 Qwen3-VL 里 vision encoder 的内部——解剖完回头看三件套图，第一件不再黑箱。</p>
+<h4 id="63-clip">6.3 CLIP 与对齐预训练 🏠</h4>
+<p><strong>新文档</strong>：《64-CLIP与对齐.md》——<strong>本阶段最重要的一册</strong>
+- 知识点：对比学习（配对图-文拉近距离、不配对推远）；双塔结构（图塔+文塔各自编码，余弦相似度配对）；<strong>零样本分类</strong>（把分类变成"和哪句话最像"）；为什么 VLM 需要 projector（CLIP 的图嵌入和 LLM 的词嵌入<strong>维度不同、语义空间不同</strong>——projector 就是两个空间之间的翻译训练）；LLaVA 的巧思：直接拿 CLIP 当眼睛 + 线性层当翻译 + 冻结两者只训翻译；
+- 实验：<code>03_CLIP零样本分类.py</code>（本机，CLIP ViT-B/32 约 600MB）——给它 test.png 和一组候选句（"一个文件目录列表"/"一只猫"/"一段代码"），看它选对没有——<strong>你将亲眼看到"图文对齐"是训练出来的能力，不是魔法</strong>；
+- 深挖点：CLIP 的对比损失温度参数；为什么 CLIP 无法做生成（只能对齐打分）——理解侧和生成侧的分水岭。</p>
+<h4 id="64">6.4 多模态微调深挖 ☁️</h4>
+<p><strong>新文档</strong>：《65-多模态微调深挖.md》
+- 知识点：<strong>冻结策略光谱</strong>（只训 projector → projector+LoRA → 全解冻，各自代价与适用）；LLaVA 式两阶段：①对齐预训练（图文对，只教翻译官说话）②指令微调（图文对话，教整体行为）；数据格式（图片路径+messages）；LoRA 挂 LLM 的模块 vs 挂 vision encoder 的取舍；
+- 实验：Colab 上对 Qwen3-VL-2B 做冻结策略对照（两组各训一次，看效果/耗时/产物大小差异）；
+- 呼应：你在阶段 4 训的是"教 LLM 认身份"；这里训的是"教翻译官看图说话"——训练账本同源。</p>
+<h4 id="65">6.5 文档与视频理解 🏠</h4>
+<p><strong>新文档</strong>：《66-文档与视频理解.md》
+- 知识点：文档/表格为什么是 VLM 主战场（文字也是像素）；长图切块策略；视频 = 时空 patch + MRoPE 时间维；Qwen3-VL 的强项清单（OCR/表格/GUI grounding）；
+- 实验：<code>04_文档理解实战.py</code>（本机 Ollama）——发表格截图让它读数、发你 Obsidian 笔记截图让它总结、发软件界面截图让它定位按钮（GUI grounding 初体验——这正是 Agent 的眼睛）；
+- 业务挂钩：智慧城市大赛的"看现场照片判风险"就是这一站的能力。</p>
+<h4 id="66">6.6 多模态评估与选型 📖</h4>
+<p><strong>新文档</strong>：《67-多模态评估与选型.md》
+- 知识点：主流 benchmark 一览（MMMU 综合推理/DocVQA 文档/MMBench 基础能力/OCRBench）；"跑分高 ≠ 你的任务好"——评估要落回业务基线（接手清单第 3 关同款思维）；多模态选型决策树（尺寸/模态/速度/许可四维账本）；
+- 自测：给三个业务场景选模型并说理。</p>
+<hr />
+<h3 id="7">三、阶段 7：毕业设计（三选一，多模态终局检验）</h3>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>选项</th>
+<th>内容</th>
+<th>适合</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="选项"><strong>A. 业务作品线（推荐）</strong></td>
+<td data-label="内容">"应急多模态助手"：看现场照片识别风险点（6.5 能力）+ 应急知识库 RAG（进阶③）+ 微调领域问答（阶段 4 能力）——<strong>直接喂大赛和简历</strong>，呼应岗位地图"一个作品吃三个岗位"</td>
+<td data-label="适合">求职/大赛优先</td>
+</tr>
+<tr>
+<td data-label="选项">B. 硬核拼装线</td>
+<td data-label="内容">从零件拼一个 mini-LLaVA：CLIP 眼睛 + 线性翻译官 + Qwen0.5B 大脑，Colab 上跑通对齐训练——"全部搞明白"的终极证明</td>
+<td data-label="适合">纯技术纵深</td>
+</tr>
+<tr>
+<td data-label="选项">C. 接手实战线</td>
+<td data-label="内容">对你将接手的那个模型做多模态化评估/改造（若它是多模态底座）</td>
+<td data-label="适合">接手任务落地</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p>三条线不互斥：推荐 A 为主线，B 作为 A 之后的兴趣支线，C 视接手模型的实际情况插入。</p>
+</blockquote>
+<hr />
+<h3 id="07-2026-10-12">四、总路线一页图（0~7 全景，2026-10-12 版）</h3>
+<pre><code>阶段0 Ollama ─→ 阶段1 Python ─→ 阶段2 transformers ─→ 阶段3 概念 ─→ 阶段4 微调
+   （会用）        （会写）          （会解剖）          （懂行话）       （会训练）✅进行中
+                                                                          │
+        ┌─────────────────────────────────────────────────────────────────┘
+        ▼
+阶段5 多模态入门（三站 + 深水区两册）── VLM 三件套、图像token、微调同构
+        │
+        ▼
+阶段6 多模态纵深（本路线图）── 6.1预处理 → 6.2 ViT → 6.3 CLIP → 6.4微调深挖 → 6.5文档视频 → 6.6评估
+        │                                                          （眼睛和翻译官不再黑箱）
+        ▼
+阶段7 毕业设计（A业务作品 / B硬核拼装 / C接手实战）── 终局：多模态大模型工程师的入场券
+</code></pre>
+<hr />
+<h3 id="_2">五、文档生产纪律（和之前一致）</h3>
+<ul>
+<li>每册教材开站时逐本精写（带"为什么/应该看到什么"），不一次性铺完——<strong>文档跟着进度走，避免空中楼阁</strong>；</li>
+<li>每册配实验（本机能跑的绝不推 Colab）+ 验收题（编号顺延阶段 5 的题库风格）；</li>
+<li>所有数字挂实物：CLIP 实验用你自己的截图、ViT 解剖对账 config、微调深挖对账阶段 4 的账本；</li>
+<li>进度打卡在学习路线总表登记。</li>
+</ul>
+<blockquote>
+<p>结语：阶段 0~4 你学会了"训练大脑"，阶段 5 学会了"接上眼睛"，阶段 6 要把眼睛和翻译官拆开看懂，阶段 7 用一个作品证明这一切。<strong>从 ls 到多模态工程师，这条路现在是完整的了。</strong></p>
+</blockquote></div>
+    </article>
+
+    <nav class="learn-pager" aria-label="章节导航"><a href="/learn/qwen-s5-quiz.html"><span class="lp-dir">← 上一篇 · 阶段 5 · 视觉模型与深水区</span><span class="lp-title">阶段 5 验收练习题（带答案）</span></a><a href="/learn/qwen-s6-preprocess.html" style="text-align:right;"><span class="lp-dir">下一篇 · 阶段 6 · 多模态深入 →</span><span class="lp-title">6.2 图像预处理管线：从像素到 Patch</span></a></nav>
+
+    <section class="note-comments" aria-label="讨论与纠错">
+      <h2>💬 讨论与纠错</h2>
+      <p class="note-comments-hint">发现错误、有补充？评论区由 GitHub Discussions 驱动。
+        打不开就<a href="https://github.com/sdh0219/susu-tools/discussions" target="_blank" rel="noopener">直接去仓库讨论 →</a></p>
+      <div id="comments"></div>
+    </section>
+  </div></section>
+  </main>
+
+  <footer class="footer"><div class="container"><p>© 2026 Susu · 所有工具永久免费 · ＼(^o^)／</p></div></footer>
+
+  <script src="/assets/js/main.js"></script>
+  <script defer src="/assets/js/starfield.js"></script>
+  <script defer src="/assets/js/anime-ui.js"></script>
+  <script defer src="/assets/js/extras.js"></script>
+  <script defer src="/assets/js/comments.js"></script>
+  <script defer src="/assets/js/reader-ux.js"></script>
+  
+</body>
+</html>

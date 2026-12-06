@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>6.2 图像预处理管线：从像素到 Patch - 学习中心 - Susu</title>
+  <meta name="description" content="大模型从零到微调（Qwen 实战线） · 阶段 6 · 多模态深入：动态分辨率、归一化、Patch 切分与 pixel_values 张量流向。">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="6.2 图像预处理管线：从像素到 Patch - Susu 学习中心">
+  <meta property="og:url" content="https://susu-2x9.pages.dev/learn/qwen-s6-preprocess.html">
+  <meta property="og:image" content="https://susu-2x9.pages.dev/assets/img/og-cover.jpg">
+  <meta property="og:description" content="大模型从零到微调（Qwen 实战线） · 阶段 6 · 多模态深入：动态分辨率、归一化、Patch 切分与 pixel_values 张量流向。">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://susu-2x9.pages.dev/learn/qwen-s6-preprocess.html">
+  <link rel="alternate" type="application/rss+xml" title="工具随笔 RSS" href="https://susu-2x9.pages.dev/rss.xml">
+  <link rel="stylesheet" href="/assets/css/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌸</text></svg>">
+  <script>(function(){document.documentElement.className+=' js';try{var t=localStorage.getItem('susu-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}})();</script>
+  <style>
+    .note-toc { background: var(--bg-secondary); border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 18px 22px; margin: 20px 0 26px; }
+    .note-toc-title { font-size: .95rem; font-weight: 600; color: var(--text-primary); margin-bottom: 10px; }
+    .note-toc ul { list-style: none; margin: 0; padding: 0; }
+    .note-toc ul ul { padding-left: 1.3em; margin-top: 4px; }
+    .note-toc li { margin-bottom: 5px; font-size: .92rem; }
+    .note-toc a { color: var(--text-secondary); }
+    .note-toc a:hover { color: var(--accent-purple); }
+    .note-toc .toc-l1 > a { color: var(--text-primary); font-weight: 600; }
+    .essay-body { overflow-wrap: anywhere; }
+    .essay-body h2 { margin: 30px 0 14px; padding-bottom: 8px; border-bottom: 1px solid var(--border-color); }
+    .essay-body h3 { margin: 24px 0 10px; }
+    .essay-body h4 { margin: 18px 0 8px; }
+    .essay-body ul, .essay-body ol { margin: 0 0 14px 1.6em; }
+    .essay-body li { margin-bottom: 6px; color: var(--text-soft); font-size: .95rem; line-height: 1.85; }
+    .essay-body a { color: var(--accent-blue); }
+    .essay-body a:hover { text-decoration: underline; }
+    .essay-body strong { color: var(--text-primary); }
+    .essay-body blockquote { margin: 0 0 16px; padding: 10px 16px; border-left: 3px solid var(--accent-purple); background: var(--bg-secondary); border-radius: 0 8px 8px 0; color: var(--text-secondary); }
+    .essay-body blockquote p { font-size: .92rem; margin-bottom: 6px; }
+    .essay-body hr { border: 0; border-top: 1px solid var(--border-color); margin: 26px 0; }
+    .essay-body code { font-family: Consolas, 'JetBrains Mono', Menlo, monospace; font-size: .88em; background: var(--bg-secondary); border: 1px solid var(--border-color); border-radius: 6px; padding: 1px 6px; color: var(--accent-orange); }
+    .essay-body pre { background: #10131a; border: 1px solid var(--border-color); border-radius: 10px; padding: 16px 18px; overflow-x: auto; margin: 0 0 16px; line-height: 1.6; }
+    .essay-body pre code { background: none; border: 0; padding: 0; color: #d7dce5; font-size: .88rem; }
+    .essay-body .math-block { background: var(--bg-secondary); border: 1px solid var(--border-color); border-radius: 10px; padding: 14px 18px; margin: 0 0 16px; overflow-x: auto; text-align: center; font-family: 'Cambria Math', 'STIX Two Math', 'Times New Roman', serif; font-size: 1rem; color: var(--text-primary); }
+    .essay-body table { display: table; min-width: 100%; border-collapse: collapse; margin: 0; font-size: .9rem; }
+    .essay-body .table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 0 0 16px; border-radius: 10px; }
+    .essay-body .table-scroll table { margin: 0; }
+    .essay-body th, .essay-body td { overflow-wrap: anywhere; border: 1px solid var(--border-color); padding: 8px 12px; text-align: left; vertical-align: top; }
+    .essay-body th { background: var(--bg-secondary); color: var(--text-primary); font-weight: 600; }
+    .essay-body tbody tr:nth-child(even) { background: rgba(128, 128, 128, 0.06); }
+    .katex-mathml { position: absolute; clip: rect(1px, 1px, 1px, 1px); width: 1px; height: 1px; overflow: hidden; }
+    .learn-pager { display: flex; justify-content: space-between; gap: 14px; margin-top: 28px; flex-wrap: wrap; }
+    .learn-pager a { flex: 1 1 220px; padding: 14px 18px; background: var(--bg-card); border: 1px solid var(--border-color); border-radius: var(--radius-md); text-decoration: none; transition: var(--transition); }
+    .learn-pager a:hover { border-color: var(--accent-purple); transform: translateY(-2px); }
+    .learn-pager .lp-dir { display: block; font-size: .78rem; color: var(--text-muted); margin-bottom: 4px; }
+    .learn-pager .lp-title { display: block; font-size: .95rem; font-weight: 600; color: var(--text-primary); }
+    @media (max-width: 768px) {
+      .essay-body .table-scroll { overflow: visible; }
+      .essay-body table { display: block; min-width: 0; font-size: .85rem; }
+      .essay-body thead { display: none; }
+      .essay-body tbody, .essay-body tr, .essay-body td { display: block; }
+      .essay-body tr { border: 1px solid var(--border-color); border-radius: 10px; margin: 0 0 12px; padding: 4px 0; background: var(--bg-secondary); }
+      .essay-body td { border: 0; padding: 6px 12px; }
+      .essay-body td[data-label]::before { content: attr(data-label); display: block; color: var(--text-muted); font-size: .75rem; font-weight: 600; margin-bottom: 2px; }
+      .essay-body td:first-child { font-weight: 600; color: var(--text-primary); font-size: .92rem; }
+      .essay-body td:first-child::before { display: none; }
+      .essay-body pre { white-space: pre-wrap; word-break: break-word; }
+      .essay-body table code { white-space: normal; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主内容</a>
+  <nav class="nav" id="nav"><div class="container">
+    <a href="/index.html" class="nav-logo">Susu</a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="/index.html">首页</a></li>
+      <li><a href="/works.html">作品</a></li>
+      <li><a href="/study.html" class="active" aria-current="page">学习</a></li>
+      <li><a href="/tools.html">工具</a></li>
+      <li><a href="/gallery.html">画廊</a></li>
+      <li><a href="/blog.html">随笔</a></li>
+      <li><a href="/contribute.html">社区</a></li>
+    </ul>
+    <div class="nav-right">
+      <a class="qr-btn" href="/qr.html" title="扫码打开" aria-label="扫码打开">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><path d="M14 14h3v3h-3zM20 14v2M20 19v1M17 20h.01"/></svg>
+      </a>
+      <button class="theme-toggle" id="themeToggle" aria-label="切换主题" title="切换主题">☀️</button>
+      <button class="nav-toggle" id="navToggle" type="button" aria-label="打开菜单" aria-expanded="false" aria-controls="navLinks"><span></span><span></span><span></span></button>
+    </div>
+  </div></nav>
+
+  <main id="main">
+  <section class="blog-hero"><div class="container"><div class="section-header">
+    <div class="section-tag">阶段 6 · 多模态深入</div>
+    <h1 class="section-title">6.2 图像预处理管线：从像素到 Patch</h1>
+    <p class="section-desc">大模型从零到微调（Qwen 实战线） · <a href="/learn/qwen-s6-preprocess.md">下载 Markdown</a> · <a href="/learn/track.html?t=qwen-finetune">← 返回专题目录</a> · <a href="/study.html">学习中心</a></p>
+  </div></div></section>
+
+  <section class="essays"><div class="container">
+    <article class="essay note-page">
+      <div class="essay-head">
+        <span class="essay-num" aria-hidden="true">📖</span>
+        <div class="essay-title-wrap"><h2>6.2 图像预处理管线：从像素到 Patch</h2>
+        <div class="essay-meta"><span>专题教材</span><span>阅读约 6 分钟</span></div></div>
+      </div>
+      <nav class="note-toc" aria-label="本页目录"><div class="note-toc-title" aria-hidden="true">📑 本页目录</div><ul><li><a href="#1">第 1 节：先建立一个世界观——屏幕上的图，本质是三层彩色格子</a></li><li><a href="#2">第 2 节：流水线七站（和实验的七个站一一对应）</a><ul><li><a href="#0">第 0 站：打开文件</a></li><li><a href="#1-rgb">第 1 站：统一成 RGB</a></li><li><a href="#2_1">第 2 站：缩放到统一尺寸</a></li><li><a href="#3-numpy">第 3 站：变成 numpy 表格</a></li><li><a href="#4-hwc-chw">第 4 站：轴顺序变换 HWC → CHW</a></li><li><a href="#5">第 5 站：归一化（本课最有思想的一步）</a></li><li><a href="#6-tensor">第 6 站：装箱成 tensor</a></li><li><a href="#7">第 7 站（对照站）：这一切和&quot;图就是词&quot;的关系</a></li></ul></li><li><a href="#3">第 3 节：一张图记住全流程</a></li><li><a href="#4">第 4 节：自测三问（答案都在上文）</a></li></ul></nav>
+      <div class="essay-body"><h2 id="6-61">阶段 6 教材 6.1：图像预处理管线——一张照片变成一串数字的完整旅程</h2>
+<blockquote>
+<p><strong>小白定位</strong>：这是多模态纵深的第一课。上一阶段你已经在 VLM 外面看过"图片进、回答出"，这一课把"图片进"的那扇门拆开——<strong>模型从没见过"图片"，它只认数字</strong>。所谓预处理，就是把照片翻译成数字的完整流水线。
+<strong>配套实验</strong>：<code>experiments/阶段6-多模态/01_预处理解剖.py</code>（本机秒级，已验证可跑）——<strong>先读本文，再跑实验，一边跑一边对号入座</strong>。</p>
+</blockquote>
+<hr />
+<h3 id="1">第 1 节：先建立一个世界观——屏幕上的图，本质是三层彩色格子</h3>
+<p>你屏幕上的任何图片（照片、截图、表情包），放大到底都是<strong>一格一格的彩色小点</strong>（像素）。每个点用三个数描述红/绿/蓝各亮多少：<code>(236, 236, 238)</code> 是接近白的浅灰，<code>(255, 0, 0)</code> 是纯红。</p>
+<p>所以一张 584×832 的截图，本质是 <strong>584×832×3 = 约 146 万个 0~255 的整数</strong>。就这么朴素——图不是"图"，是一张巨大的数字表格。</p>
+<p><strong>你应该有的第一个领悟</strong>：既然图本来就是数字，那"让模型看图"其实不需要什么魔法，只需要把这串数字<strong>整理成模型习惯的格式</strong>——这个整理过程就是预处理。</p>
+<h3 id="2">第 2 节：流水线七站（和实验的七个站一一对应）</h3>
+<h4 id="0">第 0 站：打开文件</h4>
+<p>用 PIL（Python 的图片库）把文件读进内存。<strong>坑预告</strong>：PIL 报尺寸是 <code>(宽, 高)</code>——和数学坐标系、和后面所有环节的 <code>(高, 宽)</code> 顺序相反，这是新手第一大坑。</p>
+<h4 id="1-rgb">第 1 站：统一成 RGB</h4>
+<p>截图常带第四层"透明度"（RGBA）。模型只学了看红绿蓝三层，多余的一层扔掉——<code>.convert("RGB")</code>，保险动作，每张图都做。</p>
+<h4 id="2_1">第 2 站：缩放到统一尺寸</h4>
+<p>经典 ViT 只认 224×224 的"标准门牌尺寸"（为什么是 224？历史惯例+算力折中，不是物理真理）。大图缩小、小图放大，统统拉到一样大——因为模型的结构是按固定尺寸设计的（就像复印机卡纸规格）。</p>
+<blockquote>
+<p><strong>进阶</strong>（Qwen 系的动态分辨率）：每次都硬缩到 224 会把文档小字缩糊。Qwen2-VL 起：图多大就切多少 patch，只限上下限——这就是你在阶段 5 账本实验算过的那套。本课先用经典固定尺寸讲清楚原理。</p>
+</blockquote>
+<h4 id="3-numpy">第 3 站：变成 numpy 表格</h4>
+<p><code>np.array(img)</code> 一转，图片彻底变成数字表格，形状 <code>(高224, 宽224, 3通道)</code>。跑实验时你会亲眼打印出左上角第一个像素的三个数。</p>
+<h4 id="4-hwc-chw">第 4 站：轴顺序变换 HWC → CHW</h4>
+<p>把"通道"从最后一层搬到最前面：<code>(224,224,3)</code> → <code>(3,224,224)</code>。为什么折腾？<strong>torch 生态的惯例摆法</strong>（历史上卷积算子按"通道在前"写更快）。你不需要背，只需要知道有这一步、看到形状变了不要慌。</p>
+<h4 id="5">第 5 站：归一化（本课最有思想的一步）</h4>
+<p>两刀：
+- <strong>÷255</strong>：把 0~255 压到 0~1（大数字算起来数值不稳，先压小）；
+- <strong>减均值、除方差</strong>：每个通道减去它的平均值、除以离散程度。为什么？模型内部大量计算假设输入"围绕 0 对称"，全挤在正数区间会让学习不稳。均值/方差哪来的？训练集<strong>百万张图统计出来</strong>的（CLIP 用一组、ImageNet 用一组，略有差别）——所以预处理参数必须和模型配套，<strong>不能拿 A 模型的均值喂 B 模型</strong>。</p>
+<h4 id="6-tensor">第 6 站：装箱成 tensor</h4>
+<p><code>unsqueeze(0)</code> 加出"批次"维度：<code>(1, 3, 224, 224)</code>——第 1 个数字表示"一次处理 1 张图"。这就是你在阶段 5 实验打印过的 <strong>pixel_values 的真身</strong>。到这里，"图片"已经彻底变成模型能吃的数字箱。</p>
+<h4 id="7">第 7 站（对照站）：这一切和"图就是词"的关系</h4>
+<p>224 的图按 16×16 切 patch = 196 块。预处理负责把图整理成数字，下一课（6.2 ViT）负责把每个 patch 变成一个"词"。<strong>预处理是切词之前的"洗菜"</strong>。</p>
+<h3 id="3">第 3 节：一张图记住全流程</h3>
+<pre><code>照片文件 →(PIL打开)→ RGB三通道 →(缩放)→ 224×224 →(numpy)→ HWC数字表格
+  →(转轴)→ CHW →(÷255减均值除方差)→ 归一化浮点 →(unsqueeze)→ pixel_values 张量
+</code></pre>
+<blockquote>
+<p>而 <code>processor(images=...)</code> 这一行命令，内部就是上面全流程。你跑完实验 6.1 后，这行命令对你就永远不再是黑盒。</p>
+</blockquote>
+<h3 id="4">第 4 节：自测三问（答案都在上文）</h3>
+<ol>
+<li>PIL 说图片是 (584, 832)，numpy 转完变 (832, 584, 3)——发生了两件什么事？（宽高顺序交换 + 多出通道维）</li>
+<li>为什么减均值要用"训练集的统计值"而不是每张图自己算？（全数据集统一标准，且推理时必须和训练时完全一致——不一致=模型看错世界）</li>
+<li>pixel_values 形状 (1,3,224,224) 的每个数字什么意思？（1 张图 / 3 通道 / 高 224 / 宽 224）</li>
+</ol>
+<blockquote>
+<p>读完本文 → 跑 <code>01_预处理解剖.py</code> → 自测三问答上 → 进《63-ViT解剖.md》。</p>
+</blockquote></div>
+    </article>
+
+    <nav class="learn-pager" aria-label="章节导航"><a href="/learn/qwen-s6-roadmap.html"><span class="lp-dir">← 上一篇 · 阶段 6 · 多模态深入</span><span class="lp-title">阶段 6 路线图：多模态纵深专线</span></a><a href="/learn/qwen-s6-vit.html" style="text-align:right;"><span class="lp-dir">下一篇 · 阶段 6 · 多模态深入 →</span><span class="lp-title">6.3 ViT 解剖：视觉编码器内部结构</span></a></nav>
+
+    <section class="note-comments" aria-label="讨论与纠错">
+      <h2>💬 讨论与纠错</h2>
+      <p class="note-comments-hint">发现错误、有补充？评论区由 GitHub Discussions 驱动。
+        打不开就<a href="https://github.com/sdh0219/susu-tools/discussions" target="_blank" rel="noopener">直接去仓库讨论 →</a></p>
+      <div id="comments"></div>
+    </section>
+  </div></section>
+  </main>
+
+  <footer class="footer"><div class="container"><p>© 2026 Susu · 所有工具永久免费 · ＼(^o^)／</p></div></footer>
+
+  <script src="/assets/js/main.js"></script>
+  <script defer src="/assets/js/starfield.js"></script>
+  <script defer src="/assets/js/anime-ui.js"></script>
+  <script defer src="/assets/js/extras.js"></script>
+  <script defer src="/assets/js/comments.js"></script>
+  <script defer src="/assets/js/reader-ux.js"></script>
+  
+</body>
+</html>

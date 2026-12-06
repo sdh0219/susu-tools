@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>01 · Tensor Shape（张量与形状） - 学习中心 - Susu</title>
+  <meta name="description" content="Transformer 技能书（模型大陆） · 基础表示：看懂 [B, seq, hidden] 三维张量在模型里的流动与维度账。">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="01 · Tensor Shape（张量与形状） - Susu 学习中心">
+  <meta property="og:url" content="https://susu-2x9.pages.dev/learn/tf-01-tensor-shape.html">
+  <meta property="og:image" content="https://susu-2x9.pages.dev/assets/img/og-cover.jpg">
+  <meta property="og:description" content="Transformer 技能书（模型大陆） · 基础表示：看懂 [B, seq, hidden] 三维张量在模型里的流动与维度账。">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://susu-2x9.pages.dev/learn/tf-01-tensor-shape.html">
+  <link rel="alternate" type="application/rss+xml" title="工具随笔 RSS" href="https://susu-2x9.pages.dev/rss.xml">
+  <link rel="stylesheet" href="/assets/css/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌸</text></svg>">
+  <script>(function(){document.documentElement.className+=' js';try{var t=localStorage.getItem('susu-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}})();</script>
+  <style>
+    .note-toc { background: var(--bg-secondary); border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 18px 22px; margin: 20px 0 26px; }
+    .note-toc-title { font-size: .95rem; font-weight: 600; color: var(--text-primary); margin-bottom: 10px; }
+    .note-toc ul { list-style: none; margin: 0; padding: 0; }
+    .note-toc ul ul { padding-left: 1.3em; margin-top: 4px; }
+    .note-toc li { margin-bottom: 5px; font-size: .92rem; }
+    .note-toc a { color: var(--text-secondary); }
+    .note-toc a:hover { color: var(--accent-purple); }
+    .note-toc .toc-l1 > a { color: var(--text-primary); font-weight: 600; }
+    .essay-body { overflow-wrap: anywhere; }
+    .essay-body h2 { margin: 30px 0 14px; padding-bottom: 8px; border-bottom: 1px solid var(--border-color); }
+    .essay-body h3 { margin: 24px 0 10px; }
+    .essay-body h4 { margin: 18px 0 8px; }
+    .essay-body ul, .essay-body ol { margin: 0 0 14px 1.6em; }
+    .essay-body li { margin-bottom: 6px; color: var(--text-soft); font-size: .95rem; line-height: 1.85; }
+    .essay-body a { color: var(--accent-blue); }
+    .essay-body a:hover { text-decoration: underline; }
+    .essay-body strong { color: var(--text-primary); }
+    .essay-body blockquote { margin: 0 0 16px; padding: 10px 16px; border-left: 3px solid var(--accent-purple); background: var(--bg-secondary); border-radius: 0 8px 8px 0; color: var(--text-secondary); }
+    .essay-body blockquote p { font-size: .92rem; margin-bottom: 6px; }
+    .essay-body hr { border: 0; border-top: 1px solid var(--border-color); margin: 26px 0; }
+    .essay-body code { font-family: Consolas, 'JetBrains Mono', Menlo, monospace; font-size: .88em; background: var(--bg-secondary); border: 1px solid var(--border-color); border-radius: 6px; padding: 1px 6px; color: var(--accent-orange); }
+    .essay-body pre { background: #10131a; border: 1px solid var(--border-color); border-radius: 10px; padding: 16px 18px; overflow-x: auto; margin: 0 0 16px; line-height: 1.6; }
+    .essay-body pre code { background: none; border: 0; padding: 0; color: #d7dce5; font-size: .88rem; }
+    .essay-body .math-block { background: var(--bg-secondary); border: 1px solid var(--border-color); border-radius: 10px; padding: 14px 18px; margin: 0 0 16px; overflow-x: auto; text-align: center; font-family: 'Cambria Math', 'STIX Two Math', 'Times New Roman', serif; font-size: 1rem; color: var(--text-primary); }
+    .essay-body table { display: table; min-width: 100%; border-collapse: collapse; margin: 0; font-size: .9rem; }
+    .essay-body .table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 0 0 16px; border-radius: 10px; }
+    .essay-body .table-scroll table { margin: 0; }
+    .essay-body th, .essay-body td { overflow-wrap: anywhere; border: 1px solid var(--border-color); padding: 8px 12px; text-align: left; vertical-align: top; }
+    .essay-body th { background: var(--bg-secondary); color: var(--text-primary); font-weight: 600; }
+    .essay-body tbody tr:nth-child(even) { background: rgba(128, 128, 128, 0.06); }
+    .katex-mathml { position: absolute; clip: rect(1px, 1px, 1px, 1px); width: 1px; height: 1px; overflow: hidden; }
+    .learn-pager { display: flex; justify-content: space-between; gap: 14px; margin-top: 28px; flex-wrap: wrap; }
+    .learn-pager a { flex: 1 1 220px; padding: 14px 18px; background: var(--bg-card); border: 1px solid var(--border-color); border-radius: var(--radius-md); text-decoration: none; transition: var(--transition); }
+    .learn-pager a:hover { border-color: var(--accent-purple); transform: translateY(-2px); }
+    .learn-pager .lp-dir { display: block; font-size: .78rem; color: var(--text-muted); margin-bottom: 4px; }
+    .learn-pager .lp-title { display: block; font-size: .95rem; font-weight: 600; color: var(--text-primary); }
+    @media (max-width: 768px) {
+      .essay-body .table-scroll { overflow: visible; }
+      .essay-body table { display: block; min-width: 0; font-size: .85rem; }
+      .essay-body thead { display: none; }
+      .essay-body tbody, .essay-body tr, .essay-body td { display: block; }
+      .essay-body tr { border: 1px solid var(--border-color); border-radius: 10px; margin: 0 0 12px; padding: 4px 0; background: var(--bg-secondary); }
+      .essay-body td { border: 0; padding: 6px 12px; }
+      .essay-body td[data-label]::before { content: attr(data-label); display: block; color: var(--text-muted); font-size: .75rem; font-weight: 600; margin-bottom: 2px; }
+      .essay-body td:first-child { font-weight: 600; color: var(--text-primary); font-size: .92rem; }
+      .essay-body td:first-child::before { display: none; }
+      .essay-body pre { white-space: pre-wrap; word-break: break-word; }
+      .essay-body table code { white-space: normal; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主内容</a>
+  <nav class="nav" id="nav"><div class="container">
+    <a href="/index.html" class="nav-logo">Susu</a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="/index.html">首页</a></li>
+      <li><a href="/works.html">作品</a></li>
+      <li><a href="/study.html" class="active" aria-current="page">学习</a></li>
+      <li><a href="/tools.html">工具</a></li>
+      <li><a href="/gallery.html">画廊</a></li>
+      <li><a href="/blog.html">随笔</a></li>
+      <li><a href="/contribute.html">社区</a></li>
+    </ul>
+    <div class="nav-right">
+      <a class="qr-btn" href="/qr.html" title="扫码打开" aria-label="扫码打开">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><path d="M14 14h3v3h-3zM20 14v2M20 19v1M17 20h.01"/></svg>
+      </a>
+      <button class="theme-toggle" id="themeToggle" aria-label="切换主题" title="切换主题">☀️</button>
+      <button class="nav-toggle" id="navToggle" type="button" aria-label="打开菜单" aria-expanded="false" aria-controls="navLinks"><span></span><span></span><span></span></button>
+    </div>
+  </div></nav>
+
+  <main id="main">
+  <section class="blog-hero"><div class="container"><div class="section-header">
+    <div class="section-tag">基础表示</div>
+    <h1 class="section-title">01 · Tensor Shape（张量与形状）</h1>
+    <p class="section-desc">Transformer 技能书（模型大陆） · <a href="/learn/tf-01-tensor-shape.md">下载 Markdown</a> · <a href="/learn/track.html?t=transformer-books">← 返回专题目录</a> · <a href="/study.html">学习中心</a></p>
+  </div></div></section>
+
+  <section class="essays"><div class="container">
+    <article class="essay note-page">
+      <div class="essay-head">
+        <span class="essay-num" aria-hidden="true">📖</span>
+        <div class="essay-title-wrap"><h2>01 · Tensor Shape（张量与形状）</h2>
+        <div class="essay-meta"><span>技能书</span><span>阅读约 5 分钟</span></div></div>
+      </div>
+      <nav class="note-toc" aria-label="本页目录"><div class="note-toc-title" aria-hidden="true">📑 本页目录</div><ul><li><a href="#1">1 知识简介</a></li><li><a href="#2">2 原理解析</a><ul><li><a href="#21">2.1 维度阶梯</a></li><li><a href="#22-nlp">2.2 NLP 中的典型形状</a></li><li><a href="#23">2.3 矩阵乘法的铁律</a></li><li><a href="#24-embedding">2.4 embedding 查表（预告下一本）</a></li></ul></li><li><a href="#3">3 学习笔记（自己做，做后填）</a></li><li><a href="#4">4 实践记录（动手任务）</a></li><li><a href="#5">5 错误档案（踩坑就记，这是最值钱的章节）</a></li><li><a href="#6">6 关联知识</a></li><li><a href="#7">7 学习资源</a></li><li><a href="#8-2">8 掌握证明（达标才能升 2 探索）</a></li><li><a href="#9">9 后续任务</a></li></ul></nav>
+      <div class="essay-body"><h2 id="tensor-shape">技能书 · Tensor Shape（张量与形状）</h2>
+<blockquote>
+<p><strong>大陆</strong>：模型大陆 · Transformer 山脉 ｜ <strong>营地</strong>：山脚村庄 ｜ <strong>当前等级</strong>：1 发现
+<strong>前置</strong>：R3 PyTorch 内功（随用随补） ｜ <strong>后继</strong>：Embedding → QKV → Attention
+编号：<code>tensor-shape</code> ｜ 本书版本 v1.0（zcode 编，2026-11-08）</p>
+</blockquote>
+<hr />
+<h3 id="1">1 知识简介</h3>
+<p>张量（Tensor）是深度学习世界的"容器"——所有数据（文字、图片、声音）进入模型前后，都以张量的形式存在。<strong>模型报错的第一大来源就是 shape 不对</strong>：掌握了形状，你就掌握了调试模型的半壁江山。</p>
+<p>你要能回答的核心问题：<strong>一句话"大家好"进入模型，它的形状是怎么一步步变化的？</strong></p>
+<h3 id="2">2 原理解析</h3>
+<h4 id="21">2.1 维度阶梯</h4>
+<p>标量(0维) → 向量(1维) → 矩阵(2维) → 张量(3维+)</p>
+<h4 id="22-nlp">2.2 NLP 中的典型形状</h4>
+<p>一个 batch 的文本经过 tokenizer + embedding 后：</p>
+<pre><code>[batch_size, seq_len, hidden_dim]
+例：(1, 15, 2560)  ← 1句话、15个token、每个token用2560维向量表示
+</code></pre>
+<p>这就是你笔记 Q32 里的"装箱惯例"——(1,15) 的外层是 batch 维。</p>
+<h4 id="23">2.3 矩阵乘法的铁律</h4>
+<p><code>(m, n) @ (n, p) = (m, p)</code> —— <strong>内维必须相等</strong>。shape 报错的 90% 都是这条被违反。</p>
+<h4 id="24-embedding">2.4 embedding 查表（预告下一本）</h4>
+<p>embedding 层本质是一张 <code>[vocab_size, d_model]</code> 的大表，token id 就是行号——查表输出的形状是 <code>[batch, seq, d_model]</code>。</p>
+<h3 id="3">3 学习笔记（自己做，做后填）</h3>
+<ul>
+<li>引导问题 1：<code>(2, 3, 4)</code> 的张量一共有多少个元素？</li>
+<li>引导问题 2：<code>x.view(-1)</code> 会把它变成什么形状？为什么是 -1？</li>
+<li>我的理解：（写在这里）</li>
+</ul>
+<h3 id="4">4 实践记录（动手任务）</h3>
+<ul>
+<li>[ ] <strong>任务 A</strong>（Qwen 阶段2 教材）：跑通"用代码加载模型"，打印 <code>input_ids.shape</code></li>
+<li>[ ] <strong>任务 B</strong>（李宏毅 HW1）：tokenizer 实验——把「作業一」encode，记录 token ids 与形状</li>
+<li>[ ] <strong>任务 C</strong>（rethink.fun 第 6 章）：<code>torch.tensor</code> → <code>.shape</code> → <code>.view</code> → 矩阵乘法各跑一例</li>
+<li>[ ] <strong>任务 D</strong>（笔记 Q31）：复现"六层剥洋葱"拆解 <code>tokenizer.decode(outputs[0][inputs["input_ids"].shape[1]:])</code></li>
+</ul>
+<p>实践位置：Qwen 阶段2 教材 <code>~/Qwen/阶段2-用代码加载模型\阶段2-用代码加载模型.md</code>；李宏毅 HW1 Colab。</p>
+<h3 id="5">5 错误档案（踩坑就记，这是最值钱的章节）</h3>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>日期</th>
+<th>报错/坑</th>
+<th>根因</th>
+<th>解法</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="日期">（例）</td>
+<td data-label="报错/坑">shape mismatch at dim 1</td>
+<td data-label="根因">内维不相等就 matmul</td>
+<td data-label="解法">transpose 或改 Linear 定义</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="6">6 关联知识</h3>
+<ul>
+<li><strong>前置</strong>：R3 PyTorch 内功（随用随补）</li>
+<li><strong>后继</strong>：<code>embedding</code>（查表也是张量操作）→ <code>qkv</code> → <code>attention</code></li>
+<li><strong>相关笔记</strong>：你的 Obsidian Q31（decode 剥洋葱）、Q32（张量装箱）</li>
+</ul>
+<h3 id="7">7 学习资源</h3>
+<ul>
+<li>《Qwen 阶段2-用代码加载模型》（本地：<code>~/Qwen/阶段2-用代码加载模型\</code>）——你已结业的实践教材</li>
+<li>rethink.fun 第 6 章 初识 PyTorch：https://www.rethink.fun/</li>
+<li>PyTorch Tensors 官方：https://pytorch.org/docs/stable/tensors.html</li>
+</ul>
+<h3 id="8-2">8 掌握证明（达标才能升 2 探索）</h3>
+<p><strong>quest</strong>：默画一个 batch 文本从 tokenize → embedding 的完整形状变化图（每一步标 shape）。
+达标：画图无缺步、无错维；zcode 或 AI 伙伴抽查两个追问能答上。</p>
+<h3 id="9">9 后续任务</h3>
+<p>升 2 后解锁 → <strong>Embedding</strong>（词向量与嵌入层，编号 <code>embedding</code>）。</p></div>
+    </article>
+
+    <nav class="learn-pager" aria-label="章节导航"><a href="/learn/tf-index.html"><span class="lp-dir">← 上一篇 · 技能书总览</span><span class="lp-title">技能书索引 · Transformer 山脉</span></a><a href="/learn/tf-02-embedding.html" style="text-align:right;"><span class="lp-dir">下一篇 · 基础表示 →</span><span class="lp-title">02 · Embedding（词向量与嵌入层）</span></a></nav>
+
+    <section class="note-comments" aria-label="讨论与纠错">
+      <h2>💬 讨论与纠错</h2>
+      <p class="note-comments-hint">发现错误、有补充？评论区由 GitHub Discussions 驱动。
+        打不开就<a href="https://github.com/sdh0219/susu-tools/discussions" target="_blank" rel="noopener">直接去仓库讨论 →</a></p>
+      <div id="comments"></div>
+    </section>
+  </div></section>
+  </main>
+
+  <footer class="footer"><div class="container"><p>© 2026 Susu · 所有工具永久免费 · ＼(^o^)／</p></div></footer>
+
+  <script src="/assets/js/main.js"></script>
+  <script defer src="/assets/js/starfield.js"></script>
+  <script defer src="/assets/js/anime-ui.js"></script>
+  <script defer src="/assets/js/extras.js"></script>
+  <script defer src="/assets/js/comments.js"></script>
+  <script defer src="/assets/js/reader-ux.js"></script>
+  
+</body>
+</html>

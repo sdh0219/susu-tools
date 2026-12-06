@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>接手第三方模型检查清单（0~5 关） - 学习中心 - Susu</title>
+  <meta name="description" content="大模型从零到微调（Qwen 实战线） · 实战出口与进阶：拿到基于 Qwen 的陌生模型第一天怎么体检、建基线、算三本账与开工。">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="接手第三方模型检查清单（0~5 关） - Susu 学习中心">
+  <meta property="og:url" content="https://susu-2x9.pages.dev/learn/qwen-model-checklist.html">
+  <meta property="og:image" content="https://susu-2x9.pages.dev/assets/img/og-cover.jpg">
+  <meta property="og:description" content="大模型从零到微调（Qwen 实战线） · 实战出口与进阶：拿到基于 Qwen 的陌生模型第一天怎么体检、建基线、算三本账与开工。">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://susu-2x9.pages.dev/learn/qwen-model-checklist.html">
+  <link rel="alternate" type="application/rss+xml" title="工具随笔 RSS" href="https://susu-2x9.pages.dev/rss.xml">
+  <link rel="stylesheet" href="/assets/css/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌸</text></svg>">
+  <script>(function(){document.documentElement.className+=' js';try{var t=localStorage.getItem('susu-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}})();</script>
+  <style>
+    .note-toc { background: var(--bg-secondary); border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 18px 22px; margin: 20px 0 26px; }
+    .note-toc-title { font-size: .95rem; font-weight: 600; color: var(--text-primary); margin-bottom: 10px; }
+    .note-toc ul { list-style: none; margin: 0; padding: 0; }
+    .note-toc ul ul { padding-left: 1.3em; margin-top: 4px; }
+    .note-toc li { margin-bottom: 5px; font-size: .92rem; }
+    .note-toc a { color: var(--text-secondary); }
+    .note-toc a:hover { color: var(--accent-purple); }
+    .note-toc .toc-l1 > a { color: var(--text-primary); font-weight: 600; }
+    .essay-body { overflow-wrap: anywhere; }
+    .essay-body h2 { margin: 30px 0 14px; padding-bottom: 8px; border-bottom: 1px solid var(--border-color); }
+    .essay-body h3 { margin: 24px 0 10px; }
+    .essay-body h4 { margin: 18px 0 8px; }
+    .essay-body ul, .essay-body ol { margin: 0 0 14px 1.6em; }
+    .essay-body li { margin-bottom: 6px; color: var(--text-soft); font-size: .95rem; line-height: 1.85; }
+    .essay-body a { color: var(--accent-blue); }
+    .essay-body a:hover { text-decoration: underline; }
+    .essay-body strong { color: var(--text-primary); }
+    .essay-body blockquote { margin: 0 0 16px; padding: 10px 16px; border-left: 3px solid var(--accent-purple); background: var(--bg-secondary); border-radius: 0 8px 8px 0; color: var(--text-secondary); }
+    .essay-body blockquote p { font-size: .92rem; margin-bottom: 6px; }
+    .essay-body hr { border: 0; border-top: 1px solid var(--border-color); margin: 26px 0; }
+    .essay-body code { font-family: Consolas, 'JetBrains Mono', Menlo, monospace; font-size: .88em; background: var(--bg-secondary); border: 1px solid var(--border-color); border-radius: 6px; padding: 1px 6px; color: var(--accent-orange); }
+    .essay-body pre { background: #10131a; border: 1px solid var(--border-color); border-radius: 10px; padding: 16px 18px; overflow-x: auto; margin: 0 0 16px; line-height: 1.6; }
+    .essay-body pre code { background: none; border: 0; padding: 0; color: #d7dce5; font-size: .88rem; }
+    .essay-body .math-block { background: var(--bg-secondary); border: 1px solid var(--border-color); border-radius: 10px; padding: 14px 18px; margin: 0 0 16px; overflow-x: auto; text-align: center; font-family: 'Cambria Math', 'STIX Two Math', 'Times New Roman', serif; font-size: 1rem; color: var(--text-primary); }
+    .essay-body table { display: table; min-width: 100%; border-collapse: collapse; margin: 0; font-size: .9rem; }
+    .essay-body .table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 0 0 16px; border-radius: 10px; }
+    .essay-body .table-scroll table { margin: 0; }
+    .essay-body th, .essay-body td { overflow-wrap: anywhere; border: 1px solid var(--border-color); padding: 8px 12px; text-align: left; vertical-align: top; }
+    .essay-body th { background: var(--bg-secondary); color: var(--text-primary); font-weight: 600; }
+    .essay-body tbody tr:nth-child(even) { background: rgba(128, 128, 128, 0.06); }
+    .katex-mathml { position: absolute; clip: rect(1px, 1px, 1px, 1px); width: 1px; height: 1px; overflow: hidden; }
+    .learn-pager { display: flex; justify-content: space-between; gap: 14px; margin-top: 28px; flex-wrap: wrap; }
+    .learn-pager a { flex: 1 1 220px; padding: 14px 18px; background: var(--bg-card); border: 1px solid var(--border-color); border-radius: var(--radius-md); text-decoration: none; transition: var(--transition); }
+    .learn-pager a:hover { border-color: var(--accent-purple); transform: translateY(-2px); }
+    .learn-pager .lp-dir { display: block; font-size: .78rem; color: var(--text-muted); margin-bottom: 4px; }
+    .learn-pager .lp-title { display: block; font-size: .95rem; font-weight: 600; color: var(--text-primary); }
+    @media (max-width: 768px) {
+      .essay-body .table-scroll { overflow: visible; }
+      .essay-body table { display: block; min-width: 0; font-size: .85rem; }
+      .essay-body thead { display: none; }
+      .essay-body tbody, .essay-body tr, .essay-body td { display: block; }
+      .essay-body tr { border: 1px solid var(--border-color); border-radius: 10px; margin: 0 0 12px; padding: 4px 0; background: var(--bg-secondary); }
+      .essay-body td { border: 0; padding: 6px 12px; }
+      .essay-body td[data-label]::before { content: attr(data-label); display: block; color: var(--text-muted); font-size: .75rem; font-weight: 600; margin-bottom: 2px; }
+      .essay-body td:first-child { font-weight: 600; color: var(--text-primary); font-size: .92rem; }
+      .essay-body td:first-child::before { display: none; }
+      .essay-body pre { white-space: pre-wrap; word-break: break-word; }
+      .essay-body table code { white-space: normal; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主内容</a>
+  <nav class="nav" id="nav"><div class="container">
+    <a href="/index.html" class="nav-logo">Susu</a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="/index.html">首页</a></li>
+      <li><a href="/works.html">作品</a></li>
+      <li><a href="/study.html" class="active" aria-current="page">学习</a></li>
+      <li><a href="/tools.html">工具</a></li>
+      <li><a href="/gallery.html">画廊</a></li>
+      <li><a href="/blog.html">随笔</a></li>
+      <li><a href="/contribute.html">社区</a></li>
+    </ul>
+    <div class="nav-right">
+      <a class="qr-btn" href="/qr.html" title="扫码打开" aria-label="扫码打开">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><path d="M14 14h3v3h-3zM20 14v2M20 19v1M17 20h.01"/></svg>
+      </a>
+      <button class="theme-toggle" id="themeToggle" aria-label="切换主题" title="切换主题">☀️</button>
+      <button class="nav-toggle" id="navToggle" type="button" aria-label="打开菜单" aria-expanded="false" aria-controls="navLinks"><span></span><span></span><span></span></button>
+    </div>
+  </div></nav>
+
+  <main id="main">
+  <section class="blog-hero"><div class="container"><div class="section-header">
+    <div class="section-tag">实战出口与进阶</div>
+    <h1 class="section-title">接手第三方模型检查清单（0~5 关）</h1>
+    <p class="section-desc">大模型从零到微调（Qwen 实战线） · <a href="/learn/qwen-model-checklist.md">下载 Markdown</a> · <a href="/learn/track.html?t=qwen-finetune">← 返回专题目录</a> · <a href="/study.html">学习中心</a></p>
+  </div></div></section>
+
+  <section class="essays"><div class="container">
+    <article class="essay note-page">
+      <div class="essay-head">
+        <span class="essay-num" aria-hidden="true">📖</span>
+        <div class="essay-title-wrap"><h2>接手第三方模型检查清单（0~5 关）</h2>
+        <div class="essay-meta"><span>实战清单</span><span>阅读约 9 分钟</span></div></div>
+      </div>
+      <nav class="note-toc" aria-label="本页目录"><div class="note-toc-title" aria-hidden="true">📑 本页目录</div><ul><li><a href="#0">第 0 关：接手前问对方的问题（一条都不能少）</a></li><li><a href="#1">第 1 关：文件体检（不开机，先验货）</a></li><li><a href="#2">第 2 关：跑通对话（开机三连）</a></li><li><a href="#3">第 3 关：建立基线（往后一切改动的对照原点）</a></li><li><a href="#4">第 4 关：算清你要的账（动手改之前）</a></li><li><a href="#5">第 5 关：开工纪律（从第一天就立好）</a></li><li><a href="#_2">附：快速判断表（症状 → 第一嫌疑）</a></li></ul></nav>
+      <div class="essay-body"><h2 id="_1">接手第三方模型检查清单（拿到模型的第一天做什么）</h2>
+<blockquote>
+<p><strong>定位</strong>：你的学习路线的终点出口——把阶段 0~5 + 深水区的全部能力，收敛成"接手那个基于 Qwen 底座开发的模型"当天的操作清单。
+<strong>用法</strong>：接手前通读一遍；拿到模型当天照着走；每完成一项打勾。
+<strong>配套工具</strong>：文中每个检查项都指向你已有的实验脚本/笔记——它们就是你的工具箱。</p>
+</blockquote>
+<hr />
+<h3 id="0">第 0 关：接手前问对方的问题（一条都不能少）</h3>
+<p>用你自己的话问，答案记在下面表格里（拿到答复直接填）：</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>要问的问题</th>
+<th>为什么关键</th>
+<th>你的记录</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="#">1</td>
+<td data-label="要问的问题"><strong>底座是哪个</strong>（Qwen2.5 / Qwen3 / VL？几 B？）</td>
+<td data-label="为什么关键">决定 tokenizer、模板、显存账全套</td>
+<td data-label="你的记录">____</td>
+</tr>
+<tr>
+<td data-label="#">2</td>
+<td data-label="要问的问题"><strong>是 base 还是 Instruct 起步</strong></td>
+<td data-label="为什么关键">base 会复读（ContentLoaded 案）、Instruct 已对齐——微调起点完全不同</td>
+<td data-label="你的记录">____</td>
+</tr>
+<tr>
+<td data-label="#">3</td>
+<td data-label="要问的问题"><strong>怎么微调的</strong>（LoRA / 全量？adapter 文件在哪？）</td>
+<td data-label="为什么关键">有 adapter 就要"原著+便签"两件套齐收</td>
+<td data-label="你的记录">____</td>
+</tr>
+<tr>
+<td data-label="#">4</td>
+<td data-label="要问的问题"><strong>训练框架</strong>（LLaMA-Factory / 原生 transformers？）</td>
+<td data-label="为什么关键">决定你复现训练用哪套命令</td>
+<td data-label="你的记录">____</td>
+</tr>
+<tr>
+<td data-label="#">5</td>
+<td data-label="要问的问题"><strong>数据格式</strong>（alpaca 三字段 / sharegpt messages？）</td>
+<td data-label="为什么关键">你续写教材必须对齐同一格式</td>
+<td data-label="你的记录">____</td>
+</tr>
+<tr>
+<td data-label="#">6</td>
+<td data-label="要问的问题"><strong>上下文长度</strong>、推理用的 <strong>chat template</strong></td>
+<td data-label="为什么关键">模板不对=模型答非所问的头号原因</td>
+<td data-label="你的记录">____</td>
+</tr>
+<tr>
+<td data-label="#">7</td>
+<td data-label="要问的问题"><strong>精度/量化版本</strong>（fp16 / bf16 / GGUF-Q?）</td>
+<td data-label="为什么关键">硬件账本直通你的卡能不能跑（Q41/Q42）</td>
+<td data-label="你的记录">____</td>
+</tr>
+<tr>
+<td data-label="#">8</td>
+<td data-label="要问的问题">训练数据规模 + loss 终值（有 loss 曲线最好）</td>
+<td data-label="为什么关键">判断"学到位没有"（答辩 B1 的判读法）</td>
+<td data-label="你的记录">____</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p>问题 3 有个隐藏坑：对方说"我们微调过"，一定追问<strong>产物到底是 adapter 还是合并后的完整模型</strong>——两者交接物完全不同（Q39）。</p>
+</blockquote>
+<hr />
+<h3 id="1">第 1 关：文件体检（不开机，先验货）</h3>
+<pre><code class="language-bash">ls -lh &lt;模型目录&gt;          # 应看到的东西对照下表
+</code></pre>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>应该看到</th>
+<th>是什么</th>
+<th>缺了会怎样</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="应该看到"><code>config.json</code></td>
+<td data-label="是什么">设计图（必查，见下）</td>
+<td data-label="缺了会怎样">根本不是可加载模型</td>
+</tr>
+<tr>
+<td data-label="应该看到"><code>*.safetensors</code></td>
+<td data-label="是什么">权重本体</td>
+<td data-label="缺了会怎样">同上</td>
+</tr>
+<tr>
+<td data-label="应该看到"><code>tokenizer.json</code> / <code>tokenizer_config.json</code></td>
+<td data-label="是什么">词典+模板</td>
+<td data-label="缺了会怎样">加载报错或乱码</td>
+</tr>
+<tr>
+<td data-label="应该看到"><code>adapter_model.safetensors</code> + <code>adapter_config.json</code></td>
+<td data-label="是什么">便签（若是 LoRA 交接）</td>
+<td data-label="缺了会怎样">微调成果没拿到，只有原著</td>
+</tr>
+<tr>
+<td data-label="应该看到"><code>generation_config.json</code></td>
+<td data-label="是什么">采样默认参数</td>
+<td data-label="缺了会怎样">小事，可自建</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>config.json 五分钟读法</strong>（工具：<code>experiments/阶段3-概念验证/01_config_解剖.py</code>，把 CONFIG 路径换成对方的模型即可）：</p>
+<ul>
+<li><code>architectures</code> / <code>model_type</code> → 确认是不是 Qwen 家族（问题 1 对答案）；</li>
+<li><code>hidden_size × num_hidden_layers</code> → 参数量级（对照 <code>02_参数账本.py</code> 的算法）；</li>
+<li><code>num_key_value_heads &lt; num_attention_heads</code> → GQA 实锤，KV cache 账 ÷倍数（<code>03_KVcache账本.py</code>）；</li>
+<li><code>torch_dtype</code> → bf16 则老卡（T4 一类）跑训练要降 fp16（答辩 B3 的坑）；</li>
+<li><code>vocab_size</code> → 词表对不对得上 tokenizer 文件；</li>
+<li>多模态模型找 <code>vision_config</code> 段 → 三件套证据（阶段 5 教材 2.4）。</li>
+</ul>
+<hr />
+<h3 id="2">第 2 关：跑通对话（开机三连）</h3>
+<pre><code class="language-python">from transformers import AutoModelForCausalLM, AutoTokenizer
+model = AutoTokenizer...  # 用你阶段 2 的 chat_0.5b.py 改 MODEL_PATH 即可
+</code></pre>
+<ol>
+<li><strong>加载并问三个问题</strong>："你是谁 / 你能干什么 / 1+1=几"；</li>
+<li><strong>判断对话质量</strong>：
+   - 答非所问、复读、胡言乱语 → 疑点①：<strong>chat template 没用对</strong>（检查 <code>apply_chat_template</code> 是否真的调了）；疑点②：<strong>可能拿到的是 base</strong>（拿你的 <code>base_vs_instruct.py</code> 对比行为——ContentLoaded 案的实战版）；
+   - 正常但自我认知是 Qwen → 正常（对方没做 identity 类训练）；</li>
+<li><strong>挂 adapter 对照</strong>（若问题 3 的答复是有便签）：</li>
+</ol>
+<pre><code class="language-bash">llamafactory-cli chat --model_name_or_path &lt;原著路径&gt; --adapter_name_or_path &lt;便签路径&gt; --template qwen
+</code></pre>
+<p>挂/不挂各问一遍同样的问题——<strong>两个回答应该有可感知的差异</strong>；没差异就回到答辩 A2 的判读："挂载成功 ≠ 学到位"，去看训练 loss 和数据量（问题 8）。</p>
+<hr />
+<h3 id="3">第 3 关：建立基线（往后一切改动的对照原点）</h3>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>基线</th>
+<th>怎么测</th>
+<th>工具</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="基线"><strong>困惑度基线</strong></td>
+<td data-label="怎么测">对方业务领域的 3~5 句典型文本测 loss</td>
+<td data-label="工具"><code>experiments/阶段3-概念验证/06_困惑度计.py</code>（换 SAMPLES）</td>
+</tr>
+<tr>
+<td data-label="基线"><strong>注意力健康检查</strong>（可选）</td>
+<td data-label="怎么测">看注意力张量形状、头数与 config 一致</td>
+<td data-label="工具"><code>04_注意力探针.py</code>（记得 <code>attn_implementation="eager"</code>）</td>
+</tr>
+<tr>
+<td data-label="基线"><strong>问答样例存档</strong></td>
+<td data-label="怎么测">10 个业务问题的回答截图/文本存档</td>
+<td data-label="工具">任何方式，<strong>必须存</strong>——这是"改动前"的对照组</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p>基线的意义：你接手后做的每次微调/改提示词/换参数，都要回到这份基线对比——没有"改前"，就无法证明"改后"变好了（v1 病历教的：没有对照，就没有结论）。</p>
+</blockquote>
+<hr />
+<h3 id="4">第 4 关：算清你要的账（动手改之前）</h3>
+<ol>
+<li><strong>推理账</strong>：权重体积（fp16 ≈ 参数量×2 字节）+ KV cache（<code>03_KVcache账本.py</code> 换对方 config 算）→ 你的卡/机器带不带得动；</li>
+<li><strong>训练账</strong>（若要继续微调）：LoRA 便签估算（<code>阶段4-微调/03_LoRA便签估算.py</code> 换对方的 hidden_size/intermediate_size）——通常无压力；<strong>千万别上手就全量</strong>（Q42：7B 全量 60G+）；</li>
+<li><strong>数据账</strong>：向对方要训练数据的样例（哪怕 10 条）——格式对齐 + 跑一遍 <code>阶段4-微调/02_数据集质检器.py</code> 的五道关卡（空答案/占位符残留/重复……sed 三连案的教训别再踩一遍）。</li>
+</ol>
+<hr />
+<h3 id="5">第 5 关：开工纪律（从第一天就立好）</h3>
+<ul>
+<li><strong>实验台账</strong>：每次微调开新目录 <code>v1 / v2 / v3</code>，失败不覆盖（阶段 4 病历价值）；参数、loss 终值、验收问答三件套记录在案；</li>
+<li><strong>验收标准先行</strong>：训练前先写下"什么回答算成功"（如 identity 任务 = 自报正确名字），训完对照——先立靶子再开枪；</li>
+<li><strong>对照实验习惯</strong>：改动必留对照组（挂/不挂 adapter、改前/改后提示词）；</li>
+<li><strong>存档纪律</strong>：adapter/合并模型/数据集=唯一性资源，多处备份；可再生资源（可重下的底座）不备份；</li>
+<li><strong>命令成功 ≠ 事情发生</strong>：每个关键改动后用独立工具验证（grep、肉眼对话、文件大小）。</li>
+</ul>
+<hr />
+<h3 id="_2">附：快速判断表（症状 → 第一嫌疑）</h3>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>症状</th>
+<th>第一嫌疑</th>
+<th>验证法</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="症状">复读/乱码/答非所问</td>
+<td data-label="第一嫌疑">base 模型 or 模板没用</td>
+<td data-label="验证法"><code>base_vs_instruct.py</code> 行为对比；打印 <code>apply_chat_template</code> 的 repr（破案档案 4 的取证法）</td>
+</tr>
+<tr>
+<td data-label="症状">中文输出全是方块/转义</td>
+<td data-label="第一嫌疑">编码问题（你的 GBK 老朋友）</td>
+<td data-label="验证法">PYTHONUTF8=1；确认 tokenizer 文件完整</td>
+</tr>
+<tr>
+<td data-label="症状">显存爆</td>
+<td data-label="第一嫌疑">bf16 卡不支持 / 没算 KV cache 账</td>
+<td data-label="验证法">降 fp16；跑 KVcache 账本</td>
+</tr>
+<tr>
+<td data-label="症状">微调后没变化</td>
+<td data-label="第一嫌疑">adapter 没挂上 / 学太浅</td>
+<td data-label="验证法">日志找 <code>Loaded adapter(s)</code>；查 loss 终值与步数（答辩 B1/B2）</td>
+</tr>
+<tr>
+<td data-label="症状">输出突然截断</td>
+<td data-label="第一嫌疑">max_new_tokens 到顶</td>
+<td data-label="验证法">实验 2.4 的现象</td>
+</tr>
+<tr>
+<td data-label="症状">回答次次不同无法复现</td>
+<td data-label="第一嫌疑">do_sample=True 没固定种子</td>
+<td data-label="验证法">实验 2.5 的 seed 套路</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<blockquote>
+<p><strong>结语</strong>：这份清单没有一条新知识——全部是你 18 天里亲手踩过、算过、验证过的东西的重新排列。接手那天你会发现：所谓"接手模型"，就是把你对自己 0.5B 做过的每件事，对一个更大的模型再做一遍。</p>
+</blockquote></div>
+    </article>
+
+    <nav class="learn-pager" aria-label="章节导航"><a href="/learn/qwen-s6-quiz.html"><span class="lp-dir">← 上一篇 · 阶段 6 · 多模态深入</span><span class="lp-title">阶段 6 验收练习题（带答案）</span></a><a href="/learn/qwen-adv-ollama.html" style="text-align:right;"><span class="lp-dir">下一篇 · 实战出口与进阶 →</span><span class="lp-title">进阶 1：把微调模型量化打包进 Ollama</span></a></nav>
+
+    <section class="note-comments" aria-label="讨论与纠错">
+      <h2>💬 讨论与纠错</h2>
+      <p class="note-comments-hint">发现错误、有补充？评论区由 GitHub Discussions 驱动。
+        打不开就<a href="https://github.com/sdh0219/susu-tools/discussions" target="_blank" rel="noopener">直接去仓库讨论 →</a></p>
+      <div id="comments"></div>
+    </section>
+  </div></section>
+  </main>
+
+  <footer class="footer"><div class="container"><p>© 2026 Susu · 所有工具永久免费 · ＼(^o^)／</p></div></footer>
+
+  <script src="/assets/js/main.js"></script>
+  <script defer src="/assets/js/starfield.js"></script>
+  <script defer src="/assets/js/anime-ui.js"></script>
+  <script defer src="/assets/js/extras.js"></script>
+  <script defer src="/assets/js/comments.js"></script>
+  <script defer src="/assets/js/reader-ux.js"></script>
+  
+</body>
+</html>

@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>阶段 2 教材：用 Python 代码加载模型 - 学习中心 - Susu</title>
+  <meta name="description" content="大模型从零到微调（Qwen 实战线） · 阶段 2 · 代码加载模型：认识 safetensors / config.json / tokenizer.json，用 transformers 跑通生成与对话。">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="阶段 2 教材：用 Python 代码加载模型 - Susu 学习中心">
+  <meta property="og:url" content="https://susu-2x9.pages.dev/learn/qwen-s2-load-model.html">
+  <meta property="og:image" content="https://susu-2x9.pages.dev/assets/img/og-cover.jpg">
+  <meta property="og:description" content="大模型从零到微调（Qwen 实战线） · 阶段 2 · 代码加载模型：认识 safetensors / config.json / tokenizer.json，用 transformers 跑通生成与对话。">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://susu-2x9.pages.dev/learn/qwen-s2-load-model.html">
+  <link rel="alternate" type="application/rss+xml" title="工具随笔 RSS" href="https://susu-2x9.pages.dev/rss.xml">
+  <link rel="stylesheet" href="/assets/css/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌸</text></svg>">
+  <script>(function(){document.documentElement.className+=' js';try{var t=localStorage.getItem('susu-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}})();</script>
+  <style>
+    .note-toc { background: var(--bg-secondary); border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 18px 22px; margin: 20px 0 26px; }
+    .note-toc-title { font-size: .95rem; font-weight: 600; color: var(--text-primary); margin-bottom: 10px; }
+    .note-toc ul { list-style: none; margin: 0; padding: 0; }
+    .note-toc ul ul { padding-left: 1.3em; margin-top: 4px; }
+    .note-toc li { margin-bottom: 5px; font-size: .92rem; }
+    .note-toc a { color: var(--text-secondary); }
+    .note-toc a:hover { color: var(--accent-purple); }
+    .note-toc .toc-l1 > a { color: var(--text-primary); font-weight: 600; }
+    .essay-body { overflow-wrap: anywhere; }
+    .essay-body h2 { margin: 30px 0 14px; padding-bottom: 8px; border-bottom: 1px solid var(--border-color); }
+    .essay-body h3 { margin: 24px 0 10px; }
+    .essay-body h4 { margin: 18px 0 8px; }
+    .essay-body ul, .essay-body ol { margin: 0 0 14px 1.6em; }
+    .essay-body li { margin-bottom: 6px; color: var(--text-soft); font-size: .95rem; line-height: 1.85; }
+    .essay-body a { color: var(--accent-blue); }
+    .essay-body a:hover { text-decoration: underline; }
+    .essay-body strong { color: var(--text-primary); }
+    .essay-body blockquote { margin: 0 0 16px; padding: 10px 16px; border-left: 3px solid var(--accent-purple); background: var(--bg-secondary); border-radius: 0 8px 8px 0; color: var(--text-secondary); }
+    .essay-body blockquote p { font-size: .92rem; margin-bottom: 6px; }
+    .essay-body hr { border: 0; border-top: 1px solid var(--border-color); margin: 26px 0; }
+    .essay-body code { font-family: Consolas, 'JetBrains Mono', Menlo, monospace; font-size: .88em; background: var(--bg-secondary); border: 1px solid var(--border-color); border-radius: 6px; padding: 1px 6px; color: var(--accent-orange); }
+    .essay-body pre { background: #10131a; border: 1px solid var(--border-color); border-radius: 10px; padding: 16px 18px; overflow-x: auto; margin: 0 0 16px; line-height: 1.6; }
+    .essay-body pre code { background: none; border: 0; padding: 0; color: #d7dce5; font-size: .88rem; }
+    .essay-body .math-block { background: var(--bg-secondary); border: 1px solid var(--border-color); border-radius: 10px; padding: 14px 18px; margin: 0 0 16px; overflow-x: auto; text-align: center; font-family: 'Cambria Math', 'STIX Two Math', 'Times New Roman', serif; font-size: 1rem; color: var(--text-primary); }
+    .essay-body table { display: table; min-width: 100%; border-collapse: collapse; margin: 0; font-size: .9rem; }
+    .essay-body .table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 0 0 16px; border-radius: 10px; }
+    .essay-body .table-scroll table { margin: 0; }
+    .essay-body th, .essay-body td { overflow-wrap: anywhere; border: 1px solid var(--border-color); padding: 8px 12px; text-align: left; vertical-align: top; }
+    .essay-body th { background: var(--bg-secondary); color: var(--text-primary); font-weight: 600; }
+    .essay-body tbody tr:nth-child(even) { background: rgba(128, 128, 128, 0.06); }
+    .katex-mathml { position: absolute; clip: rect(1px, 1px, 1px, 1px); width: 1px; height: 1px; overflow: hidden; }
+    .learn-pager { display: flex; justify-content: space-between; gap: 14px; margin-top: 28px; flex-wrap: wrap; }
+    .learn-pager a { flex: 1 1 220px; padding: 14px 18px; background: var(--bg-card); border: 1px solid var(--border-color); border-radius: var(--radius-md); text-decoration: none; transition: var(--transition); }
+    .learn-pager a:hover { border-color: var(--accent-purple); transform: translateY(-2px); }
+    .learn-pager .lp-dir { display: block; font-size: .78rem; color: var(--text-muted); margin-bottom: 4px; }
+    .learn-pager .lp-title { display: block; font-size: .95rem; font-weight: 600; color: var(--text-primary); }
+    @media (max-width: 768px) {
+      .essay-body .table-scroll { overflow: visible; }
+      .essay-body table { display: block; min-width: 0; font-size: .85rem; }
+      .essay-body thead { display: none; }
+      .essay-body tbody, .essay-body tr, .essay-body td { display: block; }
+      .essay-body tr { border: 1px solid var(--border-color); border-radius: 10px; margin: 0 0 12px; padding: 4px 0; background: var(--bg-secondary); }
+      .essay-body td { border: 0; padding: 6px 12px; }
+      .essay-body td[data-label]::before { content: attr(data-label); display: block; color: var(--text-muted); font-size: .75rem; font-weight: 600; margin-bottom: 2px; }
+      .essay-body td:first-child { font-weight: 600; color: var(--text-primary); font-size: .92rem; }
+      .essay-body td:first-child::before { display: none; }
+      .essay-body pre { white-space: pre-wrap; word-break: break-word; }
+      .essay-body table code { white-space: normal; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主内容</a>
+  <nav class="nav" id="nav"><div class="container">
+    <a href="/index.html" class="nav-logo">Susu</a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="/index.html">首页</a></li>
+      <li><a href="/works.html">作品</a></li>
+      <li><a href="/study.html" class="active" aria-current="page">学习</a></li>
+      <li><a href="/tools.html">工具</a></li>
+      <li><a href="/gallery.html">画廊</a></li>
+      <li><a href="/blog.html">随笔</a></li>
+      <li><a href="/contribute.html">社区</a></li>
+    </ul>
+    <div class="nav-right">
+      <a class="qr-btn" href="/qr.html" title="扫码打开" aria-label="扫码打开">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><path d="M14 14h3v3h-3zM20 14v2M20 19v1M17 20h.01"/></svg>
+      </a>
+      <button class="theme-toggle" id="themeToggle" aria-label="切换主题" title="切换主题">☀️</button>
+      <button class="nav-toggle" id="navToggle" type="button" aria-label="打开菜单" aria-expanded="false" aria-controls="navLinks"><span></span><span></span><span></span></button>
+    </div>
+  </div></nav>
+
+  <main id="main">
+  <section class="blog-hero"><div class="container"><div class="section-header">
+    <div class="section-tag">阶段 2 · 代码加载模型</div>
+    <h1 class="section-title">阶段 2 教材：用 Python 代码加载模型</h1>
+    <p class="section-desc">大模型从零到微调（Qwen 实战线） · <a href="/learn/qwen-s2-load-model.md">下载 Markdown</a> · <a href="/learn/track.html?t=qwen-finetune">← 返回专题目录</a> · <a href="/study.html">学习中心</a></p>
+  </div></div></section>
+
+  <section class="essays"><div class="container">
+    <article class="essay note-page">
+      <div class="essay-head">
+        <span class="essay-num" aria-hidden="true">📖</span>
+        <div class="essay-title-wrap"><h2>阶段 2 教材：用 Python 代码加载模型</h2>
+        <div class="essay-meta"><span>主教材</span><span>阅读约 10 分钟</span></div></div>
+      </div>
+      <nav class="note-toc" aria-label="本页目录"><div class="note-toc-title" aria-hidden="true">📑 本页目录</div><ul><li><a href="#0">第 0 步：搞懂这一阶段到底在干什么（先读再动手）</a></li><li><a href="#1-python-10">第 1 步：建一个干净的 Python 环境（10 分钟）</a></li><li><a href="#2-1020">第 2 步：装三件套（走清华源，10~20 分钟）</a></li><li><a href="#3-qwen25-05b-1gb">第 3 步：从魔搭下载 Qwen2.5-0.5B 原始模型（约 1GB，几分钟）</a></li><li><a href="#4-10">第 4 步：10 行代码，加载模型并对话（核心时刻）</a></li><li><a href="#5">第 5 步：三个改造实验（检验你是真懂还是抄完）</a></li><li><a href="#_1">常见坑排查</a></li><li><a href="#_2">验收标准（做完打勾）</a></li></ul></nav>
+      <div class="essay-body"><h2 id="2-python">阶段 2 动手文档：用 Python 代码加载模型</h2>
+<blockquote>
+<p>前置：阶段 0 通关（终端操作熟练）+ Python 能独立写 20 行内脚本（E 组达标）。
+<strong>用法和之前一样：命令和代码全部亲手敲</strong>，每个步骤有"为什么"和"应该看到什么"。
+预计耗时：2~3 个学习时段（安装较慢，分两天也正常）。</p>
+</blockquote>
+<h3 id="0">第 0 步：搞懂这一阶段到底在干什么（先读再动手）</h3>
+<p><strong>Ollama 和 transformers 是两种玩法</strong>：</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th></th>
+<th>Ollama（阶段 0 玩的）</th>
+<th>transformers（阶段 2 开始）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="">角色比喻</td>
+<td data-label="Ollama（阶段 0 玩的）"><strong>播放器</strong>：一键播放 .gguf</td>
+<td data-label="transformers（阶段 2 开始）"><strong>实验室</strong>：把模型拆开摆在桌上</td>
+</tr>
+<tr>
+<td data-label="">模型格式</td>
+<td data-label="Ollama（阶段 0 玩的）">GGUF（转换打包后）</td>
+<td data-label="transformers（阶段 2 开始）">safetensors（原始权重）</td>
+</tr>
+<tr>
+<td data-label="">你能看到什么</td>
+<td data-label="Ollama（阶段 0 玩的）">对话界面</td>
+<td data-label="transformers（阶段 2 开始）">config、权重、tokenizer 全在你手里</td>
+</tr>
+<tr>
+<td data-label="">能干什么</td>
+<td data-label="Ollama（阶段 0 玩的）">聊天</td>
+<td data-label="transformers（阶段 2 开始）"><strong>改它、训它、微调它</strong>（阶段 4 的地基）</td>
+</tr>
+</tbody>
+</table></div>
+<p>一句话：<strong>Ollama 让你"用"模型，transformers 让你"解剖"模型</strong>。微调的一切都发生在实验室里。</p>
+<h3 id="1-python-10">第 1 步：建一个干净的 Python 环境（10 分钟）</h3>
+<p>用 conda 建独立环境——搞砸了整个删掉重来，不污染其他项目：</p>
+<pre><code class="language-bash">conda create -n llm python=3.11 -y    # 建环境，名叫 llm
+conda activate llm                    # 进入环境（提示符前会出现 (llm)）
+python --version                            # 应显示 Python 3.11.x
+</code></pre>
+<p>⚠️ 坑：<code>conda activate</code> 在 Git Bash 里可能报错。两个解法任选：① 用 <strong>Anaconda Prompt</strong>（开始菜单搜）敲这些命令；② Git Bash 里先执行一次 <code>conda init bash</code>，重开 Git Bash 再 activate。</p>
+<h3 id="2-1020">第 2 步：装三件套（走清华源，10~20 分钟）</h3>
+<pre><code class="language-bash">pip install torch transformers accelerate modelscope -i https://pypi.tuna.tsinghua.edu.cn/simple
+</code></pre>
+<ul>
+<li><strong>torch</strong>：深度学习计算引擎（Windows 下 pip 默认装 CPU 版，约 200MB，正合适你的机器）；</li>
+<li><strong>transformers</strong>：Hugging Face 的模型加载库，本阶段主角；</li>
+<li><strong>accelerate</strong>：辅助大模型加载的工具；</li>
+<li><strong>modelscope</strong>：从魔搭下载模型的命令行工具。</li>
+</ul>
+<p>装完验证（三连）：</p>
+<pre><code class="language-bash">python -c &quot;import torch; print(torch.__version__)&quot;
+python -c &quot;import transformers; print(transformers.__version__)&quot;
+modelscope --help
+</code></pre>
+<h3 id="3-qwen25-05b-1gb">第 3 步：从魔搭下载 Qwen2.5-0.5B 原始模型（约 1GB，几分钟）</h3>
+<p>注意：这次下的<strong>不是 GGUF</strong>，是原始的 safetensors 格式（0.5B 模型你的机器轻松带动）：</p>
+<pre><code class="language-bash">modelscope download --model Qwen/Qwen2.5-0.5B --local_dir ~/Qwen/models/Qwen2.5-0.5B
+</code></pre>
+<p>下载完，解剖目录（对照笔记 Q2/Q3/Q9——全是熟面孔）：</p>
+<pre><code class="language-bash">ls -lh ~/Qwen/models/Qwen2.5-0.5B
+</code></pre>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>文件</th>
+<th>是什么</th>
+<th>笔记对照</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="文件"><code>model.safetensors</code></td>
+<td data-label="是什么">全部权重（≈1GB 的"大脑"）</td>
+<td data-label="笔记对照">Q2 预训练模型</td>
+</tr>
+<tr>
+<td data-label="文件"><code>config.json</code></td>
+<td data-label="是什么">结构说明书（多少层、多少参数）</td>
+<td data-label="笔记对照">Q9 JSON</td>
+</tr>
+<tr>
+<td data-label="文件"><code>tokenizer.json</code> / <code>vocab.json</code></td>
+<td data-label="是什么">分词器词典</td>
+<td data-label="笔记对照">Q3 Tokenizer</td>
+</tr>
+<tr>
+<td data-label="文件"><code>generation_config.json</code></td>
+<td data-label="是什么">生成默认参数（temperature 等）</td>
+<td data-label="笔记对照">Q9 JSON</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="4-10">第 4 步：10 行代码，加载模型并对话（核心时刻）</h3>
+<p>在 <code>~/Qwen/experiments\阶段2-代码加载模型\</code> 下新建 <code>chat_0.5b.py</code>（用记事本或 VS Code 都行），敲入：</p>
+<pre><code class="language-python">from transformers import AutoModelForCausalLM, AutoTokenizer
+
+MODEL_PATH = r&quot;~/Qwen/models\Qwen2.5-0.5B&quot;
+
+tokenizer = AutoTokenizer.from_pretrained(MODEL_PATH)          # 加载词典
+model = AutoModelForCausalLM.from_pretrained(MODEL_PATH)       # 加载大脑（等十几秒）
+
+messages = [{&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: &quot;你好，用一句话介绍你自己&quot;}]
+text = tokenizer.apply_chat_template(messages, tokenize=False, add_generation_prompt=True)
+inputs = tokenizer(text, return_tensors=&quot;pt&quot;)                  # 文字 → 数字（编码）
+
+outputs = model.generate(**inputs, max_new_tokens=100)         # 大脑开始&quot;预测下一个词&quot;
+reply = tokenizer.decode(outputs[0][inputs[&quot;input_ids&quot;].shape[1]:], skip_special_tokens=True)
+print(reply)                                                    # 数字 → 文字（解码）
+</code></pre>
+<p>运行：</p>
+<pre><code class="language-bash">conda activate llm
+python ~/Qwen/experiments/阶段2-代码加载模型/chat_0.5b.py
+</code></pre>
+<p><strong>第一次运行的正常体验</strong>：等 10~30 秒（权重从硬盘搬进内存——就是 Q5 笔记讲的那个原理），然后打印出回复。CPU 生成速度每秒几个字，属正常。</p>
+<p><strong>逐行对照你已经懂的东西</strong>：
+- <code>from_pretrained</code> → E1 题里见过：从路径加载，换成 <code>Qwen/Qwen2.5-0.5B</code> 就会变成从网上拉；
+- <code>tokenizer(...)</code> 编码 → 笔记 Q3 的 Encoding；
+- <code>model.generate</code> → 循环预测下一个 token（"跑模型是怎么跑的"那条消息讲的）；
+- <code>tokenizer.decode</code> → Q3 的 Decoding。</p>
+<h3 id="5">第 5 步：三个改造实验（检验你是真懂还是抄完）</h3>
+<ol>
+<li><strong>实验 1</strong>：把 <code>content</code> 换成三个不同的提问，观察回复质量差异；</li>
+<li><strong>实验 2</strong>：给 <code>generate</code> 加参数对比"死板 vs 发散"：
+   <code>python
+   # 死板版：model.generate(**inputs, max_new_tokens=100, do_sample=False)
+   # 发散版：model.generate(**inputs, max_new_tokens=100, do_sample=True, temperature=0.9, top_p=0.95)</code>
+   同一个问题各跑两次，观察差异——这就是 <code>PARAMETER temperature</code> 在 Ollama 里帮你干的事，现在你亲手控制它了；</li>
+<li><strong>实验 3（毕业题）</strong>：把对话改成<strong>多轮循环</strong>——<code>while True</code> + 每轮把回复追加进 <code>messages</code>（<code>{"role": "assistant", ...}</code>），实现"记得上文"的连续聊天。提示：<code>input()</code> 接收你的输入，<code>exit</code> 退出。</li>
+</ol>
+<p><strong>实验 3 跑通 = 阶段 2 毕业</strong>。它要求你真理解 messages 列表的结构和对话历史的维护——这正是将来微调数据集里每条样本的样子。</p>
+<h3 id="_1">常见坑排查</h3>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>症状</th>
+<th>原因与解法</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="症状"><code>conda: command not found</code>（Git Bash）</td>
+<td data-label="原因与解法">用 Anaconda Prompt，或先 <code>conda init bash</code> 重开窗口</td>
+</tr>
+<tr>
+<td data-label="症状"><code>OSError: ... does not appear to have a file named config.json</code></td>
+<td data-label="原因与解法"><code>MODEL_PATH</code> 路径打错，<code>ls</code> 检查目录</td>
+</tr>
+<tr>
+<td data-label="症状"><code>apply_chat_template</code> 报不存在</td>
+<td data-label="原因与解法">transformers 版本太老，<code>pip install -U transformers -i 清华源</code></td>
+</tr>
+<tr>
+<td data-label="症状">跑起来内存暴涨/极慢</td>
+<td data-label="原因与解法">确认用的是 0.5B；别手贱换 7B</td>
+</tr>
+<tr>
+<td data-label="症状">下载 modelscope 模型很慢</td>
+<td data-label="原因与解法">检查命令拼写；模型名是 <code>Qwen/Qwen2.5-0.5B</code></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="_2">验收标准（做完打勾）</h3>
+<ul>
+<li>[ ] 三件套装好，三个验证命令全通过</li>
+<li>[ ] chat_0.5b.py 跑通，看到 0.5B 的自我介绍</li>
+<li>[ ] 实验 1、2 做完，能说出 temperature 高低的区别</li>
+<li>[ ] 实验 3（多轮对话）跑通</li>
+<li>[ ] 能用自己的话回答：tokenizer 和 model 各自负责什么？（答不上回笔记 Q3）</li>
+</ul>
+<p>完成后做配套验收题：<strong>《练习题-阶段2验收-带答案.md》</strong>（B、C 组全对 + 毕业题跑通 = 毕业）。都过了告诉我，开<strong>阶段 3：概念补课</strong>（LoRA/SFT/量化/数据格式，有了阶段 0~2 的实操打底，这次补概念会非常快）。</p></div>
+    </article>
+
+    <nav class="learn-pager" aria-label="章节导航"><a href="/learn/qwen-s1-quiz.html"><span class="lp-dir">← 上一篇 · 阶段 1 · Python 基础</span><span class="lp-title">阶段 1 验收练习题（带答案）</span></a><a href="/learn/qwen-s2-lab.html" style="text-align:right;"><span class="lp-dir">下一篇 · 阶段 2 · 代码加载模型 →</span><span class="lp-title">阶段 2 实验手册：Base vs Instruct 与采样参数</span></a></nav>
+
+    <section class="note-comments" aria-label="讨论与纠错">
+      <h2>💬 讨论与纠错</h2>
+      <p class="note-comments-hint">发现错误、有补充？评论区由 GitHub Discussions 驱动。
+        打不开就<a href="https://github.com/sdh0219/susu-tools/discussions" target="_blank" rel="noopener">直接去仓库讨论 →</a></p>
+      <div id="comments"></div>
+    </section>
+  </div></section>
+  </main>
+
+  <footer class="footer"><div class="container"><p>© 2026 Susu · 所有工具永久免费 · ＼(^o^)／</p></div></footer>
+
+  <script src="/assets/js/main.js"></script>
+  <script defer src="/assets/js/starfield.js"></script>
+  <script defer src="/assets/js/anime-ui.js"></script>
+  <script defer src="/assets/js/extras.js"></script>
+  <script defer src="/assets/js/comments.js"></script>
+  <script defer src="/assets/js/reader-ux.js"></script>
+  
+</body>
+</html>

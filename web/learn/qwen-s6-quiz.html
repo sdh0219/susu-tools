@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>阶段 6 验收练习题（带答案） - 学习中心 - Susu</title>
+  <meta name="description" content="大模型从零到微调（Qwen 实战线） · 阶段 6 · 多模态深入：覆盖预处理、ViT、CLIP 与多模态微调的 21 道验收题。">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="阶段 6 验收练习题（带答案） - Susu 学习中心">
+  <meta property="og:url" content="https://susu-2x9.pages.dev/learn/qwen-s6-quiz.html">
+  <meta property="og:image" content="https://susu-2x9.pages.dev/assets/img/og-cover.jpg">
+  <meta property="og:description" content="大模型从零到微调（Qwen 实战线） · 阶段 6 · 多模态深入：覆盖预处理、ViT、CLIP 与多模态微调的 21 道验收题。">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://susu-2x9.pages.dev/learn/qwen-s6-quiz.html">
+  <link rel="alternate" type="application/rss+xml" title="工具随笔 RSS" href="https://susu-2x9.pages.dev/rss.xml">
+  <link rel="stylesheet" href="/assets/css/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌸</text></svg>">
+  <script>(function(){document.documentElement.className+=' js';try{var t=localStorage.getItem('susu-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}})();</script>
+  <style>
+    .note-toc { background: var(--bg-secondary); border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 18px 22px; margin: 20px 0 26px; }
+    .note-toc-title { font-size: .95rem; font-weight: 600; color: var(--text-primary); margin-bottom: 10px; }
+    .note-toc ul { list-style: none; margin: 0; padding: 0; }
+    .note-toc ul ul { padding-left: 1.3em; margin-top: 4px; }
+    .note-toc li { margin-bottom: 5px; font-size: .92rem; }
+    .note-toc a { color: var(--text-secondary); }
+    .note-toc a:hover { color: var(--accent-purple); }
+    .note-toc .toc-l1 > a { color: var(--text-primary); font-weight: 600; }
+    .essay-body { overflow-wrap: anywhere; }
+    .essay-body h2 { margin: 30px 0 14px; padding-bottom: 8px; border-bottom: 1px solid var(--border-color); }
+    .essay-body h3 { margin: 24px 0 10px; }
+    .essay-body h4 { margin: 18px 0 8px; }
+    .essay-body ul, .essay-body ol { margin: 0 0 14px 1.6em; }
+    .essay-body li { margin-bottom: 6px; color: var(--text-soft); font-size: .95rem; line-height: 1.85; }
+    .essay-body a { color: var(--accent-blue); }
+    .essay-body a:hover { text-decoration: underline; }
+    .essay-body strong { color: var(--text-primary); }
+    .essay-body blockquote { margin: 0 0 16px; padding: 10px 16px; border-left: 3px solid var(--accent-purple); background: var(--bg-secondary); border-radius: 0 8px 8px 0; color: var(--text-secondary); }
+    .essay-body blockquote p { font-size: .92rem; margin-bottom: 6px; }
+    .essay-body hr { border: 0; border-top: 1px solid var(--border-color); margin: 26px 0; }
+    .essay-body code { font-family: Consolas, 'JetBrains Mono', Menlo, monospace; font-size: .88em; background: var(--bg-secondary); border: 1px solid var(--border-color); border-radius: 6px; padding: 1px 6px; color: var(--accent-orange); }
+    .essay-body pre { background: #10131a; border: 1px solid var(--border-color); border-radius: 10px; padding: 16px 18px; overflow-x: auto; margin: 0 0 16px; line-height: 1.6; }
+    .essay-body pre code { background: none; border: 0; padding: 0; color: #d7dce5; font-size: .88rem; }
+    .essay-body .math-block { background: var(--bg-secondary); border: 1px solid var(--border-color); border-radius: 10px; padding: 14px 18px; margin: 0 0 16px; overflow-x: auto; text-align: center; font-family: 'Cambria Math', 'STIX Two Math', 'Times New Roman', serif; font-size: 1rem; color: var(--text-primary); }
+    .essay-body table { display: table; min-width: 100%; border-collapse: collapse; margin: 0; font-size: .9rem; }
+    .essay-body .table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 0 0 16px; border-radius: 10px; }
+    .essay-body .table-scroll table { margin: 0; }
+    .essay-body th, .essay-body td { overflow-wrap: anywhere; border: 1px solid var(--border-color); padding: 8px 12px; text-align: left; vertical-align: top; }
+    .essay-body th { background: var(--bg-secondary); color: var(--text-primary); font-weight: 600; }
+    .essay-body tbody tr:nth-child(even) { background: rgba(128, 128, 128, 0.06); }
+    .katex-mathml { position: absolute; clip: rect(1px, 1px, 1px, 1px); width: 1px; height: 1px; overflow: hidden; }
+    .learn-pager { display: flex; justify-content: space-between; gap: 14px; margin-top: 28px; flex-wrap: wrap; }
+    .learn-pager a { flex: 1 1 220px; padding: 14px 18px; background: var(--bg-card); border: 1px solid var(--border-color); border-radius: var(--radius-md); text-decoration: none; transition: var(--transition); }
+    .learn-pager a:hover { border-color: var(--accent-purple); transform: translateY(-2px); }
+    .learn-pager .lp-dir { display: block; font-size: .78rem; color: var(--text-muted); margin-bottom: 4px; }
+    .learn-pager .lp-title { display: block; font-size: .95rem; font-weight: 600; color: var(--text-primary); }
+    @media (max-width: 768px) {
+      .essay-body .table-scroll { overflow: visible; }
+      .essay-body table { display: block; min-width: 0; font-size: .85rem; }
+      .essay-body thead { display: none; }
+      .essay-body tbody, .essay-body tr, .essay-body td { display: block; }
+      .essay-body tr { border: 1px solid var(--border-color); border-radius: 10px; margin: 0 0 12px; padding: 4px 0; background: var(--bg-secondary); }
+      .essay-body td { border: 0; padding: 6px 12px; }
+      .essay-body td[data-label]::before { content: attr(data-label); display: block; color: var(--text-muted); font-size: .75rem; font-weight: 600; margin-bottom: 2px; }
+      .essay-body td:first-child { font-weight: 600; color: var(--text-primary); font-size: .92rem; }
+      .essay-body td:first-child::before { display: none; }
+      .essay-body pre { white-space: pre-wrap; word-break: break-word; }
+      .essay-body table code { white-space: normal; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主内容</a>
+  <nav class="nav" id="nav"><div class="container">
+    <a href="/index.html" class="nav-logo">Susu</a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="/index.html">首页</a></li>
+      <li><a href="/works.html">作品</a></li>
+      <li><a href="/study.html" class="active" aria-current="page">学习</a></li>
+      <li><a href="/tools.html">工具</a></li>
+      <li><a href="/gallery.html">画廊</a></li>
+      <li><a href="/blog.html">随笔</a></li>
+      <li><a href="/contribute.html">社区</a></li>
+    </ul>
+    <div class="nav-right">
+      <a class="qr-btn" href="/qr.html" title="扫码打开" aria-label="扫码打开">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><path d="M14 14h3v3h-3zM20 14v2M20 19v1M17 20h.01"/></svg>
+      </a>
+      <button class="theme-toggle" id="themeToggle" aria-label="切换主题" title="切换主题">☀️</button>
+      <button class="nav-toggle" id="navToggle" type="button" aria-label="打开菜单" aria-expanded="false" aria-controls="navLinks"><span></span><span></span><span></span></button>
+    </div>
+  </div></nav>
+
+  <main id="main">
+  <section class="blog-hero"><div class="container"><div class="section-header">
+    <div class="section-tag">阶段 6 · 多模态深入</div>
+    <h1 class="section-title">阶段 6 验收练习题（带答案）</h1>
+    <p class="section-desc">大模型从零到微调（Qwen 实战线） · <a href="/learn/qwen-s6-quiz.md">下载 Markdown</a> · <a href="/learn/track.html?t=qwen-finetune">← 返回专题目录</a> · <a href="/study.html">学习中心</a></p>
+  </div></div></section>
+
+  <section class="essays"><div class="container">
+    <article class="essay note-page">
+      <div class="essay-head">
+        <span class="essay-num" aria-hidden="true">📖</span>
+        <div class="essay-title-wrap"><h2>阶段 6 验收练习题（带答案）</h2>
+        <div class="essay-meta"><span>验收题</span><span>阅读约 10 分钟</span></div></div>
+      </div>
+      <nav class="note-toc" aria-label="本页目录"><div class="note-toc-title" aria-hidden="true">📑 本页目录</div><ul><li><a href="#a">A 组：概念简答</a></li><li><a href="#b">B 组：判断/辨析</a></li><li><a href="#c">C 组：算账/读码</a></li><li><a href="#d">D 组：动手/思考</a></li><li><a href="#h-65-md-5">H 组：多模态微调深挖（配《65-多模态微调深挖.md》，做完第 5 章实操再来）</a></li><li><a href="#_1">批改与登记</a></li></ul></nav>
+      <div class="essay-body"><h2 id="6-6163">阶段 6 验收练习题（带答案）——前三站（6.1~6.3）</h2>
+<blockquote>
+<p>配合《62-图像预处理管线》《63-ViT解剖》《64-CLIP与对齐》《65-多模态微调深挖》四册 + 四个实验使用。<strong>先做完实验再做题</strong>（顺序不能反）。
+6.5~6.6 的题随对应教材开站时追加（I 组起编号）。
+毕业标准：前三站 A 组全对 + B 组 ≤1 错 + C/D 组完成；H 组在 65 册实操后做，≥4/6。</p>
+</blockquote>
+<hr />
+<h3 id="a">A 组：概念简答</h3>
+<p><strong>A1.</strong> 屏幕上的一张图，在计算世界里本质上是什么？预处理的全部工作一句话概括是什么？</p>
+<blockquote>
+<p><strong>答案</strong>：本质是一张巨大的数字表格（每个像素 = 红绿蓝三个 0~255 的数）。预处理 = 把这张表格整理成模型习惯的格式（RGB 统一、定尺寸、转轴、归一化、装箱成 pixel_values 张量）——"洗菜"，为切词做准备。</p>
+</blockquote>
+<p><strong>A2.</strong> 224×224 的图按 16×16 切 patch：多少块？加 CLS 后多少个"词"？为什么不一个像素当一个词？</p>
+<blockquote>
+<p><strong>答案</strong>：每边 224÷16=14 → 14×14=<strong>196 块</strong>；加 1 个 CLS = <strong>197 个词</strong>。像素当词会有 224×224×3≈15 万个词，注意力两两打分是平方级爆炸——切块是压缩词数的工程折中。</p>
+</blockquote>
+<p><strong>A3.</strong> ViT 的 patch embedding 和文本模型的 embedding 矩阵，机制和作用各是什么关系？</p>
+<blockquote>
+<p><strong>答案</strong>：机制不同（文本查表：词 id → 矩阵行；图像卷积：16×16×3 小块 → 卷积核 → 768 维向量），作用相同（把离散单元变成身份卡向量，进入同一个 Transformer 世界）。</p>
+</blockquote>
+<p><strong>A4.</strong> CLIP 的双塔指什么？训练目标用一句话说？</p>
+<blockquote>
+<p><strong>答案</strong>：图塔（ViT）+ 文塔（文本 Transformer），各自把图片/句子压成同维度向量。训练目标：批次内 N×N 配对表上，正确配对（对角线）分数拉高、错误配对推低——几亿道"这张图配哪句话"的选择题。</p>
+</blockquote>
+<p><strong>A5.</strong> LLaVA 配方里唯一被训练的零件是什么？为什么偏偏是它？</p>
+<blockquote>
+<p><strong>答案</strong>：projector（投影层，最初一层线性变换）。因为 CLIP 图塔和 LLM 是两个独立训练的世界——维度不同、语义空间不同——必须有一个专门训练的"翻译官"把图向量翻译成 LLM 认识的词向量；眼睛和大脑都是现成的（冻结）。</p>
+</blockquote>
+<hr />
+<h3 id="b">B 组：判断/辨析</h3>
+<p><strong>B1.</strong> "归一化时减的均值，应该用每张图自己算出来的均值。"</p>
+<blockquote>
+<p><strong>答案</strong>：错。必须用<strong>训练集统计的全局均值方差</strong>，且推理时和训练时严格一致——模型是按"训练时的数值世界"学会看图的，每张图自己算等于每次给模型换一个世界。</p>
+</blockquote>
+<p><strong>B2.</strong> "PIL 报的尺寸 (584, 832) 和 numpy 转出来的 (832, 584, 3) 矛盾了，肯定有个是错的。"</p>
+<blockquote>
+<p><strong>答案</strong>：不矛盾，是<strong>惯例不同</strong>：PIL 按 (宽, 高) 报，numpy 数组按 (高, 宽, 通道) 摆。跨库处理图片时的第一大坑，看到形状"反了"先想轴顺序。</p>
+</blockquote>
+<p><strong>B3.</strong> "ViT 的 CLS token 来自左上角那个 patch。"</p>
+<blockquote>
+<p><strong>答案</strong>：错。CLS 是一个<strong>人为额外插入的可学习向量</strong>，不属于任何 patch；它通过 12 层注意力读完全图，最后一层的 CLS 就是整张图的总结（分类/检索都用它）。</p>
+</blockquote>
+<p><strong>B4.</strong> "CLIP 能判断'这张图最像哪句话'，所以它也能生成一句新的描述。"</p>
+<blockquote>
+<p><strong>答案</strong>：错。CLIP 的输出空间锁死在"配对分数"上——只会打分不会说话。生成要靠接 LLM（LLaVA/Qwen-VL 的路线）。这是理解侧与生成侧分水岭的具体例子。</p>
+</blockquote>
+<hr />
+<h3 id="c">C 组：算账/读码</h3>
+<p><strong>C1.</strong> 一张 448×448 的图：①按 patch=16 切块多少个词（不含 CLS）？②按 Qwen 系 patch=14 且 2×2 合并，变成多少 token？</p>
+<blockquote>
+<p><strong>答案</strong>：① (448/16)²=28²=<strong>784</strong>；② (448/14/2)²=16²=<strong>256</strong>。对照 5.2 账本实验——同一张图，不同切法 token 数差 3 倍，"图就是词，词数=账单"。</p>
+</blockquote>
+<p><strong>C2.</strong> 实验里 <code>pixel_values</code> 最终形状是 (1, 3, 224, 224)。四个数字各是什么？如果把 8 张图装一批，形状变什么？</p>
+<blockquote>
+<p><strong>答案</strong>：1 张图 / 3 通道 / 高 224 / 宽 224。8 张一批 → <strong>(8, 3, 224, 224)</strong>（批次维在最前——你 Q32 学的装箱惯例，图像版）。</p>
+</blockquote>
+<p><strong>C3.</strong> 实验中打印 <code>position_embedding.weight</code> 形状为 (197, 768)。197 怎么来的？768 是什么？</p>
+<blockquote>
+<p><strong>答案</strong>：196 个 patch + 1 个 CLS = 197 个位置，每个位置一张"座位牌"（768 维可学习向量，和 patch 向量同维度才能相加）。768 = 该 ViT 的 hidden_size（你的 Qwen 是 896——同量级不同尺寸）。</p>
+</blockquote>
+<p><strong>C4.</strong> CLIP 零样本实验：5 个候选句的相似度是 [0.31, 0.22, 0.18, 0.17, 0.12]，softmax 后概率大约多少？模型判定哪句？</p>
+<blockquote>
+<p><strong>答案</strong>：softmax 会把这组差距放大成约 [0.29, 0.23, 0.21, 0.20, 0.19]——差距不大时概率也拉不开，说明模型"不太确定"；判定第一句（0.31 那句）。<strong>读数经验</strong>：别只看谁第一，要看领先幅度——差距小说明类别设计得不好或图确实模糊。</p>
+</blockquote>
+<hr />
+<h3 id="d">D 组：动手/思考</h3>
+<p><strong>D1.（必做）</strong> 改造实验 6.3：把 CANDIDATES 换成 5 个应急管理场景句（如"一张火灾现场照片"、"一张积水路段照片"、"一张正常街道照片"……），随便找新闻图/自拍图测试，记录哪类图分得准、哪类不准，并猜原因。</p>
+<blockquote>
+<p><strong>答案要点</strong>：常见现象——概念差异大的分得准（火灾 vs 正常街道），相近概念易混（积水 vs 潮湿路面）。原因：CLIP 的对齐粒度取决于预训练图文对的覆盖面，专业细分概念天然薄弱——这正是"要微调/要 RAG"的信号，也是阶段 7 毕业设计的立项依据。<strong>判分关键：做了实验、有真实数据、有自己的归因分析</strong>。</p>
+</blockquote>
+<p><strong>D2.（思考）</strong> 为什么 Qwen-VL 不直接用 CLIP 当眼睛，而要自己训练视觉编码器？</p>
+<blockquote>
+<p><strong>答案要点</strong>（开放题，言之成理即可）：① CLIP 图塔分辨率低（224）、对文档/文字类图弱（对齐目标是"说明文字"不是"逐字识别"）；② Qwen 需要动态分辨率、原生 OCR 级细节——预训练目标和数据要自己掌控；③ 供应链/许可考虑。方向对（"CLIP 的能力上限由它的图文对决定，任务要求超出上限时就要自己炼"）即满分。</p>
+</blockquote>
+<hr />
+<h3 id="h-65-md-5">H 组：多模态微调深挖（配《65-多模态微调深挖.md》，做完第 5 章实操再来）</h3>
+<p><strong>H1.</strong> 三件套（视觉编码器/projector/LLM）各自是训是冻？给出策略②的完整配置和它适用的场景。</p>
+<blockquote>
+<p><strong>答案</strong>：策略② = projector 放开训 + LLM 挂 LoRA 训 + 视觉编码器锁死。适用场景：指令微调（业务微调 99% 的场景）——教整套系统"看图怎么答话"。</p>
+</blockquote>
+<p><strong>H2.</strong> "眼睛几乎永远冻结"的三条理由（面试要求全对）。</p>
+<blockquote>
+<p><strong>答案</strong>：①官方视觉编码器已用海量图文对预训练好，小数据教不了新东西；②灾难性遗忘——小数据解冻大零件会冲掉它原本的看图能力；③显存账——解冻即背上全套梯度+优化器状态（Q42 账本多模态翻倍版）。</p>
+</blockquote>
+<p><strong>H3.</strong> LLaVA 两阶段各训练什么、用什么教材？微调 Qwen3-VL 成品时你为什么只走第二阶段的缩小版？</p>
+<blockquote>
+<p><strong>答案</strong>：阶段一"对齐预训练"：只训 projector，教材是百万级"图+图配文"，目标是翻译官上岗（大脑读得懂图向量）；阶段二"指令微调"：训 projector+LLM-LoRA，教材是图文问答，目标是指令遵循。成品 VLM 的两阶段官方已完成，你的业务微调就是阶段二缩小版（换业务教材）。面试加分点：若将来给模型换新视觉编码器，要亲自走阶段一。</p>
+</blockquote>
+<p><strong>H4.</strong> 多模态教材（sharegpt+mllm 格式）里 <code>&lt;image&gt;</code> 占位符和 <code>images</code> 字段各干什么？一图多问怎么写？</p>
+<blockquote>
+<p><strong>答案</strong>：<code>&lt;image&gt;</code> 写在 user 消息里标记"此处插一张图"（训练时替换为图像 token）；<code>images</code> 字段给图片相对 data/ 的路径列表。一图多问：同一 <code>images</code> 下的 messages 里连续多轮 user/assistant 围绕该图提问即可。</p>
+</blockquote>
+<p><strong>H5.</strong> 训练时 loss 乱跳，请按排查顺序列出三个多模态专属嫌疑。</p>
+<blockquote>
+<p><strong>答案</strong>：①template 选错 → 图像 token 没插进序列（模型在看纯文字题）；②cutoff_len 太小 → 图像 token 预算被截断；③学习率过大（多模态默认 1e-4 起，但 2B 上更敏感）。之后才轮到通用嫌疑（数据脏/批太小）。</p>
+</blockquote>
+<p><strong>H6.</strong> 你的业务要"看应急现场照片列风险点"，照片每周更新。用 6.4 的知识设计完整方案：训什么、教材怎么造、什么交给 RAG 不交给微调？</p>
+<blockquote>
+<p><strong>参考答案</strong>：训 projector+LLM-LoRA（策略②），教材 = 现场照片+人工标准答案（答案质量=上限）；"列风险点"的回答框架/看图行为烧进便签；<strong>每周更新的风险条例/法规知识交给 RAG</strong>（知识频繁更新不烧参，Q28+G8 原则）——混合架构：微调管"会看会答"，RAG 管"答得新"。判分关键：能主动把"知识更新频率"作为切分依据。</p>
+</blockquote>
+<hr />
+<h3 id="_1">批改与登记</h3>
+<ul>
+<li>[ ] 三个实验跑完 + 三册读完（前置）</li>
+<li>[ ] A5 + B4 + C4 + D2 = 15 题对 12 以上 = 前三站通过</li>
+<li>[ ] D1 的实验记录写进 Obsidian 笔记（Q 编号顺延）</li>
+<li>[ ] 通过后等 6.4~6.6 教材开站（H 组题随教材到）</li>
+</ul></div>
+    </article>
+
+    <nav class="learn-pager" aria-label="章节导航"><a href="/learn/qwen-s6-llava.html"><span class="lp-dir">← 上一篇 · 阶段 6 · 多模态深入</span><span class="lp-title">论文精读导读 No.1：LLaVA（Visual Instruction Tuning）</span></a><a href="/learn/qwen-model-checklist.html" style="text-align:right;"><span class="lp-dir">下一篇 · 实战出口与进阶 →</span><span class="lp-title">接手第三方模型检查清单（0~5 关）</span></a></nav>
+
+    <section class="note-comments" aria-label="讨论与纠错">
+      <h2>💬 讨论与纠错</h2>
+      <p class="note-comments-hint">发现错误、有补充？评论区由 GitHub Discussions 驱动。
+        打不开就<a href="https://github.com/sdh0219/susu-tools/discussions" target="_blank" rel="noopener">直接去仓库讨论 →</a></p>
+      <div id="comments"></div>
+    </section>
+  </div></section>
+  </main>
+
+  <footer class="footer"><div class="container"><p>© 2026 Susu · 所有工具永久免费 · ＼(^o^)／</p></div></footer>
+
+  <script src="/assets/js/main.js"></script>
+  <script defer src="/assets/js/starfield.js"></script>
+  <script defer src="/assets/js/anime-ui.js"></script>
+  <script defer src="/assets/js/extras.js"></script>
+  <script defer src="/assets/js/comments.js"></script>
+  <script defer src="/assets/js/reader-ux.js"></script>
+  
+</body>
+</html>

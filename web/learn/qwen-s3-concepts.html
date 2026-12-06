@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>阶段 3 教材：微调世界的行话地图 - 学习中心 - Susu</title>
+  <meta name="description" content="大模型从零到微调（Qwen 实战线） · 阶段 3 · 概念补课：预训练 vs SFT、对齐、LoRA、QLoRA、量化、MoE 与数据格式的直观坐标系。">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="阶段 3 教材：微调世界的行话地图 - Susu 学习中心">
+  <meta property="og:url" content="https://susu-2x9.pages.dev/learn/qwen-s3-concepts.html">
+  <meta property="og:image" content="https://susu-2x9.pages.dev/assets/img/og-cover.jpg">
+  <meta property="og:description" content="大模型从零到微调（Qwen 实战线） · 阶段 3 · 概念补课：预训练 vs SFT、对齐、LoRA、QLoRA、量化、MoE 与数据格式的直观坐标系。">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://susu-2x9.pages.dev/learn/qwen-s3-concepts.html">
+  <link rel="alternate" type="application/rss+xml" title="工具随笔 RSS" href="https://susu-2x9.pages.dev/rss.xml">
+  <link rel="stylesheet" href="/assets/css/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌸</text></svg>">
+  <script>(function(){document.documentElement.className+=' js';try{var t=localStorage.getItem('susu-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}})();</script>
+  <style>
+    .note-toc { background: var(--bg-secondary); border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 18px 22px; margin: 20px 0 26px; }
+    .note-toc-title { font-size: .95rem; font-weight: 600; color: var(--text-primary); margin-bottom: 10px; }
+    .note-toc ul { list-style: none; margin: 0; padding: 0; }
+    .note-toc ul ul { padding-left: 1.3em; margin-top: 4px; }
+    .note-toc li { margin-bottom: 5px; font-size: .92rem; }
+    .note-toc a { color: var(--text-secondary); }
+    .note-toc a:hover { color: var(--accent-purple); }
+    .note-toc .toc-l1 > a { color: var(--text-primary); font-weight: 600; }
+    .essay-body { overflow-wrap: anywhere; }
+    .essay-body h2 { margin: 30px 0 14px; padding-bottom: 8px; border-bottom: 1px solid var(--border-color); }
+    .essay-body h3 { margin: 24px 0 10px; }
+    .essay-body h4 { margin: 18px 0 8px; }
+    .essay-body ul, .essay-body ol { margin: 0 0 14px 1.6em; }
+    .essay-body li { margin-bottom: 6px; color: var(--text-soft); font-size: .95rem; line-height: 1.85; }
+    .essay-body a { color: var(--accent-blue); }
+    .essay-body a:hover { text-decoration: underline; }
+    .essay-body strong { color: var(--text-primary); }
+    .essay-body blockquote { margin: 0 0 16px; padding: 10px 16px; border-left: 3px solid var(--accent-purple); background: var(--bg-secondary); border-radius: 0 8px 8px 0; color: var(--text-secondary); }
+    .essay-body blockquote p { font-size: .92rem; margin-bottom: 6px; }
+    .essay-body hr { border: 0; border-top: 1px solid var(--border-color); margin: 26px 0; }
+    .essay-body code { font-family: Consolas, 'JetBrains Mono', Menlo, monospace; font-size: .88em; background: var(--bg-secondary); border: 1px solid var(--border-color); border-radius: 6px; padding: 1px 6px; color: var(--accent-orange); }
+    .essay-body pre { background: #10131a; border: 1px solid var(--border-color); border-radius: 10px; padding: 16px 18px; overflow-x: auto; margin: 0 0 16px; line-height: 1.6; }
+    .essay-body pre code { background: none; border: 0; padding: 0; color: #d7dce5; font-size: .88rem; }
+    .essay-body .math-block { background: var(--bg-secondary); border: 1px solid var(--border-color); border-radius: 10px; padding: 14px 18px; margin: 0 0 16px; overflow-x: auto; text-align: center; font-family: 'Cambria Math', 'STIX Two Math', 'Times New Roman', serif; font-size: 1rem; color: var(--text-primary); }
+    .essay-body table { display: table; min-width: 100%; border-collapse: collapse; margin: 0; font-size: .9rem; }
+    .essay-body .table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 0 0 16px; border-radius: 10px; }
+    .essay-body .table-scroll table { margin: 0; }
+    .essay-body th, .essay-body td { overflow-wrap: anywhere; border: 1px solid var(--border-color); padding: 8px 12px; text-align: left; vertical-align: top; }
+    .essay-body th { background: var(--bg-secondary); color: var(--text-primary); font-weight: 600; }
+    .essay-body tbody tr:nth-child(even) { background: rgba(128, 128, 128, 0.06); }
+    .katex-mathml { position: absolute; clip: rect(1px, 1px, 1px, 1px); width: 1px; height: 1px; overflow: hidden; }
+    .learn-pager { display: flex; justify-content: space-between; gap: 14px; margin-top: 28px; flex-wrap: wrap; }
+    .learn-pager a { flex: 1 1 220px; padding: 14px 18px; background: var(--bg-card); border: 1px solid var(--border-color); border-radius: var(--radius-md); text-decoration: none; transition: var(--transition); }
+    .learn-pager a:hover { border-color: var(--accent-purple); transform: translateY(-2px); }
+    .learn-pager .lp-dir { display: block; font-size: .78rem; color: var(--text-muted); margin-bottom: 4px; }
+    .learn-pager .lp-title { display: block; font-size: .95rem; font-weight: 600; color: var(--text-primary); }
+    @media (max-width: 768px) {
+      .essay-body .table-scroll { overflow: visible; }
+      .essay-body table { display: block; min-width: 0; font-size: .85rem; }
+      .essay-body thead { display: none; }
+      .essay-body tbody, .essay-body tr, .essay-body td { display: block; }
+      .essay-body tr { border: 1px solid var(--border-color); border-radius: 10px; margin: 0 0 12px; padding: 4px 0; background: var(--bg-secondary); }
+      .essay-body td { border: 0; padding: 6px 12px; }
+      .essay-body td[data-label]::before { content: attr(data-label); display: block; color: var(--text-muted); font-size: .75rem; font-weight: 600; margin-bottom: 2px; }
+      .essay-body td:first-child { font-weight: 600; color: var(--text-primary); font-size: .92rem; }
+      .essay-body td:first-child::before { display: none; }
+      .essay-body pre { white-space: pre-wrap; word-break: break-word; }
+      .essay-body table code { white-space: normal; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主内容</a>
+  <nav class="nav" id="nav"><div class="container">
+    <a href="/index.html" class="nav-logo">Susu</a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="/index.html">首页</a></li>
+      <li><a href="/works.html">作品</a></li>
+      <li><a href="/study.html" class="active" aria-current="page">学习</a></li>
+      <li><a href="/tools.html">工具</a></li>
+      <li><a href="/gallery.html">画廊</a></li>
+      <li><a href="/blog.html">随笔</a></li>
+      <li><a href="/contribute.html">社区</a></li>
+    </ul>
+    <div class="nav-right">
+      <a class="qr-btn" href="/qr.html" title="扫码打开" aria-label="扫码打开">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><path d="M14 14h3v3h-3zM20 14v2M20 19v1M17 20h.01"/></svg>
+      </a>
+      <button class="theme-toggle" id="themeToggle" aria-label="切换主题" title="切换主题">☀️</button>
+      <button class="nav-toggle" id="navToggle" type="button" aria-label="打开菜单" aria-expanded="false" aria-controls="navLinks"><span></span><span></span><span></span></button>
+    </div>
+  </div></nav>
+
+  <main id="main">
+  <section class="blog-hero"><div class="container"><div class="section-header">
+    <div class="section-tag">阶段 3 · 概念补课</div>
+    <h1 class="section-title">阶段 3 教材：微调世界的行话地图</h1>
+    <p class="section-desc">大模型从零到微调（Qwen 实战线） · <a href="/learn/qwen-s3-concepts.md">下载 Markdown</a> · <a href="/learn/track.html?t=qwen-finetune">← 返回专题目录</a> · <a href="/study.html">学习中心</a></p>
+  </div></div></section>
+
+  <section class="essays"><div class="container">
+    <article class="essay note-page">
+      <div class="essay-head">
+        <span class="essay-num" aria-hidden="true">📖</span>
+        <div class="essay-title-wrap"><h2>阶段 3 教材：微调世界的行话地图</h2>
+        <div class="essay-meta"><span>主教材</span><span>阅读约 10 分钟</span></div></div>
+      </div>
+      <nav class="note-toc" aria-label="本页目录"><div class="note-toc-title" aria-hidden="true">📑 本页目录</div><ul><li><a href="#_1">开篇：一张全景图（先建立坐标系）</a></li><li><a href="#1sft-4">概念 1：SFT（监督微调）——阶段 4 的主角</a></li><li><a href="#2lora-4">概念 2：LoRA——微调世界的&quot;省钱魔法&quot;（阶段 4 必用）</a></li><li><a href="#3_1">概念 3：量化——你已经会用它选模型了</a></li><li><a href="#4">概念 4：训练超参数速懂（对比你已经会的&quot;生成参数&quot;）</a></li><li><a href="#5">概念 5：评估——怎么知道微调成功了</a></li><li><a href="#3_2">阶段 3 自测题（全部能答 = 概念补课毕业）</a><ul><li><a href="#_2">自测题参考答案（先自己答，再对照）</a></li></ul></li><li><a href="#4_1">附：行话速查表（阶段 4 聊天都用得上）</a></li></ul></nav>
+      <div class="essay-body"><h2 id="3">阶段 3 概念补课：微调世界的行话地图</h2>
+<blockquote>
+<p>特殊之处：这个阶段<strong>不装任何新东西、不跑任何新代码</strong>——纯阅读 + 自测。
+因为你已经亲手见过这些概念的一半了：base 模型复读 = 对齐缺失的活案例；
+alpaca 格式 = messages 的亲戚；量化 Q4/Q8 = 你选模型时天天看的词。
+预计耗时：2~3 个学习时段（读 + 做自测题）。
+<strong>进阶指针</strong>：本册是"预告片"级概念地图；<strong>正片在《阶段5-深水区上-网络架构与后训练.md》</strong>（零件级架构 + 后训练全流水线 + 蒸馏）与<strong>《阶段5-深水区下-推理加速与高效微调.md》</strong>——读完阶段 5 三站后回去精读，概念会二次加深。配套动手实验见 <code>experiments/阶段3-概念验证/</code>（六连）。</p>
+</blockquote>
+<h3 id="_1">开篇：一张全景图（先建立坐标系）</h3>
+<p>一个模型的"一生"分三步，你已经在第 1、3 步之间亲眼见过对比：</p>
+<pre><code>① 预训练（Pre-training）        → 产出 base 模型
+   &quot;读完全世界的书&quot;：海量文本、预测下一个词
+   产出物：会续写、懂语言，但不听话（你的 ContentLoaded 复读机就是这么来的）
+
+② 监督微调（SFT）+ 对齐（RLHF/DPO） → 产出 Instruct 模型
+   &quot;岗前培训&quot;：用人工写的高质量问答对教它&quot;指令该这么接&quot;
+   产出物：听话、能对话（你的 Qwen2.5-0.5B-Instruct）
+
+③ 微调（Fine-tuning）           → 产出&quot;你的&quot;模型   ← 阶段 4 你要做的
+   &quot;专业深造&quot;：用自己的数据教它专属本领
+</code></pre>
+<p><strong>你要接手的那个模型 = 别人做到第③步中途的作品。你的任务 = 接着第③步继续。</strong></p>
+<hr />
+<h3 id="1sft-4">概念 1：SFT（监督微调）——阶段 4 的主角</h3>
+<p><strong>一句话</strong>：拿"问题 + 标准答案"的成对数据去训练模型，让它学会按你要的方式回答。</p>
+<ul>
+<li>数据长什么样：就是你 E2 题见过的 alpaca 格式（instruction/input/output），
+  或 sharegpt 格式（就是 messages 对话列表）——<strong>本质都是"成千上万条 messages"</strong></li>
+<li>训练时发生什么：模型对每条数据生成回答 → 和标准答案对比 → 算差距（loss）→
+  微调权重让下次更接近 → 循环几千次</li>
+<li>和 Q24 的呼应：base 复读 ContentLoaded，就是因为它<strong>没做过这一步</strong>；
+  SFT 做多了，它就不会复读</li>
+</ul>
+<p><strong>RLHF/DPO（对齐）</strong>：SFT 之上的进阶——用"人类偏好"再调一轮（答案 A 比 B 好），
+让模型更符合人类喜好。阶段 4 只做 SFT，RLHF 知道名字即可。</p>
+<h3 id="2lora-4">概念 2：LoRA——微调世界的"省钱魔法"（阶段 4 必用）</h3>
+<p><strong>一句话</strong>：冻结模型全部原始权重，只额外训练一小片"插件"（LoRA 层）。</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th></th>
+<th>全量微调</th>
+<th>LoRA 微调</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="">训练什么</td>
+<td data-label="全量微调">模型全部参数（0.5B = 5 亿个）</td>
+<td data-label="LoRA 微调">额外插入的低秩小矩阵（占总参数 &lt;1%）</td>
+</tr>
+<tr>
+<td data-label="">显存需求</td>
+<td data-label="全量微调">0.5B 也要 ~8GB 起</td>
+<td data-label="LoRA 微调"><strong>你的 MX450 + 16GB 有机会摸到</strong></td>
+</tr>
+<tr>
+<td data-label="">产出物</td>
+<td data-label="全量微调">一个完整新模型</td>
+<td data-label="LoRA 微调">一个几十 MB 的 <strong>adapter 小文件</strong></td>
+</tr>
+<tr>
+<td data-label="">类比</td>
+<td data-label="全量微调">把发动机大修</td>
+<td data-label="LoRA 微调">给发动机外挂一个涡轮</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>和你已有知识的连接</strong>：LoRA 产出的 adapter + base 模型 = 可用的微调模型——
+这个"组合"结构你在 Modelfile 世界见过类似的（manifest 共享 blobs）。
+训练完的合并/加载，LLaMA-Factory 都帮你做好。</p>
+<p><strong>QLoRA</strong> = LoRA + 量化（把 base 模型压成 4bit 再训）——显存再省一半，
+代价是精度略降。<strong>阶段 4 在本机就用 QLoRA 练习。</strong></p>
+<h3 id="3_1">概念 3：量化——你已经会用它选模型了</h3>
+<p>预训练/微调的权重默认是高精度浮点数（FP16/BF16，每个数 2 字节）。
+量化 = 把这些数压成更短的表示：</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>格式</th>
+<th>每个数</th>
+<th>体积</th>
+<th>质量</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="格式">FP16（原始）</td>
+<td data-label="每个数">2 字节</td>
+<td data-label="体积">基准</td>
+<td data-label="质量">100%</td>
+</tr>
+<tr>
+<td data-label="格式">Q8_0</td>
+<td data-label="每个数">1 字节</td>
+<td data-label="体积">½</td>
+<td data-label="质量">≈99%</td>
+</tr>
+<tr>
+<td data-label="格式">Q4_K_M</td>
+<td data-label="每个数">≈0.5 字节</td>
+<td data-label="体积">¼</td>
+<td data-label="质量">≈95%</td>
+</tr>
+</tbody>
+</table></div>
+<p>你在 Ollama 模型名里看到的 qwen3:4b-q4_K_M，就是"4B 模型的 Q4_K_M 量化版"。
+训练阶段用原始精度，部署/推理阶段才量化——这是本机玩的现实约束（显存小）。</p>
+<h3 id="4">概念 4：训练超参数速懂（对比你已经会的"生成参数"）</h3>
+<p>生成时你调过 temperature/max_new_tokens（控制输出）；训练时调的是另一组旋钮：</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>参数</th>
+<th>一句话</th>
+<th>典型值（LoRA 微调）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="参数"><strong>epoch</strong>（轮数）</td>
+<td data-label="一句话">全部数据过几遍</td>
+<td data-label="典型值（LoRA 微调）">3（多了过拟合：背题不会举一反三）</td>
+</tr>
+<tr>
+<td data-label="参数"><strong>learning rate</strong>（学习率）</td>
+<td data-label="一句话">每次纠错改权重的"步子多大"</td>
+<td data-label="典型值（LoRA 微调）">2e-4 = 0.0002（太大训崩、太小训不动）</td>
+</tr>
+<tr>
+<td data-label="参数"><strong>batch size</strong>（批大小）</td>
+<td data-label="一句话">一次同时喂几条样本</td>
+<td data-label="典型值（LoRA 微调）">1~8（受显存限制）</td>
+</tr>
+<tr>
+<td data-label="参数"><strong>loss</strong>（损失）</td>
+<td data-label="一句话">"模型答案和标准答案的差距"数值</td>
+<td data-label="典型值（LoRA 微调）">训练中应逐步下降；不降 = 没学到</td>
+</tr>
+</tbody>
+</table></div>
+<p>这些参数阶段 4 在 LLaMA-Factory 的界面上都是下拉框——你只需要知道每个词的意思。</p>
+<h3 id="5">概念 5：评估——怎么知道微调成功了</h3>
+<p>三个层次（阶段 4 验收用）：
+1. <strong>loss 下降</strong>：训练日志里 loss 曲线往下走 = 在学习（但不能只看它）；
+2. <strong>人工对比</strong>：微调前后问同一组问题，回答质量肉眼对比（最实在）；
+3. <strong>防过拟合检查</strong>：训练数据里的问题答得好，<strong>没见过的问题</strong>答得差 = 过拟合
+   （背题了）——所以验收题要用"训练时没出现过的提问"。</p>
+<hr />
+<h3 id="3_2">阶段 3 自测题（全部能答 = 概念补课毕业）</h3>
+<blockquote>
+<p>配套验收练习题：<strong>《练习题-阶段3验收-带答案.md》</strong>（A~E 五组，含 MoE、数据集实操与选型场景题）——先做自测题，再做验收题，全对即结业。</p>
+</blockquote>
+<ol>
+<li>base 模型和 Instruct 模型的本质区别是什么？（提示：你亲历过）</li>
+<li>SFT 的数据长什么样？和 messages 什么关系？</li>
+<li>LoRA 为什么能省显存？它训练的是什么？</li>
+<li>你的模型叫 <code>qwen3:4b-q4_K_M</code>，这个 Q4_K_M 是什么意思？它在训练时用还是部署时用？</li>
+<li>epoch=10 一定比 epoch=3 好吗？为什么？</li>
+<li>怎么判断微调有没有过拟合？</li>
+</ol>
+<h4 id="_2">自测题参考答案（先自己答，再对照）</h4>
+<p><strong>第 1 题</strong>：base 只做过<strong>预训练</strong>（读语料学续写，没有对话对齐）——会模仿对话样式，但会漂移复读（如 ContentLoaded 事故）；Instruct 在预训练之上做了 <strong>SFT + 对齐训练</strong>，能稳定遵循指令、自然收尾。同源同参数量，差别只在"后训练教育"。</p>
+<p><strong>第 2 题</strong>：SFT 数据 = <strong>"问题 + 标准答案"的成对样本</strong>，常见两种格式——alpaca（instruction/input/output 三字段）和 messages 对话式（user/assistant 交替）。<strong>和 messages 的关系</strong>：instruction+input 拼起来 ≈ 一条 user 消息，output ≈ 一条 assistant 消息——微调数据集本质就是"成千上万条整理好的 messages 对话"（毕业题练的结构就是它）。</p>
+<p><strong>第 3 题</strong>：LoRA <strong>冻结全部原始权重</strong>（0.5B = 6 亿参数一个不动，这些参数的计算和显存都省了），只在层旁训练一对小矩阵 A、B（约占原参数 1%——如 896×8 与 8×4864 替代整个 896×4864 大矩阵）。训练参数少了，参数本身 + 梯度 + 优化器状态的显存全部大降。它训练的就是这对"便签"A、B。</p>
+<p><strong>第 4 题</strong>：<strong>Q4_K_M = "聪明量化方案的 4bit 中档压缩"</strong>（Q4 = 4bit 主刻度，_K = K-quant 聪明方案，_M = 中档）。它在<strong>部署/推理时用</strong>——省内存提速；<strong>训练/微调用 FP16 原始精度</strong>（梯度更新需要精确数字；QLoRA 的"Q"是特例：base 缩印成 4bit 加载，训练的便签仍是高精度）。</p>
+<p><strong>第 5 题</strong>：<strong>不一定，反而有风险</strong>。epoch 过多会<strong>过拟合</strong>：模型把训练数据"背下来"，训练题答得好，没见过的问题反而变差（不会举一反三）。惯例 3 epoch 起步，配合 loss 曲线和实际回答效果判断是否需要更多。</p>
+<p><strong>第 6 题</strong>：三层判断——①训练集的问题答得越来越好（在学）；②<strong>训练集之外的新问题</strong>也答得好（真学会了）；③若训练题完美、新问题很差 = <strong>过拟合</strong>（背题了）。辅助信号：loss 一路降但验证集 loss 回升，也是过拟合警报。</p>
+<blockquote>
+<p>自测答案都在上文各节里（Q24 是第 1 题的活案例）。全答上来，
+告诉我一声，我给你写<strong>阶段 4 文档：LLaMA-Factory 第一次微调实战</strong>——
+你将用 QLoRA 在本机亲手微调一个属于你的模型。</p>
+</blockquote>
+<hr />
+<h3 id="4_1">附：行话速查表（阶段 4 聊天都用得上）</h3>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>行话</th>
+<th>人话</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="行话">Pre-training / 预训练</td>
+<td data-label="人话">读完全世界的书</td>
+</tr>
+<tr>
+<td data-label="行话">SFT / 监督微调</td>
+<td data-label="人话">用问答对做岗位培训</td>
+</tr>
+<tr>
+<td data-label="行话">RLHF / DPO / 对齐</td>
+<td data-label="人话">用人类偏好再打磨</td>
+</tr>
+<tr>
+<td data-label="行话">LoRA / QLoRA</td>
+<td data-label="人话">外挂小插件式省钱微调</td>
+</tr>
+<tr>
+<td data-label="行话">量化 / Q4 / Q8</td>
+<td data-label="人话">权重压缩（体积换质量）</td>
+</tr>
+<tr>
+<td data-label="行话">epoch / lr / batch</td>
+<td data-label="人话">训练的轮数 / 步幅 / 批量</td>
+</tr>
+<tr>
+<td data-label="行话">loss / 过拟合</td>
+<td data-label="人话">差距分数 / 背题不会举一反三</td>
+</tr>
+<tr>
+<td data-label="行话">adapter / 合并</td>
+<td data-label="人话">LoRA 产出的小文件 / 和 base 拼成完整模型</td>
+</tr>
+</tbody>
+</table></div></div>
+    </article>
+
+    <nav class="learn-pager" aria-label="章节导航"><a href="/learn/qwen-s2-quiz.html"><span class="lp-dir">← 上一篇 · 阶段 2 · 代码加载模型</span><span class="lp-title">阶段 2 验收练习题（带答案）</span></a><a href="/learn/qwen-s3-lab.html" style="text-align:right;"><span class="lp-dir">下一篇 · 阶段 3 · 概念补课 →</span><span class="lp-title">阶段 3 实验手册：6 个脚本验证核心概念</span></a></nav>
+
+    <section class="note-comments" aria-label="讨论与纠错">
+      <h2>💬 讨论与纠错</h2>
+      <p class="note-comments-hint">发现错误、有补充？评论区由 GitHub Discussions 驱动。
+        打不开就<a href="https://github.com/sdh0219/susu-tools/discussions" target="_blank" rel="noopener">直接去仓库讨论 →</a></p>
+      <div id="comments"></div>
+    </section>
+  </div></section>
+  </main>
+
+  <footer class="footer"><div class="container"><p>© 2026 Susu · 所有工具永久免费 · ＼(^o^)／</p></div></footer>
+
+  <script src="/assets/js/main.js"></script>
+  <script defer src="/assets/js/starfield.js"></script>
+  <script defer src="/assets/js/anime-ui.js"></script>
+  <script defer src="/assets/js/extras.js"></script>
+  <script defer src="/assets/js/comments.js"></script>
+  <script defer src="/assets/js/reader-ux.js"></script>
+  
+</body>
+</html>

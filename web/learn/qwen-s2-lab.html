@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>阶段 2 实验手册：Base vs Instruct 与采样参数 - 学习中心 - Susu</title>
+  <meta name="description" content="大模型从零到微调（Qwen 实战线） · 阶段 2 · 代码加载模型：亲手对比 Base 续写与 Instruct 对话，实验 temperature 等采样旋钮。">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="阶段 2 实验手册：Base vs Instruct 与采样参数 - Susu 学习中心">
+  <meta property="og:url" content="https://susu-2x9.pages.dev/learn/qwen-s2-lab.html">
+  <meta property="og:image" content="https://susu-2x9.pages.dev/assets/img/og-cover.jpg">
+  <meta property="og:description" content="大模型从零到微调（Qwen 实战线） · 阶段 2 · 代码加载模型：亲手对比 Base 续写与 Instruct 对话，实验 temperature 等采样旋钮。">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://susu-2x9.pages.dev/learn/qwen-s2-lab.html">
+  <link rel="alternate" type="application/rss+xml" title="工具随笔 RSS" href="https://susu-2x9.pages.dev/rss.xml">
+  <link rel="stylesheet" href="/assets/css/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌸</text></svg>">
+  <script>(function(){document.documentElement.className+=' js';try{var t=localStorage.getItem('susu-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}})();</script>
+  <style>
+    .note-toc { background: var(--bg-secondary); border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 18px 22px; margin: 20px 0 26px; }
+    .note-toc-title { font-size: .95rem; font-weight: 600; color: var(--text-primary); margin-bottom: 10px; }
+    .note-toc ul { list-style: none; margin: 0; padding: 0; }
+    .note-toc ul ul { padding-left: 1.3em; margin-top: 4px; }
+    .note-toc li { margin-bottom: 5px; font-size: .92rem; }
+    .note-toc a { color: var(--text-secondary); }
+    .note-toc a:hover { color: var(--accent-purple); }
+    .note-toc .toc-l1 > a { color: var(--text-primary); font-weight: 600; }
+    .essay-body { overflow-wrap: anywhere; }
+    .essay-body h2 { margin: 30px 0 14px; padding-bottom: 8px; border-bottom: 1px solid var(--border-color); }
+    .essay-body h3 { margin: 24px 0 10px; }
+    .essay-body h4 { margin: 18px 0 8px; }
+    .essay-body ul, .essay-body ol { margin: 0 0 14px 1.6em; }
+    .essay-body li { margin-bottom: 6px; color: var(--text-soft); font-size: .95rem; line-height: 1.85; }
+    .essay-body a { color: var(--accent-blue); }
+    .essay-body a:hover { text-decoration: underline; }
+    .essay-body strong { color: var(--text-primary); }
+    .essay-body blockquote { margin: 0 0 16px; padding: 10px 16px; border-left: 3px solid var(--accent-purple); background: var(--bg-secondary); border-radius: 0 8px 8px 0; color: var(--text-secondary); }
+    .essay-body blockquote p { font-size: .92rem; margin-bottom: 6px; }
+    .essay-body hr { border: 0; border-top: 1px solid var(--border-color); margin: 26px 0; }
+    .essay-body code { font-family: Consolas, 'JetBrains Mono', Menlo, monospace; font-size: .88em; background: var(--bg-secondary); border: 1px solid var(--border-color); border-radius: 6px; padding: 1px 6px; color: var(--accent-orange); }
+    .essay-body pre { background: #10131a; border: 1px solid var(--border-color); border-radius: 10px; padding: 16px 18px; overflow-x: auto; margin: 0 0 16px; line-height: 1.6; }
+    .essay-body pre code { background: none; border: 0; padding: 0; color: #d7dce5; font-size: .88rem; }
+    .essay-body .math-block { background: var(--bg-secondary); border: 1px solid var(--border-color); border-radius: 10px; padding: 14px 18px; margin: 0 0 16px; overflow-x: auto; text-align: center; font-family: 'Cambria Math', 'STIX Two Math', 'Times New Roman', serif; font-size: 1rem; color: var(--text-primary); }
+    .essay-body table { display: table; min-width: 100%; border-collapse: collapse; margin: 0; font-size: .9rem; }
+    .essay-body .table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 0 0 16px; border-radius: 10px; }
+    .essay-body .table-scroll table { margin: 0; }
+    .essay-body th, .essay-body td { overflow-wrap: anywhere; border: 1px solid var(--border-color); padding: 8px 12px; text-align: left; vertical-align: top; }
+    .essay-body th { background: var(--bg-secondary); color: var(--text-primary); font-weight: 600; }
+    .essay-body tbody tr:nth-child(even) { background: rgba(128, 128, 128, 0.06); }
+    .katex-mathml { position: absolute; clip: rect(1px, 1px, 1px, 1px); width: 1px; height: 1px; overflow: hidden; }
+    .learn-pager { display: flex; justify-content: space-between; gap: 14px; margin-top: 28px; flex-wrap: wrap; }
+    .learn-pager a { flex: 1 1 220px; padding: 14px 18px; background: var(--bg-card); border: 1px solid var(--border-color); border-radius: var(--radius-md); text-decoration: none; transition: var(--transition); }
+    .learn-pager a:hover { border-color: var(--accent-purple); transform: translateY(-2px); }
+    .learn-pager .lp-dir { display: block; font-size: .78rem; color: var(--text-muted); margin-bottom: 4px; }
+    .learn-pager .lp-title { display: block; font-size: .95rem; font-weight: 600; color: var(--text-primary); }
+    @media (max-width: 768px) {
+      .essay-body .table-scroll { overflow: visible; }
+      .essay-body table { display: block; min-width: 0; font-size: .85rem; }
+      .essay-body thead { display: none; }
+      .essay-body tbody, .essay-body tr, .essay-body td { display: block; }
+      .essay-body tr { border: 1px solid var(--border-color); border-radius: 10px; margin: 0 0 12px; padding: 4px 0; background: var(--bg-secondary); }
+      .essay-body td { border: 0; padding: 6px 12px; }
+      .essay-body td[data-label]::before { content: attr(data-label); display: block; color: var(--text-muted); font-size: .75rem; font-weight: 600; margin-bottom: 2px; }
+      .essay-body td:first-child { font-weight: 600; color: var(--text-primary); font-size: .92rem; }
+      .essay-body td:first-child::before { display: none; }
+      .essay-body pre { white-space: pre-wrap; word-break: break-word; }
+      .essay-body table code { white-space: normal; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主内容</a>
+  <nav class="nav" id="nav"><div class="container">
+    <a href="/index.html" class="nav-logo">Susu</a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="/index.html">首页</a></li>
+      <li><a href="/works.html">作品</a></li>
+      <li><a href="/study.html" class="active" aria-current="page">学习</a></li>
+      <li><a href="/tools.html">工具</a></li>
+      <li><a href="/gallery.html">画廊</a></li>
+      <li><a href="/blog.html">随笔</a></li>
+      <li><a href="/contribute.html">社区</a></li>
+    </ul>
+    <div class="nav-right">
+      <a class="qr-btn" href="/qr.html" title="扫码打开" aria-label="扫码打开">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><path d="M14 14h3v3h-3zM20 14v2M20 19v1M17 20h.01"/></svg>
+      </a>
+      <button class="theme-toggle" id="themeToggle" aria-label="切换主题" title="切换主题">☀️</button>
+      <button class="nav-toggle" id="navToggle" type="button" aria-label="打开菜单" aria-expanded="false" aria-controls="navLinks"><span></span><span></span><span></span></button>
+    </div>
+  </div></nav>
+
+  <main id="main">
+  <section class="blog-hero"><div class="container"><div class="section-header">
+    <div class="section-tag">阶段 2 · 代码加载模型</div>
+    <h1 class="section-title">阶段 2 实验手册：Base vs Instruct 与采样参数</h1>
+    <p class="section-desc">大模型从零到微调（Qwen 实战线） · <a href="/learn/qwen-s2-lab.md">下载 Markdown</a> · <a href="/learn/track.html?t=qwen-finetune">← 返回专题目录</a> · <a href="/study.html">学习中心</a></p>
+  </div></div></section>
+
+  <section class="essays"><div class="container">
+    <article class="essay note-page">
+      <div class="essay-head">
+        <span class="essay-num" aria-hidden="true">📖</span>
+        <div class="essay-title-wrap"><h2>阶段 2 实验手册：Base vs Instruct 与采样参数</h2>
+        <div class="essay-meta"><span>实验手册</span><span>阅读约 6 分钟</span></div></div>
+      </div>
+      <nav class="note-toc" aria-label="本页目录"><div class="note-toc-title" aria-hidden="true">📑 本页目录</div><ul><li><a href="#_1">实验总账</a></li><li><a href="#24-max_new_tokens">实验 2.4 max_new_tokens 与截断 ⬜</a></li><li><a href="#25">实验 2.5 随机种子与可复现性 ⬜</a></li></ul></nav>
+      <div class="essay-body"><h2 id="2">阶段 2 代码实验手册（加载模型）</h2>
+<blockquote>
+<p>本目录是阶段 2 的主实验室，历史实验全部保留在根上，破案档案独立成册。
+新增实验 2.4 / 2.5 补齐"生成控制"知识点的练习（新建文件亲手敲）。</p>
+</blockquote>
+<h3 id="_1">实验总账</h3>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>实验</th>
+<th>文件</th>
+<th>知识点</th>
+<th>状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="实验">毕业题·多轮对话</td>
+<td data-label="文件"><code>chat_0.5b.py</code></td>
+<td data-label="知识点">while 循环 + messages 维护 + 渲染/编码/生成/解码五件套</td>
+<td data-label="状态">✅ 通关</td>
+</tr>
+<tr>
+<td data-label="实验">对照实验</td>
+<td data-label="文件"><code>base_vs_instruct.py</code></td>
+<td data-label="知识点">base vs Instruct（对齐的价值）</td>
+<td data-label="状态">✅</td>
+</tr>
+<tr>
+<td data-label="实验">实验 2</td>
+<td data-label="文件"><code>lab2_temperature.py</code></td>
+<td data-label="知识点">采样三旋钮（do_sample/temperature/top_p）</td>
+<td data-label="状态">✅</td>
+</tr>
+<tr>
+<td data-label="实验">实验 3 空转</td>
+<td data-label="文件"><code>lab3_rehearsal.py</code></td>
+<td data-label="知识点">messages 如何一轮轮长大（假模型版）</td>
+<td data-label="状态">✅</td>
+</tr>
+<tr>
+<td data-label="实验">趣味应用</td>
+<td data-label="文件"><code>xiaozhi_girlfriend.py</code></td>
+<td data-label="知识点">system 人设 + 发散采样的综合应用</td>
+<td data-label="状态">✅</td>
+</tr>
+<tr>
+<td data-label="实验">破案档案</td>
+<td data-label="文件"><code>ContentLoaded破案档案\</code></td>
+<td data-label="知识点">排错方法论四连（假说→证伪→抓获→实锤）</td>
+<td data-label="状态">✅ 全案告破</td>
+</tr>
+<tr>
+<td data-label="实验"><strong>实验 2.4</strong></td>
+<td data-label="文件"><code>lab4_token上限.py</code>（新建）</td>
+<td data-label="知识点">max_new_tokens 与截断</td>
+<td data-label="状态">⬜</td>
+</tr>
+<tr>
+<td data-label="实验"><strong>实验 2.5</strong></td>
+<td data-label="文件"><code>lab5_复现性.py</code>（新建）</td>
+<td data-label="知识点">随机种子与可复现性</td>
+<td data-label="状态">⬜</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h3 id="24-max_new_tokens">实验 2.4 max_new_tokens 与截断 ⬜</h3>
+<p>新建 <code>lab4_token上限.py</code>：</p>
+<pre><code class="language-python">import sys; sys.stdout.reconfigure(encoding=&quot;utf-8&quot;)
+from transformers import AutoModelForCausalLM, AutoTokenizer
+
+MODEL_PATH = r&quot;~/Qwen/models\Qwen2.5-0.5B-Instruct&quot;
+tok = AutoTokenizer.from_pretrained(MODEL_PATH)
+model = AutoModelForCausalLM.from_pretrained(MODEL_PATH)
+
+messages = [{&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: &quot;详细介绍一下中国的四大发明&quot;}]
+text = tok.apply_chat_template(messages, tokenize=False, add_generation_prompt=True)
+inputs = tok(text, return_tensors=&quot;pt&quot;)
+print(&quot;输入消耗 token 数:&quot;, inputs[&quot;input_ids&quot;].shape[1])
+
+for budget in (20, 60, 200):
+    out = model.generate(**inputs, max_new_tokens=budget, do_sample=False)
+    reply = tok.decode(out[0][inputs[&quot;input_ids&quot;].shape[1]:], skip_special_tokens=True)
+    print(f&quot;\n【预算 {budget}】（{len(reply)} 字）{reply[:80]}...&quot;)
+</code></pre>
+<p><strong>应该看到</strong>：预算 20 时话说到一半戛然而止（截断）；200 时完整讲完。
+<strong>思考</strong>：截断的回复还消耗 token 吗？（消耗——<code>max_new_tokens</code> 是硬顶；这解释了 CLI 日志里 checkpoint 次数=步数×预算的关系）</p>
+<hr />
+<h3 id="25">实验 2.5 随机种子与可复现性 ⬜</h3>
+<p>新建 <code>lab5_复现性.py</code>：</p>
+<pre><code class="language-python">import sys; sys.stdout.reconfigure(encoding=&quot;utf-8&quot;)
+import torch
+from transformers import AutoModelForCausalLM, AutoTokenizer
+
+MODEL_PATH = r&quot;~/Qwen/models\Qwen2.5-0.5B-Instruct&quot;
+tok = AutoTokenizer.from_pretrained(MODEL_PATH)
+model = AutoModelForCausalLM.from_pretrained(MODEL_PATH)
+
+messages = [{&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: &quot;给我讲一个关于月亮的小故事&quot;}]
+text = tok.apply_chat_template(messages, tokenize=False, add_generation_prompt=True)
+inputs = tok(text, return_tensors=&quot;pt&quot;)
+
+def gen():
+    out = model.generate(**inputs, max_new_tokens=60, do_sample=True, temperature=0.9)
+    return tok.decode(out[0][inputs[&quot;input_ids&quot;].shape[1]:], skip_special_tokens=True)
+
+print(&quot;【不设种子·第1次】&quot;, gen()[:50])
+print(&quot;【不设种子·第2次】&quot;, gen()[:50])      # 大概率不同
+
+torch.manual_seed(42)
+a = gen()
+torch.manual_seed(42)
+b = gen()
+print(&quot;\n【种子42·第1次】&quot;, a[:50])
+print(&quot;【种子42·第2次】&quot;, b[:50])            # 一字不差！
+print(&quot;\n两次相同吗？&quot;, a == b, &quot;← 种子相同 = 抽签顺序完全相同&quot;)
+</code></pre>
+<p><strong>应该看到</strong>：不设种子两次不同；固定 seed=42 后两次<strong>一字不差</strong>。
+<strong>思考</strong>：为什么生产环境要能复现？（排查问题/论文可复现性——"随机"其实来自确定性的伪随机序列）</p></div>
+    </article>
+
+    <nav class="learn-pager" aria-label="章节导航"><a href="/learn/qwen-s2-load-model.html"><span class="lp-dir">← 上一篇 · 阶段 2 · 代码加载模型</span><span class="lp-title">阶段 2 教材：用 Python 代码加载模型</span></a><a href="/learn/qwen-s2-quiz.html" style="text-align:right;"><span class="lp-dir">下一篇 · 阶段 2 · 代码加载模型 →</span><span class="lp-title">阶段 2 验收练习题（带答案）</span></a></nav>
+
+    <section class="note-comments" aria-label="讨论与纠错">
+      <h2>💬 讨论与纠错</h2>
+      <p class="note-comments-hint">发现错误、有补充？评论区由 GitHub Discussions 驱动。
+        打不开就<a href="https://github.com/sdh0219/susu-tools/discussions" target="_blank" rel="noopener">直接去仓库讨论 →</a></p>
+      <div id="comments"></div>
+    </section>
+  </div></section>
+  </main>
+
+  <footer class="footer"><div class="container"><p>© 2026 Susu · 所有工具永久免费 · ＼(^o^)／</p></div></footer>
+
+  <script src="/assets/js/main.js"></script>
+  <script defer src="/assets/js/starfield.js"></script>
+  <script defer src="/assets/js/anime-ui.js"></script>
+  <script defer src="/assets/js/extras.js"></script>
+  <script defer src="/assets/js/comments.js"></script>
+  <script defer src="/assets/js/reader-ux.js"></script>
+  
+</body>
+</html>

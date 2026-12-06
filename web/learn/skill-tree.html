@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 技能树全景</title>
+<script src="/assets/vendor/lucide/lucide.min.js"></script>
+<script>
+(function () {
+  var KEY = 'ai-skill-tree-state';
+  var payload = null;
+  try { payload = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) { payload = null; }
+  window.zcode = {
+    widgetState: payload && payload.widgetState ? payload.widgetState : null,
+    setWidgetState: function (next) {
+      try { localStorage.setItem(KEY, JSON.stringify({ widgetState: next })); } catch (e) {}
+      window.zcode.widgetState = next;
+      return Promise.resolve();
+    }
+  };
+})();
+</script>
+<style>
+:root {
+  color-scheme: light dark;
+  --background: #ffffff;
+  --foreground: #1c1c21;
+  --muted: #f2f2f4;
+  --muted-foreground: #6b6b76;
+  --border: #e4e4e8;
+  --primary: #1f2937;
+  --green: #15803d;
+  --viz-series-1: #3b82f6;
+  --viz-series-2: #f59e0b;
+  --viz-series-3: #8b5cf6;
+  --viz-series-4: #06b6d4;
+  --viz-series-5: #ec4899;
+  --viz-series-6: #14b8a6;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #16161a;
+    --foreground: #ececef;
+    --muted: #2a2a31;
+    --muted-foreground: #a5a5b0;
+    --border: #36363e;
+    --primary: #e5e7eb;
+    --green: #4ade80;
+    --viz-series-1: #60a5fa;
+    --viz-series-2: #fbbf24;
+    --viz-series-3: #a78bfa;
+    --viz-series-4: #22d3ee;
+    --viz-series-5: #f472b6;
+    --viz-series-6: #2dd4bf;
+  }
+}
+html, body { margin: 0; padding: 0; background: var(--background); color: var(--foreground); }
+body { font-family: system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif; font-size: 14px; line-height: 1.6; }
+.wrap { max-width: 860px; margin: 0 auto; padding: 28px 20px 48px; }
+button { font-family: inherit; }
+a { color: var(--foreground); }
+.progress { background: var(--muted); border-radius: 999px; overflow: hidden; }
+.progress-bar { display: block; height: 100%; border-radius: 999px; }
+.viz-badge { display: inline-flex; align-items: center; padding: 1px 8px; border-radius: 999px; font-size: 12px; background: var(--muted); color: var(--muted-foreground); white-space: nowrap; }
+.btn { border: 1px solid var(--border); border-radius: 8px; background: transparent; color: inherit; cursor: pointer; padding: 3px 12px; font-size: 13px; display: inline-flex; align-items: center; }
+.btn:hover { background: var(--muted); }
+.btn-sm { font-size: 13px; }
+.tabular-nums { font-variant-numeric: tabular-nums; }
+.text-small { font-size: 12px; }
+.text-muted { color: var(--muted-foreground); }
+h3 { font-size: 18px; }
+.card { background: var(--muted); border-radius: 12px; }
+</style>
+
+<style id="susu-theme-bridge">
+  html[data-theme="dark"] body,
+  html:not([data-theme="light"]) body {
+    background: #101018 !important;
+    color: #e8e8ed !important;
+  }
+  html[data-theme="dark"] .wrap,
+  html[data-theme="dark"] .branch-head,
+  html[data-theme="dark"] .task-row,
+  html[data-theme="dark"] .task-title,
+  html[data-theme="dark"] .branch-title,
+  html[data-theme="dark"] .region-name,
+  html[data-theme="dark"] .stat-val,
+  html:not([data-theme="light"]) .wrap,
+  html:not([data-theme="light"]) .branch-head,
+  html:not([data-theme="light"]) .task-row,
+  html:not([data-theme="light"]) .task-title,
+  html:not([data-theme="light"]) .branch-title,
+  html:not([data-theme="light"]) .region-name,
+  html:not([data-theme="light"]) .stat-val {
+    color: #e8e8ed !important;
+  }
+  html[data-theme="dark"] .card,
+  html[data-theme="dark"] .panel,
+  html[data-theme="dark"] .branch,
+  html[data-theme="dark"] .detail,
+  html[data-theme="dark"] .detail-box,
+  html[data-theme="dark"] .scroll-panel,
+  html[data-theme="dark"] .region-panel,
+  html[data-theme="dark"] .map-box,
+  html:not([data-theme="light"]) .card,
+  html:not([data-theme="light"]) .panel,
+  html:not([data-theme="light"]) .branch,
+  html:not([data-theme="light"]) .detail,
+  html:not([data-theme="light"]) .detail-box,
+  html:not([data-theme="light"]) .scroll-panel,
+  html:not([data-theme="light"]) .region-panel,
+  html:not([data-theme="light"]) .map-box {
+    background: #1a1a24 !important;
+    color: #e8e8ed !important;
+    border-color: rgba(240, 182, 50, 0.25) !important;
+  }
+  html[data-theme="dark"] .tag,
+  html[data-theme="dark"] .badge,
+  html[data-theme="dark"] .pill,
+  html:not([data-theme="light"]) .tag,
+  html:not([data-theme="light"]) .badge,
+  html:not([data-theme="light"]) .pill {
+    background: rgba(139, 92, 246, 0.18) !important;
+    color: #e2d9f3 !important;
+    border-color: rgba(139, 92, 246, 0.35) !important;
+  }
+  html[data-theme="dark"] .task-row:hover,
+  html:not([data-theme="light"]) .task-row:hover {
+    background: rgba(139, 92, 246, 0.16) !important;
+  }
+  html[data-theme="dark"] h1, html[data-theme="dark"] h2, html[data-theme="dark"] h3,
+  html:not([data-theme="light"]) h1, html:not([data-theme="light"]) h2, html:not([data-theme="light"]) h3 {
+    color: #f3e6c8 !important;
+  }
+  html[data-theme="dark"] .muted, html[data-theme="dark"] .sub, html[data-theme="dark"] .desc,
+  html[data-theme="dark"] .task-meta, html[data-theme="dark"] .foot,
+  html:not([data-theme="light"]) .muted, html:not([data-theme="light"]) .sub, html:not([data-theme="light"]) .desc,
+  html:not([data-theme="light"]) .task-meta, html:not([data-theme="light"]) .foot {
+    color: #a6a8b8 !important;
+  }
+  html[data-theme="dark"] button,
+  html:not([data-theme="light"]) button {
+    background: #212232 !important;
+    color: #e8e8ed !important;
+    border-color: rgba(240, 182, 50, 0.35) !important;
+  }
+</style>
+<script>(function(){try{var t=localStorage.getItem('susu-theme')||'dark';document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+</head>
+<body>
+<div id="susu-back-bar" style="position:sticky;top:0;z-index:999;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 18px;background:rgba(16,16,24,.94);color:#e8e8ed;border-bottom:1px solid rgba(240,182,50,.3);font-family:system-ui,-apple-system,sans-serif;font-size:13px;"><div style="display:flex;align-items:center;gap:14px;"><a href="/study.html" style="color:#f0b632;text-decoration:none;font-weight:600;">← 返回学习中心</a><a href="/index.html" style="color:#9898a0;text-decoration:none;">首页</a></div><div style="display:flex;align-items:center;gap:12px;"><span style="color:#9898a0;">进度自动保存在本地浏览器</span><button type="button" id="susuToolTheme" style="cursor:pointer;padding:4px 10px;border-radius:999px;border:1px solid rgba(240,182,50,.4);background:transparent;color:#f0b632;font-size:12px;">🌓 切换明暗</button></div></div>
+<script>(function(){var b=document.getElementById("susuToolTheme");if(!b)return;b.addEventListener("click",function(){var r=document.documentElement;var n=r.getAttribute("data-theme")==="light"?"dark":"light";r.setAttribute("data-theme",n);try{localStorage.setItem("susu-theme",n);}catch(e){}});})();</script>
+
+<div class="wrap">
+<div id="skill-tree-viz">
+  <div class="st-head">
+    <h3>AI 技能树全景</h3>
+    <div class="st-summary">
+      <div class="progress st-overall" role="progressbar" aria-label="总进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+        <div class="progress-bar" style="width:0%"></div>
+      </div>
+      <span class="st-overall-count text-small tabular-nums">0/62</span>
+      <button type="button" class="btn btn-ghost btn-sm st-toggle-all">全部展开</button>
+    </div>
+    <p class="text-small text-muted st-hint">点击分支行折叠/展开 · 点击任务行打卡并查看详情 · 进度自动保存</p>
+  </div>
+  <div class="card st-detail" id="st-detail-panel" aria-live="polite"></div>
+  <ul class="st-tree st-root"></ul>
+  <p class="text-small text-muted st-foot">数据源：《技能扩展路线图》根基 + 主线 + 七分支 + Capstone ｜ E 分支按天教程见《数据工程学习路径_0基础保姆版》</p>
+</div>
+
+<style>
+#skill-tree-viz { --st-radius: 8px; }
+#skill-tree-viz h3 { margin: 0 0 8px; }
+#skill-tree-viz .st-summary { display: flex; align-items: center; gap: 10px; margin-bottom: 4px; }
+#skill-tree-viz .st-overall { flex: 1; min-width: 120px; height: 8px; }
+#skill-tree-viz .st-overall .progress-bar { background: var(--primary); }
+#skill-tree-viz .st-overall-count { flex: none; }
+#skill-tree-viz .st-hint { margin: 0 0 10px; }
+#skill-tree-viz .st-detail { margin: 0 0 10px; padding: 10px 14px; }
+#skill-tree-viz .st-detail-title { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-weight: 500; }
+#skill-tree-viz .st-detail-body { margin-top: 4px; }
+#skill-tree-viz .st-detail-actions { margin-top: 8px; display: flex; gap: 8px; flex-wrap: wrap; }
+#skill-tree-viz .st-detail-actions a { text-decoration: none; }
+#skill-tree-viz .st-detail-placeholder { color: var(--muted-foreground); }
+#skill-tree-viz .st-foot { margin: 10px 0 0; }
+#skill-tree-viz .st-tree,
+#skill-tree-viz .st-tree ul { list-style: none; margin: 0; padding: 0; }
+#skill-tree-viz .st-children { margin-left: 15px; padding-left: 14px; border-left: 1px solid var(--border); }
+#skill-tree-viz .st-children li { position: relative; }
+#skill-tree-viz .st-children li::before { content: ""; position: absolute; left: -14px; top: 19px; width: 14px; height: 1px; background: var(--border); }
+#skill-tree-viz .st-branch-row,
+#skill-tree-viz .st-leaf { display: flex; align-items: center; gap: 8px; width: 100%; text-align: left; border: 0; background: transparent; color: var(--foreground); border-radius: var(--st-radius); padding: 7px 10px; font-size: inherit; }
+#skill-tree-viz .st-branch-row:hover,
+#skill-tree-viz .st-leaf:hover { background: var(--muted); }
+#skill-tree-viz .st-leaf.is-selected { background: var(--muted); box-shadow: inset 0 0 0 1px var(--st-accent, var(--primary)); }
+#skill-tree-viz .st-chevron { display: inline-flex; flex: none; color: var(--muted-foreground); transition: transform 0.15s ease; }
+#skill-tree-viz .st-branch[data-open="1"] > .st-branch-row .st-chevron { transform: rotate(90deg); }
+#skill-tree-viz .st-branch-icon { display: inline-flex; flex: none; }
+#skill-tree-viz .st-branch-name { font-weight: 500; white-space: nowrap; }
+#skill-tree-viz .st-badge { flex: none; }
+#skill-tree-viz .st-count { flex: none; margin-left: auto; color: var(--muted-foreground); }
+#skill-tree-viz .st-branch-progress { flex: none; width: 76px; height: 6px; }
+#skill-tree-viz .st-branch-progress .progress-bar { background: var(--st-accent, var(--primary)); }
+#skill-tree-viz .st-check { position: relative; display: inline-flex; flex: none; width: 16px; height: 16px; color: var(--muted-foreground); }
+#skill-tree-viz .st-check .ic-on { display: none; color: var(--green); }
+#skill-tree-viz .st-leaf[aria-pressed="true"] .ic-off { display: none; }
+#skill-tree-viz .st-leaf[aria-pressed="true"] .ic-on { display: inline-flex; }
+#skill-tree-viz .st-leaf[aria-pressed="true"] .st-name { color: var(--muted-foreground); text-decoration: line-through; }
+#skill-tree-viz .st-name { flex: none; white-space: nowrap; }
+#skill-tree-viz .st-layer { flex: none; color: var(--muted-foreground); }
+#skill-tree-viz .st-note { flex: 1; min-width: 0; color: var(--muted-foreground); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+@media (max-width: 560px) {
+  #skill-tree-viz .st-layer { display: none; }
+  #skill-tree-viz .st-note { display: none; }
+  #skill-tree-viz .st-branch-progress { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #skill-tree-viz .st-chevron { transition: none; }
+}
+</style>
+
+<script>
+(function () {
+  var root = document.getElementById('skill-tree-viz');
+  var treeEl = root.querySelector('.st-tree');
+  var detailEl = root.querySelector('.st-detail');
+  var overallBar = root.querySelector('.st-overall');
+  var overallCount = root.querySelector('.st-overall-count');
+  var toggleAllBtn = root.querySelector('.st-toggle-all');
+
+  var ACCENT = {
+    main: 'var(--primary)',
+    e: 'var(--viz-series-1)',
+    f: 'var(--viz-series-2)',
+    a: 'var(--viz-series-3)',
+    b: 'var(--viz-series-4)',
+    c: 'var(--viz-series-5)',
+    d: 'var(--viz-series-6)',
+    cap: 'var(--green)',
+    r: 'var(--orange)',
+    g: 'var(--yellow)'
+  };
+
+  var DATA = [
+    { id: 'r', name: 'R · 根基：基本功', icon: 'hammer', badge: '地基',
+      tip: 'csdiy.wiki × rethink.fun：工具链/数学/DL内功，R1第1周并行',
+      tasks: [
+        { id: 'r1', name: 'R1 · Missing Semester', layer: '第1周并行', note: 'shell/Git/编辑器',
+          detail: 'shell、Git、编辑器、数据整理——工具链薄弱的解药。学完立刻给久安项目 git init。', link: 'https://missing-semester-cn.github.io/', linkLabel: '中文版课程' },
+        { id: 'r2', name: 'R2 · 数学地基', layer: '随用随补', note: '线代/微积分/概率',
+          detail: 'rethink.fun 第2~4章：向量/矩阵/梯度/极大似然——P5、C1、D1 全站在这上面。', link: 'https://www.rethink.fun/', linkLabel: 'rethink.fun' },
+        { id: 'r3', name: 'R3 · PyTorch内功', layer: '随用随补', note: '第6章起步',
+          detail: 'Tensor/计算图/自动求导——与 HW5/HW7 互为印证：李宏毅讲 why、rethink 讲 how。', link: 'https://www.rethink.fun/', linkLabel: 'rethink.fun' },
+        { id: 'r4', name: 'R4 · Transformer/RoPE精读', layer: '随用随补', note: '第15/17章',
+          detail: '注意力/Llama/RoPE——笔记直接喂 D1，与 Qwen 微调项目呼应。', link: 'https://www.rethink.fun/', linkLabel: 'rethink.fun' },
+        { id: 'r5', name: 'R5 · CS61B数据结构', layer: '选学', note: 'Java实现',
+          detail: '你会 Java 零成本上手——面试硬通货。csdiy.wiki 收录。', link: 'https://csdiy.wiki/', linkLabel: 'CS自学指南' },
+        { id: 'r6', name: 'R6 · CSAPP/ML Systems', layer: '点深', note: '长期选修',
+          detail: '计算机系统（CSAPP）或 ML Systems（CMU 10-414）——C/D 分支点深的土壤。', link: 'https://csdiy.wiki/', linkLabel: 'CS自学指南' }
+      ] },
+    { id: 'main', name: '主线 · 李宏毅生成式AI课程', icon: 'graduation-cap', badge: '6~7周',
+      tip: '跟着B站11集走，每集"看课→实操"，详见README学习计划',
+      tasks: [
+        { id: 'hw1', name: 'HW1 · LLM入门', layer: '第1周', note: 'tokenizer / prompt / Gradio',
+          detail: '在官方笔记本里做词表探索、encode/decode（注意 add_special_tokens）、三组 System Prompt 对比、Gradio 对话界面。别改笔记本里的模型名。',
+          link: 'https://colab.research.google.com/drive/1PjLpwbhy8A6AMugfCJZGVZwjacBfszgk?usp=sharing', linkLabel: '打开 HW1 Colab' },
+        { id: 'hw2', name: 'HW2 · 红楼梦RAG系统', layer: '第2周', note: 'BM25→向量→RRF',
+          detail: '红楼梦切块（chunk size/stride）→ BM25 检索 → embedding+CosineSimilarity → RRF 融合（k=60）→ gemma-3-4b-it 生成。红楼梦全文已备在本地代码文件夹。',
+          link: 'https://colab.research.google.com/drive/1da73HmhCKvK20XzB-P4r95xgTK79_aTf?usp=sharing', linkLabel: '打开 HW2 Colab' },
+        { id: 'hw3', name: 'HW3 · 解剖Llama', layer: '第2周', note: 'Logit Lens / Function Vector',
+          detail: 'output_hidden_states 逐层表征、apple 消歧 cos 相似度（记得归一化）、Logit Lens 看每层预测、Function Vector 观察拒绝行为。Llama 与 AdvBench 权限都要申请。',
+          link: 'https://colab.research.google.com/drive/1DZN99hsBitI9fYAKoX18KCNyGybUO5TW?usp=sharing', linkLabel: '打开 HW3 Colab' },
+        { id: 'hw4', name: 'HW4 · 提示注入攻防', layer: '第3周', note: '8种攻击逐条设防',
+          detail: '为繁中翻译代理写 DEFENSE_PROMPT：硬约束 token<1000、不得包含攻击原文；对 8 种公开攻击逐条设防，用列表组织规则。攻击原文在 hw4.pdf。',
+          link: null, linkLabel: '' },
+        { id: 'hw5', name: 'HW5 · 回归调参', layer: '第3周', note: 'PyTorch五步走',
+          detail: 'Steam 45 特征预测 Metacritic 评分：文本特征过 sentence embedder → 线性模型 → 调超参 → MLP → 特征选择。自检线 RMSE：8.0/6.3/5.3/3.7。',
+          link: 'https://colab.research.google.com/drive/1aCW_bF5pnkYLy6NaQ3y7Nkvvp28KjHay?usp=sharing', linkLabel: '打开 HW5 Colab' },
+        { id: 'hw6', name: 'HW6 · CNN图像分类', layer: '第4周', note: 'MLP→CNN→ResNet',
+          detail: '图像分类四连跳：MLP → 手改 CNN（Conv2d/池化）→ AutoAugment 数据增强 → VGG/ResNet 预训练微调 → Ensemble。数据集已备在本地。',
+          link: 'https://colab.research.google.com/drive/19NpX5G4cfO3PJt2VeP2JI8jSF8raJ5yV?usp=sharing', linkLabel: '打开 HW6 Colab' },
+        { id: 'hw7', name: 'HW7 · LoRA微调gemma', layer: '第5周', note: 'SFT + DPO，最硬骨头',
+          detail: '量化加载 gemma-3-4b-pt → LoRA（rank/alpha/target_modules）→ SFT 到 loss≤1 → 验证 <end_of_turn> → DPO 五组香菜实验（初始 loss=ln2）。checkpoint 存 Drive。',
+          link: 'https://colab.research.google.com/drive/1lHJC92vFdxeZ5OMGPqmSSkV9tieV4YLX?usp=sharing', linkLabel: '打开 HW7 Colab' },
+        { id: 'hw8', name: 'HW8 · 微调致遗忘', layer: '第6周', note: 'GSM8K + AILuminate',
+          detail: 'LoRA 微调 Llama-1B 学数学，同时监控安全分下滑——亲历灾难性遗忘；Medium/Strong 档用 checkpoint 评估/warmup/固定 few-shot/Self-Instruct 数据抢救。',
+          link: 'https://colab.research.google.com/drive/14mAU7b3BGqrksZEK3Pf7IuZ7hYFMB8dp?usp=sharing', linkLabel: '打开 HW8 Colab' },
+        { id: 'hw9', name: 'HW9 · Diffusion定制', layer: '第6周', note: 'Custom / BLIP-Diffusion',
+          detail: 'Task1 看 Diffusion 中间步；Task2 两物体各 30 张：Custom Diffusion 调 instance_prompt（必须含 <new1>）/训练参数量，BLIP 调步数(<150)与 guidance(<20)。',
+          link: 'https://colab.research.google.com/drive/1BKTZKoWWuIzQ6ON8O9hNhkianXqVG6_e?usp=sharing', linkLabel: '打开 HW9 Colab' },
+        { id: 'hw10', name: 'HW10 · 语音生成', layer: '第7周', note: 'Mimi token + CSM克隆',
+          detail: '免训练纯实验：Mimi 12.5Hz/RVQ32层切 token、shape 推算、层序还原、情绪 UMAP；CSM-1b 声音克隆（改 input_sequence）。csm-1b 权限记得申请。',
+          link: 'https://colab.research.google.com/drive/1eSVN9UeZ-ITkA74EKzMtIu9lz3HhRgBf?usp=sharing', linkLabel: '打开 HW10 Colab' }
+      ] },
+    { id: 'e', name: 'E · 数据工程', icon: 'database', badge: '⭐最高优先',
+      tip: '久安HazLens边干边学，按天保姆教程已就绪',
+      tasks: [
+        { id: 'e1', name: 'E1 · 第一次清洗闭环', layer: '第1周', note: 'pandas去重/缺失/规范化',
+          detail: '拿久安原始表走七步：体检→去重→缺失策略→文本规范化→类型修正→导出→清洗报告。hazlens 环境 pip 装 pandas openpyxl 即可开工（教程 Day5~7）。',
+          link: null, linkLabel: '' },
+        { id: 'e2', name: 'E2 · HazLens格式化', layer: '第2~3周', note: 'YOLO/COCO + splits',
+          detail: '定死目录树（images/labels/splits/scripts）→ 转 YOLO 或 COCO → 8:1:1 切分且同一隐患多图必须同 split（防泄露）→ 抽 10 张画框肉眼检查（Day13~14）。',
+          link: null, linkLabel: '' },
+        { id: 'e3', name: 'E3 · 标注指南+Kappa', layer: '第4周', note: '论文核心素材',
+          detail: '一页标注指南（类别定义+正反例+边界规则）→ 与同学对 50 条背靠背标注 → sklearn 算 Cohen\u0027s Kappa（≥0.6 可发布）→ 不达标就改指南再来一轮。',
+          link: null, linkLabel: '' },
+        { id: 'e4', name: 'E4 · Dataset Card', layer: '第4周', note: '数据集说明书',
+          detail: '照 HF 模板逐节填：动机/来源/标注流程/类别分布图/切分方式/已知局限（必须诚实写）/许可。直接构成论文数据集章节。',
+          link: null, linkLabel: '' },
+        { id: 'e5', name: 'E5 · 领域指令集', layer: '第5周', note: '50~100条Alpaca',
+          detail: '把 11 集知识点转成 Alpaca JSONL（instruction/input/output），逐行 json.loads 校验 + output 长度分布检查——给 Qwen 微调攒自有数据（Day22~25）。',
+          link: null, linkLabel: '' },
+        { id: 'e6', name: 'E6 · 上传HF Hub', layer: '工程化', note: '私有仓库+一行加载',
+          detail: 'huggingface-cli login → 建 private repo → upload --repo-type dataset → 任意机器 load_dataset 一行加载。数据集从此有了论文可引用的官方发布渠道。',
+          link: null, linkLabel: '' },
+        { id: 'e7', name: 'E7 · DVC版本管理', layer: '工程化', note: '数据像代码一样提交',
+          detail: 'dvc init → dvc add data/ → 演练"加新数据→commit→出问题→回滚"。大文件不进 git，元数据进 git。',
+          link: null, linkLabel: '' },
+        { id: 'e8', name: 'E8 · 污染检测', layer: '点深', note: 'train与评测集重叠检查',
+          detail: '写脚本算自有训练集与公开评测基准的 n-gram 重叠率，确认没撞车——P4 讲的资料泄露在自己数据上的落地。',
+          link: null, linkLabel: '' }
+      ] },
+    { id: 'f', name: 'F · Prompt与上下文工程', icon: 'message-square', badge: '伴生主线',
+      tip: 'HW1/HW4本来就在教，P1今天就能开始',
+      tasks: [
+        { id: 'p1', name: 'P1 · 提示四件套日常', layer: '第1周起', note: '角色+要求+格式+示例',
+          detail: '把日常每次 AI 提问升级为"角色+要求+格式+示例"四件套，记录 3 组前后输出对比——零成本的肌肉记忆训练。',
+          link: null, linkLabel: '' },
+        { id: 'p2', name: 'P2 · Few-shot对比', layer: '第1~2周', note: 'zero-shot vs 3示例',
+          detail: '在 HW1 Colab 里对同一任务（如隐患描述分类）跑 zero-shot 与 3 示例两版，对比准确率——亲眼看 in-context learning 的威力。',
+          link: null, linkLabel: '' },
+        { id: 'p3', name: 'P3 · 稳定JSON输出', layer: '第3周前', note: 'Agent的地基',
+          detail: '写一个让模型连续 10 次输出都能被 json.loads 解析的 prompt：给 schema、给正反例、明说"只输出 JSON 不要解释"。A1 裸 Agent 的前置。',
+          link: null, linkLabel: '' },
+        { id: 'p4', name: 'P4 · 防御prompt实战', layer: '第3周', note: '= HW4，登记打卡',
+          detail: '与 HW4 同源：8 种攻击逐条设防，用列表组织规则、别只写"不要输出XX"——prompt 工程的高强度实战。',
+          link: null, linkLabel: '' },
+        { id: 'p5', name: 'P5 · CoT与自洽性', layer: '主线后', note: '笔记输出',
+          detail: '同一推理题对比有无"一步一步思考"，了解 self-consistency（采样多条取众数），输出一篇中文笔记。',
+          link: null, linkLabel: '' },
+        { id: 'p6', name: 'P6 · Effective Agents', layer: '主线后', note: '通往A分支的大门',
+          detail: '精读 Anthropic《Building Effective Agents》，把 prompt chaining / routing / evaluator-optimizer 各写一个最小示例。写完就站在 A 分支门口。',
+          link: 'https://www.anthropic.com/research/building-effective-agents', linkLabel: '打开原文' }
+      ] },
+    { id: 'a', name: 'A · Agent工程', icon: 'bot', badge: '第4周起',
+      tip: '急智方舟的直接练手场，产出入比赛',
+      tasks: [
+        { id: 'a1', name: 'A1 · 裸Agent', layer: 'L1', note: '100行ReAct循环',
+          detail: '不依赖任何框架：纯 Python ~100 行实现"模型输出工具调用→执行→喂回→循环"的 ReAct，彻底理解 agent = LLM+工具+循环+停止条件。P3 的稳定 JSON 是前置。',
+          link: null, linkLabel: '' },
+        { id: 'a2', name: 'A2 · MCP Server', layer: 'L1', note: '真实需求写工具',
+          detail: '挑一个身边真实需求（课表/通知/文件检索）写 MCP 工具服务，接进 Claude Desktop 或 Cherry Studio 跑通。体会"工具即插件"标准协议。',
+          link: 'https://modelcontextprotocol.io', linkLabel: 'MCP 官方文档' },
+        { id: 'a3', name: 'A3 · LangGraph+评估', layer: 'L2', note: '多步编排',
+          detail: 'LangGraph 编排 ≥3 节点流程（检索→生成→自检重试），配小规模评估脚本——体会"评估驱动开发"。',
+          link: null, linkLabel: '' },
+        { id: 'a4', name: 'A4 · 框架源码笔记', layer: 'L3', note: '循环与状态实现',
+          detail: '读 LangGraph 的 Pregel 循环与状态 checkpoint 实现，输出一篇"agent 框架内部是怎么转的"中文笔记。',
+          link: null, linkLabel: '' }
+      ] },
+    { id: 'b', name: 'B · AI Infra·推理侧', icon: 'server', badge: 'A之后',
+      tip: '顺Ollama经验爬升，岗位需求真实',
+      tasks: [
+        { id: 'b1', name: 'B1 · 量化对比表', layer: 'L1', note: 'Ollama本地零成本',
+          detail: '用已有 Ollama 跑同模型不同量化（Q4_K_M/Q8/fp16），记录体积/内存/速度/质量四维差异——量化的第一手体感。',
+          link: null, linkLabel: '' },
+        { id: 'b2', name: 'B2 · vLLM部署', layer: 'L1', note: 'Colab T4 + OpenAI API',
+          detail: 'Colab T4 上 pip 装 vLLM → 起 gemma-3-1b-it 的 OpenAI 兼容服务 → openai 客户端调用成功。模型就是 HW1 那个，权限早就批了。',
+          link: 'https://docs.vllm.ai', linkLabel: 'vLLM 文档' },
+        { id: 'b3', name: 'B3 · 压测对比', layer: 'L2', note: '裸跑 vs vLLM吞吐',
+          detail: '50 条并发压测脚本，对比 transformers 裸跑与 vLLM 的吞吐/TTFT——亲眼看到 continuous batching 的数倍差距，infra 的"体感时刻"。',
+          link: null, linkLabel: '' },
+        { id: 'b4', name: 'B4 · 指标脚本', layer: 'L2', note: 'TTFT/TPOT',
+          detail: 'stream 模式下手写测首包时间（TTFT）与每 token 延迟（TPOT）的小工具，沉淀为常用脚本。',
+          link: null, linkLabel: '' },
+        { id: 'b5', name: 'B5 · PagedAttention笔记', layer: 'L3', note: '论文+源码',
+          detail: '精读 vLLM 的 PagedAttention 论文 + 翻 block manager 源码，输出"KV Cache 是怎么被分页管理的"中文笔记。',
+          link: null, linkLabel: '' },
+        { id: 'b6', name: 'B6 · 投机解码demo', layer: 'L3', note: '小模型起草大模型验证',
+          detail: '配合 2024 导论第 16 讲（本地 mp4），用 transformers 手写简化投机解码并验证输出一致性与加速比。',
+          link: null, linkLabel: '' }
+      ] },
+    { id: 'c', name: 'C · AI Infra·训练侧', icon: 'cpu', badge: 'B之后',
+      tip: '反哺Qwen微调阶段4',
+      tasks: [
+        { id: 'c1', name: 'C1 · 显存账实验', layer: 'L1', note: 'AMP/累积/checkpointing',
+          detail: '拿 HW7 训练循环做四档对照：baseline → +AMP → +梯度累积 → +gradient checkpointing，记录 max_memory_allocated 与每步耗时，输出表格。',
+          link: null, linkLabel: '' },
+        { id: 'c2', name: 'C2 · Playbook笔记', layer: 'L2', note: 'Ultra-Scale通读',
+          detail: '通读 HF《Ultra-Scale Playbook》，重点 ZeRO 三阶段各切什么、FSDP 与 ZeRO 关系，输出一页中文笔记。',
+          link: null, linkLabel: '' },
+        { id: 'c3', name: 'C3 · DDP模拟', layer: 'L2', note: '单卡双进程',
+          detail: 'gloo 后端在单卡跑两进程最小 DDP demo，打印梯度同步前后差异——没有多卡也能理解数据并行。',
+          link: null, linkLabel: '' },
+        { id: 'c4', name: 'C4 · 多卡ZeRO实验', layer: 'L3', note: '暂缓，需租卡',
+          detail: 'DeepSpeed ZeRO-1/2/3 对比实验。需要多卡环境（阿里云方案搁置中），先完成 C2 理论笔记，将来有卡直接开跑。',
+          link: null, linkLabel: '' }
+      ] },
+    { id: 'd', name: 'D · 底层与压缩', icon: 'layers', badge: '最后',
+      tip: '最硬核，地基打好再碰',
+      tasks: [
+        { id: 'd1', name: 'D1 · RoPE手写实验', layer: 'L2', note: 'lost in the middle',
+          detail: 'numpy 手写 RoPE 可视化旋转角，再实测 Llama 长文本的"lost in the middle"现象——位置编码的体感。',
+          link: null, linkLabel: '' },
+        { id: 'd2', name: 'D2 · 手写量化', layer: 'L2', note: 'absmax对称量化',
+          detail: '推导并实现 absmax 对称量化/反量化，对真实权重量化后算误差——明白 Q4 的"4-bit"到底丢了什么。',
+          link: null, linkLabel: '' },
+        { id: 'd3', name: 'D3 · 论文复现', layer: 'L3', note: 'AWQ/SmoothQuant',
+          detail: '精读 AWQ 或 SmoothQuant 写笔记，或做简化版复现——往量化算法方向点深。',
+          link: null, linkLabel: '' },
+        { id: 'd4', name: 'D4 · 蒸馏初体验', layer: 'L2', note: 'teacher→student',
+          detail: '拿 HW7 微调过的模型当 teacher、gemma-1b 当 student，在 E5 自有指令集上做输出蒸馏——模型变小与分支 E 串起来。',
+          link: null, linkLabel: '' },
+        { id: 'd5', name: 'D5 · 全档量化对比', layer: 'L2', note: 'llama.cpp Q2~Q8',
+          detail: 'llama.cpp quantize 把同一模型转 Q2/Q4/Q5/Q8，记录体积/困惑度/速度三维对比表（比 B1 更深入一层）。',
+          link: null, linkLabel: '' },
+        { id: 'd6', name: 'D6 · 长上下文笔记', layer: 'L3', note: 'RoPE缩放/YaRN',
+          detail: 'RoPE 缩放、YaRN、滑窗注意力各解决什么问题——结合 D1 实验现象讲原理，输出中文笔记。',
+          link: null, linkLabel: '' }
+      ] },
+    { id: 'g', name: 'G · 具身智能', icon: 'move-3d', badge: '探索',
+      tip: 'Agent的物理形态；仿真零硬件入门；应急场景是特色',
+      tasks: [
+        { id: 'g1', name: 'G1 · RL地基', layer: 'L1', note: 'CartPole+PPO',
+          detail: '李宏毅 2021 RL 录像（本地《2021 ML\10 RL》）+ Gymnasium CartPole 用 stable-baselines3 训通，零 GPU。', link: 'https://gymnasium.farama.org', linkLabel: 'Gymnasium' },
+        { id: 'g2', name: 'G2 · 仿真第一课', layer: 'L1', note: 'MuJoCo机械臂',
+          detail: '打开机械臂环境，搞懂 observation space / action space / reward 三件套。', link: 'https://mujoco.org', linkLabel: 'MuJoCo' },
+        { id: 'g3', name: 'G3 · LeRobot入门', layer: 'L2', note: 'pusht仿真',
+          detail: 'HF 官方机器人库：跑通 pusht 仿真 + 研究数据集格式——与分支 E 无缝衔接。', link: 'https://huggingface.co/lerobot', linkLabel: 'LeRobot' },
+        { id: 'g4', name: 'G4 · VLA概念地图', layer: 'L2', note: 'RT-2/OpenVLA',
+          detail: '精读 RT-2 或 OpenVLA 论文，输出"动作是怎么变成 token 的"中文笔记。', link: 'https://github.com/openvla/openvla', linkLabel: 'OpenVLA' },
+        { id: 'g5', name: 'G5 · OpenVLA推理', layer: 'L3', note: '需16GB+显存',
+          detail: 'T4 勉强：加载 OpenVLA 7B 对仿真任务做推理；OOM 就等租卡条件。', link: 'https://github.com/openvla/openvla', linkLabel: 'OpenVLA' },
+        { id: 'g6', name: 'G6 · 应急×具身调研', layer: '特色', note: '论文idea',
+          detail: '巡检/救援机器人、无人机灾情勘察的现状与数据需求——结合 CV 实验室方向的调研笔记，可能是你独有的论文方向。', link: null, linkLabel: '' }
+      ] },
+    { id: 'cap', name: 'Capstone · 综合项目', icon: 'flag', badge: '毕业项目',
+      tip: '点深的最终形态，绑定久安/急智方舟/读博',
+      tasks: [
+        { id: 'cp11', name: 'CP1.1 · HazLens数据底座', layer: '阶段1', note: 'E2/E3/E4产出',
+          detail: '把 E2 的标准数据集 + E3 的一致性结论 + E4 的说明卡整合为 Capstone-1 的评测基准与微调数据。',
+          link: null, linkLabel: '' },
+        { id: 'cp12', name: 'CP1.2 · 领域模型微调', layer: '阶段2', note: 'Qwen + E5数据',
+          detail: '复用 Qwen 阶段4 微调流程 + E5 领域指令数据，训出"隐患领域小模型"。',
+          link: null, linkLabel: '' },
+        { id: 'cp13', name: 'CP1.3 · vLLM服务化', layer: '阶段3', note: '压测出论文表格',
+          detail: 'vLLM 部署微调模型 + B4 指标脚本，与基座模型压测对比——直接生成论文实验表格。',
+          link: null, linkLabel: '' },
+        { id: 'cp14', name: 'CP1.4 · 核验Agent工作流', layer: '阶段4', note: 'LangGraph+RAG',
+          detail: 'LangGraph 编排：图文输入→调分类模型→检索规范条文（RAG）→生成复核意见。P3 稳定 JSON 是地基。',
+          link: null, linkLabel: '' },
+        { id: 'cp2', name: 'CP2 · 急智方舟AI助手', layer: '比赛', note: '结构化+RAG+MCP',
+          detail: '给急智方舟 v0.4.0 加 AI：灾情文本结构化提取（P3）→ 应急预案 RAG 问答（复用 HW2 技术）→ A2 的 MCP 工具接入。',
+          link: null, linkLabel: '' },
+        { id: 'cp3', name: 'CP3 · 领域评测报告', layer: '读博向', note: 'lm-evaluation-harness',
+          detail: '搭评测管线对比基座/微调/量化版在 HazLens 测试集的表现——Data-centric AI 叙事，直接喂论文。',
+          link: 'https://github.com/EleutherAI/lm-evaluation-harness', linkLabel: 'lm-eval-harness' }
+      ] }
+  ];
+
+  var state = { done: {}, collapsed: {} };
+  var selected = null;
+  var DEFAULT_COLLAPSED = { r: 1, g: 1, a: 1, b: 1, c: 1, d: 1, cap: 1 };
+
+  function loadState() {
+    try {
+      var ws = window.zcode && window.zcode.widgetState;
+      if (ws && ws.privateContent) {
+        var pc = typeof ws.privateContent === 'string' ? JSON.parse(ws.privateContent) : ws.privateContent;
+        if (pc && pc.done) state.done = pc.done;
+        if (pc && pc.collapsed) state.collapsed = pc.collapsed;
+      }
+    } catch (e) { /* keep defaults */ }
+    if (!Object.keys(state.collapsed).length) {
+      state.collapsed = Object.assign({}, DEFAULT_COLLAPSED);
+    }
+  }
+
+  function save() {
+    try {
+      if (window.zcode && window.zcode.setWidgetState) {
+        window.zcode.setWidgetState({ privateContent: state }).catch(function () {});
+      }
+    } catch (e) { /* standalone or unavailable */ }
+  }
+
+  function findTask(id) {
+    for (var i = 0; i < DATA.length; i++) {
+      var b = DATA[i];
+      for (var j = 0; j < b.tasks.length; j++) {
+        if (b.tasks[j].id === id) return { branch: b, task: b.tasks[j] };
+      }
+    }
+    return null;
+  }
+
+  function esc(s) {
+    return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+
+  function build() {
+    var html = '';
+    DATA.forEach(function (b) {
+      var open = !state.collapsed[b.id];
+      var accent = ACCENT[b.id] || 'var(--primary)';
+      html += '<li class="st-branch" data-branch="' + b.id + '" data-open="' + (open ? '1' : '0') + '" style="--st-accent:' + accent + '">';
+      html += '<button type="button" class="st-branch-row cursor-interaction" data-tooltip="' + esc(b.tip) + '" aria-expanded="' + (open ? 'true' : 'false') + '">';
+      html += '<i data-lucide="chevron-right" class="st-chevron" aria-hidden="true"></i>';
+      html += '<span class="st-branch-icon" style="color:' + accent + '"><i data-lucide="' + b.icon + '" aria-hidden="true"></i></span>';
+      html += '<span class="st-branch-name">' + esc(b.name) + '</span>';
+      html += '<span class="viz-badge st-badge">' + esc(b.badge) + '</span>';
+      html += '<span class="st-count tabular-nums text-small" data-count="' + b.id + '">0/' + b.tasks.length + '</span>';
+      html += '<span class="progress st-branch-progress" data-progress="' + b.id + '" role="progressbar" aria-label="' + esc(b.name) + '进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span class="progress-bar" style="width:0%; background:' + accent + '"></span></span>';
+      html += '</button>';
+      html += '<ul class="st-children" data-children="' + b.id + '"' + (open ? '' : ' hidden') + '>';
+      b.tasks.forEach(function (t) {
+        var done = !!state.done[t.id];
+        var sel = selected === t.id;
+        html += '<li><button type="button" class="st-leaf cursor-interaction' + (sel ? ' is-selected' : '') + '" data-task="' + t.id + '" data-branch="' + b.id + '" aria-pressed="' + (done ? 'true' : 'false') + '">';
+        html += '<span class="st-check"><i data-lucide="circle" class="ic-off" aria-hidden="true"></i><i data-lucide="check" class="ic-on" aria-hidden="true"></i></span>';
+        html += '<span class="st-name">' + esc(t.name) + '</span>';
+        html += '<span class="st-layer text-small text-muted">' + esc(t.layer) + '</span>';
+        html += '<span class="st-note text-small text-muted">' + esc(t.note) + '</span>';
+        html += '</button></li>';
+      });
+      html += '</ul></li>';
+    });
+    treeEl.innerHTML = html;
+  }
+
+  function renderDetail() {
+    if (!selected) {
+      detailEl.innerHTML = '<span class="st-detail-placeholder text-small text-muted">点击任意任务行：完成打卡 + 查看该任务做什么、用什么资源、产出什么。</span>';
+      return;
+    }
+    var hit = findTask(selected);
+    if (!hit) { selected = null; renderDetail(); return; }
+    var accent = ACCENT[hit.branch.id] || 'var(--primary)';
+    var html = '<div class="st-detail-title">';
+    html += '<span class="st-branch-icon" style="color:' + accent + '"><i data-lucide="' + hit.branch.icon + '" aria-hidden="true"></i></span>';
+    html += '<span>' + esc(hit.task.name) + '</span>';
+    html += '<span class="viz-badge">' + esc(hit.branch.name.split(' · ')[0]) + '</span>';
+    html += '<span class="viz-badge">' + esc(hit.task.layer) + '</span>';
+    if (state.done[selected]) html += '<span class="viz-badge" style="color:var(--green)">已完成 ✓</span>';
+    html += '</div>';
+    html += '<div class="st-detail-body text-small">' + esc(hit.task.detail) + '</div>';
+    html += '<div class="st-detail-actions">';
+    if (hit.task.link) {
+      html += '<a class="btn btn-sm" href="' + esc(hit.task.link) + '" target="_blank" rel="noopener">' + esc(hit.task.linkLabel || '打开资源') + '</a>';
+    }
+    html += '<span class="text-small text-muted" style="align-self:center">所属：' + esc(hit.branch.name) + '</span>';
+    html += '</div>';
+    detailEl.innerHTML = html;
+    refreshIcons();
+  }
+
+  function branchDone(b) {
+    var n = 0;
+    b.tasks.forEach(function (t) { if (state.done[t.id]) n++; });
+    return n;
+  }
+
+  function updateProgress() {
+    var total = 0, done = 0;
+    DATA.forEach(function (b) {
+      var d = branchDone(b), n = b.tasks.length;
+      total += n; done += d;
+      var countEl = treeEl.querySelector('[data-count="' + b.id + '"]');
+      var barEl = treeEl.querySelector('[data-progress="' + b.id + '"]');
+      if (countEl) countEl.textContent = d + '/' + n;
+      if (barEl) {
+        var pct = Math.round((d / n) * 100);
+        barEl.setAttribute('aria-valuenow', String(pct));
+        barEl.querySelector('.progress-bar').style.width = pct + '%';
+      }
+    });
+    var opct = total ? Math.round((done / total) * 100) : 0;
+    overallBar.setAttribute('aria-valuenow', String(opct));
+    overallBar.querySelector('.progress-bar').style.width = opct + '%';
+    overallCount.textContent = done + '/' + total;
+  }
+
+  function applyOpenStates() {
+    DATA.forEach(function (b) {
+      var li = treeEl.querySelector('[data-branch="' + b.id + '"]');
+      if (!li) return;
+      var open = !state.collapsed[b.id];
+      li.dataset.open = open ? '1' : '0';
+      li.querySelector('.st-branch-row').setAttribute('aria-expanded', open ? 'true' : 'false');
+      li.querySelector('.st-children').hidden = !open;
+    });
+    var anyClosed = DATA.some(function (b) { return !!state.collapsed[b.id]; });
+    toggleAllBtn.textContent = anyClosed ? '全部展开' : '全部收起';
+  }
+
+  function refreshIcons() {
+    if (window.lucide && window.lucide.createIcons) {
+      window.lucide.createIcons({ attrs: { width: 16, height: 16 } });
+    }
+  }
+
+  treeEl.addEventListener('click', function (ev) {
+    var leaf = ev.target.closest('.st-leaf');
+    if (leaf) {
+      var tid = leaf.dataset.task;
+      state.done[tid] = !state.done[tid];
+      if (!state.done[tid]) delete state.done[tid];
+      leaf.setAttribute('aria-pressed', state.done[tid] ? 'true' : 'false');
+      var prev = treeEl.querySelector('.st-leaf.is-selected');
+      if (prev) prev.classList.remove('is-selected');
+      selected = tid;
+      leaf.classList.add('is-selected');
+      renderDetail();
+      updateProgress();
+      save();
+      return;
+    }
+    var row = ev.target.closest('.st-branch-row');
+    if (row) {
+      var li = row.closest('.st-branch');
+      var bid = li.dataset.branch;
+      if (state.collapsed[bid]) delete state.collapsed[bid];
+      else state.collapsed[bid] = 1;
+      applyOpenStates();
+      save();
+    }
+  });
+
+  toggleAllBtn.addEventListener('click', function () {
+    var anyClosed = DATA.some(function (b) { return !!state.collapsed[b.id]; });
+    state.collapsed = anyClosed ? {} : Object.assign({}, DEFAULT_COLLAPSED);
+    applyOpenStates();
+    save();
+  });
+
+  window.addEventListener('zcode:set_globals', function (ev) {
+    try {
+      var ws = ev.detail && ev.detail.globals && ev.detail.globals.widgetState;
+      if (ws && ws.privateContent) {
+        state = { done: {}, collapsed: {} };
+        selected = null;
+        var pc = typeof ws.privateContent === 'string' ? JSON.parse(ws.privateContent) : ws.privateContent;
+        if (pc && pc.done) state.done = pc.done;
+        if (pc && pc.collapsed) state.collapsed = pc.collapsed;
+        build();
+        applyOpenStates();
+        renderDetail();
+        updateProgress();
+        refreshIcons();
+      }
+    } catch (e) { /* ignore */ }
+  });
+
+  loadState();
+  build();
+  applyOpenStates();
+  renderDetail();
+  updateProgress();
+  refreshIcons();
+})();
+</script>
+
+</div>
+</body>
+</html>
