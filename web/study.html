@@ -41,18 +41,39 @@
 
   <nav class="nav" id="nav">
     <div class="container">
-      <a href="index.html" class="nav-logo">
-        <img class="nav-avatar" src="assets/img/about-portrait.webp" alt="Susu 的看板形象">
-        Susu
-      </a>
+      <a href="/index.html" class="nav-logo"><span class="brand-mark">SUSU</span><span class="brand-divider" aria-hidden="true"></span><span class="brand-sub">开发者与 AI 学习空间</span></a>
       <ul class="nav-links" id="navLinks">
         <li><a href="/index.html">首页</a></li>
-        <li><a href="/works.html">作品</a></li>
-        <li><a href="/study.html" class="active" aria-current="page">学习</a></li>
-        <li><a href="/tools.html">工具</a></li>
-        <li><a href="/gallery.html">画廊</a></li>
-        <li><a href="/blog.html">随笔</a></li>
-        <li><a href="/contribute.html">社区</a></li>
+        <li class="nav-has-dd">
+          <a href="/study.html" class="active" aria-current="page">AI 学院<span class="nav-caret" aria-hidden="true">▾</span></a>
+          <ul class="nav-dropdown-menu">
+            <li><a href="/study.html">学习中心总览</a></li>
+            <li><a href="/learn/track.html?t=qwen-finetune">大模型从零到微调（Qwen）</a></li>
+            <li><a href="/learn/track.html?t=transformer-books">Transformer 技能书</a></li>
+            <li><a href="/learn/track.html?t=ai-research">AI 路线与科研方法</a></li>
+            <li><a href="/roadmap.html">双线学习路线图</a></li>
+            <li><a href="/learn/skill-tree.html">交互技能树全景图</a></li>
+            <li><a href="/learn/expedition-map.html">知识远征地图</a></li>
+            <li><a href="/mindmap.html">课程思维导图</a></li>
+          </ul>
+        </li>
+        <li class="nav-has-dd">
+          <a href="/works.html">作品集<span class="nav-caret" aria-hidden="true">▾</span></a>
+          <ul class="nav-dropdown-menu">
+            <li><a href="/works.html">全部作品总览</a></li>
+            <li><a href="/works/ai-video.html">AI 视频生产工厂</a></li>
+            <li><a href="/skill-ln-earthquake-ppt.html">地震局 PPT 技能</a></li>
+          </ul>
+        </li>
+        <li class="nav-has-dd">
+          <a href="/tools.html">资源中心<span class="nav-caret" aria-hidden="true">▾</span></a>
+          <ul class="nav-dropdown-menu">
+            <li><a href="/tools.html">开发者工具桌面</a></li>
+            <li><a href="/blog.html">工程随笔</a></li>
+            <li><a href="/gallery.html">视觉画廊</a></li>
+          </ul>
+        </li>
+        <li><a href="/contribute.html">开源社区</a></li>
       </ul>
       <div class="nav-right">
         <a class="qr-btn" href="qr.html" title="扫码打开" aria-label="扫码打开">
@@ -138,22 +159,23 @@
   </main>
 
   <footer class="footer">
-    <div class="container">
-      <p>© 2026 Susu · 所有工具永久免费 · ＼(^o^)／ · <a href="qr.html">📱 扫码打开</a></p>
-      <div class="footer-extras">
-        <button class="fortune-btn" id="fortuneBtn">🎟️ 抽个今日运势</button>
-        <button class="music-btn" id="musicBtn" title="BGM（双击切歌）">🔇</button>
-        <button class="fortune-btn" id="sfxToggle" aria-pressed="true">🔊 音效</button>
-        <span class="streak-chip" id="streakChip">📅 连续打卡 1 天</span>
+    <div class="container amd-footer-inner">
+      <div style="display:flex;align-items:center;gap:12px;">
+        <span class="brand-mark">SUSU</span>
+        <span style="font-size:0.84rem;color:var(--text-muted);">© 2026 Susu Developer Hub · 全部学习资料免费开放</span>
       </div>
-      <p class="hitokoto" id="hitokoto">「一言加载中...」</p>
+      <div class="amd-footer-links">
+        <a href="index.html">首页</a>
+        <a href="works.html">作品集</a>
+        <a href="roadmap.html">学习路线</a>
+        <a href="contribute.html">开源社区</a>
+        <a href="qr.html">扫码打开</a>
+      </div>
     </div>
   </footer>
 
   <script src="assets/js/main.js"></script>
-  <script defer src="assets/js/starfield.js"></script>
-  <script defer src="assets/js/anime-ui.js"></script>
-  <script defer src="assets/js/extras.js"></script>
+  <script defer src="assets/js/live2d.js"></script>
   <script defer src="assets/js/study.js"></script>
 </body>
 </html>

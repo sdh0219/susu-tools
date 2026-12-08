@@ -26,10 +26,10 @@
 
     let readList = [];
     try { readList = JSON.parse(localStorage.getItem('susu-learn-read') || '[]'); } catch (e) {}
-    const MASCOTS = {
-      'qwen-finetune': { img: '/assets/img/ai-video/xuanji.png', rpg: '主线副本' },
-      'transformer-books': { img: '/assets/img/ai-video/chengxi.png', rpg: '技能树链' },
-      'ai-research': { img: '/assets/img/ai-video/baiyin.png', rpg: '科研秘籍' }
+    const TRACK_TAGS = {
+      'qwen-finetune': '实战主线',
+      'transformer-books': '核心原理',
+      'ai-research': '路线与科研'
     };
 
     if (learnWall) {
@@ -37,16 +37,15 @@
         const mine = learnItems.filter((it) => it.track === t.id);
         const cnt = mine.length;
         const doneCnt = mine.filter((it) => readList.indexOf(it.slug) !== -1).length;
-        const m = MASCOTS[t.id] || { img: '/assets/img/about-portrait.webp', rpg: '专题' };
+        const tagLabel = TRACK_TAGS[t.id] || '专题';
         return `
         <a class="course-tile" href="/learn/track.html?t=${encodeURIComponent(t.id)}">
           <div class="tile-head-row">
             <div class="tile-icon">${esc(t.icon)}</div>
-            <img class="tile-mascot" src="${m.img}" alt="" loading="lazy">
+            <span class="rpg-badge">${esc(tagLabel)}</span>
           </div>
           <h3 class="tile-name">${esc(t.title)}</h3>
           <div class="tile-meta">
-            <span class="rpg-badge">${esc(m.rpg)}</span>
             <span class="tile-count">${cnt} 篇文档</span>
             ${doneCnt > 0 ? `<span class="read-pill">已读 ${doneCnt}/${cnt}</span>` : `<span>${esc(t.badge)}</span>`}
           </div>

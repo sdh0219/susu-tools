@@ -71,15 +71,39 @@
 <body>
   <a class="skip-link" href="#main">跳到主内容</a>
   <nav class="nav" id="nav"><div class="container">
-    <a href="/index.html" class="nav-logo">Susu</a>
+    <a href="/index.html" class="nav-logo"><span class="brand-mark">SUSU</span><span class="brand-divider" aria-hidden="true"></span><span class="brand-sub">开发者与 AI 学习空间</span></a>
     <ul class="nav-links" id="navLinks">
       <li><a href="/index.html">首页</a></li>
-      <li><a href="/works.html">作品</a></li>
-      <li><a href="/study.html" class="active" aria-current="page">学习</a></li>
-      <li><a href="/tools.html">工具</a></li>
-      <li><a href="/gallery.html">画廊</a></li>
-      <li><a href="/blog.html">随笔</a></li>
-      <li><a href="/contribute.html">社区</a></li>
+      <li class="nav-has-dd">
+        <a href="/study.html" class="active" aria-current="page">AI 学院<span class="nav-caret" aria-hidden="true">▾</span></a>
+        <ul class="nav-dropdown-menu">
+          <li><a href="/study.html">学习中心总览</a></li>
+          <li><a href="/learn/track.html?t=qwen-finetune">大模型从零到微调（Qwen）</a></li>
+          <li><a href="/learn/track.html?t=transformer-books">Transformer 技能书</a></li>
+          <li><a href="/learn/track.html?t=ai-research">AI 路线与科研方法</a></li>
+          <li><a href="/roadmap.html">双线学习路线图</a></li>
+          <li><a href="/learn/skill-tree.html">交互技能树全景图</a></li>
+          <li><a href="/learn/expedition-map.html">知识远征地图</a></li>
+          <li><a href="/mindmap.html">课程思维导图</a></li>
+        </ul>
+      </li>
+      <li class="nav-has-dd">
+        <a href="/works.html">作品集<span class="nav-caret" aria-hidden="true">▾</span></a>
+        <ul class="nav-dropdown-menu">
+          <li><a href="/works.html">全部作品总览</a></li>
+          <li><a href="/works/ai-video.html">AI 视频生产工厂</a></li>
+          <li><a href="/skill-ln-earthquake-ppt.html">地震局 PPT 技能</a></li>
+        </ul>
+      </li>
+      <li class="nav-has-dd">
+        <a href="/tools.html">资源中心<span class="nav-caret" aria-hidden="true">▾</span></a>
+        <ul class="nav-dropdown-menu">
+          <li><a href="/tools.html">开发者工具桌面</a></li>
+          <li><a href="/blog.html">工程随笔</a></li>
+          <li><a href="/gallery.html">视觉画廊</a></li>
+        </ul>
+      </li>
+      <li><a href="/contribute.html">开源社区</a></li>
     </ul>
     <div class="nav-right">
       <a class="qr-btn" href="/qr.html" title="扫码打开" aria-label="扫码打开">
@@ -317,9 +341,6 @@ print(&quot;图像装箱:&quot;, inputs[&quot;pixel_values&quot;].shape if &quot
   <footer class="footer"><div class="container"><p>© 2026 Susu · 所有工具永久免费 · ＼(^o^)／</p></div></footer>
 
   <script src="/assets/js/main.js"></script>
-  <script defer src="/assets/js/starfield.js"></script>
-  <script defer src="/assets/js/anime-ui.js"></script>
-  <script defer src="/assets/js/extras.js"></script>
   <script defer src="/assets/js/comments.js"></script>
   <script defer src="/assets/js/reader-ux.js"></script>
   

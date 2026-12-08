@@ -1,16 +1,10 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""sync_nav.py — 全站导航的唯一事实源。
+"""sync_nav.py — 全站正式开发者导航栏的唯一事实源。
 
-站点是纯静态 HTML，导航在每个页面里各有一份。以前改一次导航要手改 20+ 个文件，
-笔记模板里的那份早就和主站对不上了。现在：
-
-- 导航条目只在本文件的 NAV 里维护；
-- `python scripts/sync_nav.py` 把 web/ 下所有页面的 <ul class="nav-links" id="navLinks"> 块
-  替换成同一份，并按页面路径自动标记 active；
-- build_notes.py / build_learn.py 生成页面时 import render_nav()，保证生成产物同样一致。
-
-幂等：重复运行结果不变。--check 只检查不写入（CI/提交前门禁用）。
+仿照大厂开发者中心的两层信息组织：
+  首页 | AI 学院 ▾ | 作品集 ▾ | 资源中心 ▾ | 开源社区
+同步替换 web/ 下所有页面的 <a ... class="nav-logo">...</a> 与 <ul class="nav-links" id="navLinks">...</ul>。
 """
 
 import argparse
@@ -21,18 +15,32 @@ from pathlib import Path
 REPO_ROOT = Path(__file__).resolve().parent.parent
 WEB = REPO_ROOT / "web"
 
-# (key, 文字, href)。href 一律站点绝对路径：notes/、learn/、works/ 等子目录页面无需换算相对路径
+# (key, 文字, href, dropdown_items)
 NAV = [
-    ("home", "首页", "/index.html"),
-    ("works", "作品", "/works.html"),
-    ("learn", "学习", "/study.html"),
-    ("tools", "工具", "/tools.html"),
-    ("gallery", "画廊", "/gallery.html"),
-    ("blog", "随笔", "/blog.html"),
-    ("community", "社区", "/contribute.html"),
+    ("home", "首页", "/index.html", []),
+    ("learn", "AI 学院", "/study.html", [
+        ("学习中心总览", "/study.html"),
+        ("大模型从零到微调（Qwen）", "/learn/track.html?t=qwen-finetune"),
+        ("Transformer 技能书", "/learn/track.html?t=transformer-books"),
+        ("AI 路线与科研方法", "/learn/track.html?t=ai-research"),
+        ("双线学习路线图", "/roadmap.html"),
+        ("交互技能树全景图", "/learn/skill-tree.html"),
+        ("知识远征地图", "/learn/expedition-map.html"),
+        ("课程思维导图", "/mindmap.html"),
+    ]),
+    ("works", "作品集", "/works.html", [
+        ("全部作品总览", "/works.html"),
+        ("AI 视频生产工厂", "/works/ai-video.html"),
+        ("地震局 PPT 技能", "/skill-ln-earthquake-ppt.html"),
+    ]),
+    ("resources", "资源中心", "/tools.html", [
+        ("开发者工具桌面", "/tools.html"),
+        ("工程随笔", "/blog.html"),
+        ("视觉画廊", "/gallery.html"),
+    ]),
+    ("community", "开源社区", "/contribute.html", []),
 ]
 
-# 页面路径（相对 web/，正斜杠）→ 激活哪个导航项。按顺序匹配前缀/全名
 ACTIVE_RULES = [
     ("index.html", "home"),
     ("works.html", "works"),
@@ -44,13 +52,23 @@ ACTIVE_RULES = [
     ("learn/", "learn"),
     ("roadmap.html", "learn"),
     ("mindmap.html", "learn"),
-    ("tools.html", "tools"),
-    ("gallery.html", "gallery"),
-    ("blog.html", "blog"),
+    ("tools.html", "resources"),
+    ("blog.html", "resources"),
+    ("gallery.html", "resources"),
     ("contribute.html", "community"),
 ]
 
-NAV_BLOCK_RE = re.compile(r'(?P<indent>[ \t]*)<ul class="nav-links" id="navLinks">.*?</ul>', re.S)
+NAV_OPEN_RE = re.compile(r'(?P<indent>[ \t]*)<ul class="nav-links" id="navLinks">')
+UL_TAG_RE = re.compile(r'<ul\b|</ul>', re.I)
+LOGO_BLOCK_RE = re.compile(r'(?P<indent>[ \t]*)<a\s+[^>]*class="nav-logo"[^>]*>.*?</a>', re.S)
+
+BRAND_LOGO = (
+    '<a href="/index.html" class="nav-logo">'
+    '<span class="brand-mark">SUSU</span>'
+    '<span class="brand-divider" aria-hidden="true"></span>'
+    '<span class="brand-sub">开发者与 AI 学习空间</span>'
+    '</a>'
+)
 
 
 def active_key(rel_path: str) -> str:
@@ -62,25 +80,50 @@ def active_key(rel_path: str) -> str:
 
 
 def render_nav(active: str = "", indent: str = "      ") -> str:
-    """渲染导航 <ul>。active 为 NAV 里的 key；当前页加 class="active" + aria-current。"""
+    """渲染正式开发者导航 <ul>（支持悬停/聚焦下拉菜单）。"""
     lines = [f'{indent}<ul class="nav-links" id="navLinks">']
-    for key, label, href in NAV:
+    for key, label, href, dd in NAV:
         attrs = ' class="active" aria-current="page"' if key == active else ""
-        lines.append(f'{indent}  <li><a href="{href}"{attrs}>{label}</a></li>')
+        if not dd:
+            lines.append(f'{indent}  <li><a href="{href}"{attrs}>{label}</a></li>')
+        else:
+            lines.append(f'{indent}  <li class="nav-has-dd">')
+            lines.append(f'{indent}    <a href="{href}"{attrs}>{label}<span class="nav-caret" aria-hidden="true">▾</span></a>')
+            lines.append(f'{indent}    <ul class="nav-dropdown-menu">')
+            for sub_label, sub_href in dd:
+                lines.append(f'{indent}      <li><a href="{sub_href}">{sub_label}</a></li>')
+            lines.append(f'{indent}    </ul>')
+            lines.append(f'{indent}  </li>')
     lines.append(f"{indent}</ul>")
     return "\n".join(lines)
 
 
+def replace_nav_block(text: str, key: str) -> str:
+    m = NAV_OPEN_RE.search(text)
+    if not m:
+        return text
+    depth = 0
+    end_pos = -1
+    for tm in UL_TAG_RE.finditer(text, m.start()):
+        if tm.group(0).lower().startswith("<ul"):
+            depth += 1
+        else:
+            depth -= 1
+            if depth == 0:
+                end_pos = tm.end()
+                break
+    if end_pos == -1:
+        return text
+    return text[:m.start()] + render_nav(key, m.group("indent")) + text[end_pos:]
+
+
 def sync_file(path: Path, check_only: bool) -> bool:
-    """返回 True 表示文件（将）被修改。"""
     text = path.read_text(encoding="utf-8")
     rel = path.relative_to(WEB).as_posix()
     key = active_key(rel)
 
-    def repl(m: "re.Match[str]") -> str:
-        return render_nav(key, m.group("indent"))
-
-    new = NAV_BLOCK_RE.sub(repl, text, count=1)
+    new = replace_nav_block(text, key)
+    new = LOGO_BLOCK_RE.sub(lambda m: m.group("indent") + BRAND_LOGO, new, count=1)
     if new == text:
         return False
     if not check_only:
@@ -89,7 +132,7 @@ def sync_file(path: Path, check_only: bool) -> bool:
 
 
 def main() -> int:
-    ap = argparse.ArgumentParser(description="把全站导航同步为 NAV 定义")
+    ap = argparse.ArgumentParser(description="把全站导航同步为正式开发者导航")
     ap.add_argument("--check", action="store_true", help="只检查，有不一致时退出码 1")
     args = ap.parse_args()
 

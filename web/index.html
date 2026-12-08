@@ -3,18 +3,18 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Susu - 二次元工具宅</title>
-  <meta name="description" content="Susu 的二次元个人空间：7 件自研作品（含 AI 视频生产工厂）、大模型从零到微调与研究生学习资料库、开源共建社区，暗夜星空与白日落樱双主题。">
+  <title>Susu 开发者与 AI 学习空间</title>
+  <meta name="description" content="Susu 开发者与 AI 学习空间：沉淀自研开源工具、AI 视频内容生产流水线、大模型从零到微调实战课程与研究生学习资料库。">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Susu - 作品 · 学习 · 开源社区">
-  <meta property="og:description" content="Susu 的二次元个人空间：7 件自研作品、大模型与研究生学习资料库、开源共建社区。全部免费，无广告。">
+  <meta property="og:title" content="Susu 开发者与 AI 学习空间">
+  <meta property="og:description" content="自研开源作品集、大模型微调实战体系与开源共建社区。">
   <meta property="og:url" content="https://susu-2x9.pages.dev/">
   <meta property="og:image" content="https://susu-2x9.pages.dev/assets/img/og-cover.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="stylesheet" href="assets/css/style.css">
   <link rel="canonical" href="https://susu-2x9.pages.dev/">
-  <link rel="alternate" type="application/rss+xml" title="工具随笔 RSS" href="https://susu-2x9.pages.dev/rss.xml">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌸</text></svg>">
+  <link rel="alternate" type="application/rss+xml" title="工程随笔 RSS" href="https://susu-2x9.pages.dev/rss.xml">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%2316181d'/><text x='50' y='66' font-size='54' font-family='sans-serif' font-weight='900' text-anchor='middle' fill='%23c9ab63'>S</text></svg>">
   <script>(function(){document.documentElement.className+=' js';try{var t=localStorage.getItem('susu-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}})();</script>
 </head>
 <body>
@@ -22,18 +22,39 @@
 
   <nav class="nav" id="nav">
     <div class="container">
-      <a href="index.html" class="nav-logo">
-        <img class="nav-avatar" src="assets/img/about-portrait.webp" alt="Susu 的看板形象">
-        Susu
-      </a>
+      <a href="/index.html" class="nav-logo"><span class="brand-mark">SUSU</span><span class="brand-divider" aria-hidden="true"></span><span class="brand-sub">开发者与 AI 学习空间</span></a>
       <ul class="nav-links" id="navLinks">
         <li><a href="/index.html" class="active" aria-current="page">首页</a></li>
-        <li><a href="/works.html">作品</a></li>
-        <li><a href="/study.html">学习</a></li>
-        <li><a href="/tools.html">工具</a></li>
-        <li><a href="/gallery.html">画廊</a></li>
-        <li><a href="/blog.html">随笔</a></li>
-        <li><a href="/contribute.html">社区</a></li>
+        <li class="nav-has-dd">
+          <a href="/study.html">AI 学院<span class="nav-caret" aria-hidden="true">▾</span></a>
+          <ul class="nav-dropdown-menu">
+            <li><a href="/study.html">学习中心总览</a></li>
+            <li><a href="/learn/track.html?t=qwen-finetune">大模型从零到微调（Qwen）</a></li>
+            <li><a href="/learn/track.html?t=transformer-books">Transformer 技能书</a></li>
+            <li><a href="/learn/track.html?t=ai-research">AI 路线与科研方法</a></li>
+            <li><a href="/roadmap.html">双线学习路线图</a></li>
+            <li><a href="/learn/skill-tree.html">交互技能树全景图</a></li>
+            <li><a href="/learn/expedition-map.html">知识远征地图</a></li>
+            <li><a href="/mindmap.html">课程思维导图</a></li>
+          </ul>
+        </li>
+        <li class="nav-has-dd">
+          <a href="/works.html">作品集<span class="nav-caret" aria-hidden="true">▾</span></a>
+          <ul class="nav-dropdown-menu">
+            <li><a href="/works.html">全部作品总览</a></li>
+            <li><a href="/works/ai-video.html">AI 视频生产工厂</a></li>
+            <li><a href="/skill-ln-earthquake-ppt.html">地震局 PPT 技能</a></li>
+          </ul>
+        </li>
+        <li class="nav-has-dd">
+          <a href="/tools.html">资源中心<span class="nav-caret" aria-hidden="true">▾</span></a>
+          <ul class="nav-dropdown-menu">
+            <li><a href="/tools.html">开发者工具桌面</a></li>
+            <li><a href="/blog.html">工程随笔</a></li>
+            <li><a href="/gallery.html">视觉画廊</a></li>
+          </ul>
+        </li>
+        <li><a href="/contribute.html">开源社区</a></li>
       </ul>
       <div class="nav-right">
         <a class="qr-btn" href="qr.html" title="扫码打开" aria-label="扫码打开">
@@ -41,280 +62,253 @@
         </a>
         <button class="theme-toggle" id="themeToggle" aria-label="切换主题" title="切换主题">☀️</button>
         <button class="nav-toggle" id="navToggle" type="button" aria-label="打开菜单" aria-expanded="false" aria-controls="navLinks">
-          <span></span>
-          <span></span>
-          <span></span>
+          <span></span><span></span><span></span>
         </button>
       </div>
     </div>
   </nav>
 
   <main id="main">
-  <section class="hero">
-    <div class="container hero-inner">
-      <div class="hero-content">
-        <div class="hero-badge">
-          <span class="dot"></span>
-          不追热点，只做有用的
-        </div>
-        <h1>欢迎来到<br><span class="gradient-text">Susu 的二次元基地</span></h1>
-        <p>写代码、做视频、啃大模型，也看番。这里是我的<strong>个人作品集</strong>、<strong>学习资料库</strong>和<strong>开源共建社区</strong>，全部免费开放。</p>
-        <div class="hero-actions">
-          <a href="works.html" class="btn btn-primary">逛逛作品集 →</a>
-          <a href="study.html" class="btn btn-secondary">进入学习中心 →</a>
-          <a href="contribute.html" class="btn btn-secondary">加入开源社区 →</a>
-        </div>
-        <div class="genshin-elements" aria-hidden="true">
-          <span class="el" style="--el:#74c2a8"><i>◆</i>风</span>
-          <span class="el" style="--el:#f0b632"><i>◆</i>岩</span>
-          <span class="el" style="--el:#b380ff"><i>◆</i>雷</span>
-          <span class="el" style="--el:#86d335"><i>◆</i>草</span>
-          <span class="el" style="--el:#4cc2f1"><i>◆</i>水</span>
-          <span class="el" style="--el:#ef7938"><i>◆</i>火</span>
-          <span class="el" style="--el:#9fd6e3"><i>◆</i>冰</span>
+    <section class="amd-hero">
+      <div class="amd-hero-inner">
+        <div class="amd-hero-card">
+          <h1>Susu 开发者与 AI 学习空间</h1>
+          <p>系统化沉淀个人开源工具、AI 视频内容生产流水线与大模型从零到微调实战课程，构建免费开放的技术作品集与学习资料库。</p>
+          <div class="amd-hero-actions">
+            <a href="study.html" class="btn btn-primary">进入 AI 学院 &rsaquo;</a>
+            <a href="works.html" class="btn btn-primary">浏览作品集 &rsaquo;</a>
+          </div>
         </div>
       </div>
-      <div class="hero-portrait">
-        <div class="portrait-frame">
-          <img src="assets/img/about-portrait.webp" alt="Susu 的看板形象：白发蓝瞳少年" fetchpriority="high">
-        </div>
-        <div class="portrait-caption">白发少年 · 本站看板</div>
-      </div>
-    </div>
-  </section>
+    </section>
 
-  <section class="stats">
-    <div class="container">
-      <div class="stats-grid">
-        <div class="stat-item fade-in">
-          <div class="stat-number" data-count="7">0</div>
-          <div class="stat-label">自研作品</div>
-        </div>
-        <div class="stat-item fade-in">
-          <div class="stat-number" data-count="64">0</div>
-          <div class="stat-label">学习笔记</div>
-        </div>
-        <div class="stat-item fade-in">
-          <div class="stat-number" data-count="2">0</div>
-          <div class="stat-label">交互学习工具</div>
-        </div>
-        <div class="stat-item fade-in">
-          <div class="stat-number" data-count="5">0</div>
-          <div class="stat-label">工具随笔</div>
-        </div>
-      </div>
-    </div>
-  </section>
+    <div class="amd-main">
+      <!-- 左侧主栏（2/3） -->
+      <div class="amd-col">
+        <section class="amd-panel" aria-label="空间概览与学习进度">
+          <div class="amd-panel-row">
+            <div class="amd-row-left">
+              <div class="amd-row-icon">⚡</div>
+              <div>
+                <h2 class="amd-row-title">个人开源生态与系统化学习库</h2>
+                <p class="amd-row-sub">已上线 7 件工程作品 · 45 篇大模型与科研教材 · 19 份课程资料 · 全部免费开放</p>
+              </div>
+            </div>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;">
+              <a href="roadmap.html" class="btn btn-primary" style="padding:9px 18px;font-size:0.86rem;">学习路线</a>
+              <a href="contribute.html" class="btn btn-secondary" style="padding:9px 18px;font-size:0.86rem;">参与共建</a>
+            </div>
+          </div>
 
-  <section class="section" style="padding-bottom: 10px;">
-    <div class="container">
-      <div class="section-header">
-        <div class="section-tag">三大板块</div>
-        <h2 class="section-title">作品 · 学习 · 社区</h2>
-        <p class="section-desc">站内所有内容都围绕这三件事展开——动手做出来的工具、系统沉淀下来的笔记，以及开放协作的讨论区。</p>
-      </div>
-      <div class="features-grid">
-        <a class="feature-card fade-in" href="works.html" style="text-decoration:none;color:inherit;">
-          <div class="feature-icon" style="background: rgba(245, 158, 11, 0.14);">🛠️</div>
-          <h3>个人作品集</h3>
-          <p>AI 视频生产工厂、BiliNote 增强版、Knowledge Publisher、PPT 医生、千瞳等 7 件作品，带架构与演示。</p>
-        </a>
-        <a class="feature-card fade-in" href="study.html" style="text-decoration:none;color:inherit;">
-          <div class="feature-icon" style="background: rgba(139, 92, 246, 0.14);">📚</div>
-          <h3>学习资料库</h3>
-          <p>大模型从零到微调实战（阶段 0~6）、Transformer 技能书、AI 技能树互动打卡，以及研究生课程笔记。</p>
-        </a>
-        <a class="feature-card fade-in" href="contribute.html" style="text-decoration:none;color:inherit;">
-          <div class="feature-icon" style="background: rgba(16, 185, 129, 0.14);">🤝</div>
-          <h3>开源共建社区</h3>
-          <p>笔记纠错、补充科目、提功能需求或交流学习路线——GitHub Issues 与 Discussions 全程开放，贡献者上墙致谢。</p>
-        </a>
-      </div>
-    </div>
-  </section>
+          <div class="amd-panel-row">
+            <div class="amd-row-left">
+              <div class="amd-row-icon">📘</div>
+              <div style="width:100%;">
+                <h3 class="amd-row-title">你的学习进度</h3>
+                <p class="amd-row-sub" id="homeProgressText">正在读取本地学习记录…</p>
+                <div class="amd-progress-bar" aria-hidden="true"><i id="homeProgressBar"></i></div>
+              </div>
+            </div>
+            <a href="/learn/track.html?t=qwen-finetune" id="homeContinueBtn" class="btn-cyan">开始学习 →</a>
+          </div>
 
-  <section class="section" id="projects">
-    <div class="container">
-      <div class="section-header">
-        <div class="section-tag">我的作品</div>
-        <h2 class="section-title">亲手打造的工具与流水线</h2>
-        <p class="section-desc">7 件作品展示（6 件开源 + 1 套自用 AI 视频流水线），点卡片看详情或源码 · <a href="works.html" style="color:var(--accent-purple);">打开完整作品页 →</a></p>
-      </div>
-      <div class="projects-grid">
-        <a class="project-card fade-in" href="/works/ai-video.html"
-           style="--card-accent: linear-gradient(135deg, #f59e0b, #ec4899); --card-accent-soft: rgba(245, 158, 11, 0.3);">
-          <div class="project-top">
-            <div class="project-icon" style="background: rgba(245, 158, 11, 0.14);">🎬</div>
-            <span class="project-badge incubating">自用 · 暂未开源</span>
+          <div class="amd-subgrid-wrap">
+            <h3 class="amd-subgrid-head">核心板块与学习模块</h3>
+            <div class="amd-subgrid">
+              <a class="amd-subcard" href="/learn/track.html?t=qwen-finetune">
+                <strong>大模型从零到微调</strong>
+                <span>32 篇 · 阶段 0~6 Qwen 实战、原理课与答辩题</span>
+              </a>
+              <a class="amd-subcard" href="/learn/track.html?t=transformer-books">
+                <strong>Transformer 技能书</strong>
+                <span>8 篇 · TensorShape、Attention 与 LoRA 手算</span>
+              </a>
+              <a class="amd-subcard" href="/learn/track.html?t=ai-research">
+                <strong>AI 路线与科研方法</strong>
+                <span>5 篇 · Agent 架构、AI Infra 与论文全流程</span>
+              </a>
+              <a class="amd-subcard" href="/works/ai-video.html">
+                <strong>AI 视频生产工厂</strong>
+                <span>Remotion 漫剧 + 图文双流水线与七大资产库</span>
+              </a>
+              <a class="amd-subcard" href="/study.html">
+                <strong>研究生课程自习室</strong>
+                <span>6 门已整理课程讲义、思维导图与汇报案例</span>
+              </a>
+              <a class="amd-subcard" href="/works.html">
+                <strong>开源工具与技能</strong>
+                <span>BiliNote、Knowledge Publisher、PPT 医生等</span>
+              </a>
+            </div>
           </div>
-          <h3>AI 视频与内容生产工厂</h3>
-          <p class="project-desc">漫剧 + 图文双流水线：7 大资产库、Remotion 数据驱动渲染、多 Agent 原子认领与 5 道质检闸门。</p>
-          <div class="project-tags">
-            <span class="project-tag">Remotion</span>
-            <span class="project-tag">Python</span>
-            <span class="project-tag">多 Agent 协作</span>
-          </div>
-          <span class="project-link">查看架构与演示 →</span>
-        </a>
-        <a class="project-card fade-in" href="https://github.com/sdh0219/susu-tools/tree/main/projects/bilinote" target="_blank" rel="noopener"
-           style="--card-accent: linear-gradient(135deg, #ec4899, #f59e0b); --card-accent-soft: rgba(236, 72, 153, 0.3);">
-          <div class="project-top">
-            <div class="project-icon" style="background: rgba(236, 72, 153, 0.12);">Bi</div>
-            <span class="project-badge released">已发布</span>
-          </div>
-          <h3>BiliNote 增强版</h3>
-          <p class="project-desc">视频链接扔进去，出来一篇结构化笔记。Windows 可离线跑。</p>
-          <div class="project-tags">
-            <span class="project-tag">Python</span>
-            <span class="project-tag">FastAPI</span>
-            <span class="project-tag">Whisper</span>
-          </div>
-          <span class="project-link">查看源码 →</span>
-        </a>
-        <a class="project-card fade-in" href="https://github.com/sdh0219/susu-tools/tree/main/projects/knowledge-publisher" target="_blank" rel="noopener"
-           style="--card-accent: linear-gradient(135deg, #8b5cf6, #3b82f6); --card-accent-soft: rgba(139, 92, 246, 0.3);">
-          <div class="project-top">
-            <div class="project-icon" style="background: rgba(139, 92, 246, 0.12);">KP</div>
-            <span class="project-badge released">已发布</span>
-          </div>
-          <h3>Knowledge Publisher</h3>
-          <p class="project-desc">一份 Markdown 母稿，自动排成知乎文章和抖音图文，公式不翻车。</p>
-          <div class="project-tags">
-            <span class="project-tag">Python</span>
-            <span class="project-tag">markdown-it</span>
-            <span class="project-tag">matplotlib</span>
-          </div>
-          <span class="project-link">查看源码 →</span>
-        </a>
-        <a class="project-card fade-in" href="https://github.com/sdh0219/susu-tools/tree/main/projects/ppt-doctor" target="_blank" rel="noopener"
-           style="--card-accent: linear-gradient(135deg, #3b82f6, #06b6d4); --card-accent-soft: rgba(59, 130, 246, 0.3);">
-          <div class="project-top">
-            <div class="project-icon" style="background: rgba(59, 130, 246, 0.12);">Pt</div>
-            <span class="project-badge released">已发布</span>
-          </div>
-          <h3>PPT医生</h3>
-          <p class="project-desc">给医生用的：输入一句话，生成能编辑的医学 PPT。</p>
-          <div class="project-tags">
-            <span class="project-tag">Electron</span>
-            <span class="project-tag">React</span>
-            <span class="project-tag">TypeScript</span>
-          </div>
-          <span class="project-link">查看源码 →</span>
-        </a>
-        <a class="project-card fade-in" href="https://github.com/sdh0219/susu-tools/tree/main/projects/qing-tong" target="_blank" rel="noopener"
-           style="--card-accent: linear-gradient(135deg, #06b6d4, #8b5cf6); --card-accent-soft: rgba(6, 182, 212, 0.3);">
-          <div class="project-top">
-            <div class="project-icon" style="background: rgba(6, 182, 212, 0.12);">千</div>
-            <span class="project-badge incubating">孵化中</span>
-          </div>
-          <h3>千瞳</h3>
-          <p class="project-desc">普通 2D 视频，转成能转着看的 3D 场景。</p>
-          <div class="project-tags">
-            <span class="project-tag">FastAPI</span>
-            <span class="project-tag">Three.js</span>
-            <span class="project-tag">Depth Anything</span>
-          </div>
-          <span class="project-link">查看源码 →</span>
-        </a>
-        <a class="project-card fade-in" href="https://github.com/sdh0219/susu-tools/tree/main/projects/bg-skin" target="_blank" rel="noopener"
-           style="--card-accent: linear-gradient(135deg, #10b981, #06b6d4); --card-accent-soft: rgba(16, 185, 129, 0.3);">
-          <div class="project-top">
-            <div class="project-icon" style="background: rgba(16, 185, 129, 0.12);">bg</div>
-            <span class="project-badge released">已发布</span>
-          </div>
-          <h3>bg-skin</h3>
-          <p class="project-desc">给 VS Code 换背景壁纸，卸载的时候能完整还原。</p>
-          <div class="project-tags">
-            <span class="project-tag">VS Code 扩展</span>
-            <span class="project-tag">JavaScript</span>
-          </div>
-          <span class="project-link">查看源码 →</span>
-        </a>
-        <a class="project-card fade-in" href="skill-ln-earthquake-ppt.html"
-           style="--card-accent: linear-gradient(135deg, #C00000, #0070C0); --card-accent-soft: rgba(192, 0, 0, 0.3);">
-          <div class="project-top">
-            <div class="project-icon" style="background: rgba(192, 0, 0, 0.12);">PPT</div>
-            <span class="project-badge released">已发布</span>
-          </div>
-          <h3>地震局 PPT 技能</h3>
-          <p class="project-desc">把辽宁省地震局的汇报格式与图件纪律写成 AI 能读懂的规则，粘给 DeepSeek / 豆包即用。</p>
-          <div class="project-tags">
-            <span class="project-tag">AI Skill</span>
-            <span class="project-tag">政务风格</span>
-            <span class="project-tag">开源文档</span>
-          </div>
-          <span class="project-link">查看技能 →</span>
-        </a>
-        <a class="project-card fade-in" href="contribute.html"
-           style="--card-accent: linear-gradient(135deg, #8b5cf6, #ec4899); --card-accent-soft: rgba(139, 92, 246, 0.3);">
-          <div class="project-top">
-            <div class="project-icon" style="background: rgba(139, 92, 246, 0.12);">＋</div>
-            <span class="project-badge open">开放共建</span>
-          </div>
-          <h3>这里缺你的名字</h3>
-          <p class="project-desc">笔记纠错、补充科目、提需求、报 bug——全部开源，贡献者写进共建页。</p>
-          <div class="project-tags">
-            <span class="project-tag">Issue</span>
-            <span class="project-tag">Pull Request</span>
-            <span class="project-tag">Discussions</span>
-          </div>
-          <span class="project-link">看看怎么参与 →</span>
-        </a>
-      </div>
-    </div>
-  </section>
+        </section>
 
-  <section class="about-section" id="about">
-    <div class="container">
-      <div class="about-content">
-        <div class="about-text fade-in">
-          <h2>你好，我是 <span class="gradient-text">Susu</span></h2>
-          <p>写代码的。好工具就该免费开放，道理简单，我照着做。</p>
-          <p>站里的东西都是我亲手做的，随笔都是我亲手写的。要是哪天我把哪个工具用崩了，也会回来写篇随笔认错。</p>
-          <p>欢迎常来。</p>
-          <a href="blog.html" class="btn btn-primary" style="margin-top: 20px;">读读随笔 →</a>
+        <section aria-label="精选作品与项目">
+          <div class="amd-section-head">
+            <h2>📦 精选作品与开源项目</h2>
+            <a href="works.html" class="amd-more-link">查看全部 &rsaquo;</a>
+          </div>
+          <div class="amd-feed">
+            <a class="amd-feed-card" href="/works/ai-video.html">
+              <div class="amd-feed-thumb">🎬<span>AI PIPELINE</span></div>
+              <div class="amd-feed-body">
+                <span class="amd-pill gold">自用流水线 · 暂未开源</span>
+                <h3>AI 视频与内容生产工厂（漫剧 + 图文双流水线）</h3>
+                <p>库驱动 + 数据驱动 + 五道质检闸门的零花费内容生产系统：集成 27 种画风、8 位原创角色、Remotion 动态渲染与多 Agent 原子认领机制。</p>
+                <span class="amd-feed-cta">查看架构与成片演示 →</span>
+              </div>
+            </a>
+
+            <a class="amd-feed-card" href="https://github.com/sdh0219/susu-tools/tree/main/projects/bilinote" target="_blank" rel="noopener">
+              <div class="amd-feed-thumb">Bi<span>PYTHON · WHISPER</span></div>
+              <div class="amd-feed-body">
+                <span class="amd-pill">已开源</span>
+                <h3>BiliNote Windows 增强版</h3>
+                <p>输入视频链接即可在本地通过 Whisper 语音识别与大语言模型自动提炼结构化中文 Markdown 笔记，支持 Windows 离线部署。</p>
+                <span class="amd-feed-cta">查看仓库源码 →</span>
+              </div>
+            </a>
+
+            <a class="amd-feed-card" href="https://github.com/sdh0219/susu-tools/tree/main/projects/knowledge-publisher" target="_blank" rel="noopener">
+              <div class="amd-feed-thumb">KP<span>MARKDOWN</span></div>
+              <div class="amd-feed-body">
+                <span class="amd-pill">已开源</span>
+                <h3>Knowledge Publisher 多平台发布引擎</h3>
+                <p>一次撰写 Markdown 母稿，自动渲染为知乎文章与抖音图文 PNG 图集；数学公式通过 matplotlib 确定性渲染，保证排版零错乱。</p>
+                <span class="amd-feed-cta">查看仓库源码 →</span>
+              </div>
+            </a>
+
+            <a class="amd-feed-card" href="https://github.com/sdh0219/susu-tools/tree/main/projects/ppt-doctor" target="_blank" rel="noopener">
+              <div class="amd-feed-thumb">Pt<span>ELECTRON · TS</span></div>
+              <div class="amd-feed-body">
+                <span class="amd-pill">已开源</span>
+                <h3>PPT医生 · 医学演示文稿生成器</h3>
+                <p>面向临床与科研场景的桌面端 AI PPT 工具，基于 Electron + React + TypeScript 构建，支持一句话生成大纲并实时导出可编辑 .pptx。</p>
+                <span class="amd-feed-cta">查看仓库源码 →</span>
+              </div>
+            </a>
+
+            <a class="amd-feed-card" href="https://github.com/sdh0219/susu-tools/tree/main/projects/qing-tong" target="_blank" rel="noopener">
+              <div class="amd-feed-thumb">千瞳<span>THREE.JS · 3D</span></div>
+              <div class="amd-feed-body">
+                <span class="amd-pill gold">孵化中 · 开源</span>
+                <h3>千瞳（QingTong）2D 视频转 3D 场景引擎</h3>
+                <p>结合 Depth Anything V2 深度估计与 Three.js 自由视角渲染，将普通 2D 视频转换为可交互浏览的立体场景。</p>
+                <span class="amd-feed-cta">查看仓库源码 →</span>
+              </div>
+            </a>
+          </div>
+        </section>
+      </div>
+
+      <!-- 右侧边栏（1/3） -->
+      <aside class="amd-col" aria-label="交互工具与动态">
+        <div class="amd-side-card">
+          <h3>🌳 AI 技能树全景图</h3>
+          <p>覆盖 10 条技术分支与 62 项实战任务，支持点击打卡与本地进度自动保存。</p>
+          <div class="amd-side-action">
+            <a href="/learn/skill-tree.html" class="btn-cyan">打开技能树 →</a>
+          </div>
         </div>
-        <div class="about-visual fade-in">
-          <img src="assets/img/about-portrait.webp" alt="Susu 的头像" loading="lazy">
-        </div>
-      </div>
-    </div>
-  </section>
 
-  <section class="cta-section" id="contact">
-    <div class="container">
-      <div class="cta-box fade-in">
-        <h2>想聊点什么？</h2>
-        <p>报告页面 bug、聊聊作品和自习室，或者单纯想聊二次元和代码，邮箱就在下面。</p>
-        <div class="cta-actions">
-          <a href="blog.html" class="btn btn-primary">读读随笔 →</a>
-          <a href="#" class="btn btn-secondary" id="mail-btn">📮 联系邮箱</a>
+        <div class="amd-side-card">
+          <h3>🗺️ 知识远征世界树地图</h3>
+          <p>以 11 个探索领地呈现大模型学习脉络，并与技能树全景图实时共享进度。</p>
+          <div class="amd-side-action">
+            <a href="/learn/expedition-map.html" class="btn-cyan">进入地图 →</a>
+          </div>
         </div>
-      </div>
-    </div>
-  </section>
 
+        <div class="amd-side-card">
+          <h3>📅 更新日历</h3>
+          <div class="amd-cal-list">
+            <a class="amd-cal-item" href="/works/ai-video.html">
+              <div class="amd-date-tile"><b>DEC</b><span>08</span></div>
+              <div class="amd-cal-info">
+                <strong>站点升级为开发者学习空间</strong>
+                <span>正式版导航、双栏控制台与全站搜索上线</span>
+              </div>
+            </a>
+            <a class="amd-cal-item" href="/learn/track.html?t=qwen-finetune">
+              <div class="amd-date-tile"><b>DEC</b><span>06</span></div>
+              <div class="amd-cal-info">
+                <strong>大模型微调与科研专题上线</strong>
+                <span>45 篇系统教材、实验手册与验收题入库</span>
+              </div>
+            </a>
+            <a class="amd-cal-item" href="/notes/chenan-case-video.html">
+              <div class="amd-date-tile"><b>DEC</b><span>01</span></div>
+              <div class="amd-cal-info">
+                <strong>创新与创业汇报视频发布</strong>
+                <span>55s 开场片 + 3min 逐页汇报视频在线播放</span>
+              </div>
+            </a>
+          </div>
+        </div>
+
+        <div class="amd-side-card">
+          <h3>📝 工程随笔与技术复盘</h3>
+          <p>不写榜单、不追热点，记录在开发与使用工具过程中的真实工程思考（共 5 篇）。</p>
+          <div class="amd-side-action">
+            <a href="blog.html" class="btn-cyan">阅读随笔 →</a>
+          </div>
+        </div>
+
+        <div class="amd-side-card" id="contact">
+          <h3>🤝 开源共建与联系</h3>
+          <p>笔记纠错、功能建议或技术交流，欢迎前往 GitHub Discussions 或直接发送邮件。</p>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end;">
+            <a href="contribute.html" class="btn btn-secondary" style="padding:8px 14px;font-size:0.82rem;">共建指南</a>
+            <a href="#" id="mail-btn" class="btn-cyan" style="padding:8px 14px;font-size:0.82rem;">联系邮箱</a>
+          </div>
+        </div>
+      </aside>
+    </div>
   </main>
 
   <footer class="footer">
-    <div class="container">
-      <p>© 2026 Susu · 所有工具永久免费 · ＼(^o^)／ · <a href="qr.html">📱 扫码打开</a></p>
-      <div class="footer-extras">
-        <button class="fortune-btn" id="fortuneBtn">🎟️ 抽个今日运势</button>
-        <button class="music-btn" id="musicBtn" title="BGM（双击切歌）">🔇</button>
-        <button class="fortune-btn" id="sfxToggle" aria-pressed="true">🔊 音效</button>
-        <span class="streak-chip" id="streakChip">📅 连续打卡 1 天</span>
+    <div class="container amd-footer-inner">
+      <div style="display:flex;align-items:center;gap:12px;">
+        <span class="brand-mark">SUSU</span>
+        <span style="font-size:0.84rem;color:var(--text-muted);">© 2026 Susu Developer Hub · 全部开源资料免费开放</span>
       </div>
-      <p class="hitokoto" id="hitokoto">「一言加载中...」</p>
-
+      <div class="amd-footer-links">
+        <a href="works.html">作品集</a>
+        <a href="study.html">AI 学院</a>
+        <a href="roadmap.html">学习路线</a>
+        <a href="blog.html">工程随笔</a>
+        <a href="contribute.html">开源社区</a>
+        <a href="qr.html">扫码打开</a>
+      </div>
     </div>
   </footer>
 
   <script src="assets/js/main.js"></script>
   <script defer src="assets/js/live2d.js"></script>
-  <script defer src="assets/js/starfield.js"></script>
-  <script defer src="assets/js/danmaku.js"></script>
-  <script defer src="assets/js/anime-ui.js"></script>
-  <script defer src="assets/js/extras.js"></script>
+  <script>
+  (function () {
+    var textEl = document.getElementById('homeProgressText');
+    var barEl = document.getElementById('homeProgressBar');
+    var btnEl = document.getElementById('homeContinueBtn');
+    if (!textEl) return;
+    try {
+      var readList = JSON.parse(localStorage.getItem('susu-learn-read') || '[]');
+      var last = JSON.parse(localStorage.getItem('susu-learn-last') || 'null');
+      var total = 45;
+      var done = Array.isArray(readList) ? readList.length : 0;
+      var pct = Math.min(100, Math.round((done / total) * 100));
+      if (barEl) barEl.style.width = pct + '%';
+      if (last && last.url) {
+        textEl.textContent = '已完成 ' + done + ' / ' + total + ' 篇 AI 课程 · 上次阅读：' + last.title;
+        if (btnEl) { btnEl.href = last.url; btnEl.textContent = '继续学习 →'; }
+      } else {
+        textEl.textContent = '已完成 0 / ' + total + ' 篇 AI 课程（本地自动记录阅读进度）';
+      }
+    } catch (e) {
+      textEl.textContent = '本地自动记录你的章节阅读进度';
+    }
+  })();
+  </script>
 </body>
 </html>

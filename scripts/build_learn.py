@@ -345,9 +345,6 @@ PAGE_TEMPLATE = """<!DOCTYPE html>
   <footer class="footer"><div class="container"><p>© 2026 Susu · 所有工具永久免费 · ＼(^o^)／</p></div></footer>
 
   <script src="/assets/js/main.js"></script>
-  <script defer src="/assets/js/starfield.js"></script>
-  <script defer src="/assets/js/anime-ui.js"></script>
-  <script defer src="/assets/js/extras.js"></script>
   <script defer src="/assets/js/comments.js"></script>
   <script defer src="/assets/js/reader-ux.js"></script>
   {{HEAD_EXTRA}}
