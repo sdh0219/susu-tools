@@ -3024,6 +3024,7 @@ body {
   .brand-sub, .brand-divider { display: none; }
   .nav-dropdown-menu {
     position: static;
+    display: none;
     opacity: 1;
     visibility: visible;
     transform: none;
@@ -3031,6 +3032,9 @@ body {
     border: 0;
     background: transparent;
     padding: 4px 0 6px 14px;
+  }
+  .nav-has-dd.open .nav-dropdown-menu {
+    display: block;
   }
 }
 

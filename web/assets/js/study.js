@@ -36,6 +36,8 @@
       learnWall.innerHTML = tracks.map((t) => {
         const mine = learnItems.filter((it) => it.track === t.id);
         const cnt = mine.length;
+        const totalMin = mine.reduce((s, it) => s + (Number(it.minutes) || 5), 0);
+        const hrs = (totalMin / 60).toFixed(1);
         const doneCnt = mine.filter((it) => readList.indexOf(it.slug) !== -1).length;
         const tagLabel = TRACK_TAGS[t.id] || '专题';
         return `
@@ -46,11 +48,12 @@
           </div>
           <h3 class="tile-name">${esc(t.title)}</h3>
           <div class="tile-meta">
-            <span class="tile-count">${cnt} 篇文档</span>
-            ${doneCnt > 0 ? `<span class="read-pill">已读 ${doneCnt}/${cnt}</span>` : `<span>${esc(t.badge)}</span>`}
+            <span class="tile-count">📖 ${cnt} 篇课程</span>
+            <span>⏱️ 约 ${hrs} 小时</span>
+            ${doneCnt > 0 ? `<span class="read-pill">已读 ${doneCnt}/${cnt}</span>` : ''}
           </div>
-          <p style="font-size:0.83rem;color:var(--text-secondary);line-height:1.6;margin:0 0 12px;">${esc(t.desc)}</p>
-          <span class="tile-arrow">进入专题 →</span>
+          <p style="font-size:0.83rem;color:var(--text-secondary);line-height:1.65;margin:0 0 16px;flex:1;">${esc(t.desc)}</p>
+          <span class="btn-cyan" style="width:100%;">查看路径 →</span>
         </a>`;
       }).join('');
     }

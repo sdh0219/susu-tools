@@ -3,30 +3,117 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>专题目录 - 学习中心 - Susu</title>
-  <meta name="description" content="Susu 的 AI 与科研自学专题目录：大模型从零到微调、Transformer 技能书、AI 路线与科研方法。">
+  <title>学习路径详情 - AI 学院 - Susu</title>
+  <meta name="description" content="Susu AI 学院学习路径：大模型从零到微调、Transformer 技能书、AI 路线与科研方法。">
   <link rel="stylesheet" href="/assets/css/style.css">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌸</text></svg>">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%2316181d'/><text x='50' y='66' font-size='54' font-family='sans-serif' font-weight='900' text-anchor='middle' fill='%23c9ab63'>S</text></svg>">
   <script>(function(){document.documentElement.className+=' js';try{var t=localStorage.getItem('susu-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}})();</script>
   <style>
-    .track-tabs { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin: 20px 0 14px; }
-    .track-tab { padding: 8px 16px; border-radius: 999px; border: 1px solid var(--border-color); background: var(--bg-card); color: var(--text-secondary); text-decoration: none; font-size: 13.5px; font-weight: 500; transition: var(--transition); }
-    .track-tab:hover { border-color: var(--accent-purple); color: var(--text-primary); }
-    .track-tab.active { background: var(--gradient-primary); color: #fff; border-color: transparent; }
-    .track-search { max-width: 440px; margin: 0 auto 28px; }
-    .track-search input { width: 100%; padding: 10px 16px; border-radius: 999px; border: 1px solid var(--border-color); background: var(--bg-card); color: var(--text-primary); font-size: 14px; outline: none; }
-    .track-search input:focus { border-color: var(--accent-purple); }
-    .stage-block { margin-bottom: 34px; }
-    .stage-title { font-size: 1.12rem; font-weight: 700; color: var(--text-primary); margin: 0 0 14px; padding-left: 12px; border-left: 3px solid var(--accent-purple); display: flex; align-items: center; gap: 10px; }
-    .stage-count { font-size: 0.78rem; font-weight: 500; color: var(--text-muted); }
-    .learn-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; }
-    .learn-card { display: flex; flex-direction: column; gap: 8px; padding: 20px; background: var(--bg-card); border: 1px solid var(--border-color); border-radius: var(--radius-md); text-decoration: none; transition: var(--transition); }
-    .learn-card:hover { transform: translateY(-3px); border-color: var(--accent-purple); box-shadow: var(--shadow-md); }
-    .learn-card-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 0.75rem; color: var(--text-muted); }
-    .learn-fmt { padding: 2px 9px; border-radius: 999px; background: rgba(139, 92, 246, 0.14); color: var(--accent-purple); font-weight: 600; }
-    .learn-card h3 { font-size: 1rem; font-weight: 700; color: var(--text-primary); margin: 0; line-height: 1.45; }
-    .learn-card p { font-size: 0.86rem; color: var(--text-secondary); line-height: 1.65; margin: 0; flex: 1; }
-    .learn-card-foot { font-size: 0.82rem; color: var(--accent-blue); font-weight: 600; margin-top: 4px; }
+    .path-hero {
+      margin-top: 68px;
+      padding: 38px 0 34px;
+      background:
+        radial-gradient(ellipse 60% 90% at 85% 40%, rgba(0, 194, 216, 0.12), transparent 65%),
+        linear-gradient(125deg, #090a0d 0%, #12151e 60%, #0c0d12 100%);
+      border-bottom: 1px solid var(--border-color);
+    }
+    [data-theme="light"] .path-hero {
+      background: linear-gradient(125deg, #eef2f7 0%, #e4eaf3 100%);
+    }
+    .path-hero-inner { max-width: 1280px; margin: 0 auto; padding: 0 24px; }
+    .path-hero h1 { font-size: clamp(1.65rem, 2.8vw, 2.2rem); margin: 10px 0 10px; color: var(--text-primary); }
+    .path-hero p { max-width: 720px; color: var(--text-secondary); line-height: 1.7; margin: 0 0 18px; font-size: 0.96rem; }
+    .track-tabs { display: flex; flex-wrap: wrap; gap: 10px; }
+    .track-tab { padding: 7px 15px; border-radius: 999px; border: 1px solid var(--border-color); background: var(--bg-card); color: var(--text-secondary); text-decoration: none; font-size: 0.84rem; font-weight: 600; transition: var(--transition); }
+    .track-tab:hover { border-color: var(--accent-cyan); color: var(--text-primary); }
+    .track-tab.active { background: linear-gradient(180deg, #d8bc74 0%, #a9893d 100%); color: #111317; border-color: #c9ab63; }
+
+    .path-body {
+      max-width: 1280px;
+      margin: 28px auto 64px;
+      padding: 0 24px;
+      display: grid;
+      grid-template-columns: minmax(0, 2fr) minmax(290px, 1fr);
+      gap: 28px;
+      align-items: start;
+    }
+    @media (max-width: 960px) { .path-body { grid-template-columns: 1fr; } }
+    .track-search { margin-bottom: 22px; }
+    .track-search input {
+      width: 100%;
+      padding: 11px 16px;
+      border-radius: 8px;
+      border: 1px solid var(--border-color);
+      background: var(--bg-card);
+      color: var(--text-primary);
+      font-size: 0.92rem;
+      outline: none;
+    }
+    .track-search input:focus { border-color: var(--accent-cyan); }
+
+    .stage-block {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 20px 22px;
+      margin-bottom: 18px;
+    }
+    .stage-head {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .stage-num {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: rgba(0, 194, 216, 0.14);
+      border: 1px solid rgba(0, 194, 216, 0.35);
+      color: var(--accent-cyan);
+      font-size: 0.85rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex: 0 0 auto;
+    }
+    .stage-title { font-size: 1.05rem; font-weight: 700; color: var(--text-primary); margin: 0; }
+    .stage-count { font-size: 0.8rem; color: var(--text-muted); margin-left: auto; }
+    .learn-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }
+    .learn-card {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding: 15px 16px;
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      text-decoration: none;
+      transition: var(--transition);
+    }
+    .learn-card:hover { border-color: var(--accent-cyan); background: var(--bg-card-hover); transform: translateY(-2px); }
+    .learn-card-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 0.74rem; color: var(--text-muted); }
+    .learn-fmt { padding: 2px 8px; border-radius: 999px; background: rgba(0, 194, 216, 0.12); color: var(--accent-cyan); font-weight: 600; }
+    .learn-card h3 { font-size: 0.94rem; font-weight: 700; color: var(--text-primary); margin: 2px 0; line-height: 1.4; }
+    .learn-card p { font-size: 0.82rem; color: var(--text-secondary); line-height: 1.55; margin: 0; flex: 1; }
+    .learn-card-foot { font-size: 0.8rem; color: var(--accent-cyan); font-weight: 600; margin-top: 4px; }
+
+    .path-summary {
+      position: sticky;
+      top: 90px;
+      background: var(--bg-card);
+      border: 1px solid rgba(0, 194, 216, 0.45);
+      border-radius: 12px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .path-summary h2 { font-size: 1.05rem; margin: 0; color: var(--text-primary); }
+    .path-kv { display: flex; justify-content: space-between; font-size: 0.88rem; padding: 8px 0; border-bottom: 1px solid var(--border-color); }
+    .path-kv span { color: var(--text-secondary); }
+    .path-kv strong { color: var(--text-primary); }
   </style>
 </head>
 <body>
@@ -79,41 +166,55 @@
   </div></nav>
 
   <main id="main">
-  <section class="blog-hero">
-    <div class="container">
-      <div class="section-header">
-        <div class="section-tag" id="trackBadge">AI 自学专题</div>
-        <h1 class="section-title" id="trackTitle">加载中…</h1>
-        <p class="section-desc" id="trackDesc"></p>
+    <section class="path-hero">
+      <div class="path-hero-inner">
+        <div class="section-tag" id="trackBadge">AI 学院 · 学习路径</div>
+        <h1 id="trackTitle">加载中…</h1>
+        <p id="trackDesc"></p>
+        <div class="track-tabs" id="trackTabs"></div>
       </div>
-      <div class="track-tabs" id="trackTabs"></div>
-      <p class="study-count" id="trackProgress" aria-live="polite" style="margin-top:10px;"></p>
-      <div class="study-mindmap-cta">
-        <a class="btn btn-primary" id="continueReadBtn" href="#" hidden>▶ 继续上次阅读</a>
-        <a class="btn btn-secondary" href="/study.html">← 返回学习中心</a>
-        <a class="btn btn-secondary" href="/roadmap.html">🗺️ 查看学习路线</a>
-      </div>
-    </div>
-  </section>
+    </section>
 
-  <section class="study-section">
-    <div class="container">
-      <div class="track-search">
-        <input type="search" id="trackSearch" placeholder="按关键词搜索本专题文档（如 LoRA / ViT / Attention / Ollama）…" aria-label="搜索专题文档">
+    <div class="path-body">
+      <div>
+        <div class="track-search">
+          <input type="search" id="trackSearch" placeholder="按关键词检索本路径章节（如 LoRA / ViT / Attention / Ollama）…" aria-label="搜索专题文档">
+        </div>
+        <div id="stageList"><p class="contributors-loading">专题加载中…</p></div>
       </div>
-      <div id="stageList"><p class="contributors-loading">专题加载中…</p></div>
+
+      <aside class="path-summary" aria-label="路径概览">
+        <h2>📊 路径概览</h2>
+        <div class="path-kv"><span>课程篇数</span><strong id="sumCount">-</strong></div>
+        <div class="path-kv"><span>预计总学时</span><strong id="sumHours">-</strong></div>
+        <div class="path-kv"><span>本地已读</span><strong id="sumRead">-</strong></div>
+        <div class="amd-progress-bar" aria-hidden="true" style="max-width:none;margin-top:0;"><i id="sumBar"></i></div>
+        <a class="btn-cyan" id="continueReadBtn" href="/study.html" style="width:100%;">开始第一节课 →</a>
+        <a class="btn btn-secondary" href="/study.html" style="width:100%;justify-content:center;">← 返回 AI 学院</a>
+        <a class="btn btn-secondary" href="/roadmap.html" style="width:100%;justify-content:center;">🗺️ 查看双线学习路线</a>
+      </aside>
     </div>
-  </section>
   </main>
 
   <footer class="footer">
-    <div class="container">
-      <p>© 2026 Susu · 所有工具永久免费 · ＼(^o^)／ · <a href="/qr.html">📱 扫码打开</a></p>
+    <div class="container amd-footer-inner">
+      <div style="display:flex;align-items:center;gap:12px;">
+        <span class="brand-mark">SUSU</span>
+        <span style="font-size:0.84rem;color:var(--text-muted);">© 2026 Susu Developer Hub · 全部开源资料免费开放</span>
+      </div>
+      <div class="amd-footer-links">
+        <a href="/index.html">首页</a>
+        <a href="/works.html">作品集</a>
+        <a href="/study.html">AI 学院</a>
+        <a href="/roadmap.html">学习路线</a>
+        <a href="/blog.html">工程随笔</a>
+        <a href="/contribute.html">开源社区</a>
+        <a href="/qr.html">扫码打开</a>
+      </div>
     </div>
   </footer>
 
   <script src="/assets/js/main.js"></script>
-  <script defer src="/assets/js/starfield.js"></script>
   <script>
   (function () {
     var params = new URLSearchParams(location.search);
@@ -139,17 +240,20 @@
         var cur = tracks.find(function (t) { return t.id === trackId; }) || tracks[0];
         if (!cur) return;
 
-        document.title = cur.title + ' - 学习中心 - Susu';
-        badgeEl.textContent = cur.icon + ' ' + cur.badge;
+        document.title = cur.title + ' - AI 学院 - Susu';
+        badgeEl.textContent = 'AI 学院 · ' + cur.badge;
         titleEl.textContent = cur.title;
         descEl.textContent = cur.desc;
 
         tabsEl.innerHTML = tracks.map(function (t) {
           var cls = t.id === cur.id ? 'track-tab active' : 'track-tab';
-          return '<a class="' + cls + '" href="/learn/track.html?t=' + encodeURIComponent(t.id) + '">' + esc(t.icon + ' ' + t.title) + '</a>';
+          return '<a class="' + cls + '" href="/learn/track.html?t=' + encodeURIComponent(t.id) + '">' + esc(t.title) + '</a>';
         }).join('');
 
         var mine = items.filter(function (it) { return it.track === cur.id; });
+        var totalMin = mine.reduce(function (s, it) { return s + (Number(it.minutes) || 5); }, 0);
+        var hrs = (totalMin / 60).toFixed(1);
+
         var readList = [];
         var lastRead = null;
         try {
@@ -157,15 +261,23 @@
           lastRead = JSON.parse(localStorage.getItem('susu-learn-last') || 'null');
         } catch (e) {}
 
-        var progEl = document.getElementById('trackProgress');
         var doneCnt = mine.filter(function (it) { return readList.indexOf(it.slug) !== -1; }).length;
-        if (progEl) progEl.textContent = '本专题共 ' + mine.length + ' 篇 · 本地已读 ' + doneCnt + ' / ' + mine.length + ' 篇';
+        var pct = mine.length ? Math.round((doneCnt / mine.length) * 100) : 0;
+
+        document.getElementById('sumCount').textContent = mine.length + ' 篇';
+        document.getElementById('sumHours').textContent = '约 ' + hrs + ' 小时';
+        document.getElementById('sumRead').textContent = doneCnt + ' / ' + mine.length + ' 篇 (' + pct + '%)';
+        document.getElementById('sumBar').style.width = pct + '%';
 
         var contBtn = document.getElementById('continueReadBtn');
-        if (contBtn && lastRead && lastRead.url && (!lastRead.track || lastRead.track === cur.id)) {
-          contBtn.hidden = false;
-          contBtn.href = lastRead.url;
-          contBtn.textContent = '▶ 继续阅读：' + lastRead.title;
+        if (contBtn) {
+          if (lastRead && lastRead.url && (!lastRead.track || lastRead.track === cur.id)) {
+            contBtn.href = lastRead.url;
+            contBtn.textContent = '▶ 继续阅读：' + lastRead.title;
+          } else if (mine.length) {
+            contBtn.href = mine[0].url;
+            contBtn.textContent = '▶ 开始第一节课 →';
+          }
         }
 
         function render(q) {
@@ -189,7 +301,7 @@
             map[it.stage].list.push(it);
           });
 
-          listEl.innerHTML = groups.map(function (g) {
+          listEl.innerHTML = groups.map(function (g, idx) {
             var cards = g.list.map(function (it) {
               var isRead = readList.indexOf(it.slug) !== -1;
               return '<a class="learn-card" href="' + esc(it.url) + '">' +
@@ -198,11 +310,12 @@
                 '</div>' +
                 '<h3>' + esc(it.title) + '</h3>' +
                 '<p>' + esc(it.summary) + '</p>' +
-                '<span class="learn-card-foot">' + (isRead ? '重温本篇 →' : '阅读全文 →') + '</span>' +
+                '<span class="learn-card-foot">' + (isRead ? '重温本篇 →' : '开始学习 →') + '</span>' +
               '</a>';
             }).join('');
-            return '<section class="stage-block"><h2 class="stage-title">' + esc(g.stage) +
-              ' <span class="stage-count">(' + g.list.length + ' 篇)</span></h2><div class="learn-list">' + cards + '</div></section>';
+            return '<section class="stage-block">' +
+              '<div class="stage-head"><span class="stage-num">' + (idx + 1) + '</span><h2 class="stage-title">' + esc(g.stage) + '</h2><span class="stage-count">' + g.list.length + ' 篇</span></div>' +
+              '<div class="learn-list">' + cards + '</div></section>';
           }).join('');
         }
 

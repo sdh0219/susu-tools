@@ -342,7 +342,21 @@ PAGE_TEMPLATE = """<!DOCTYPE html>
   </div></section>
   </main>
 
-  <footer class="footer"><div class="container"><p>© 2026 Susu · 所有工具永久免费 · ＼(^o^)／</p></div></footer>
+  <footer class="footer">
+    <div class="container amd-footer-inner">
+      <div style="display:flex;align-items:center;gap:12px;">
+        <span class="brand-mark">SUSU</span>
+        <span style="font-size:0.84rem;color:var(--text-muted);">© 2026 Susu Developer Hub · 全部学习资料免费开放</span>
+      </div>
+      <div class="amd-footer-links">
+        <a href="/index.html">首页</a>
+        <a href="/works.html">作品集</a>
+        <a href="/study.html">AI 学院</a>
+        <a href="/contribute.html">开源社区</a>
+        <a href="/qr.html">扫码打开</a>
+      </div>
+    </div>
+  </footer>
 
   <script src="/assets/js/main.js"></script>
   <script defer src="/assets/js/comments.js"></script>

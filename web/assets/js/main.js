@@ -24,7 +24,15 @@
     });
 
     navLinks.querySelectorAll('a').forEach(link => {
-      link.addEventListener('click', () => {
+      link.addEventListener('click', (e) => {
+        const parentDd = link.parentElement;
+        if (window.innerWidth <= 768 && parentDd && parentDd.classList.contains('nav-has-dd')) {
+          if (!parentDd.classList.contains('open')) {
+            e.preventDefault();
+            parentDd.classList.add('open');
+            return;
+          }
+        }
         navToggle.classList.remove('active');
         navLinks.classList.remove('open');
         syncNavAria();
