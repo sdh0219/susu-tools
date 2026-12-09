@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" fill="none">
+  <defs>
+    <linearGradient id="bg3" x1="0" y1="0" x2="640" y2="360" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0b0d13"/>
+      <stop offset="100%" stop-color="#171620"/>
+    </linearGradient>
+    <radialGradient id="g3" cx="55%" cy="50%" r="55%">
+      <stop offset="0%" stop-color="#c9ab63" stop-opacity="0.22"/>
+      <stop offset="60%" stop-color="#00c2d8" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#0b0d13" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="640" height="360" fill="url(#bg3)"/>
+  <rect width="640" height="360" fill="url(#g3)"/>
+  <g stroke="#ffffff" stroke-opacity="0.06" stroke-width="1">
+    <circle cx="340" cy="185" r="70"/>
+    <circle cx="340" cy="185" r="120"/>
+  </g>
+  <g stroke="#00c2d8" stroke-width="1.6" stroke-opacity="0.75">
+    <path d="M180 185H275"/>
+    <path d="M405 185H495"/>
+    <path d="M340 120V78"/>
+    <path d="M340 250V292"/>
+  </g>
+  <rect x="280" y="145" width="120" height="80" rx="10" fill="#16181d" stroke="#c9ab63" stroke-width="2"/>
+  <rect x="115" y="161" width="66" height="48" rx="8" fill="#111317" stroke="#00c2d8" stroke-opacity="0.6"/>
+  <rect x="495" y="161" width="66" height="48" rx="8" fill="#111317" stroke="#c9ab63" stroke-opacity="0.6"/>
+  <rect x="307" y="42" width="66" height="36" rx="8" fill="#111317" stroke="#ffffff" stroke-opacity="0.2"/>
+  <rect x="307" y="292" width="66" height="36" rx="8" fill="#111317" stroke="#ffffff" stroke-opacity="0.2"/>
+  <circle cx="340" cy="185" r="14" fill="#c9ab63" fill-opacity="0.2" stroke="#c9ab63" stroke-width="2"/>
+  <rect x="44" y="42" width="142" height="24" rx="4" fill="#16181d" stroke="#c9ab63" stroke-opacity="0.45"/>
+  <text x="115" y="58" fill="#c9ab63" font-family="system-ui,sans-serif" font-size="11" font-weight="700" text-anchor="middle" letter-spacing="1.4">AGENT · AI INFRA</text>
+</svg>

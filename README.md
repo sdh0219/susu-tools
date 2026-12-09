@@ -23,14 +23,15 @@
 ```text
 susu-tools/
 ├── web/                       # Public site (Cloudflare Pages asset root)
-│   ├── index.html             # Landing（三大板块入口 + 作品 + 关于 + 联系）
-│   ├── works.html             # 作品集（7 件自研工具与 AI 视频流水线）
+│   ├── index.html             # 首页（AI 实战课程 + 代表工程作品 + 开源社区）
+│   ├── works.html             # 开源作品集（7 件自研工具与 AI 视频流水线）
 │   ├── works/ai-video.html    # AI 视频与内容生产工厂详情页
-│   ├── study.html             # 学习中心（AI 自学专题 + 研究生课程自习室）
-│   ├── learn/                 # AI 自学专题生成页（45 篇）+ 技能树/远征地图交互工具
-│   ├── blog.html              # 工具随笔
+│   ├── study.html             # AI 课程中心（3 条系统化学习路径 + 技能树清单）
+│   ├── archive.html           # 课业归档（2026 秋研究生课程笔记与思维导图）
+│   ├── learn/                 # AI 课程生成页（45 讲）+ 交互技能树进度清单
+│   ├── blog.html              # 工程随笔
 │   ├── contribute.html        # 开源共建社区
-│   ├── 404.html               # 品牌化 404
+│   ├── 404.html               # 404 页面
 │   └── assets/                # css / js / img / data / files / voice / models
 ├── projects/                  # First-party works（唯一开发地）
 │   ├── bilinote/

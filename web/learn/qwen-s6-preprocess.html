@@ -71,44 +71,14 @@
 <body>
   <a class="skip-link" href="#main">跳到主内容</a>
   <nav class="nav" id="nav"><div class="container">
-    <a href="/index.html" class="nav-logo"><span class="brand-mark">SUSU</span><span class="brand-divider" aria-hidden="true"></span><span class="brand-sub">开发者与 AI 学习空间</span></a>
+    <a href="/index.html" class="nav-logo"><span class="brand-mark">SUSU</span><span class="brand-divider" aria-hidden="true"></span><span class="brand-sub">AI 与工程学习空间</span></a>
     <ul class="nav-links" id="navLinks">
       <li><a href="/index.html">首页</a></li>
-      <li class="nav-has-dd">
-        <a href="/study.html" class="active" aria-current="page">AI 学院<span class="nav-caret" aria-hidden="true">▾</span></a>
-        <ul class="nav-dropdown-menu">
-          <li><a href="/study.html">学习中心总览</a></li>
-          <li><a href="/learn/track.html?t=qwen-finetune">大模型从零到微调（Qwen）</a></li>
-          <li><a href="/learn/track.html?t=transformer-books">Transformer 技能书</a></li>
-          <li><a href="/learn/track.html?t=ai-research">AI 路线与科研方法</a></li>
-          <li><a href="/roadmap.html">双线学习路线图</a></li>
-          <li><a href="/learn/skill-tree.html">交互技能树全景图</a></li>
-          <li><a href="/learn/expedition-map.html">知识远征地图</a></li>
-          <li><a href="/mindmap.html">课程思维导图</a></li>
-        </ul>
-      </li>
-      <li class="nav-has-dd">
-        <a href="/works.html">作品集<span class="nav-caret" aria-hidden="true">▾</span></a>
-        <ul class="nav-dropdown-menu">
-          <li><a href="/works.html">全部作品总览</a></li>
-          <li><a href="/works/ai-video.html">AI 视频生产工厂</a></li>
-          <li><a href="/skill-ln-earthquake-ppt.html">地震局 PPT 技能</a></li>
-        </ul>
-      </li>
-      <li class="nav-has-dd">
-        <a href="/tools.html">资源中心<span class="nav-caret" aria-hidden="true">▾</span></a>
-        <ul class="nav-dropdown-menu">
-          <li><a href="/tools.html">开发者工具桌面</a></li>
-          <li><a href="/blog.html">工程随笔</a></li>
-          <li><a href="/gallery.html">视觉画廊</a></li>
-        </ul>
-      </li>
-      <li><a href="/contribute.html">开源社区</a></li>
+      <li><a href="/study.html" class="active" aria-current="page">AI 课程</a></li>
+      <li><a href="/works.html">开源作品</a></li>
+      <li><a href="/contribute.html">社区</a></li>
     </ul>
     <div class="nav-right">
-      <a class="qr-btn" href="/qr.html" title="扫码打开" aria-label="扫码打开">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><path d="M14 14h3v3h-3zM20 14v2M20 19v1M17 20h.01"/></svg>
-      </a>
       <button class="theme-toggle" id="themeToggle" aria-label="切换主题" title="切换主题">☀️</button>
       <button class="nav-toggle" id="navToggle" type="button" aria-label="打开菜单" aria-expanded="false" aria-controls="navLinks"><span></span><span></span><span></span></button>
     </div>
@@ -118,17 +88,17 @@
   <section class="blog-hero"><div class="container"><div class="section-header">
     <div class="section-tag">阶段 6 · 多模态深入</div>
     <h1 class="section-title">6.2 图像预处理管线：从像素到 Patch</h1>
-    <p class="section-desc">大模型从零到微调（Qwen 实战线） · <a href="/learn/qwen-s6-preprocess.md">下载 Markdown</a> · <a href="/learn/track.html?t=qwen-finetune">← 返回专题目录</a> · <a href="/study.html">学习中心</a></p>
+    <p class="section-desc">大模型从零到微调（Qwen 实战线） · <a href="/learn/qwen-s6-preprocess.md">下载 Markdown</a> · <a href="/learn/track.html?t=qwen-finetune">← 返回课程目录</a> · <a href="/study.html">AI 课程</a></p>
   </div></div></section>
 
   <section class="essays"><div class="container">
     <article class="essay note-page">
       <div class="essay-head">
-        <span class="essay-num" aria-hidden="true">📖</span>
+        <span class="essay-num" aria-hidden="true">DOC</span>
         <div class="essay-title-wrap"><h2>6.2 图像预处理管线：从像素到 Patch</h2>
         <div class="essay-meta"><span>专题教材</span><span>阅读约 6 分钟</span></div></div>
       </div>
-      <nav class="note-toc" aria-label="本页目录"><div class="note-toc-title" aria-hidden="true">📑 本页目录</div><ul><li><a href="#1">第 1 节：先建立一个世界观——屏幕上的图，本质是三层彩色格子</a></li><li><a href="#2">第 2 节：流水线七站（和实验的七个站一一对应）</a><ul><li><a href="#0">第 0 站：打开文件</a></li><li><a href="#1-rgb">第 1 站：统一成 RGB</a></li><li><a href="#2_1">第 2 站：缩放到统一尺寸</a></li><li><a href="#3-numpy">第 3 站：变成 numpy 表格</a></li><li><a href="#4-hwc-chw">第 4 站：轴顺序变换 HWC → CHW</a></li><li><a href="#5">第 5 站：归一化（本课最有思想的一步）</a></li><li><a href="#6-tensor">第 6 站：装箱成 tensor</a></li><li><a href="#7">第 7 站（对照站）：这一切和&quot;图就是词&quot;的关系</a></li></ul></li><li><a href="#3">第 3 节：一张图记住全流程</a></li><li><a href="#4">第 4 节：自测三问（答案都在上文）</a></li></ul></nav>
+      <nav class="note-toc" aria-label="本页目录"><div class="note-toc-title" aria-hidden="true">本页目录</div><ul><li><a href="#1">第 1 节：先建立一个世界观——屏幕上的图，本质是三层彩色格子</a></li><li><a href="#2">第 2 节：流水线七站（和实验的七个站一一对应）</a><ul><li><a href="#0">第 0 站：打开文件</a></li><li><a href="#1-rgb">第 1 站：统一成 RGB</a></li><li><a href="#2_1">第 2 站：缩放到统一尺寸</a></li><li><a href="#3-numpy">第 3 站：变成 numpy 表格</a></li><li><a href="#4-hwc-chw">第 4 站：轴顺序变换 HWC → CHW</a></li><li><a href="#5">第 5 站：归一化（本课最有思想的一步）</a></li><li><a href="#6-tensor">第 6 站：装箱成 tensor</a></li><li><a href="#7">第 7 站（对照站）：这一切和&quot;图就是词&quot;的关系</a></li></ul></li><li><a href="#3">第 3 节：一张图记住全流程</a></li><li><a href="#4">第 4 节：自测三问（答案都在上文）</a></li></ul></nav>
       <div class="essay-body"><h2 id="6-61">阶段 6 教材 6.1：图像预处理管线——一张照片变成一串数字的完整旅程</h2>
 <blockquote>
 <p><strong>小白定位</strong>：这是多模态纵深的第一课。上一阶段你已经在 VLM 外面看过"图片进、回答出"，这一课把"图片进"的那扇门拆开——<strong>模型从没见过"图片"，它只认数字</strong>。所谓预处理，就是把照片翻译成数字的完整流水线。
@@ -182,7 +152,7 @@
     <nav class="learn-pager" aria-label="章节导航"><a href="/learn/qwen-s6-roadmap.html"><span class="lp-dir">← 上一篇 · 阶段 6 · 多模态深入</span><span class="lp-title">阶段 6 路线图：多模态纵深专线</span></a><a href="/learn/qwen-s6-vit.html" style="text-align:right;"><span class="lp-dir">下一篇 · 阶段 6 · 多模态深入 →</span><span class="lp-title">6.3 ViT 解剖：视觉编码器内部结构</span></a></nav>
 
     <section class="note-comments" aria-label="讨论与纠错">
-      <h2>💬 讨论与纠错</h2>
+      <h2>讨论与纠错</h2>
       <p class="note-comments-hint">发现错误、有补充？评论区由 GitHub Discussions 驱动。
         打不开就<a href="https://github.com/sdh0219/susu-tools/discussions" target="_blank" rel="noopener">直接去仓库讨论 →</a></p>
       <div id="comments"></div>
@@ -194,16 +164,14 @@
     <div class="container amd-footer-inner">
       <div style="display:flex;align-items:center;gap:12px;">
         <span class="brand-mark">SUSU</span>
-        <span style="font-size:0.84rem;color:var(--text-muted);">© 2026 Susu Developer Hub · 全部开源资料免费开放</span>
+        <span style="font-size:0.84rem;color:var(--text-muted);">© 2026 Susu · AI 与工程学习空间</span>
       </div>
       <div class="amd-footer-links">
-        <a href="/index.html">首页</a>
-        <a href="/works.html">作品集</a>
-        <a href="/study.html">AI 学院</a>
-        <a href="/roadmap.html">学习路线</a>
+        <a href="/study.html">AI 课程</a>
+        <a href="/works.html">开源作品</a>
         <a href="/blog.html">工程随笔</a>
-        <a href="/contribute.html">开源社区</a>
-        <a href="/qr.html">扫码打开</a>
+        <a href="/archive.html">课业归档</a>
+        <a href="/contribute.html">社区</a>
       </div>
     </div>
   </footer>

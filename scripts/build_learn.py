@@ -32,23 +32,23 @@ TRACKS = [
     {
         "id": "qwen-finetune",
         "title": "大模型从零到微调（Qwen 实战线）",
-        "icon": "🤖",
+        "cover": "/assets/img/covers/cover-llm.svg",
         "badge": "阶段 0 ~ 6 + 实战",
-        "desc": "从 Ollama 本地跑模型、Python 基础、代码加载、概念补课，到 LLaMA-Factory 微调、VLM 视觉与多模态深水区。每阶段含教材、实验手册与验收题。",
+        "desc": "从 Ollama 本地部署、代码加载与概念补课，到 LLaMA-Factory 微调、VLM 视觉与多模态深水区，配套实验手册与验收题。",
     },
     {
         "id": "transformer-books",
         "title": "Transformer 技能书（模型大陆）",
-        "icon": "📘",
+        "cover": "/assets/img/covers/cover-transformer.svg",
         "badge": "7 本图解 + 手算",
         "desc": "从张量形状、Embedding、QKV、Attention 到 MHA、LoRA 与 SFT，每本 9 章结构，配手算例题与排错档案。",
     },
     {
         "id": "ai-research",
         "title": "AI 路线与科研方法",
-        "icon": "🧭",
+        "cover": "/assets/img/covers/cover-agent.svg",
         "badge": "Agent / 论文全流程",
-        "desc": "Agent 与 AI Infra 技能扩展路线、Agent 八大常见架构速览，以及理工科从查文献到投递返修的论文写作全流程。",
+        "desc": "Agent 与 AI Infra 技能扩展路线、八大常见架构速览，以及理工科从查文献到投递返修的论文写作全流程。",
     },
 ]
 
@@ -302,12 +302,9 @@ PAGE_TEMPLATE = """<!DOCTYPE html>
 <body>
   <a class="skip-link" href="#main">跳到主内容</a>
   <nav class="nav" id="nav"><div class="container">
-    <a href="/index.html" class="nav-logo">Susu</a>
+    <a href="/index.html" class="nav-logo"><span class="brand-mark">SUSU</span><span class="brand-divider" aria-hidden="true"></span><span class="brand-sub">AI 与工程学习空间</span></a>
 {{NAV}}
     <div class="nav-right">
-      <a class="qr-btn" href="/qr.html" title="扫码打开" aria-label="扫码打开">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><path d="M14 14h3v3h-3zM20 14v2M20 19v1M17 20h.01"/></svg>
-      </a>
       <button class="theme-toggle" id="themeToggle" aria-label="切换主题" title="切换主题">☀️</button>
       <button class="nav-toggle" id="navToggle" type="button" aria-label="打开菜单" aria-expanded="false" aria-controls="navLinks"><span></span><span></span><span></span></button>
     </div>
@@ -317,13 +314,13 @@ PAGE_TEMPLATE = """<!DOCTYPE html>
   <section class="blog-hero"><div class="container"><div class="section-header">
     <div class="section-tag">{{STAGE}}</div>
     <h1 class="section-title">{{TITLE}}</h1>
-    <p class="section-desc">{{TRACK_TITLE}} · <a href="/learn/{{SLUG}}.md">下载 Markdown</a> · <a href="/learn/track.html?t={{TRACK_ID}}">← 返回专题目录</a> · <a href="/study.html">学习中心</a></p>
+    <p class="section-desc">{{TRACK_TITLE}} · <a href="/learn/{{SLUG}}.md">下载 Markdown</a> · <a href="/learn/track.html?t={{TRACK_ID}}">← 返回课程目录</a> · <a href="/study.html">AI 课程</a></p>
   </div></div></section>
 
   <section class="essays"><div class="container">
     <article class="essay note-page">
       <div class="essay-head">
-        <span class="essay-num" aria-hidden="true">📖</span>
+        <span class="essay-num" aria-hidden="true">DOC</span>
         <div class="essay-title-wrap"><h2>{{TITLE}}</h2>
         <div class="essay-meta"><span>{{FORMAT}}</span><span>阅读约 {{MINUTES}} 分钟</span></div></div>
       </div>
@@ -334,7 +331,7 @@ PAGE_TEMPLATE = """<!DOCTYPE html>
     {{PAGER}}
 
     <section class="note-comments" aria-label="讨论与纠错">
-      <h2>💬 讨论与纠错</h2>
+      <h2>讨论与纠错</h2>
       <p class="note-comments-hint">发现错误、有补充？评论区由 GitHub Discussions 驱动。
         打不开就<a href="https://github.com/sdh0219/susu-tools/discussions" target="_blank" rel="noopener">直接去仓库讨论 →</a></p>
       <div id="comments"></div>
@@ -346,14 +343,14 @@ PAGE_TEMPLATE = """<!DOCTYPE html>
     <div class="container amd-footer-inner">
       <div style="display:flex;align-items:center;gap:12px;">
         <span class="brand-mark">SUSU</span>
-        <span style="font-size:0.84rem;color:var(--text-muted);">© 2026 Susu Developer Hub · 全部学习资料免费开放</span>
+        <span style="font-size:0.84rem;color:var(--text-muted);">© 2026 Susu · AI 与工程学习空间</span>
       </div>
       <div class="amd-footer-links">
-        <a href="/index.html">首页</a>
-        <a href="/works.html">作品集</a>
-        <a href="/study.html">AI 学院</a>
-        <a href="/contribute.html">开源社区</a>
-        <a href="/qr.html">扫码打开</a>
+        <a href="/study.html">AI 课程</a>
+        <a href="/works.html">开源作品</a>
+        <a href="/blog.html">工程随笔</a>
+        <a href="/archive.html">课业归档</a>
+        <a href="/contribute.html">社区</a>
       </div>
     </div>
   </footer>
@@ -462,16 +459,15 @@ def render_toc(tokens: list, skip_name: str) -> str:
     inner = "".join(render_token(t) for t in items)
     return (
         '<nav class="note-toc" aria-label="本页目录">'
-        '<div class="note-toc-title" aria-hidden="true">📑 本页目录</div>'
+        '<div class="note-toc-title" aria-hidden="true">本页目录</div>'
         f"<ul>{inner}</ul></nav>"
     )
 
 
 def build_interactive_tools(blearn_root: Path, out_dir: Path) -> None:
-    """把两款交互学习 HTML 工具自托管化并接入站内返回栏与暗色主题适配。"""
+    """把技能树全景图自托管化并接入站内返回栏与暗色主题适配。"""
     tools = [
         ("可交互工具/技能树全景图.html", "skill-tree.html", "AI 技能树全景图"),
-        ("可交互工具/知识远征地图.html", "expedition-map.html", "知识远征地图"),
     ]
     dark_style = """
 <style id="susu-theme-bridge">

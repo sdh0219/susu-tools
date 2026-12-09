@@ -48,7 +48,7 @@
     aside.setAttribute('aria-label', '文章目录导航');
     var title = document.createElement('div');
     title.className = 'sticky-toc-title';
-    title.textContent = '📑 本页导航';
+    title.textContent = '本页导航';
     aside.appendChild(title);
 
     var ul = document.createElement('ul');

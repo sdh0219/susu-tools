@@ -115,7 +115,7 @@
     const parts = ['2388647455', '@', 'qq', '.', 'com'];
     const addr = parts.join('');
     mailBtn.href = 'mailto:' + addr;
-    mailBtn.textContent = '📮 ' + addr;
+    mailBtn.textContent = addr;
   }
 
   // 主题切换：暗色为默认，选择记忆在 localStorage
@@ -155,13 +155,14 @@
     const navRight = document.querySelector('.nav-right');
     if (!navRight) return;
 
+    const searchSvg = '<svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>';
     const btn = document.createElement('button');
     btn.type = 'button';
     btn.className = 'search-nav-btn';
     btn.id = 'susuSearchBtn';
     btn.title = '全站搜索 (Ctrl+K)';
     btn.setAttribute('aria-label', '全站搜索');
-    btn.textContent = '🔍';
+    btn.innerHTML = searchSvg;
     navRight.insertBefore(btn, navRight.firstChild);
 
     const backdrop = document.createElement('div');
@@ -173,8 +174,8 @@
     backdrop.innerHTML =
       '<div class="susu-search-dialog">' +
         '<div class="susu-search-head">' +
-          '<span aria-hidden="true">🔍</span>' +
-          '<input type="search" id="susuSearchInput" placeholder="搜索学习资料、课程笔记、作品或页面（如 LoRA / 数值计算 / 视频）…">' +
+          searchSvg +
+          '<input type="search" id="susuSearchInput" placeholder="搜索 AI 课程、开源作品或归档资料（如 LoRA / ViT / 视频流水线）…">' +
           '<span class="susu-search-kbd">ESC</span>' +
         '</div>' +
         '<div class="susu-search-list" id="susuSearchList"></div>' +
@@ -192,14 +193,12 @@
 
     const STATIC_ITEMS = [
       { title: 'AI 视频与内容生产工厂', sub: '作品详情 · Remotion 双流水线 + 七大资产库', url: '/works/ai-video.html', tag: '作品' },
-      { title: '作品集总览', sub: '7 件自研工具与开源项目', url: '/works.html', tag: '作品' },
-      { title: 'AI 技能树全景图（交互打卡）', sub: '10 条分支 / 62 项任务', url: '/learn/skill-tree.html', tag: '交互工具' },
-      { title: '知识远征地图（世界树）', sub: '11 大领地游戏化探索', url: '/learn/expedition-map.html', tag: '交互工具' },
-      { title: '双线学习路线图', sub: '大模型从零到微调 + Infra 基础设施', url: '/roadmap.html', tag: '路线图' },
-      { title: '课程思维导图', sub: '交互式 markmap 导图', url: '/mindmap.html', tag: '导图' },
+      { title: '开源作品总览', sub: '7 件自研工具与开源项目', url: '/works.html', tag: '作品' },
+      { title: 'AI 技能树进度清单', sub: '10 条分支 / 62 项任务', url: '/learn/skill-tree.html', tag: '清单' },
+      { title: '课业归档（2026 秋）', sub: '研究生课程讲义、复习资料与思维导图', url: '/archive.html', tag: '归档' },
+      { title: '课程思维导图', sub: '交互式 markmap 导图', url: '/mindmap.html', tag: '归档' },
       { title: '地震局 PPT 制作技能', sub: 'AI Skill · 政务风格与图件纪律', url: '/skill-ln-earthquake-ppt.html', tag: '作品' },
-      { title: 'Susu 工具桌面', sub: 'AI 学习路上精选网站与软件', url: '/tools.html', tag: '工具' },
-      { title: '工具随笔', sub: '用过才算认识：5 篇工具与工程复盘', url: '/blog.html', tag: '随笔' },
+      { title: '工程随笔', sub: '用过才算认识：5 篇工具与工程复盘', url: '/blog.html', tag: '随笔' },
       { title: '开源共建社区', sub: '笔记纠错、Issue 与 GitHub Discussions', url: '/contribute.html', tag: '社区' }
     ];
 

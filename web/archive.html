@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>课业归档 - Susu</title>
+  <meta name="description" content="2026 秋季学期研究生课程复习讲义、作业报告与交互思维导图归档。">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="canonical" href="https://susu-2x9.pages.dev/archive.html">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%2316181d'/><text x='50' y='66' font-size='54' font-family='sans-serif' font-weight='900' text-anchor='middle' fill='%23c9ab63'>S</text></svg>">
+  <script>(function(){document.documentElement.className+=' js';try{var t=localStorage.getItem('susu-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}})();</script>
+  <style>
+    .upcoming-courses { margin-top: 22px; padding: 16px 20px; background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 12px; }
+    .upcoming-title { font-size: 0.85rem; color: var(--text-muted); margin: 0 0 10px; font-weight: 600; }
+    .upcoming-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+    .upcoming-chip { font-size: 0.82rem; color: var(--text-secondary); background: var(--bg-secondary); border: 1px solid var(--border-color); border-radius: 999px; padding: 5px 12px; text-decoration: none; transition: var(--transition); }
+    .upcoming-chip:hover { border-color: var(--accent-cyan); color: var(--text-primary); }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主内容</a>
+
+  <nav class="nav" id="nav">
+    <div class="container">
+      <a href="/index.html" class="nav-logo"><span class="brand-mark">SUSU</span><span class="brand-divider" aria-hidden="true"></span><span class="brand-sub">AI 与工程学习空间</span></a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="/index.html">首页</a></li>
+        <li><a href="/study.html" class="active" aria-current="page">AI 课程</a></li>
+        <li><a href="/works.html">开源作品</a></li>
+        <li><a href="/contribute.html">社区</a></li>
+      </ul>
+      <div class="nav-right">
+        <button class="theme-toggle" id="themeToggle" aria-label="切换主题" title="切换主题">☀️</button>
+        <button class="nav-toggle" id="navToggle" type="button" aria-label="打开菜单" aria-expanded="false" aria-controls="navLinks">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <main id="main">
+    <section class="amd-hero" style="min-height:220px;">
+      <div class="amd-hero-inner">
+        <div class="amd-hero-card">
+          <h1>课业归档（2026 秋）</h1>
+          <p>研究生阶段课程复习讲义、数值计算题解、小组案例汇报与交互式课程思维导图存档。</p>
+          <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center;">
+            <a class="btn btn-secondary" href="/study.html">← 返回 AI 课程</a>
+            <a class="btn btn-secondary" href="/mindmap.html">课程思维导图</a>
+            <span id="studyCount" style="font-size:0.84rem;color:var(--accent-cyan);"></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="home-wrap">
+      <section class="home-section">
+        <div class="course-wall" id="courseWall">
+          <p class="contributors-loading">课业归档加载中…</p>
+        </div>
+        <div class="upcoming-courses" id="upcomingCourses" hidden>
+          <p class="upcoming-title">整理中的课程（待补充）：</p>
+          <div class="upcoming-chips" id="upcomingChips"></div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container amd-footer-inner">
+      <div style="display:flex;align-items:center;gap:12px;">
+        <span class="brand-mark">SUSU</span>
+        <span style="font-size:0.84rem;color:var(--text-muted);">© 2026 Susu · AI 与工程学习空间</span>
+      </div>
+      <div class="amd-footer-links">
+        <a href="/study.html">AI 课程</a>
+        <a href="/works.html">开源作品</a>
+        <a href="/blog.html">工程随笔</a>
+        <a href="/archive.html">课业归档</a>
+        <a href="/contribute.html">社区</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js"></script>
+  <script defer src="assets/js/study.js"></script>
+</body>
+</html>

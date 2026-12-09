@@ -71,44 +71,14 @@
 <body>
   <a class="skip-link" href="#main">跳到主内容</a>
   <nav class="nav" id="nav"><div class="container">
-    <a href="/index.html" class="nav-logo"><span class="brand-mark">SUSU</span><span class="brand-divider" aria-hidden="true"></span><span class="brand-sub">开发者与 AI 学习空间</span></a>
+    <a href="/index.html" class="nav-logo"><span class="brand-mark">SUSU</span><span class="brand-divider" aria-hidden="true"></span><span class="brand-sub">AI 与工程学习空间</span></a>
     <ul class="nav-links" id="navLinks">
       <li><a href="/index.html">首页</a></li>
-      <li class="nav-has-dd">
-        <a href="/study.html" class="active" aria-current="page">AI 学院<span class="nav-caret" aria-hidden="true">▾</span></a>
-        <ul class="nav-dropdown-menu">
-          <li><a href="/study.html">学习中心总览</a></li>
-          <li><a href="/learn/track.html?t=qwen-finetune">大模型从零到微调（Qwen）</a></li>
-          <li><a href="/learn/track.html?t=transformer-books">Transformer 技能书</a></li>
-          <li><a href="/learn/track.html?t=ai-research">AI 路线与科研方法</a></li>
-          <li><a href="/roadmap.html">双线学习路线图</a></li>
-          <li><a href="/learn/skill-tree.html">交互技能树全景图</a></li>
-          <li><a href="/learn/expedition-map.html">知识远征地图</a></li>
-          <li><a href="/mindmap.html">课程思维导图</a></li>
-        </ul>
-      </li>
-      <li class="nav-has-dd">
-        <a href="/works.html">作品集<span class="nav-caret" aria-hidden="true">▾</span></a>
-        <ul class="nav-dropdown-menu">
-          <li><a href="/works.html">全部作品总览</a></li>
-          <li><a href="/works/ai-video.html">AI 视频生产工厂</a></li>
-          <li><a href="/skill-ln-earthquake-ppt.html">地震局 PPT 技能</a></li>
-        </ul>
-      </li>
-      <li class="nav-has-dd">
-        <a href="/tools.html">资源中心<span class="nav-caret" aria-hidden="true">▾</span></a>
-        <ul class="nav-dropdown-menu">
-          <li><a href="/tools.html">开发者工具桌面</a></li>
-          <li><a href="/blog.html">工程随笔</a></li>
-          <li><a href="/gallery.html">视觉画廊</a></li>
-        </ul>
-      </li>
-      <li><a href="/contribute.html">开源社区</a></li>
+      <li><a href="/study.html" class="active" aria-current="page">AI 课程</a></li>
+      <li><a href="/works.html">开源作品</a></li>
+      <li><a href="/contribute.html">社区</a></li>
     </ul>
     <div class="nav-right">
-      <a class="qr-btn" href="/qr.html" title="扫码打开" aria-label="扫码打开">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><path d="M14 14h3v3h-3zM20 14v2M20 19v1M17 20h.01"/></svg>
-      </a>
       <button class="theme-toggle" id="themeToggle" aria-label="切换主题" title="切换主题">☀️</button>
       <button class="nav-toggle" id="navToggle" type="button" aria-label="打开菜单" aria-expanded="false" aria-controls="navLinks"><span></span><span></span><span></span></button>
     </div>
@@ -118,17 +88,17 @@
   <section class="blog-hero"><div class="container"><div class="section-header">
     <div class="section-tag">阶段 5 · 视觉模型与深水区</div>
     <h1 class="section-title">阶段 5 深水区（上）：网络架构与后训练</h1>
-    <p class="section-desc">大模型从零到微调（Qwen 实战线） · <a href="/learn/qwen-s5-arch.md">下载 Markdown</a> · <a href="/learn/track.html?t=qwen-finetune">← 返回专题目录</a> · <a href="/study.html">学习中心</a></p>
+    <p class="section-desc">大模型从零到微调（Qwen 实战线） · <a href="/learn/qwen-s5-arch.md">下载 Markdown</a> · <a href="/learn/track.html?t=qwen-finetune">← 返回课程目录</a> · <a href="/study.html">AI 课程</a></p>
   </div></div></section>
 
   <section class="essays"><div class="container">
     <article class="essay note-page">
       <div class="essay-head">
-        <span class="essay-num" aria-hidden="true">📖</span>
+        <span class="essay-num" aria-hidden="true">DOC</span>
         <div class="essay-title-wrap"><h2>阶段 5 深水区（上）：网络架构与后训练</h2>
         <div class="essay-meta"><span>深水区教材</span><span>阅读约 18 分钟</span></div></div>
       </div>
-      <nav class="note-toc" aria-label="本页目录"><div class="note-toc-title" aria-hidden="true">📑 本页目录</div><ul><li><a href="#0">第 0 章：小白预备课（读这册之前，先把五个词变成生活常识）</a></li><li><a href="#1-transformer-05b">第 1 章：Transformer 零件全解（解剖台 = 你自己的 0.5B）</a><ul><li><a href="#11-configjson">1.1 全景流水线（对照 config.json 逐个数）</a></li><li><a href="#12-qkv">1.2 自注意力：Q、K、V 三兄弟</a></li><li><a href="#13-gqa">1.3 GQA：你模型里最划算的一笔省法</a></li><li><a href="#14-ffnswiglu">1.4 FFN：SwiGLU 两层&quot;加工车间&quot;</a></li><li><a href="#15-rmsnorm">1.5 RMSNorm：为什么要归一化</a></li><li><a href="#16-rope">1.6 RoPE：位置从哪来</a></li><li><a href="#17-lm-head-tie_word_embeddings">1.7 LM head 与省钱细节：tie_word_embeddings</a></li><li><a href="#18-cli">1.8 参数量大头分布（和你的 CLI 日志对账）</a></li></ul></li><li><a href="#2-moeqwen">第 2 章：家族与 MoE——Qwen 产品线怎么长出来的</a><ul><li><a href="#21-dense">2.1 稠密（dense）家族</a></li><li><a href="#22-moe-ffn">2.2 MoE：把 FFN 换成专家车队</a></li><li><a href="#23-qwen3">2.3 Qwen3 时代的架构增量（据官方公开资料）</a></li></ul></li><li><a href="#3">第 3 章：后训练全景——&quot;怎么训练&quot;的完整答案</a><ul><li><a href="#31-3-a1">3.1 模型一生的三个阶段（比阶段 3 A1 更细）</a></li><li><a href="#32-sft">3.2 SFT 的机器级机制（你已经跑过两轮了）</a></li><li><a href="#33-rlhf-q38">3.3 RLHF 完整流水线（Q38 的加深版）</a></li><li><a href="#34-dpo-rm-rl">3.4 DPO：把 RM 和 RL 塌缩成一条损失</a></li><li><a href="#35-rlaifai">3.5 RLAIF：把&quot;人类反馈&quot;换成&quot;AI 反馈&quot;</a></li><li><a href="#36-rlvr-grpo">3.6 RLVR 与 GRPO：推理能力的来源</a></li><li><a href="#37-qwen3">3.7 Qwen3 的后训练配方（据公开技术报告，细节以报告为准）</a></li></ul></li><li><a href="#4">第 4 章：蒸馏——把大模型的本事&quot;抄&quot;给小模型</a><ul><li><a href="#41-logits">4.1 白盒蒸馏（logits 蒸馏）的机制</a></li><li><a href="#42">4.2 数据蒸馏（黑盒/弱定义）</a></li><li><a href="#43">4.3 四种&quot;改造&quot;的定位表（终于能放一张总账了）</a></li></ul></li><li><a href="#_1">章末自检（答案都在本章里）</a></li></ul></nav>
+      <nav class="note-toc" aria-label="本页目录"><div class="note-toc-title" aria-hidden="true">本页目录</div><ul><li><a href="#0">第 0 章：小白预备课（读这册之前，先把五个词变成生活常识）</a></li><li><a href="#1-transformer-05b">第 1 章：Transformer 零件全解（解剖台 = 你自己的 0.5B）</a><ul><li><a href="#11-configjson">1.1 全景流水线（对照 config.json 逐个数）</a></li><li><a href="#12-qkv">1.2 自注意力：Q、K、V 三兄弟</a></li><li><a href="#13-gqa">1.3 GQA：你模型里最划算的一笔省法</a></li><li><a href="#14-ffnswiglu">1.4 FFN：SwiGLU 两层&quot;加工车间&quot;</a></li><li><a href="#15-rmsnorm">1.5 RMSNorm：为什么要归一化</a></li><li><a href="#16-rope">1.6 RoPE：位置从哪来</a></li><li><a href="#17-lm-head-tie_word_embeddings">1.7 LM head 与省钱细节：tie_word_embeddings</a></li><li><a href="#18-cli">1.8 参数量大头分布（和你的 CLI 日志对账）</a></li></ul></li><li><a href="#2-moeqwen">第 2 章：家族与 MoE——Qwen 产品线怎么长出来的</a><ul><li><a href="#21-dense">2.1 稠密（dense）家族</a></li><li><a href="#22-moe-ffn">2.2 MoE：把 FFN 换成专家车队</a></li><li><a href="#23-qwen3">2.3 Qwen3 时代的架构增量（据官方公开资料）</a></li></ul></li><li><a href="#3">第 3 章：后训练全景——&quot;怎么训练&quot;的完整答案</a><ul><li><a href="#31-3-a1">3.1 模型一生的三个阶段（比阶段 3 A1 更细）</a></li><li><a href="#32-sft">3.2 SFT 的机器级机制（你已经跑过两轮了）</a></li><li><a href="#33-rlhf-q38">3.3 RLHF 完整流水线（Q38 的加深版）</a></li><li><a href="#34-dpo-rm-rl">3.4 DPO：把 RM 和 RL 塌缩成一条损失</a></li><li><a href="#35-rlaifai">3.5 RLAIF：把&quot;人类反馈&quot;换成&quot;AI 反馈&quot;</a></li><li><a href="#36-rlvr-grpo">3.6 RLVR 与 GRPO：推理能力的来源</a></li><li><a href="#37-qwen3">3.7 Qwen3 的后训练配方（据公开技术报告，细节以报告为准）</a></li></ul></li><li><a href="#4">第 4 章：蒸馏——把大模型的本事&quot;抄&quot;给小模型</a><ul><li><a href="#41-logits">4.1 白盒蒸馏（logits 蒸馏）的机制</a></li><li><a href="#42">4.2 数据蒸馏（黑盒/弱定义）</a></li><li><a href="#43">4.3 四种&quot;改造&quot;的定位表（终于能放一张总账了）</a></li></ul></li><li><a href="#_1">章末自检（答案都在本章里）</a></li></ul></nav>
       <div class="essay-body"><h2 id="5-qwen">阶段 5 深水区（上）：网络架构与后训练——把 Qwen 拆到零件级</h2>
 <blockquote>
 <p><strong>定位</strong>：三站视觉实战之外的理论主课，正面回答你点名的问题——<strong>网络架构、后训练（怎么训）、蒸馏、RLHF/RLAIF</strong>。
@@ -357,7 +327,7 @@
     <nav class="learn-pager" aria-label="章节导航"><a href="/learn/qwen-s5-vl.html"><span class="lp-dir">← 上一篇 · 阶段 5 · 视觉模型与深水区</span><span class="lp-title">阶段 5 教材：视觉大模型（Qwen3-VL）三站实战</span></a><a href="/learn/qwen-s5-accel.html" style="text-align:right;"><span class="lp-dir">下一篇 · 阶段 5 · 视觉模型与深水区 →</span><span class="lp-title">阶段 5 深水区（下）：推理加速与高效微调全景</span></a></nav>
 
     <section class="note-comments" aria-label="讨论与纠错">
-      <h2>💬 讨论与纠错</h2>
+      <h2>讨论与纠错</h2>
       <p class="note-comments-hint">发现错误、有补充？评论区由 GitHub Discussions 驱动。
         打不开就<a href="https://github.com/sdh0219/susu-tools/discussions" target="_blank" rel="noopener">直接去仓库讨论 →</a></p>
       <div id="comments"></div>
@@ -369,16 +339,14 @@
     <div class="container amd-footer-inner">
       <div style="display:flex;align-items:center;gap:12px;">
         <span class="brand-mark">SUSU</span>
-        <span style="font-size:0.84rem;color:var(--text-muted);">© 2026 Susu Developer Hub · 全部开源资料免费开放</span>
+        <span style="font-size:0.84rem;color:var(--text-muted);">© 2026 Susu · AI 与工程学习空间</span>
       </div>
       <div class="amd-footer-links">
-        <a href="/index.html">首页</a>
-        <a href="/works.html">作品集</a>
-        <a href="/study.html">AI 学院</a>
-        <a href="/roadmap.html">学习路线</a>
+        <a href="/study.html">AI 课程</a>
+        <a href="/works.html">开源作品</a>
         <a href="/blog.html">工程随笔</a>
-        <a href="/contribute.html">开源社区</a>
-        <a href="/qr.html">扫码打开</a>
+        <a href="/archive.html">课业归档</a>
+        <a href="/contribute.html">社区</a>
       </div>
     </div>
   </footer>

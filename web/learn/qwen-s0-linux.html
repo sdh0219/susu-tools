@@ -71,44 +71,14 @@
 <body>
   <a class="skip-link" href="#main">跳到主内容</a>
   <nav class="nav" id="nav"><div class="container">
-    <a href="/index.html" class="nav-logo"><span class="brand-mark">SUSU</span><span class="brand-divider" aria-hidden="true"></span><span class="brand-sub">开发者与 AI 学习空间</span></a>
+    <a href="/index.html" class="nav-logo"><span class="brand-mark">SUSU</span><span class="brand-divider" aria-hidden="true"></span><span class="brand-sub">AI 与工程学习空间</span></a>
     <ul class="nav-links" id="navLinks">
       <li><a href="/index.html">首页</a></li>
-      <li class="nav-has-dd">
-        <a href="/study.html" class="active" aria-current="page">AI 学院<span class="nav-caret" aria-hidden="true">▾</span></a>
-        <ul class="nav-dropdown-menu">
-          <li><a href="/study.html">学习中心总览</a></li>
-          <li><a href="/learn/track.html?t=qwen-finetune">大模型从零到微调（Qwen）</a></li>
-          <li><a href="/learn/track.html?t=transformer-books">Transformer 技能书</a></li>
-          <li><a href="/learn/track.html?t=ai-research">AI 路线与科研方法</a></li>
-          <li><a href="/roadmap.html">双线学习路线图</a></li>
-          <li><a href="/learn/skill-tree.html">交互技能树全景图</a></li>
-          <li><a href="/learn/expedition-map.html">知识远征地图</a></li>
-          <li><a href="/mindmap.html">课程思维导图</a></li>
-        </ul>
-      </li>
-      <li class="nav-has-dd">
-        <a href="/works.html">作品集<span class="nav-caret" aria-hidden="true">▾</span></a>
-        <ul class="nav-dropdown-menu">
-          <li><a href="/works.html">全部作品总览</a></li>
-          <li><a href="/works/ai-video.html">AI 视频生产工厂</a></li>
-          <li><a href="/skill-ln-earthquake-ppt.html">地震局 PPT 技能</a></li>
-        </ul>
-      </li>
-      <li class="nav-has-dd">
-        <a href="/tools.html">资源中心<span class="nav-caret" aria-hidden="true">▾</span></a>
-        <ul class="nav-dropdown-menu">
-          <li><a href="/tools.html">开发者工具桌面</a></li>
-          <li><a href="/blog.html">工程随笔</a></li>
-          <li><a href="/gallery.html">视觉画廊</a></li>
-        </ul>
-      </li>
-      <li><a href="/contribute.html">开源社区</a></li>
+      <li><a href="/study.html" class="active" aria-current="page">AI 课程</a></li>
+      <li><a href="/works.html">开源作品</a></li>
+      <li><a href="/contribute.html">社区</a></li>
     </ul>
     <div class="nav-right">
-      <a class="qr-btn" href="/qr.html" title="扫码打开" aria-label="扫码打开">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><path d="M14 14h3v3h-3zM20 14v2M20 19v1M17 20h.01"/></svg>
-      </a>
       <button class="theme-toggle" id="themeToggle" aria-label="切换主题" title="切换主题">☀️</button>
       <button class="nav-toggle" id="navToggle" type="button" aria-label="打开菜单" aria-expanded="false" aria-controls="navLinks"><span></span><span></span><span></span></button>
     </div>
@@ -118,17 +88,17 @@
   <section class="blog-hero"><div class="container"><div class="section-header">
     <div class="section-tag">阶段 0 · Ollama 本地部署</div>
     <h1 class="section-title">跑大模型常用的 Linux / 终端命令指南</h1>
-    <p class="section-desc">大模型从零到微调（Qwen 实战线） · <a href="/learn/qwen-s0-linux.md">下载 Markdown</a> · <a href="/learn/track.html?t=qwen-finetune">← 返回专题目录</a> · <a href="/study.html">学习中心</a></p>
+    <p class="section-desc">大模型从零到微调（Qwen 实战线） · <a href="/learn/qwen-s0-linux.md">下载 Markdown</a> · <a href="/learn/track.html?t=qwen-finetune">← 返回课程目录</a> · <a href="/study.html">AI 课程</a></p>
   </div></div></section>
 
   <section class="essays"><div class="container">
     <article class="essay note-page">
       <div class="essay-head">
-        <span class="essay-num" aria-hidden="true">📖</span>
+        <span class="essay-num" aria-hidden="true">DOC</span>
         <div class="essay-title-wrap"><h2>跑大模型常用的 Linux / 终端命令指南</h2>
         <div class="essay-meta"><span>工具书</span><span>阅读约 13 分钟</span></div></div>
       </div>
-      <nav class="note-toc" aria-label="本页目录"><div class="note-toc-title" aria-hidden="true">📑 本页目录</div><ul><li><a href="#cd-ls-mkdir-linux">先回答：cd / ls / mkdir 是 Linux 命令吗？</a></li><li><a href="#_1">一、导航：永远知道自己在哪、周围有什么【练】</a><ul><li><a href="#pwd">pwd — 我现在在哪个文件夹？</a></li><li><a href="#ls">ls — 这里有什么？</a></li><li><a href="#cd">cd — 去某个文件夹</a></li></ul></li><li><a href="#_2">二、文件操作：管理你的模型文件【练】</a><ul><li><a href="#mkdir">mkdir — 新建文件夹</a></li><li><a href="#cp">cp — 复制</a></li><li><a href="#mv">mv — 移动 / 重命名（同一个命令）</a></li><li><a href="#rm-linux">rm — 删除 ⚠️ 全 Linux 最危险的命令</a></li><li><a href="#du-sh">du -sh — 这个文件夹占多大？</a></li><li><a href="#df-h">df -h — 磁盘还剩多少空间？</a></li><li><a href="#find">find — 文件丢了全盘找</a></li></ul></li><li><a href="#_3">三、看文件内容：看配置、看日志、数数据【练】</a><ul><li><a href="#cat">cat — 整个文件打印到屏幕</a></li><li><a href="#head-tail">head / tail — 只看开头 / 结尾</a></li><li><a href="#grep">grep — 在文件里&quot;搜索&quot;（超高频）</a></li><li><a href="#wc-l">wc -l — 数行数</a></li><li><a href="#less">less — 分页慢慢看大文件</a></li></ul></li><li><a href="#_4">四、下载与网络【练】</a><ul><li><a href="#curl-15">curl — 命令行下载器 / 网络测试器（学习路线第 1、5 章的主角）</a></li><li><a href="#wget-linux">wget — 另一个下载器（Linux 服务器上常见）</a></li><li><a href="#ping">ping — 测网络通不通</a></li></ul></li><li><a href="#_5">五、进程与资源：看谁在跑、吃了多少【练+服务器】</a><ul><li><a href="#ps">ps — 列出正在运行的程序（进程）</a></li><li><a href="#kill-taskkill">kill / taskkill — 结束进程（服务卡死时的急救）</a></li><li><a href="#top-htop-cpu">【服务器】top / htop — 实时看 CPU/内存被谁占着</a></li><li><a href="#free-h">【服务器】free -h — 内存还剩多少</a></li><li><a href="#nvidia-smi-gpu">nvidia-smi — 看显卡状态（GPU 时代的&quot;体温计&quot;）【你现在就能练】</a></li></ul></li><li><a href="#linux_1">六、Linux 特有：权限与编辑【服务器场景先了解】</a><ul><li><a href="#chmod-x">chmod +x — 给脚本&quot;执行许可证&quot;</a></li><li><a href="#sudo">sudo — 以管理员身份执行</a></li><li><a href="#nano">nano — 最友好的终端文本编辑器（服务器上改配置用）</a></li></ul></li><li><a href="#_6">七、组合技：管道和重定向（效率倍增器）【练】</a><ul><li><a href="#_7">| 管道：把前一个命令的输出&quot;接到&quot;后一个命令</a></li><li><a href="#_8">&amp;gt; 和 &amp;gt;&amp;gt; 重定向：把输出存进文件</a></li><li><a href="#ctrl-c">Ctrl + C — 中断当前命令（卡住了就按它）</a></li></ul></li><li><a href="#linux-windows">附：Linux 命令 ↔ Windows 原生 对照表</a></li><li><a href="#_9">十分钟练习（全部用你机器上的真实文件）</a></li></ul></nav>
+      <nav class="note-toc" aria-label="本页目录"><div class="note-toc-title" aria-hidden="true">本页目录</div><ul><li><a href="#cd-ls-mkdir-linux">先回答：cd / ls / mkdir 是 Linux 命令吗？</a></li><li><a href="#_1">一、导航：永远知道自己在哪、周围有什么【练】</a><ul><li><a href="#pwd">pwd — 我现在在哪个文件夹？</a></li><li><a href="#ls">ls — 这里有什么？</a></li><li><a href="#cd">cd — 去某个文件夹</a></li></ul></li><li><a href="#_2">二、文件操作：管理你的模型文件【练】</a><ul><li><a href="#mkdir">mkdir — 新建文件夹</a></li><li><a href="#cp">cp — 复制</a></li><li><a href="#mv">mv — 移动 / 重命名（同一个命令）</a></li><li><a href="#rm-linux">rm — 删除 ⚠️ 全 Linux 最危险的命令</a></li><li><a href="#du-sh">du -sh — 这个文件夹占多大？</a></li><li><a href="#df-h">df -h — 磁盘还剩多少空间？</a></li><li><a href="#find">find — 文件丢了全盘找</a></li></ul></li><li><a href="#_3">三、看文件内容：看配置、看日志、数数据【练】</a><ul><li><a href="#cat">cat — 整个文件打印到屏幕</a></li><li><a href="#head-tail">head / tail — 只看开头 / 结尾</a></li><li><a href="#grep">grep — 在文件里&quot;搜索&quot;（超高频）</a></li><li><a href="#wc-l">wc -l — 数行数</a></li><li><a href="#less">less — 分页慢慢看大文件</a></li></ul></li><li><a href="#_4">四、下载与网络【练】</a><ul><li><a href="#curl-15">curl — 命令行下载器 / 网络测试器（学习路线第 1、5 章的主角）</a></li><li><a href="#wget-linux">wget — 另一个下载器（Linux 服务器上常见）</a></li><li><a href="#ping">ping — 测网络通不通</a></li></ul></li><li><a href="#_5">五、进程与资源：看谁在跑、吃了多少【练+服务器】</a><ul><li><a href="#ps">ps — 列出正在运行的程序（进程）</a></li><li><a href="#kill-taskkill">kill / taskkill — 结束进程（服务卡死时的急救）</a></li><li><a href="#top-htop-cpu">【服务器】top / htop — 实时看 CPU/内存被谁占着</a></li><li><a href="#free-h">【服务器】free -h — 内存还剩多少</a></li><li><a href="#nvidia-smi-gpu">nvidia-smi — 看显卡状态（GPU 时代的&quot;体温计&quot;）【你现在就能练】</a></li></ul></li><li><a href="#linux_1">六、Linux 特有：权限与编辑【服务器场景先了解】</a><ul><li><a href="#chmod-x">chmod +x — 给脚本&quot;执行许可证&quot;</a></li><li><a href="#sudo">sudo — 以管理员身份执行</a></li><li><a href="#nano">nano — 最友好的终端文本编辑器（服务器上改配置用）</a></li></ul></li><li><a href="#_6">七、组合技：管道和重定向（效率倍增器）【练】</a><ul><li><a href="#_7">| 管道：把前一个命令的输出&quot;接到&quot;后一个命令</a></li><li><a href="#_8">&amp;gt; 和 &amp;gt;&amp;gt; 重定向：把输出存进文件</a></li><li><a href="#ctrl-c">Ctrl + C — 中断当前命令（卡住了就按它）</a></li></ul></li><li><a href="#linux-windows">附：Linux 命令 ↔ Windows 原生 对照表</a></li><li><a href="#_9">十分钟练习（全部用你机器上的真实文件）</a></li></ul></nav>
       <div class="essay-body"><h2 id="linux">跑大模型常用 Linux 命令指南（场景版）</h2>
 <blockquote>
 <p>配合《学习路线-从零到微调.md》阶段 0 使用。
@@ -374,7 +344,7 @@ cat experiments/day1/模型清单.txt      # 10. 验证刚才存的内容
     <nav class="learn-pager" aria-label="章节导航"><a href="/learn/qwen-s0-guide.html"><span class="lp-dir">← 上一篇 · 阶段 0 · Ollama 本地部署</span><span class="lp-title">Ollama 日常命令速查指南</span></a><a href="/learn/qwen-s0-quiz.html" style="text-align:right;"><span class="lp-dir">下一篇 · 阶段 0 · Ollama 本地部署 →</span><span class="lp-title">阶段 0 验收练习题（带答案）</span></a></nav>
 
     <section class="note-comments" aria-label="讨论与纠错">
-      <h2>💬 讨论与纠错</h2>
+      <h2>讨论与纠错</h2>
       <p class="note-comments-hint">发现错误、有补充？评论区由 GitHub Discussions 驱动。
         打不开就<a href="https://github.com/sdh0219/susu-tools/discussions" target="_blank" rel="noopener">直接去仓库讨论 →</a></p>
       <div id="comments"></div>
@@ -386,16 +356,14 @@ cat experiments/day1/模型清单.txt      # 10. 验证刚才存的内容
     <div class="container amd-footer-inner">
       <div style="display:flex;align-items:center;gap:12px;">
         <span class="brand-mark">SUSU</span>
-        <span style="font-size:0.84rem;color:var(--text-muted);">© 2026 Susu Developer Hub · 全部开源资料免费开放</span>
+        <span style="font-size:0.84rem;color:var(--text-muted);">© 2026 Susu · AI 与工程学习空间</span>
       </div>
       <div class="amd-footer-links">
-        <a href="/index.html">首页</a>
-        <a href="/works.html">作品集</a>
-        <a href="/study.html">AI 学院</a>
-        <a href="/roadmap.html">学习路线</a>
+        <a href="/study.html">AI 课程</a>
+        <a href="/works.html">开源作品</a>
         <a href="/blog.html">工程随笔</a>
-        <a href="/contribute.html">开源社区</a>
-        <a href="/qr.html">扫码打开</a>
+        <a href="/archive.html">课业归档</a>
+        <a href="/contribute.html">社区</a>
       </div>
     </div>
   </footer>

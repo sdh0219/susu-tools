@@ -3,175 +3,88 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>学习中心 - Susu</title>
-  <meta name="description" content="Susu 的学习中心：大模型从零到微调实战、Transformer 技能书、AI 路线与科研方法，以及研究生课程笔记与思维导图。">
+  <title>AI 课程 - Susu</title>
+  <meta name="description" content="Susu AI 实战课程：大模型从零到微调、Transformer 核心原理图解、AI Agent 与科研方法论。">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Susu - 学习中心">
-  <meta property="og:description" content="AI 与科研自学专题 + 研究生课程笔记与开源作业。">
+  <meta property="og:title" content="AI 课程 - Susu">
+  <meta property="og:description" content="大模型微调、Transformer 核心原理与 AI 科研方法系统课程。">
   <meta property="og:url" content="https://susu-2x9.pages.dev/study.html">
   <meta property="og:image" content="https://susu-2x9.pages.dev/assets/img/og-cover.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="stylesheet" href="assets/css/style.css">
   <link rel="canonical" href="https://susu-2x9.pages.dev/study.html">
-  <link rel="alternate" type="application/rss+xml" title="工具随笔 RSS" href="https://susu-2x9.pages.dev/rss.xml">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌸</text></svg>">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%2316181d'/><text x='50' y='66' font-size='54' font-family='sans-serif' font-weight='900' text-anchor='middle' fill='%23c9ab63'>S</text></svg>">
   <script>(function(){document.documentElement.className+=' js';try{var t=localStorage.getItem('susu-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}})();</script>
-  <style>
-    .study-subhead { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin: 12px 0 18px; }
-    .study-subhead h2 { font-size: 1.35rem; font-weight: 700; color: var(--text-primary); margin: 0; }
-    .study-subhead span { font-size: 0.88rem; color: var(--text-muted); }
-    .learn-wall { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-bottom: 24px; }
-    .interactive-strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin-bottom: 48px; }
-    .inter-card { display: flex; align-items: center; gap: 16px; padding: 18px 20px; background: var(--bg-card); border: 1px solid var(--border-color); border-radius: var(--radius-md); text-decoration: none; transition: var(--transition); }
-    .inter-card:hover { transform: translateY(-2px); border-color: var(--accent-purple); box-shadow: var(--shadow-md); }
-    .inter-icon { font-size: 1.7rem; line-height: 1; flex: 0 0 auto; }
-    .inter-text h3 { font-size: 0.98rem; font-weight: 700; color: var(--text-primary); margin: 0 0 4px; }
-    .inter-text p { font-size: 0.82rem; color: var(--text-secondary); margin: 0; line-height: 1.5; }
-    .upcoming-courses { margin-top: 22px; padding: 16px 20px; background: var(--bg-card); border: 1px solid var(--border-color); border-radius: var(--radius-md); }
-    .upcoming-title { font-size: 0.85rem; color: var(--text-muted); margin: 0 0 10px; font-weight: 600; }
-    .upcoming-chips { display: flex; flex-wrap: wrap; gap: 8px; }
-    .upcoming-chip { font-size: 0.82rem; color: var(--text-secondary); background: var(--bg-secondary); border: 1px solid var(--border-color); border-radius: 999px; padding: 5px 12px; text-decoration: none; transition: var(--transition); }
-    .upcoming-chip:hover { border-color: var(--accent-purple); color: var(--text-primary); }
-    @media (max-width: 900px) { .learn-wall { grid-template-columns: repeat(2, 1fr); } }
-    @media (max-width: 560px) { .learn-wall { grid-template-columns: 1fr; } }
-  </style>
 </head>
 <body>
   <a class="skip-link" href="#main">跳到主内容</a>
 
   <nav class="nav" id="nav">
     <div class="container">
-      <a href="/index.html" class="nav-logo"><span class="brand-mark">SUSU</span><span class="brand-divider" aria-hidden="true"></span><span class="brand-sub">开发者与 AI 学习空间</span></a>
+      <a href="/index.html" class="nav-logo"><span class="brand-mark">SUSU</span><span class="brand-divider" aria-hidden="true"></span><span class="brand-sub">AI 与工程学习空间</span></a>
       <ul class="nav-links" id="navLinks">
         <li><a href="/index.html">首页</a></li>
-        <li class="nav-has-dd">
-          <a href="/study.html" class="active" aria-current="page">AI 学院<span class="nav-caret" aria-hidden="true">▾</span></a>
-          <ul class="nav-dropdown-menu">
-            <li><a href="/study.html">学习中心总览</a></li>
-            <li><a href="/learn/track.html?t=qwen-finetune">大模型从零到微调（Qwen）</a></li>
-            <li><a href="/learn/track.html?t=transformer-books">Transformer 技能书</a></li>
-            <li><a href="/learn/track.html?t=ai-research">AI 路线与科研方法</a></li>
-            <li><a href="/roadmap.html">双线学习路线图</a></li>
-            <li><a href="/learn/skill-tree.html">交互技能树全景图</a></li>
-            <li><a href="/learn/expedition-map.html">知识远征地图</a></li>
-            <li><a href="/mindmap.html">课程思维导图</a></li>
-          </ul>
-        </li>
-        <li class="nav-has-dd">
-          <a href="/works.html">作品集<span class="nav-caret" aria-hidden="true">▾</span></a>
-          <ul class="nav-dropdown-menu">
-            <li><a href="/works.html">全部作品总览</a></li>
-            <li><a href="/works/ai-video.html">AI 视频生产工厂</a></li>
-            <li><a href="/skill-ln-earthquake-ppt.html">地震局 PPT 技能</a></li>
-          </ul>
-        </li>
-        <li class="nav-has-dd">
-          <a href="/tools.html">资源中心<span class="nav-caret" aria-hidden="true">▾</span></a>
-          <ul class="nav-dropdown-menu">
-            <li><a href="/tools.html">开发者工具桌面</a></li>
-            <li><a href="/blog.html">工程随笔</a></li>
-            <li><a href="/gallery.html">视觉画廊</a></li>
-          </ul>
-        </li>
-        <li><a href="/contribute.html">开源社区</a></li>
+        <li><a href="/study.html" class="active" aria-current="page">AI 课程</a></li>
+        <li><a href="/works.html">开源作品</a></li>
+        <li><a href="/contribute.html">社区</a></li>
       </ul>
       <div class="nav-right">
-        <a class="qr-btn" href="qr.html" title="扫码打开" aria-label="扫码打开">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><path d="M14 14h3v3h-3zM20 14v2M20 19v1M17 20h.01"/></svg>
-        </a>
         <button class="theme-toggle" id="themeToggle" aria-label="切换主题" title="切换主题">☀️</button>
         <button class="nav-toggle" id="navToggle" type="button" aria-label="打开菜单" aria-expanded="false" aria-controls="navLinks">
-          <span></span>
-          <span></span>
-          <span></span>
+          <span></span><span></span><span></span>
         </button>
       </div>
     </div>
   </nav>
 
   <main id="main">
-  <section class="blog-hero">
-    <div class="container">
-      <div class="section-header">
-        <div class="section-tag">学习中心</div>
-        <h1 class="section-title">AI 自学专题与研究生自习室</h1>
-        <p class="section-desc">一边系统啃大模型微调与多模态，一边沉淀课程笔记与开源作业。全部图文整理，考完也不删。</p>
+    <section class="amd-hero" style="min-height:240px;">
+      <div class="amd-hero-inner">
+        <div class="amd-hero-card">
+          <h1>AI 实战课程</h1>
+          <p>按学习路径组织的大模型微调实战、Transformer 核心原理与科研方法论，配套实验手册与阶段验收题。</p>
+          <p id="studyCount" style="font-size:0.86rem;color:var(--accent-cyan);margin:0;"></p>
+        </div>
       </div>
-      <p class="study-count" id="studyCount" aria-live="polite"></p>
-      <div class="study-roadmap-cta">
-        <a class="btn btn-secondary" href="roadmap.html">🗺️ 学习路线 · 按阶段打卡推进</a>
-        <a class="btn btn-secondary" href="mindmap.html">🧠 课程思维导图</a>
-      </div>
+    </section>
+
+    <div class="home-wrap">
+      <section class="home-section" aria-label="课程路径列表">
+        <div class="course-cover-grid" id="learnWall">
+          <p class="contributors-loading">课程加载中…</p>
+        </div>
+        <noscript>
+          <p class="gallery-empty">课程列表由 JSON 动态渲染，需要启用 JavaScript；源文件见 <a href="/assets/data/learn.json">learn.json</a>。</p>
+        </noscript>
+      </section>
+
+      <section class="home-section" aria-label="辅助工具与归档">
+        <div class="community-strip">
+          <div>
+            <h3>配套清单与课业归档</h3>
+            <p>除主线 AI 课程外，站内还保留了交互式技能树检查清单与 2026 秋季研究生课程归档。</p>
+          </div>
+          <div style="display:flex;gap:12px;flex-wrap:wrap;">
+            <a class="btn btn-secondary" href="/learn/skill-tree.html">AI 技能树进度清单</a>
+            <a class="btn btn-secondary" href="/archive.html">课业归档（2026 秋）</a>
+          </div>
+        </div>
+      </section>
     </div>
-  </section>
-
-  <section class="study-section">
-    <div class="container">
-      <div class="study-subhead">
-        <h2>🚀 AI 与科研自学专题</h2>
-        <span>来自 Qwen 微调实战与模型学习笔记的系统整理</span>
-      </div>
-      <div class="learn-wall" id="learnWall">
-        <p class="contributors-loading">专题加载中…</p>
-      </div>
-
-      <div class="interactive-strip">
-        <a class="inter-card" href="/learn/skill-tree.html">
-          <span class="inter-icon">🌳</span>
-          <div class="inter-text">
-            <h3>AI 技能树全景图（交互打卡）</h3>
-            <p>10 条分支 / 62 项任务，点任务行查看详情并自动保存进度。</p>
-          </div>
-        </a>
-        <a class="inter-card" href="/learn/expedition-map.html">
-          <span class="inter-icon">🗺️</span>
-          <div class="inter-text">
-            <h3>知识远征地图（世界树）</h3>
-            <p>11 大领地游戏化探索地图，与技能树互通本地打卡进度。</p>
-          </div>
-        </a>
-        <a class="inter-card" href="/roadmap.html">
-          <span class="inter-icon">🧭</span>
-          <div class="inter-text">
-            <h3>双线学习路线图</h3>
-            <p>「大模型从零到微调」+「Infra 基础设施」分阶段资源清单。</p>
-          </div>
-        </a>
-      </div>
-
-      <div class="study-subhead">
-        <h2>📚 研究生课程自习室</h2>
-        <span>按课程分类的复习讲义、答案解析与汇报案例</span>
-      </div>
-      <div class="course-wall" id="courseWall">
-        <p class="contributors-loading">课程加载中…</p>
-      </div>
-      <div class="upcoming-courses" id="upcomingCourses" hidden>
-        <p class="upcoming-title">📝 笔记整理中的课程（陆续上架）：</p>
-        <div class="upcoming-chips" id="upcomingChips"></div>
-      </div>
-      <noscript>
-        <p class="gallery-empty">学习资料由 JSON 动态渲染，需要启用 JavaScript；也可以直接打开 <a href="/assets/data/learn.json">learn.json</a> 与 <a href="/assets/data/study.json">study.json</a> 查看。</p>
-      </noscript>
-    </div>
-  </section>
-
   </main>
 
   <footer class="footer">
     <div class="container amd-footer-inner">
       <div style="display:flex;align-items:center;gap:12px;">
         <span class="brand-mark">SUSU</span>
-        <span style="font-size:0.84rem;color:var(--text-muted);">© 2026 Susu Developer Hub · 全部开源资料免费开放</span>
+        <span style="font-size:0.84rem;color:var(--text-muted);">© 2026 Susu · AI 与工程学习空间</span>
       </div>
       <div class="amd-footer-links">
-        <a href="/index.html">首页</a>
-        <a href="/works.html">作品集</a>
-        <a href="/study.html">AI 学院</a>
-        <a href="/roadmap.html">学习路线</a>
+        <a href="/study.html">AI 课程</a>
+        <a href="/works.html">开源作品</a>
         <a href="/blog.html">工程随笔</a>
-        <a href="/contribute.html">开源社区</a>
-        <a href="/qr.html">扫码打开</a>
+        <a href="/archive.html">课业归档</a>
+        <a href="/contribute.html">社区</a>
       </div>
     </div>
   </footer>

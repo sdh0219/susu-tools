@@ -27,10 +27,10 @@ projects/*  ──link/mention──►  web/index.html  ──Cloudflare──�
 | `web/assets/voice/` | 看板娘预录语音包（p0~p8.mp3），缺失时只出气泡不出声 |
 | `web/assets/js/live2d.js` | 看板娘加载器：位置 / 模型列表 / 交互与语音逻辑 |
 | `web/assets/js/starfield.js` | 氛围层：暗色星空流星 / 浅色樱花，单帧异常不终止循环 |
-| `web/study.html` + `web/assets/js/study.js` | 学习中心主页：AI 自学专题（`learn.json`）+ 研究生课程卡片墙（`study.json`） |
-| `web/learn/` + `scripts/build_learn.py` | AI 自学专题页（`D:\agent\Qwen` 与 `D:\agent\B-learn-llm` 精选生成，含脱敏与双端公式）+ 交互技能树/远征地图 |
-| `web/works.html` + `web/works/ai-video.html` | 作品集主页与 AI 视频生产工厂详情页 |
-| `scripts/sync_nav.py` | 全站 7 项主导航统一同步工具（`--check` 门禁） |
+| `web/study.html` + `web/assets/js/study.js` | AI 课程中心（`learn.json` 驱动 3 条系统化学习路径）；`web/archive.html` 收纳研究生课业归档（`study.json`） |
+| `web/learn/` + `scripts/build_learn.py` | AI 课程生成页（`D:\agent\Qwen` 与 `D:\agent\B-learn-llm` 精选生成，含脱敏与双端公式）+ 技能树进度清单 |
+| `web/works.html` + `web/works/ai-video.html` | 开源作品总览与 AI 视频生产工厂详情页 |
+| `scripts/sync_nav.py` | 全站极简 4 项主导航与正式页脚统一工具（`--check` 门禁） |
 | `web/assets/data/study.json` | 自习室唯一数据源；新增资料只改这里，不动 HTML |
 | `web/notes/` | 自习室图文笔记页（生成产物）。源 md 在仓库外 `3_coursework/2026-autumn/`，由 `scripts/build_notes.py` 生成，勿手改 HTML |
 | `web/mindmap.html` + `web/assets/js/mindmap.js` | 交互思维导图页：markmap 渲染，课程 tab + fit/缩放/展开收起 |
