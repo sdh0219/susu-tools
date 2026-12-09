@@ -32,21 +32,21 @@ TRACKS = [
     {
         "id": "qwen-finetune",
         "title": "大模型从零到微调（Qwen 实战线）",
-        "cover": "/assets/img/covers/cover-llm.svg",
+        "cover": "/assets/img/covers/cover-llm.webp",
         "badge": "阶段 0 ~ 6 + 实战",
         "desc": "从 Ollama 本地部署、代码加载与概念补课，到 LLaMA-Factory 微调、VLM 视觉与多模态深水区，配套实验手册与验收题。",
     },
     {
         "id": "transformer-books",
         "title": "Transformer 技能书（模型大陆）",
-        "cover": "/assets/img/covers/cover-transformer.svg",
+        "cover": "/assets/img/covers/cover-transformer.webp",
         "badge": "7 本图解 + 手算",
         "desc": "从张量形状、Embedding、QKV、Attention 到 MHA、LoRA 与 SFT，每本 9 章结构，配手算例题与排错档案。",
     },
     {
         "id": "ai-research",
         "title": "AI 路线与科研方法",
-        "cover": "/assets/img/covers/cover-agent.svg",
+        "cover": "/assets/img/covers/cover-agent.webp",
         "badge": "Agent / 论文全流程",
         "desc": "Agent 与 AI Infra 技能扩展路线、八大常见架构速览，以及理工科从查文献到投递返修的论文写作全流程。",
     },
@@ -357,6 +357,7 @@ PAGE_TEMPLATE = """<!DOCTYPE html>
 
   <script src="/assets/js/main.js"></script>
   <script defer src="/assets/js/comments.js"></script>
+  <script defer src="/assets/js/learn-progress.js"></script>
   <script defer src="/assets/js/reader-ux.js"></script>
   {{HEAD_EXTRA}}
 </body>

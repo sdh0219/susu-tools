@@ -63,40 +63,54 @@
           <a href="study.html" class="amd-more-link">进入 AI 课程中心 &rsaquo;</a>
         </div>
 
-        <div class="progress-pill-row">
-          <span id="homeProgressText">本地阅读进度：0 / 45 讲</span>
-          <div class="amd-progress-bar" aria-hidden="true"><i id="homeProgressBar"></i></div>
-          <a href="/learn/track.html?t=qwen-finetune" id="homeContinueBtn" class="amd-more-link">开始第一节课 &rsaquo;</a>
-        </div>
+        <div id="homeCheckinBoard"></div>
 
         <div class="course-cover-grid">
-          <a class="course-cover-card" href="/learn/track.html?t=qwen-finetune">
-            <img class="course-cover-img" src="/assets/img/covers/cover-llm.svg" alt="大模型从零到微调封面">
+          <a class="course-cover-card" data-track-id="qwen-finetune" data-track-total="32" href="/learn/track.html?t=qwen-finetune">
+            <div class="course-cover-wrap">
+              <img class="course-cover-img" src="/assets/img/covers/cover-llm.webp" alt="大模型从零到微调封面">
+            </div>
             <div class="course-cover-body">
               <div class="course-cover-meta"><strong>实战主线</strong><span>32 讲</span><span>约 5.8 小时</span></div>
               <h3>大模型从零到微调（Qwen 实战）</h3>
               <p>从 Ollama 本地部署、代码加载与概念补课，到 LLaMA-Factory 微调、VLM 视觉与多模态深水区。</p>
-              <span class="btn-cyan" style="width:100%;">进入学习</span>
+              <div class="course-mini-prog" data-prog-for="qwen-finetune">
+                <div class="course-mini-prog-head"><span>学习进度</span><span class="mp-text">0 / 32 讲</span></div>
+                <div class="course-mini-prog-bar"><i class="mp-fill"></i></div>
+              </div>
+              <span class="btn-cyan mp-cta" style="width:100%;">进入学习</span>
             </div>
           </a>
 
-          <a class="course-cover-card" href="/learn/track.html?t=transformer-books">
-            <img class="course-cover-img" src="/assets/img/covers/cover-transformer.svg" alt="Transformer 核心原理封面">
+          <a class="course-cover-card" data-track-id="transformer-books" data-track-total="8" href="/learn/track.html?t=transformer-books">
+            <div class="course-cover-wrap">
+              <img class="course-cover-img" src="/assets/img/covers/cover-transformer.webp" alt="Transformer 核心原理封面">
+            </div>
             <div class="course-cover-body">
               <div class="course-cover-meta"><strong>核心原理</strong><span>8 讲</span><span>约 0.6 小时</span></div>
               <h3>Transformer 核心原理图解</h3>
               <p>从 TensorShape、Embedding、QKV、Attention 到 MHA、LoRA 与 SFT，配手算例题与排错档案。</p>
-              <span class="btn-cyan" style="width:100%;">进入学习</span>
+              <div class="course-mini-prog" data-prog-for="transformer-books">
+                <div class="course-mini-prog-head"><span>学习进度</span><span class="mp-text">0 / 8 讲</span></div>
+                <div class="course-mini-prog-bar"><i class="mp-fill"></i></div>
+              </div>
+              <span class="btn-cyan mp-cta" style="width:100%;">进入学习</span>
             </div>
           </a>
 
-          <a class="course-cover-card" href="/learn/track.html?t=ai-research">
-            <img class="course-cover-img" src="/assets/img/covers/cover-agent.svg" alt="AI Agent 与科研方法封面">
+          <a class="course-cover-card" data-track-id="ai-research" data-track-total="5" href="/learn/track.html?t=ai-research">
+            <div class="course-cover-wrap">
+              <img class="course-cover-img" src="/assets/img/covers/cover-agent.webp" alt="AI Agent 与科研方法封面">
+            </div>
             <div class="course-cover-body">
               <div class="course-cover-meta"><strong>工程与科研</strong><span>5 讲</span><span>约 4.2 小时</span></div>
               <h3>AI Agent 与科研方法论</h3>
               <p>Agent 与 AI Infra 技能扩展路线、八大常见架构速览，以及理工科论文写作与返修全流程。</p>
-              <span class="btn-cyan" style="width:100%;">进入学习</span>
+              <div class="course-mini-prog" data-prog-for="ai-research">
+                <div class="course-mini-prog-head"><span>学习进度</span><span class="mp-text">0 / 5 讲</span></div>
+                <div class="course-mini-prog-bar"><i class="mp-fill"></i></div>
+              </div>
+              <span class="btn-cyan mp-cta" style="width:100%;">进入学习</span>
             </div>
           </a>
         </div>
@@ -189,27 +203,33 @@
 
   <script src="assets/js/main.js"></script>
   <script defer src="assets/js/live2d.js"></script>
+  <script defer src="assets/js/learn-progress.js"></script>
   <script>
-  (function () {
-    var textEl = document.getElementById('homeProgressText');
-    var barEl = document.getElementById('homeProgressBar');
-    var btnEl = document.getElementById('homeContinueBtn');
-    if (!textEl) return;
-    try {
-      var readList = JSON.parse(localStorage.getItem('susu-learn-read') || '[]');
-      var last = JSON.parse(localStorage.getItem('susu-learn-last') || 'null');
-      var total = 45;
-      var done = Array.isArray(readList) ? readList.length : 0;
-      var pct = Math.min(100, Math.round((done / total) * 100));
-      if (barEl) barEl.style.width = pct + '%';
-      if (last && last.url) {
-        textEl.textContent = '本地学习进度：' + done + ' / ' + total + ' 讲 · 上次阅读：' + last.title;
-        if (btnEl) { btnEl.href = last.url; btnEl.textContent = '继续上次阅读 \u203A'; }
-      } else {
-        textEl.textContent = '本地学习进度：0 / ' + total + ' 讲（打开任意课程自动记录）';
-      }
-    } catch (e) {}
-  })();
+  document.addEventListener('DOMContentLoaded', function () {
+    var P = window.SusuProgress;
+    if (!P) return;
+    P.renderCheckinBoard(document.getElementById('homeCheckinBoard'), { total: 45 });
+    var read = P.getRead();
+    if (!read.length) return;
+    fetch('/assets/data/learn.json')
+      .then(function (r) { return r.json(); })
+      .then(function (data) {
+        var items = data.items || [];
+        document.querySelectorAll('.course-cover-card[data-track-id]').forEach(function (card) {
+          var tid = card.getAttribute('data-track-id');
+          var mine = items.filter(function (it) { return it.track === tid; });
+          var done = mine.filter(function (it) { return read.indexOf(it.slug) !== -1; }).length;
+          var total = mine.length || Number(card.getAttribute('data-track-total')) || 1;
+          var pct = Math.round((done / total) * 100);
+          var txt = card.querySelector('.mp-text');
+          var fill = card.querySelector('.mp-fill');
+          var cta = card.querySelector('.mp-cta');
+          if (txt) txt.textContent = done + ' / ' + total + ' 讲 (' + pct + '%)';
+          if (fill) fill.style.width = pct + '%';
+          if (cta && done > 0) cta.textContent = '继续学习';
+        });
+      }).catch(function () {});
+  });
   </script>
 </body>
 </html>

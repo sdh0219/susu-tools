@@ -97,29 +97,76 @@
     else topBtn.classList.remove('show');
   }, { passive: true });
 
-  // 4. 学习专题阅读进度记录（仅 /learn/*.html）
+  // 4. 学习打卡与阅读进度（仅 /learn/*.html）
   var m = location.pathname.match(/^\/learn\/([a-z0-9-]+)\.html$/i);
   if (m && m[1] !== 'track') {
     var slug = m[1];
-    try {
-      var readList = JSON.parse(localStorage.getItem('susu-learn-read') || '[]');
-      if (readList.indexOf(slug) === -1) {
-        readList.push(slug);
-        localStorage.setItem('susu-learn-read', JSON.stringify(readList));
+    var h1 = document.querySelector('h1.section-title');
+    var trackLink = document.querySelector('a[href*="/learn/track.html?t="]');
+    var trackId = '';
+    if (trackLink) {
+      var tm = trackLink.getAttribute('href').match(/t=([^&]+)/);
+      if (tm) trackId = decodeURIComponent(tm[1]);
+    }
+    var meta = {
+      slug: slug,
+      track: trackId,
+      title: h1 ? h1.textContent.trim() : slug,
+      url: location.pathname
+    };
+
+    var P = window.SusuProgress;
+    if (P) {
+      P.markVisited(slug, meta);
+      var anchor = document.querySelector('.learn-pager') || document.querySelector('.note-comments');
+      if (anchor && anchor.parentNode) {
+        var box = document.createElement('section');
+        box.className = 'lesson-complete-bar';
+        box.setAttribute('aria-label', '本讲学习打卡');
+
+        var left = document.createElement('div');
+        var statusTitle = document.createElement('h3');
+        var statusSub = document.createElement('p');
+        left.appendChild(statusTitle);
+        left.appendChild(statusSub);
+
+        var actBtn = document.createElement('button');
+        actBtn.type = 'button';
+
+        function syncBox() {
+          var done = P.isDone(slug);
+          var totalRead = P.getRead().length;
+          var streak = P.getStreak();
+          if (done) {
+            box.classList.add('is-done');
+            statusTitle.textContent = '本讲已完成打卡';
+            statusSub.textContent = '已完成 ' + totalRead + ' / 45 讲 · 连续学习 ' + streak + ' 天';
+            actBtn.className = 'btn btn-secondary';
+            actBtn.textContent = '✓ 已打卡（点击取消）';
+          } else {
+            box.classList.remove('is-done');
+            statusTitle.textContent = '读完这一讲了吗？';
+            statusSub.textContent = '完成后点击右侧按钮记录进度并计入今日学习打卡。';
+            actBtn.className = 'btn-cyan';
+            actBtn.textContent = '标记本讲已完成并打卡';
+          }
+        }
+
+        actBtn.addEventListener('click', function () {
+          var res = P.toggleDone(slug, meta);
+          syncBox();
+          if (res.done) {
+            P.showToast('打卡成功！已完成 ' + res.count + ' / 45 讲 · 连续学习 ' + res.streak + ' 天');
+          } else {
+            P.showToast('已取消本讲完成状态');
+          }
+        });
+
+        box.appendChild(left);
+        box.appendChild(actBtn);
+        anchor.parentNode.insertBefore(box, anchor);
+        syncBox();
       }
-      var h1 = document.querySelector('h1.section-title');
-      var trackLink = document.querySelector('a[href*="/learn/track.html?t="]');
-      var trackId = '';
-      if (trackLink) {
-        var tm = trackLink.getAttribute('href').match(/t=([^&]+)/);
-        if (tm) trackId = decodeURIComponent(tm[1]);
-      }
-      localStorage.setItem('susu-learn-last', JSON.stringify({
-        slug: slug,
-        track: trackId,
-        title: h1 ? h1.textContent.trim() : slug,
-        url: location.pathname
-      }));
-    } catch (e) {}
+    }
   }
 })();

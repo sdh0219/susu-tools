@@ -20,8 +20,10 @@
       .then((ldata) => {
         const tracks = ldata.tracks || [];
         const learnItems = ldata.items || [];
-        let readList = [];
-        try { readList = JSON.parse(localStorage.getItem('susu-learn-read') || '[]'); } catch (e) {}
+        const P = window.SusuProgress;
+        const readList = P ? P.getRead() : [];
+        const board = document.getElementById('studyCheckinBoard');
+        if (P && board) P.renderCheckinBoard(board, { total: learnItems.length || 45 });
 
         const TAGS = {
           'qwen-finetune': '实战主线',
@@ -40,20 +42,26 @@
           const totalMin = mine.reduce((s, it) => s + (Number(it.minutes) || 5), 0);
           const hrs = (totalMin / 60).toFixed(1);
           const doneCnt = mine.filter((it) => readList.indexOf(it.slug) !== -1).length;
-          const cover = t.cover || '/assets/img/covers/cover-llm.svg';
+          const pct = cnt ? Math.round((doneCnt / cnt) * 100) : 0;
+          const cover = t.cover || '/assets/img/covers/cover-llm.webp';
           return `
           <a class="course-cover-card" href="/learn/track.html?t=${encodeURIComponent(t.id)}">
-            <img class="course-cover-img" src="${esc(cover)}" alt="${esc(t.title)}" loading="lazy">
+            <div class="course-cover-wrap">
+              <img class="course-cover-img" src="${esc(cover)}" alt="${esc(t.title)}" loading="lazy">
+            </div>
             <div class="course-cover-body">
               <div class="course-cover-meta">
                 <strong>${esc(TAGS[t.id] || '专题')}</strong>
                 <span>${cnt} 讲</span>
                 <span>约 ${hrs} 小时</span>
-                ${doneCnt > 0 ? `<span class="read-pill">已读 ${doneCnt}/${cnt}</span>` : ''}
               </div>
               <h3>${esc(t.title)}</h3>
               <p>${esc(t.desc)}</p>
-              <span class="btn-cyan" style="width:100%;">查看路径</span>
+              <div class="course-mini-prog">
+                <div class="course-mini-prog-head"><span>学习进度</span><span>${doneCnt} / ${cnt} 讲 (${pct}%)</span></div>
+                <div class="course-mini-prog-bar"><i style="width:${pct}%"></i></div>
+              </div>
+              <span class="btn-cyan" style="width:100%;">${doneCnt > 0 ? '继续学习' : '查看路径'}</span>
             </div>
           </a>`;
         }).join('');
